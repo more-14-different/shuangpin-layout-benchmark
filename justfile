@@ -1,5 +1,21 @@
 set shell := ["pwsh", "-NoLogo", "-NoProfile", "-Command"]
 
+research-history-check:
+    python -X utf8 tools/verify_research_history.py
+
+research-history-test: research-history-node-test research-history-python-test
+
+research-history-node-test:
+    node --max-old-space-size=2048 --test --test-concurrency=1 tests/toned-filter-payload.test.mjs tests/auxiliary-semantics.test.mjs tests/keymap-link-colors.test.mjs tests/toned-keymap-palette.test.mjs tests/toned-2126-publication-catalog.test.mjs tests/toned-contract-audit.test.mjs tests/untoned-2121-anneal-2k.test.mjs tests/untoned-2126-anneal.test.mjs tests/untoned-2126-coupled-search.test.mjs tests/untoned-r2-v52.test.mjs tests/untoned-r2-empty-finals-v52.test.mjs tests/untoned-r2-restored399-v52.test.mjs tests/untoned-cr7e-v52.test.mjs tests/untoned-cr7e-coupled.test.mjs tests/untoned-cr7e-joint.test.mjs tests/u7e-pinky-descent.test.mjs tests/u7e-pinky-r11.test.mjs tests/polish-2126.test.mjs tests/ckt-v52.test.mjs
+
+research-history-python-test:
+    python -X utf8 -m unittest discover -s tests -p test_untoned_production_candidate.py
+    python -X utf8 -m unittest discover -s tests -p test_untoned_aux_comparison.py
+    python -X utf8 -m unittest discover -s tests -p test_untoned_r2_restore399_v52.py
+    python -X utf8 -m unittest discover -s tests -p test_anneal_2126.py
+    python -X utf8 -m unittest discover -s tests -p test_full26_robust_metrics.py
+    python -X utf8 -m unittest discover -s tests -p test_toned_2126_v52.py
+
 a-locked-rhymes-report:
     python -X utf8 tools/report_a_locked_rhymes.py
     node --expose-gc --max-old-space-size=1536 tools/verify_a_locked_rhyme_finalists.js

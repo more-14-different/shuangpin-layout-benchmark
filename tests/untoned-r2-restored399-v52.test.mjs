@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
+import fs from 'node:fs';
+import crypto from 'node:crypto';
 const require=createRequire(import.meta.url);
 const input=require('../research/config/untoned-r2-restore399-v52-input.json');
 const constructions=require('../research/notes/2026-11-20-untoned-r2-399-rhyme-constructions.json');
@@ -10,7 +12,7 @@ const {changes}=require('../tools/search_untoned_r2_restored399_v52');
 const {applyFinals,makeFinalGuard}=require('../tools/search_untoned_r2_restored399_twohop_v52');
 const {operations}=require('../tools/search_untoned_r2_v52');
 const {cycleFinals,permutations3}=require('../tools/search_untoned_r2_restored399_threehop_v52');
-const {loadLayoutInputs}=require('../tools/untoned_r2_search_inputs');
+const {loadLayoutInputs,minimalLayoutInputs}=require('../tools/untoned_r2_search_inputs');
 const {auxiliarySemantics,toneKeysFromShapeKeys}=require('../tools/auxiliary_semantics');
 
 test('all constructed layouts preserve 399 unique codes within the original memory and no-branch budget',()=>{
@@ -77,8 +79,15 @@ test('three-hop cycle endpoints equal three actual primitive swaps for all six o
 });
 
 test('minimal search inputs preserve the frozen Common399 inventory and full fallback spellings',()=>{
- const saved=loadLayoutInputs(),{data,template}=saved;
- assert.equal(saved.htmlSha256,input.sourceHashes['a7_CKT_R11.html']);
+ const artifact=new URL('../a7_CKT_R11.html',import.meta.url);
+ const actualHash=crypto.createHash('sha256').update(fs.readFileSync(artifact)).digest('hex');
+ const current=require('../tools/score_completion_ckt_v4').loadPayload(artifact);
+ const saved=minimalLayoutInputs(current,actualHash),{data,template}=saved;
+ assert.equal(saved.htmlSha256,actualHash);
+ // New catalogue publications need not have the old whole-HTML hash. Search
+ // resumption must still reject them; test extraction independently of that guard.
+ if(actualHash!==input.sourceHashes['a7_CKT_R11.html'])assert.throws(()=>loadLayoutInputs(),/HTML snapshot changed/);
+ else assert.deepEqual(loadLayoutInputs(),saved);
  assert.deepEqual(data.base.map(([p,weight])=>({py:data.pinyin[p],weight})),input.common.map(({py,weight})=>({py,weight})));
  assert.equal(template.codeList.length,data.pinyin.length);
  assert.deepEqual(template.initialMap,input.baselines[0].initialMap);

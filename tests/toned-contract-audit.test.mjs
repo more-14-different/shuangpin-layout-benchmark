@@ -52,7 +52,7 @@ test('derived M lower/upper reproduces existing 21x21 ledgers and covers moved W
     // the ledger published with their actual codes rather than a closed ID list.
     assert.deepEqual([memory.lower,memory.guard],expected[native.id] || [native.memory.lower,native.memory.guard],native.id);
     assert.equal(memory.audit.groups.flatMap(group=>group.roots).length,18);
-    if(native.id.startsWith('T2126'))assert.deepEqual(memory.audit.carrierMoves,[{name:'zero-W',key:'J'},{name:'zero-Y',key:'W'}]);
+    if(expected[native.id]&&native.id.startsWith('T2126'))assert.deepEqual(memory.audit.carrierMoves,[{name:'zero-W',key:'J'},{name:'zero-Y',key:'W'}]);
     else if(expected[native.id]) assert.equal(memory.audit.carrierMoves.length,0);
     else assert.deepEqual(memory.audit.carrierMoves,native.memory.audit.carrierMoves,native.id);
   }
