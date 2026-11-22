@@ -1232,3 +1232,475 @@ r2-onsets-v52-verify:
     node --test --test-concurrency=1 tests/untoned-r2-v52.test.mjs tests/auxiliary-semantics.test.mjs tests/ckt-v52.test.mjs
     cargo test --manifest-path research/ckt-v4-core/Cargo.toml --bin score-untoned-r2-v52-stream
     node tools/report_untoned_r2_v52.js
+
+u7e-pinky-collisions:
+    python -X utf8 tools/report_u7e_pinky_collisions.py
+
+u7e-pinky-descent-prepare:
+    node --expose-gc --max-old-space-size=4096 tools/explore_u7e_pinky_descent.js --prepare
+
+u7e-pinky-descent:
+    node tools/explore_u7e_pinky_descent.js
+
+u7e-pinky-descent-link:
+    node tools/link_u7e_pinky_descent.js
+
+u7e-pinky-descent-rescue:
+    node tools/rescue_u7e_pinky_descent.js
+
+u7e-pinky-descent-compose:
+    node tools/compose_u7e_pinky_descent.js
+
+u7e-pinky-descent-audit-search:
+    python -X utf8 tools/summarize_u7e_pinky_descent.py --audit-search-only
+
+u7e-pinky-descent-policy id:
+    node --expose-gc --max-old-space-size=4096 tools/review_u7e_pinky_descent.js --policy "{{id}}"
+
+u7e-pinky-descent-robust id:
+    $env:OPENBLAS_NUM_THREADS='1'; $env:OMP_NUM_THREADS='1'; python -X utf8 tools/robust_untoned_v52_policy.py --input "research/notes/2026-11-21-u7e-pinky-descent-components-{{id}}.json.gz" --output "research/notes/2026-11-21-u7e-pinky-descent-robustness-{{id}}.json"
+
+u7e-pinky-descent-score id:
+    node --expose-gc --max-old-space-size=4096 tools/review_u7e_pinky_descent.js --score "{{id}}"
+
+u7e-pinky-descent-test:
+    node --test tests/u7e-pinky-descent.test.mjs tests/u7e-competing-performance.test.mjs tests/auxiliary-semantics.test.mjs tests/ckt-v52.test.mjs
+
+u7e-low-pinky-screen:
+    python -X utf8 tools/screen_u7e_low_pinky.py
+
+u7e-low-pinky-policy id:
+    node --expose-gc --max-old-space-size=4096 tools/review_u7e_low_pinky.js --policy "{{id}}"
+
+u7e-low-pinky-robust id:
+    $env:OPENBLAS_NUM_THREADS='1'; $env:OMP_NUM_THREADS='1'; python -X utf8 tools/robust_untoned_v52_policy.py --input "research/notes/2026-11-21-u7e-low-pinky-components-{{id}}.json.gz" --output "research/notes/2026-11-21-u7e-low-pinky-robustness-{{id}}.json"
+
+u7e-low-pinky-score id:
+    node --expose-gc --max-old-space-size=4096 tools/review_u7e_low_pinky.js --score "{{id}}"
+
+u7e-low-pinky-summary:
+    python -X utf8 tools/summarize_u7e_low_pinky.py
+
+ued-robust-grid:
+    python -X utf8 tools/robust_untoned_v52_policy.py --input research/notes/2026-11-20-untoned-frontiers-r11-components-UED-18c004bd1f31.json.gz --output research/notes/2026-11-21-ued-robust-review-grid.json
+
+ued-robust-margins:
+    python -X utf8 tools/review_ued_robustness.py
+
+ued-robust-html:
+    node tools/audit_ued_robust_html.js
+    node tests/ued-robust-html.browser.mjs
+
+ued-robust-verify:
+    node tools/verify_ued_robustness.js
+
+u7e-competing-score id:
+    node --expose-gc --max-old-space-size=4096 tools/compare_u7e_competing_performance.js "{{id}}"
+
+u7e-competing-summary:
+    python -X utf8 tools/summarize_u7e_competing_performance.py
+
+u7e-competing-test:
+    node --test tests/u7e-competing-performance.test.mjs tests/auxiliary-semantics.test.mjs tests/ckt-v52.test.mjs
+
+u7e-gpu-close-review:
+    node --expose-gc --max-old-space-size=4096 tools/review_u7e_gpu_frontier.js
+
+u7e-openqz:
+    node tools/explore_u7e_openqz_v52.js
+
+u7e-openqz-verify id:
+    node --expose-gc --max-old-space-size=4096 tools/explore_u7e_openqz_v52.js --verify "{{id}}"
+
+u7e-openqz-audit:
+    python -X utf8 tools/audit_u7e_openqz_v52.py
+
+u7e-fixed-gpu-build:
+    cargo build --locked --release --features cuda --jobs 2 --manifest-path research/ckt-v4-core/Cargo.toml --bin score-untoned-v52-cuda-stream
+
+u7e-fixed-gpu-test:
+    python -m unittest discover -s tests -p test_u7e_gpu_anneal.py
+    node --test tests/auxiliary-semantics.test.mjs tests/ckt-v52.test.mjs
+
+u7e-fixed-gpu-audit output:
+    python -X utf8 tools/run_u7e_gpu_anneal.py --audit-only --output "{{output}}"
+
+u7e-fixed-gpu-smoke output rounds='16':
+    python -X utf8 tools/run_u7e_gpu_anneal.py --output "{{output}}" --rounds {{rounds}} --hours 1
+
+u7e-fixed-gpu-verify output:
+    node --expose-gc --max-old-space-size=4096 tools/verify_u7e_fixed_gpu.js "{{output}}"
+
+u7e-fixed-gpu-start output='research/.cache/u7e-fixed-gpu-20261120' hours='12':
+    pwsh -NoProfile -File tools/start_u7e_gpu_anneal.ps1 -Output "{{output}}" -Hours {{hours}}
+
+untoned-u7r-cost3:
+    python -X utf8 tools/compare_untoned_u7r_cost3.py
+
+untoned-u7r-shared-r id:
+    node --expose-gc --max-old-space-size=4096 tools/compare_untoned_u7r_shared_r.js "{{id}}"
+
+untoned-frontiers-r11-prepare:
+    python -X utf8 tools/publish_untoned_frontiers_r11.py prepare
+
+untoned-frontiers-r11-robust:
+    python -X utf8 tools/publish_untoned_frontiers_r11.py robust
+
+untoned-frontiers-r11-columns:
+    python -X utf8 tools/publish_untoned_frontiers_r11.py columns
+
+untoned-frontiers-r11-score id:
+    node --expose-gc --max-old-space-size=4096 tools/finalize_untoned_frontiers_r11.js --score "{{id}}"
+
+untoned-frontiers-r11-install:
+    node --max-old-space-size=12288 tools/finalize_untoned_frontiers_r11.js --install
+
+untoned-frontiers-r11-test:
+    node --test tests/untoned-frontiers-r11.test.mjs tests/auxiliary-semantics.test.mjs tests/ckt-v52.test.mjs
+
+untoned-frontiers-r11-browser:
+    node tests/untoned-frontiers-r11.browser.mjs
+
+untoned-frontiers-r11-validate:
+    python -X utf8 tools/validate_untoned_frontiers_r11.py
+
+untoned-cr7e-joint-search:
+    node --max-old-space-size=4096 tools/search_untoned_cr7e_joint.js
+
+untoned-cr7e-joint-test:
+    node --test tests/untoned-cr7e-joint.test.mjs tests/untoned-cr7e-switch.test.mjs tests/auxiliary-semantics.test.mjs tests/ckt-v52.test.mjs
+
+untoned-cr7e-joint-verify:
+    node --max-old-space-size=4096 tools/verify_untoned_cr7e_joint.js
+
+untoned-cr7e-joint-policy id:
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_joint.js --policy "{{id}}"
+
+untoned-cr7e-joint-report:
+    python -X utf8 tools/report_untoned_cr7e_joint.py
+
+untoned-cr7e-joint-relabel-search:
+    node --max-old-space-size=4096 tools/search_untoned_cr7e_joint_relabel.js
+
+untoned-cr7e-joint-relabel-verify:
+    node --max-old-space-size=4096 tools/verify_untoned_cr7e_joint_relabel.js
+
+untoned-cr7e-joint-relabel-policy id:
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_joint_relabel.js --policy "{{id}}"
+
+untoned-cr7e-joint-analyze:
+    node --max-old-space-size=4096 tools/analyze_untoned_cr7e_joint.js
+
+untoned-cr7e-switch-search:
+    node --max-old-space-size=4096 tools/search_untoned_cr7e_switch.js
+
+untoned-cr7e-switch-open-search:
+    node --max-old-space-size=4096 tools/search_untoned_cr7e_switch_open.js
+
+untoned-cr7e-switch-open-verify:
+    node --max-old-space-size=4096 tools/verify_untoned_cr7e_switch_open.js
+
+untoned-cr7e-switch-open-policy id:
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_switch_open.js --policy "{{id}}"
+
+untoned-cr7e-switch-open-report:
+    python -X utf8 tools/report_untoned_cr7e_switch.py --open
+
+untoned-cr7e-switch-test:
+    node --test tests/untoned-cr7e-switch.test.mjs tests/auxiliary-semantics.test.mjs tests/ckt-v52.test.mjs
+
+untoned-cr7e-switch-verify:
+    node --max-old-space-size=4096 tools/verify_untoned_cr7e_switch.js
+
+untoned-cr7e-switch-policy id:
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_switch.js --policy "{{id}}"
+
+untoned-cr7e-switch-report:
+    python -X utf8 tools/report_untoned_cr7e_switch.py
+
+untoned-cr7e-transfer-search:
+    node --max-old-space-size=4096 tools/search_untoned_cr7e_transfer.js
+
+untoned-cr7e-transfer-test:
+    node --test tests/untoned-cr7e-transfer.test.mjs tests/auxiliary-semantics.test.mjs tests/ckt-v52.test.mjs
+
+untoned-cr7e-transfer-verify:
+    node --max-old-space-size=4096 tools/verify_untoned_cr7e_transfer.js
+
+untoned-cr7e-transfer-policy id:
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_transfer.js --policy "{{id}}"
+
+untoned-cr7e-transfer-report:
+    python -X utf8 tools/report_untoned_cr7e_transfer.py
+
+untoned-cr7e-onsets-home-search:
+    node --max-old-space-size=4096 tools/search_untoned_cr7e_onsets_home.js
+
+untoned-cr7e-onsets-home-test:
+    node --test tests/untoned-cr7e-onsets-home.test.mjs tests/untoned-cr7e-onsets.test.mjs tests/auxiliary-semantics.test.mjs tests/ckt-v52.test.mjs
+
+untoned-cr7e-onsets-home-verify:
+    node --max-old-space-size=4096 tools/verify_untoned_cr7e_onsets_home.js
+
+untoned-cr7e-onsets-home-policy id:
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_onsets_home.js --policy "{{id}}"
+
+untoned-cr7e-onsets-home-report:
+    python -X utf8 tools/report_untoned_cr7e_onsets_home.py
+
+untoned-cr7e-onsets-search:
+    node --max-old-space-size=4096 tools/search_untoned_cr7e_onsets.js
+
+untoned-cr7e-onsets-test:
+    node --test tests/untoned-cr7e-onsets.test.mjs tests/auxiliary-semantics.test.mjs tests/ckt-v52.test.mjs
+
+untoned-cr7e-onsets-verify:
+    node --max-old-space-size=4096 tools/verify_untoned_cr7e_onsets.js
+
+untoned-cr7e-onsets-policy id:
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_onsets.js --policy "{{id}}"
+
+untoned-cr7e-aeo3-search:
+    node --max-old-space-size=4096 tools/search_untoned_cr7e_aeo3.js
+
+untoned-cr7e-aeo3-test:
+    node --test tests/untoned-cr7e-aeo3.test.mjs tests/untoned-cr7e-aeo42.test.mjs tests/auxiliary-semantics.test.mjs tests/ckt-v52.test.mjs
+
+untoned-cr7e-aeo3-verify:
+    node --max-old-space-size=4096 tools/verify_untoned_cr7e_aeo3.js
+
+untoned-cr7e-aeo3-policy id:
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_aeo3.js --policy "{{id}}"
+
+untoned-cr7e-aeo3-report:
+    python -X utf8 tools/report_untoned_cr7e_aeo3.py
+
+untoned-cr7e-aeo42-search:
+    node --max-old-space-size=4096 tools/search_untoned_cr7e_aeo42.js
+
+untoned-cr7e-aeo42-test:
+    node --test tests/untoned-cr7e-aeo42.test.mjs tests/auxiliary-semantics.test.mjs tests/ckt-v52.test.mjs
+
+untoned-cr7e-aeo42-verify:
+    node tools/verify_untoned_cr7e_aeo42.js
+
+untoned-cr7e-aeo42-policy id:
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_aeo42.js --policy "{{id}}"
+
+untoned-cr7e-aeo42-report:
+    python -X utf8 tools/report_untoned_cr7e_aeo42.py
+
+untoned-cr7e-u7e-deeper-search:
+    node --max-old-space-size=4096 tools/search_untoned_cr7e_u7e_deeper.js
+
+untoned-cr7e-u7e-deeper-test:
+    node --test tests/untoned-cr7e-u7e-deeper.test.mjs tests/untoned-cr7e-u7e-fair.test.mjs tests/untoned-cr7e-dropfinal.test.mjs tests/auxiliary-semantics.test.mjs tests/ckt-v52.test.mjs
+
+untoned-cr7e-u7e-deeper-verify:
+    node tools/verify_untoned_cr7e_u7e_deeper.js
+
+untoned-cr7e-u7e-deeper-policy id:
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_u7e_deeper.js --policy "{{id}}"
+
+untoned-cr7e-u7e-deeper-report:
+    python -X utf8 tools/report_untoned_cr7e_u7e_deeper.py
+
+untoned-cr7e-u7e-fair-search phase="drop20":
+    if ("{{phase}}" -eq "restored21") { node --max-old-space-size=4096 tools/continue_untoned_cr7e_u7e_fair_restored.js } else { node --max-old-space-size=4096 tools/search_untoned_cr7e_u7e_fair.js --phase "{{phase}}" }
+
+untoned-cr7e-u7e-fair-test:
+    node --test tests/untoned-cr7e-u7e-fair.test.mjs tests/untoned-cr7e-dropfinal.test.mjs tests/auxiliary-semantics.test.mjs tests/ckt-v52.test.mjs
+
+untoned-cr7e-u7e-fair-verify phase="drop20":
+    node tools/verify_untoned_cr7e_u7e_fair.js --phase "{{phase}}"
+
+untoned-cr7e-u7e-fair-policy phase id:
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_u7e_fair.js --phase "{{phase}}" --policy "{{id}}"
+
+untoned-cr7e-u7e-fair-report phase="drop20":
+    python -X utf8 tools/report_untoned_cr7e_u7e_fair.py --phase "{{phase}}"
+
+untoned-cr7e-dropfinal-search:
+    node --max-old-space-size=4096 tools/search_untoned_cr7e_dropfinal.js
+
+untoned-cr7e-dropfinal-polish:
+    node --max-old-space-size=4096 tools/polish_untoned_cr7e_dropfinal.js
+
+untoned-cr7e-restored21-search:
+    node --max-old-space-size=4096 tools/search_untoned_cr7e_restored21.js
+
+untoned-cr7e-restored21-verify:
+    node tools/verify_untoned_cr7e_restored21.js
+
+untoned-cr7e-restored21-policy id:
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_restored21.js --policy "{{id}}"
+
+untoned-cr7e-restored21-report:
+    python -X utf8 tools/report_untoned_cr7e_restored21.py
+
+untoned-cr7e-dropfinal-test:
+    node --test tests/untoned-cr7e-dropfinal.test.mjs tests/auxiliary-semantics.test.mjs tests/ckt-v52.test.mjs
+
+untoned-cr7e-dropfinal-verify:
+    node tools/verify_untoned_cr7e_dropfinal.js
+
+untoned-cr7e-dropfinal-policy id:
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_dropfinal.js --policy "{{id}}"
+
+untoned-cr7e-dropfinal-report:
+    python -X utf8 tools/report_untoned_cr7e_dropfinal.py
+
+untoned-cr7e-multiblock-search:
+    node --max-old-space-size=4096 tools/anneal_untoned_cr7e_multiblock.js
+
+untoned-cr7e-multiblock-test:
+    node --test tests/untoned-cr7e-multiblock.test.mjs tests/untoned-cr7e-crosswide.test.mjs tests/untoned-cr7e-blocks.test.mjs tests/auxiliary-semantics.test.mjs tests/ckt-v52.test.mjs
+
+untoned-cr7e-multiblock-verify:
+    node tools/verify_untoned_cr7e_multiblock.js
+
+untoned-cr7e-multiblock-policy id:
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_multiblock.js --policy "{{id}}"
+
+untoned-cr7e-multiblock-report:
+    python -X utf8 tools/report_untoned_cr7e_multiblock.py
+
+untoned-cr7e-crosswide-search:
+    node --max-old-space-size=4096 tools/search_untoned_cr7e_crosswide.js
+
+untoned-cr7e-crosswide-verify:
+    node tools/verify_untoned_cr7e_crosswide.js
+
+untoned-cr7e-crosswide-policy id:
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_crosswide.js --policy "{{id}}"
+
+untoned-cr7e-crosswide-replay id:
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_crosswide.js --entry "{{id}}"
+
+untoned-cr7e-crosswide-report:
+    python -X utf8 tools/report_untoned_cr7e_crosswide.py
+
+untoned-cr7e-crosswide-test:
+    node --test tests/untoned-cr7e-crosswide.test.mjs tests/untoned-cr7e-blocks.test.mjs tests/auxiliary-semantics.test.mjs tests/ckt-v52.test.mjs
+
+untoned-cr7e-blocks-search:
+    node --max-old-space-size=4096 tools/search_untoned_cr7e_blocks.js
+
+untoned-cr7e-blocks-verify:
+    node tools/verify_untoned_cr7e_blocks.js
+
+untoned-cr7e-blocks-policy id:
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_blocks.js --policy "{{id}}"
+
+untoned-cr7e-blocks-report:
+    python -X utf8 tools/report_untoned_cr7e_blocks.py
+
+untoned-cr7e-blocks-test:
+    node --test tests/untoned-cr7e-blocks.test.mjs tests/untoned-cr7e-recovery.test.mjs tests/auxiliary-semantics.test.mjs tests/ckt-v52.test.mjs
+
+untoned-cr7e-recovery-search:
+    node --max-old-space-size=4096 tools/anneal_untoned_cr7e_recovery.js
+    node tools/polish_untoned_cr7e_recovery.js
+
+untoned-cr7e-recovery-verify:
+    node tools/verify_untoned_cr7e_recovery.js
+    node tools/audit_untoned_cr7e_recovery_rings.js
+
+untoned-cr7e-recovery-policy id:
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_recovery.js --policy "{{id}}"
+
+untoned-cr7e-recovery-report:
+    python -X utf8 tools/report_untoned_cr7e_recovery.py
+
+untoned-cr7e-recovery-test:
+    node --test tests/untoned-cr7e-recovery.test.mjs tests/auxiliary-semantics.test.mjs
+    python -X utf8 tests/test_untoned_cr7e_ranker.py
+
+untoned-cr7e-far-prepare:
+    node --max-old-space-size=6144 tools/anneal_untoned_cr7e_far.js --prepare
+
+untoned-cr7e-far-search:
+    node --max-old-space-size=4096 tools/anneal_untoned_cr7e_far.js
+    node tools/polish_untoned_cr7e_far.js
+
+untoned-cr7e-far-verify:
+    node tools/replay_untoned_cr7e_far.js
+
+untoned-cr7e-far-policy id:
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_far.js --id "{{id}}"
+
+untoned-cr7e-far-report:
+    python -X utf8 tools/report_untoned_cr7e_far.py
+
+untoned-cr7e-far-test:
+    node --test tests/untoned-cr7e-far.test.mjs tests/untoned-cr7e-coupled.test.mjs tests/auxiliary-semantics.test.mjs tests/ckt-v52.test.mjs
+
+u7x-02d-r11-columns:
+    python -X utf8 tools/publish_u7x_02d_r11.py
+
+u7x-02d-r11-policies:
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_far.js --publication --id U7X-02d505540da0
+    python -X utf8 tools/robust_untoned_v52_policy.py --input research/notes/2026-11-20-u7x-02d-r11-components-U7X-02d505540da0.json.gz --output research/notes/2026-11-20-u7x-02d-r11-robustness.json
+
+u7x-02d-r11-publish:
+    node --max-old-space-size=4096 tools/finalize_u7x_02d_r11.js --extract
+    node --expose-gc --max-old-space-size=10240 tools/finalize_u7x_02d_r11.js
+
+u7x-02d-r11-test:
+    node tests/u7x-02d-r11.browser.mjs
+    python -X utf8 tools/validate_u7x_02d_r11.py
+
+untoned-cr7e-coupled-search:
+    node --max-old-space-size=3072 tools/search_untoned_cr7e_coupled.js
+    node --max-old-space-size=3072 tools/extend_untoned_cr7e_coupled.js
+    node --max-old-space-size=3072 tools/complete_untoned_cr7e_final_pairs.js
+
+untoned-cr7e-coupled-verify:
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_coupled.js
+
+untoned-cr7e-coupled-policy id:
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_coupled.js --policies "{{id}}"
+
+untoned-cr7e-coupled-report:
+    python -X utf8 tools/report_untoned_cr7e_coupled.py
+
+untoned-cr7e-coupled-test:
+    node --test tests/untoned-cr7e-coupled.test.mjs tests/untoned-cr7e-v52.test.mjs tests/ckt-v52.test.mjs tests/auxiliary-semantics.test.mjs
+
+untoned-cr7e-zero-n-search:
+    node --max-old-space-size=2048 tools/search_untoned_cr7e_zero_n.js
+    node tools/polish_untoned_cr7e_zero_n_swaps.js
+
+untoned-cr7e-zero-n-verify:
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_zero_n.js
+
+untoned-cr7e-zero-n-policy id:
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_zero_n.js --policies "{{id}}"
+
+untoned-cr7e-zero-n-report:
+    python -X utf8 tools/report_untoned_cr7e_zero_n.py
+
+untoned-cr7e-v52-prepare:
+    cargo build --release --manifest-path research/ckt-v4-core/Cargo.toml --bin score-untoned-v52-stream
+    node --max-old-space-size=4096 tools/search_untoned_cr7e_v52.js --prepare
+
+untoned-cr7e-v52-search:
+    node --max-old-space-size=4096 tools/search_untoned_cr7e_v52.js
+
+untoned-cr7e-v52-verify:
+    node --expose-gc --max-old-space-size=6144 tools/verify_untoned_cr7e_v52.js
+    python -X utf8 tools/audit_untoned_cr7e_memory.py
+    python -X utf8 tools/report_untoned_cr7e_v52.py
+
+untoned-cr7e-v52-policy id:
+    node --expose-gc --max-old-space-size=4096 tools/policy_untoned_cr7e_v52.js --id "{{id}}"
+
+untoned-cr7e-v52-finalize:
+    node tools/finalize_untoned_cr7e_v52.js
+    python -X utf8 tools/audit_untoned_cr7e_memory.py
+    node --expose-gc --max-old-space-size=4096 tools/verify_untoned_cr7e_optima.js
+    python -X utf8 tools/report_untoned_cr7e_v52.py
+
+untoned-cr7e-v52-test:
+    cargo test --release --manifest-path research/ckt-v4-core/Cargo.toml --bin score-untoned-v52-stream
+    node --test tests/untoned-cr7e-v52.test.mjs tests/ckt-v52.test.mjs tests/auxiliary-semantics.test.mjs
