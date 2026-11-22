@@ -43,6 +43,11 @@ function comparePool(rows, pool) {
           differenceFromS005Percent: 100 * (s.effectiveMs / baseline.effectiveMs - 1)};
       })};
   });
+  for (const row of normalized) for (const [i, cost] of row.costs.entries()) {
+    cost.rankWithinComparison = 1 + normalized.filter(other => other.costs[i].effectiveMs < cost.effectiveMs - 1e-9).length;
+    cost.comparedLayouts = normalized.length;
+    cost.rankRatio = cost.rankWithinComparison / normalized.length;
+  }
   const pairwise = normalized.filter(r => !['B04', 'S004', 'S005'].includes(r.id)).map(r => ({
     id: r.id, comparisons: normalized.filter(b => ['B04', 'S004', 'S005'].includes(b.id)).map(b => ({
       baselineId: b.id, costs: r.costs.map((s, i) => ({multiplier: s.multiplier,
@@ -59,17 +64,19 @@ function render(result) {
     '## 比较口径', '',
     '所有方案在每张表中使用完全相同的四码词池、冻结语料、候选排序、分页和成本参数。键域与记忆成本仍列作布局属性，本次不按M筛除传统对照；M-R2与M-T1不是同一记忆账。带调布局保留主码第二键中的声调信息。', '',
     '第一张表只比较二／四字词；第二张加入三字词AAAU。第二张表对21×21布局是标准四码控制任务，不是其生产环境中三字词AAA加形辅的回放。两张表均不含辅码、简码、提前退出、连续文本移手或固顶学习。', '',
-    '表内为CKT分，原键道在各词池、各成本倍率下均归一为10，越低越好；某项9.5表示模型耗时比原键道少5%。候选成本×1／×2／×3／×5沿用本轮固定四码合同。', ''];
+    '选重成本倍率不表示辅键数量或输入码长。每次仍固定四个主码、零个辅键；无辅主码重码时，直接按候选名次选词。模型总耗时＝四键CKT＋倍率×（非首选判断＋候选扫描＋翻页成本），四键CKT不随倍率放大。', '',
+    '基础选重参数为非首选判断600毫秒、每排除一个候选50毫秒、翻页300毫秒、每页6候选；首选的这项认知成本按0处理，另计选重动作的运动成本默认0。×1／×2／×3／×5是这些工程参数的敏感性分析。', '',
+    '表内为相对原键道的模型耗时，原键道在各词池、各选重成本倍率下均为100%，越低越好；95%表示比原键道少耗时5%。括号内为名次／参评总数，只在表内七种布局间排名；完整CKT分和百分比差仍保存在JSON中。', ''];
   for (const p of result.pools) {
     lines.push(`## ${p.pool === '24' ? '二字词与四字词共池' : '二字词三字词四字词共池'}`, '',
-      '| 布局 | 记忆项 | 成本×1 | 成本×2 | 成本×3 | 成本×5 |',
+      '| 布局 | 记忆项 | 选重成本×1 | 选重成本×2 | 选重成本×3 | 选重成本×5 |',
       '|---|---|---:|---:|---:|---:|');
     for (const r of p.rows) {
       const memory = r.toned ? `M-T1 ${r.memory.lower}／${r.memory.guard}` : `M-R2 ${r.memory.M}`;
-      lines.push(`| ${r.name} | ${memory} | ${r.costs.map(s => s.score.toFixed(4)).join(' | ')} |`);
+      lines.push(`| ${r.name} | ${memory} | ${r.costs.map(s => `${s.relativeToS005Percent.toFixed(2)}%（${s.rankWithinComparison}/${s.comparedLayouts}）`).join(' | ')} |`);
     }
-    lines.push('', '默认成本的分解如下，单位为模型毫秒／词；跨词长碰撞已进入候选成本，不另重复加罚分。', '',
-      '| 布局 | 四键运动及既有错误当量 | 候选成本 | 合计 | 非首选率 |',
+    lines.push('', '选重成本×1的分解如下，单位为模型毫秒／词；跨词长碰撞已进入候选成本，不另重复加罚分。', '',
+      '| 布局 | 四键运动及既有错误当量 | 选重成本 | 合计 | 非首选率 |',
       '|---|---:|---:|---:|---:|');
     for (const r of p.rows) lines.push(`| ${r.name} | ${r.aggregate.motorMs.toFixed(3)} | ${r.aggregate.cognitiveMs.toFixed(3)} | ${r.aggregate.effectiveMs.toFixed(3)} | ${(100 * r.aggregate.nonFirst).toFixed(3)}% |`);
     lines.push('');
@@ -132,6 +139,9 @@ function main() {
   const result = {version: 'main-code-ckt-legacy-comparison-v1',
     contract: {comparison: 'Every row in each pool uses the same fixed-four code families and corpus; no memory filter.',
       original: original.contract, baselineIds: ['B04', 'S004', 'S005'],
+      multiplierMeaning: 'Scale only non-first selection decision, candidate scanning and page costs; never scale main-code CKT or append auxiliary keys.',
+      mainKeyCount: 4, auxiliaryKeyCount: 0,
+      rankMeaning: 'Rank only within the seven explicitly compared mappings at the same pool and multiplier; not a full catalogue ranking.',
       sign: 'pairwise differencePercent=100*(productionMs/baselineMs-1); negative means production layout faster',
       score: 'S005=10 separately for each common pool and cognitive multiplier; lower is better'},
     sourceHashes: Object.fromEntries([originalPath, fixturePath, corpusPath, snapshotPath, __filename,

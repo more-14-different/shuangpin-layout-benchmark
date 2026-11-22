@@ -34,6 +34,8 @@ test('normalization always uses the same word pool and rejects coverage differen
   const twoFour = comparePool(rows, '24'), all = comparePool(rows, '234');
   assert.ok(twoFour.rows[0].costs.every(s => s.score === 10));
   assert.ok(all.rows[0].costs.every(s => s.score === 10));
+  assert.ok(twoFour.rows[0].costs.every(s => s.rankWithinComparison === 2 && s.comparedLayouts === 2));
+  assert.ok(twoFour.rows[1].costs.every(s => s.rankWithinComparison === 1 && s.comparedLayouts === 2));
   near(twoFour.rows[1].costs[0].score, 9.564987424417453);
   near(all.rows[1].costs[0].score, 9.445613881486791);
   const invalid = structuredClone(rows);
@@ -54,6 +56,9 @@ test('seven-layout artifact retains explicit cost tradeoffs and pairwise percent
     for (const r of p.rows) for (const [i, s] of r.costs.entries()) {
       near(s.score, 10 * s.effectiveMs / reference.costs[i].effectiveMs);
       near(s.effectiveMs, r.aggregate.motorMs + s.multiplier * r.aggregate.cognitiveMs);
+      assert.equal(s.comparedLayouts, 7);
+      assert.equal(s.rankWithinComparison, 1 + p.rows.filter(other => other.costs[i].effectiveMs < s.effectiveMs - 1e-9).length);
+      near(s.rankRatio, s.rankWithinComparison / s.comparedLayouts);
     }
     for (const r of p.pairwise) {
       const current = p.rows.find(row => row.id === r.id);
@@ -69,4 +74,6 @@ test('seven-layout artifact retains explicit cost tradeoffs and pairwise percent
   assert.ok(get('RC26-39a5bfdc045342cd').costs[0].effectiveMs < get('B04').costs[0].effectiveMs);
   assert.ok(get('RC26-39a5bfdc045342cd').costs[3].effectiveMs > get('B04').costs[3].effectiveMs);
   assert.ok(render(result).includes('第二张表对21×21布局是标准四码控制任务'));
+  assert.ok(render(result).includes('每次仍固定四个主码、零个辅键'));
+  assert.ok(render(result).includes('选重成本×5'));
 });

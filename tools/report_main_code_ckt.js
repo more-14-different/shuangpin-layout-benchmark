@@ -89,6 +89,7 @@ function renderReport(result) {
     '- 原生四键CKT包含既有错误修复当量，再加非首选判断、扫描和翻页成本。无辅码、简码、AAA提前退出、连续文本移手分、固顶、用户学习或词长平衡。',
     '- 使用base、ext、tencent三份冻结词典，各词长全局Top10000；一个词按最大记录词频计一次，合法多音读法作为备选编码。各组覆盖率相同。',
     '- 候选成本基础参数：非首选判断600毫秒、每排除一个候选50毫秒、翻页300毫秒、每页6候选；×1／×2／×3／×5同步缩放这些成本。另计选重动作的运动成本沿用现有默认值0。这些是工程情景参数。',
+    '- 选重成本倍率不是辅键数量或码长：每次仍固定四个主码、零个辅键；四键CKT保持不变，只缩放同码后的判断、扫描和翻页成本。',
     '- 四套现行布局始终不变，只扩大竞争集合的M上限；D/V不另设门槛。键域、带调状态、零声母口径和覆盖率保持一致，完全相同的音节编码映射只计一个布局。',
     '- 无调使用M-R2；带调使用M-T1下界／保守值双上限，两套记忆定义不直接混排。不限M仅指本次已收录的同口径候选。',
     '- 主比较量是相对当组、当倍率第一名的额外耗时百分比，即100×（当前耗时－第一名耗时）÷第一名耗时。对手数不含当前布局，新增数相对各系列第一行；排名及毫秒／词差值保存在JSON中。', '',
@@ -97,7 +98,7 @@ function renderReport(result) {
     const memory = g.toned ? `${g.memory.lower}／${g.memory.guard}` : String(g.memory.M);
     lines.push(`### ${g.name}`, '',
       `现行布局为\`${g.id}\`，${g.toned ? '带调' : '无调'}${g.capacity.join('×')}，${g.memory.definition}为${memory}。`, '',
-      '| 竞争者M上限 | 对手数（新增） | 成本×1差距 | 成本×2差距 | 成本×3差距 | 成本×5差距 |',
+      '| 竞争者M上限 | 对手数（新增） | 选重成本×1差距 | 选重成本×2差距 | 选重成本×3差距 | 选重成本×5差距 |',
       '|---|---:|---:|---:|---:|---:|');
     for (const row of g.rows.filter(r => g.displayBudgets.some(b => same(b, r.budget)))) {
       lines.push(`| ${budgetLabel(row.budget)} | ${row.opponentCount}（${row.addedOpponents ? '+' : ''}${row.addedOpponents}） | ${row.ranks.map(r => percent(r.slowerThanBestPercent)).join(' | ')} |`);

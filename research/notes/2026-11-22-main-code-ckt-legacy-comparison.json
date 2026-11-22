@@ -48,6 +48,10 @@
       "S004",
       "S005"
     ],
+    "multiplierMeaning": "Scale only non-first selection decision, candidate scanning and page costs; never scale main-code CKT or append auxiliary keys.",
+    "mainKeyCount": 4,
+    "auxiliaryKeyCount": 0,
+    "rankMeaning": "Rank only within the seven explicitly compared mappings at the same pool and multiplier; not a full catalogue ranking.",
     "sign": "pairwise differencePercent=100*(productionMs/baselineMs-1); negative means production layout faster",
     "score": "S005=10 separately for each common pool and cognitive multiplier; lower is better"
   },
@@ -56,7 +60,7 @@
     "research/config/main-code-ckt-legacy-baselines.json": "240e03bcc384c26f20d89b2c3d4788a0c769dd407dfa00db68ee49d6ff41f8c4",
     "research/.cache/main-code-ckt/corpus.json": "e19c21d9980bc7520d6500febb3801122711051c224cd732459ed5d2b549e57d",
     "tools/ckt_v4_upstream_role_tables.json": "b9d85861addf4786bfcf2c8c7755e99130f073306282c224b3cda85202b1bf35",
-    "tools/compare_main_code_ckt_baselines.js": "d57bab681d1df4cbae6caf977af26fceca063b0de6a84a2bd2a37a604dcf4a6f",
+    "tools/compare_main_code_ckt_baselines.js": "950c5c9749cf45bbdb4985d8046823633c1bc3e42918ea55f9eff3be98b30f31",
     "tools/score_main_code_ckt.js": "ec807b1e57f5de5aab9fcbdca6355bc00141ee1fac8d463b19205cd9e599df5b",
     "tools/ckt_v4_model.js": "dc6b252c946743087b53497cdfe36ba8a7249236d2aec07f68ee8727aee2081e"
   },
@@ -121,7 +125,10 @@
               "score": 10,
               "relativeToS005Percent": 100,
               "differenceFromS005Ms": 0,
-              "differenceFromS005Percent": 0
+              "differenceFromS005Percent": 0,
+              "rankWithinComparison": 7,
+              "comparedLayouts": 7,
+              "rankRatio": 1
             },
             {
               "multiplier": 2,
@@ -132,7 +139,10 @@
               "score": 10,
               "relativeToS005Percent": 100,
               "differenceFromS005Ms": 0,
-              "differenceFromS005Percent": 0
+              "differenceFromS005Percent": 0,
+              "rankWithinComparison": 7,
+              "comparedLayouts": 7,
+              "rankRatio": 1
             },
             {
               "multiplier": 3,
@@ -143,7 +153,10 @@
               "score": 10,
               "relativeToS005Percent": 100,
               "differenceFromS005Ms": 0,
-              "differenceFromS005Percent": 0
+              "differenceFromS005Percent": 0,
+              "rankWithinComparison": 7,
+              "comparedLayouts": 7,
+              "rankRatio": 1
             },
             {
               "multiplier": 5,
@@ -154,7 +167,10 @@
               "score": 10,
               "relativeToS005Percent": 100.00000000000001,
               "differenceFromS005Ms": 0,
-              "differenceFromS005Percent": 0
+              "differenceFromS005Percent": 0,
+              "rankWithinComparison": 7,
+              "comparedLayouts": 7,
+              "rankRatio": 1
             }
           ]
         },
@@ -196,7 +212,10 @@
               "score": 9.56498742441745,
               "relativeToS005Percent": 95.64987424417453,
               "differenceFromS005Ms": -19.687932073654054,
-              "differenceFromS005Percent": -4.350125755825484
+              "differenceFromS005Percent": -4.350125755825484,
+              "rankWithinComparison": 4,
+              "comparedLayouts": 7,
+              "rankRatio": 0.5714285714285714
             },
             {
               "multiplier": 2,
@@ -207,7 +226,10 @@
               "score": 9.478211797658844,
               "relativeToS005Percent": 94.78211797658844,
               "differenceFromS005Ms": -27.157344021365247,
-              "differenceFromS005Percent": -5.2178820234115575
+              "differenceFromS005Percent": -5.2178820234115575,
+              "rankWithinComparison": 4,
+              "comparedLayouts": 7,
+              "rankRatio": 0.5714285714285714
             },
             {
               "multiplier": 3,
@@ -218,7 +240,10 @@
               "score": 9.411460474638233,
               "relativeToS005Percent": 94.11460474638233,
               "differenceFromS005Ms": -34.626755969076385,
-              "differenceFromS005Percent": -5.885395253617675
+              "differenceFromS005Percent": -5.885395253617675,
+              "rankWithinComparison": 4,
+              "comparedLayouts": 7,
+              "rankRatio": 0.5714285714285714
             },
             {
               "multiplier": 5,
@@ -229,7 +254,10 @@
               "score": 9.315504166713401,
               "relativeToS005Percent": 93.155041667134,
               "differenceFromS005Ms": -49.565579864498886,
-              "differenceFromS005Percent": -6.844958332865991
+              "differenceFromS005Percent": -6.844958332865991,
+              "rankWithinComparison": 4,
+              "comparedLayouts": 7,
+              "rankRatio": 0.5714285714285714
             }
           ]
         },
@@ -271,7 +299,10 @@
               "score": 9.807778626350883,
               "relativeToS005Percent": 98.07778626350884,
               "differenceFromS005Ms": -8.69961366620339,
-              "differenceFromS005Percent": -1.922213736491163
+              "differenceFromS005Percent": -1.922213736491163,
+              "rankWithinComparison": 6,
+              "comparedLayouts": 7,
+              "rankRatio": 0.8571428571428571
             },
             {
               "multiplier": 2,
@@ -282,7 +313,10 @@
               "score": 9.68009809837404,
               "relativeToS005Percent": 96.8009809837404,
               "differenceFromS005Ms": -16.649832166701515,
-              "differenceFromS005Percent": -3.1990190162595966
+              "differenceFromS005Percent": -3.1990190162595966,
+              "rankWithinComparison": 6,
+              "comparedLayouts": 7,
+              "rankRatio": 0.8571428571428571
             },
             {
               "multiplier": 3,
@@ -293,7 +327,10 @@
               "score": 9.581881070335355,
               "relativeToS005Percent": 95.81881070335353,
               "differenceFromS005Ms": -24.60005066719964,
-              "differenceFromS005Percent": -4.181189296646459
+              "differenceFromS005Percent": -4.181189296646459,
+              "rankWithinComparison": 5,
+              "comparedLayouts": 7,
+              "rankRatio": 0.7142857142857143
             },
             {
               "multiplier": 5,
@@ -304,7 +341,10 @@
               "score": 9.440692207561334,
               "relativeToS005Percent": 94.40692207561334,
               "differenceFromS005Ms": -40.500487668195774,
-              "differenceFromS005Percent": -5.5930779243866695
+              "differenceFromS005Percent": -5.5930779243866695,
+              "rankWithinComparison": 5,
+              "comparedLayouts": 7,
+              "rankRatio": 0.7142857142857143
             }
           ]
         },
@@ -347,7 +387,10 @@
               "score": 9.684258964364759,
               "relativeToS005Percent": 96.8425896436476,
               "differenceFromS005Ms": -14.28990427260004,
-              "differenceFromS005Percent": -3.157410356352408
+              "differenceFromS005Percent": -3.157410356352408,
+              "rankWithinComparison": 5,
+              "comparedLayouts": 7,
+              "rankRatio": 0.7142857142857143
             },
             {
               "multiplier": 2,
@@ -358,7 +401,10 @@
               "score": 9.632711908327346,
               "relativeToS005Percent": 96.32711908327346,
               "differenceFromS005Ms": -19.11612607519902,
-              "differenceFromS005Percent": -3.6728809167265397
+              "differenceFromS005Percent": -3.6728809167265397,
+              "rankWithinComparison": 5,
+              "comparedLayouts": 7,
+              "rankRatio": 0.7142857142857143
             },
             {
               "multiplier": 3,
@@ -369,7 +415,10 @@
               "score": 9.593059827243717,
               "relativeToS005Percent": 95.93059827243717,
               "differenceFromS005Ms": -23.942347877798056,
-              "differenceFromS005Percent": -4.069401727562827
+              "differenceFromS005Percent": -4.069401727562827,
+              "rankWithinComparison": 6,
+              "comparedLayouts": 7,
+              "rankRatio": 0.8571428571428571
             },
             {
               "multiplier": 5,
@@ -380,7 +429,10 @@
               "score": 9.536059199688424,
               "relativeToS005Percent": 95.36059199688425,
               "differenceFromS005Ms": -33.594791482996015,
-              "differenceFromS005Percent": -4.6394080031157525
+              "differenceFromS005Percent": -4.6394080031157525,
+              "rankWithinComparison": 6,
+              "comparedLayouts": 7,
+              "rankRatio": 0.8571428571428571
             }
           ]
         },
@@ -423,7 +475,10 @@
               "score": 9.295871035000944,
               "relativeToS005Percent": 92.95871035000945,
               "differenceFromS005Ms": -31.867683860470663,
-              "differenceFromS005Percent": -7.041289649990556
+              "differenceFromS005Percent": -7.041289649990556,
+              "rankWithinComparison": 3,
+              "comparedLayouts": 7,
+              "rankRatio": 0.42857142857142855
             },
             {
               "multiplier": 2,
@@ -434,7 +489,10 @@
               "score": 9.269045029576787,
               "relativeToS005Percent": 92.69045029576786,
               "differenceFromS005Ms": -38.043780037271176,
-              "differenceFromS005Percent": -7.309549704232133
+              "differenceFromS005Percent": -7.309549704232133,
+              "rankWithinComparison": 3,
+              "comparedLayouts": 7,
+              "rankRatio": 0.42857142857142855
             },
             {
               "multiplier": 3,
@@ -445,7 +503,10 @@
               "score": 9.248409380831752,
               "relativeToS005Percent": 92.48409380831752,
               "differenceFromS005Ms": -44.219876214071746,
-              "differenceFromS005Percent": -7.515906191682475
+              "differenceFromS005Percent": -7.515906191682475,
+              "rankWithinComparison": 3,
+              "comparedLayouts": 7,
+              "rankRatio": 0.42857142857142855
             },
             {
               "multiplier": 5,
@@ -456,7 +517,10 @@
               "score": 9.218745239724086,
               "relativeToS005Percent": 92.18745239724085,
               "differenceFromS005Ms": -56.57206856767277,
-              "differenceFromS005Percent": -7.812547602759146
+              "differenceFromS005Percent": -7.812547602759146,
+              "rankWithinComparison": 3,
+              "comparedLayouts": 7,
+              "rankRatio": 0.42857142857142855
             }
           ]
         },
@@ -499,7 +563,10 @@
               "score": 9.259410070525425,
               "relativeToS005Percent": 92.59410070525425,
               "differenceFromS005Ms": -33.51784533217676,
-              "differenceFromS005Percent": -7.405899294745755
+              "differenceFromS005Percent": -7.405899294745755,
+              "rankWithinComparison": 2,
+              "comparedLayouts": 7,
+              "rankRatio": 0.2857142857142857
             },
             {
               "multiplier": 2,
@@ -510,7 +577,10 @@
               "score": 8.775730982658514,
               "relativeToS005Percent": 87.75730982658514,
               "differenceFromS005Ms": -63.71913877980586,
-              "differenceFromS005Percent": -12.24269017341486
+              "differenceFromS005Percent": -12.24269017341486,
+              "rankWithinComparison": 2,
+              "comparedLayouts": 7,
+              "rankRatio": 0.2857142857142857
             },
             {
               "multiplier": 3,
@@ -521,7 +591,10 @@
               "score": 8.403665458748979,
               "relativeToS005Percent": 84.03665458748978,
               "differenceFromS005Ms": -93.9204322274349,
-              "differenceFromS005Percent": -15.963345412510222
+              "differenceFromS005Percent": -15.963345412510222,
+              "rankWithinComparison": 2,
+              "comparedLayouts": 7,
+              "rankRatio": 0.2857142857142857
             },
             {
               "multiplier": 5,
@@ -532,7 +605,10 @@
               "score": 7.868814127495945,
               "relativeToS005Percent": 78.68814127495945,
               "differenceFromS005Ms": -154.32301912269304,
-              "differenceFromS005Percent": -21.311858725040555
+              "differenceFromS005Percent": -21.311858725040555,
+              "rankWithinComparison": 2,
+              "comparedLayouts": 7,
+              "rankRatio": 0.2857142857142857
             }
           ]
         },
@@ -575,7 +651,10 @@
               "score": 9.06227733455611,
               "relativeToS005Percent": 90.62277334556111,
               "differenceFromS005Ms": -42.43973893504557,
-              "differenceFromS005Percent": -9.377226654438886
+              "differenceFromS005Percent": -9.377226654438886,
+              "rankWithinComparison": 1,
+              "comparedLayouts": 7,
+              "rankRatio": 0.14285714285714285
             },
             {
               "multiplier": 2,
@@ -586,7 +665,10 @@
               "score": 8.537266361034675,
               "relativeToS005Percent": 85.37266361034675,
               "differenceFromS005Ms": -76.13043082762624,
-              "differenceFromS005Percent": -14.627336389653244
+              "differenceFromS005Percent": -14.627336389653244,
+              "rankWithinComparison": 1,
+              "comparedLayouts": 7,
+              "rankRatio": 0.14285714285714285
             },
             {
               "multiplier": 3,
@@ -597,7 +679,10 @@
               "score": 8.133406678403,
               "relativeToS005Percent": 81.33406678403,
               "differenceFromS005Ms": -109.82112272020686,
-              "differenceFromS005Percent": -18.66593321597
+              "differenceFromS005Percent": -18.66593321597,
+              "rankWithinComparison": 1,
+              "comparedLayouts": 7,
+              "rankRatio": 0.14285714285714285
             },
             {
               "multiplier": 5,
@@ -608,7 +693,10 @@
               "score": 7.552850633797537,
               "relativeToS005Percent": 75.52850633797537,
               "differenceFromS005Ms": -177.2025065053682,
-              "differenceFromS005Percent": -24.471493662024624
+              "differenceFromS005Percent": -24.471493662024624,
+              "rankWithinComparison": 1,
+              "comparedLayouts": 7,
+              "rankRatio": 0.14285714285714285
             }
           ]
         }
@@ -987,7 +1075,10 @@
               "score": 10,
               "relativeToS005Percent": 100,
               "differenceFromS005Ms": 0,
-              "differenceFromS005Percent": 0
+              "differenceFromS005Percent": 0,
+              "rankWithinComparison": 7,
+              "comparedLayouts": 7,
+              "rankRatio": 1
             },
             {
               "multiplier": 2,
@@ -998,7 +1089,10 @@
               "score": 10,
               "relativeToS005Percent": 100,
               "differenceFromS005Ms": 0,
-              "differenceFromS005Percent": 0
+              "differenceFromS005Percent": 0,
+              "rankWithinComparison": 7,
+              "comparedLayouts": 7,
+              "rankRatio": 1
             },
             {
               "multiplier": 3,
@@ -1009,7 +1103,10 @@
               "score": 10,
               "relativeToS005Percent": 100,
               "differenceFromS005Ms": 0,
-              "differenceFromS005Percent": 0
+              "differenceFromS005Percent": 0,
+              "rankWithinComparison": 7,
+              "comparedLayouts": 7,
+              "rankRatio": 1
             },
             {
               "multiplier": 5,
@@ -1020,7 +1117,10 @@
               "score": 10,
               "relativeToS005Percent": 100,
               "differenceFromS005Ms": 0,
-              "differenceFromS005Percent": 0
+              "differenceFromS005Percent": 0,
+              "rankWithinComparison": 7,
+              "comparedLayouts": 7,
+              "rankRatio": 1
             }
           ]
         },
@@ -1062,7 +1162,10 @@
               "score": 9.445613881486793,
               "relativeToS005Percent": 94.45613881486793,
               "differenceFromS005Ms": -26.7858537108267,
-              "differenceFromS005Percent": -5.543861185132082
+              "differenceFromS005Percent": -5.543861185132082,
+              "rankWithinComparison": 4,
+              "comparedLayouts": 7,
+              "rankRatio": 0.5714285714285714
             },
             {
               "multiplier": 2,
@@ -1073,7 +1176,10 @@
               "score": 9.279310389685278,
               "relativeToS005Percent": 92.79310389685278,
               "differenceFromS005Ms": -41.86137798263485,
-              "differenceFromS005Percent": -7.2068961031472085
+              "differenceFromS005Percent": -7.2068961031472085,
+              "rankWithinComparison": 4,
+              "comparedLayouts": 7,
+              "rankRatio": 0.5714285714285714
             },
             {
               "multiplier": 3,
@@ -1084,7 +1190,10 @@
               "score": 9.160892193962466,
               "relativeToS005Percent": 91.60892193962465,
               "differenceFromS005Ms": -56.936902254443226,
-              "differenceFromS005Percent": -8.391078060375346
+              "differenceFromS005Percent": -8.391078060375346,
+              "rankWithinComparison": 4,
+              "comparedLayouts": 7,
+              "rankRatio": 0.5714285714285714
             },
             {
               "multiplier": 5,
@@ -1095,7 +1204,10 @@
               "score": 9.003478592375432,
               "relativeToS005Percent": 90.03478592375431,
               "differenceFromS005Ms": -87.08795079805998,
-              "differenceFromS005Percent": -9.965214076245676
+              "differenceFromS005Percent": -9.965214076245676,
+              "rankWithinComparison": 3,
+              "comparedLayouts": 7,
+              "rankRatio": 0.42857142857142855
             }
           ]
         },
@@ -1137,7 +1249,10 @@
               "score": 9.659815037037943,
               "relativeToS005Percent": 96.59815037037943,
               "differenceFromS005Ms": -16.43645890153647,
-              "differenceFromS005Percent": -3.401849629620579
+              "differenceFromS005Percent": -3.401849629620579,
+              "rankWithinComparison": 6,
+              "comparedLayouts": 7,
+              "rankRatio": 0.8571428571428571
             },
             {
               "multiplier": 2,
@@ -1148,7 +1263,10 @@
               "score": 9.428604153700345,
               "relativeToS005Percent": 94.28604153700344,
               "differenceFromS005Ms": -33.18962443375858,
-              "differenceFromS005Percent": -5.713958462996549
+              "differenceFromS005Percent": -5.713958462996549,
+              "rankWithinComparison": 5,
+              "comparedLayouts": 7,
+              "rankRatio": 0.7142857142857143
             },
             {
               "multiplier": 3,
@@ -1159,7 +1277,10 @@
               "score": 9.263967949494877,
               "relativeToS005Percent": 92.63967949494877,
               "differenceFromS005Ms": -49.942789965980865,
-              "differenceFromS005Percent": -7.360320505051233
+              "differenceFromS005Percent": -7.360320505051233,
+              "rankWithinComparison": 5,
+              "comparedLayouts": 7,
+              "rankRatio": 0.7142857142857143
             },
             {
               "multiplier": 5,
@@ -1170,7 +1291,10 @@
               "score": 9.045116634480221,
               "relativeToS005Percent": 90.4511663448022,
               "differenceFromS005Ms": -83.44912103042543,
-              "differenceFromS005Percent": -9.548833655197786
+              "differenceFromS005Percent": -9.548833655197786,
+              "rankWithinComparison": 5,
+              "comparedLayouts": 7,
+              "rankRatio": 0.7142857142857143
             }
           ]
         },
@@ -1213,7 +1337,10 @@
               "score": 9.614814679270411,
               "relativeToS005Percent": 96.14814679270411,
               "differenceFromS005Ms": -18.61070706512436,
-              "differenceFromS005Percent": -3.8518532072958855
+              "differenceFromS005Percent": -3.8518532072958855,
+              "rankWithinComparison": 5,
+              "comparedLayouts": 7,
+              "rankRatio": 0.7142857142857143
             },
             {
               "multiplier": 2,
@@ -1224,7 +1351,10 @@
               "score": 9.51072992563206,
               "relativeToS005Percent": 95.10729925632059,
               "differenceFromS005Ms": -28.419335072367858,
-              "differenceFromS005Percent": -4.892700743679413
+              "differenceFromS005Percent": -4.892700743679413,
+              "rankWithinComparison": 6,
+              "comparedLayouts": 7,
+              "rankRatio": 0.8571428571428571
             },
             {
               "multiplier": 3,
@@ -1235,7 +1365,10 @@
               "score": 9.43661525374761,
               "relativeToS005Percent": 94.36615253747608,
               "differenceFromS005Ms": -38.22796307961153,
-              "differenceFromS005Percent": -5.633847462523911
+              "differenceFromS005Percent": -5.633847462523911,
+              "rankWithinComparison": 6,
+              "comparedLayouts": 7,
+              "rankRatio": 0.8571428571428571
             },
             {
               "multiplier": 5,
@@ -1246,7 +1379,10 @@
               "score": 9.3380944363972,
               "relativeToS005Percent": 93.38094436397199,
               "differenceFromS005Ms": -57.845219094098866,
-              "differenceFromS005Percent": -6.6190556360280155
+              "differenceFromS005Percent": -6.6190556360280155,
+              "rankWithinComparison": 6,
+              "comparedLayouts": 7,
+              "rankRatio": 0.8571428571428571
             }
           ]
         },
@@ -1289,7 +1425,10 @@
               "score": 9.243679911716042,
               "relativeToS005Percent": 92.43679911716042,
               "differenceFromS005Ms": -36.54254420667098,
-              "differenceFromS005Percent": -7.563200882839583
+              "differenceFromS005Percent": -7.563200882839583,
+              "rankWithinComparison": 3,
+              "comparedLayouts": 7,
+              "rankRatio": 0.42857142857142855
             },
             {
               "multiplier": 2,
@@ -1300,7 +1439,10 @@
               "score": 9.165577445013295,
               "relativeToS005Percent": 91.65577445013294,
               "differenceFromS005Ms": -48.467575321754225,
-              "differenceFromS005Percent": -8.344225549867057
+              "differenceFromS005Percent": -8.344225549867057,
+              "rankWithinComparison": 3,
+              "comparedLayouts": 7,
+              "rankRatio": 0.42857142857142855
             },
             {
               "multiplier": 3,
@@ -1311,7 +1453,10 @@
               "score": 9.109963740885668,
               "relativeToS005Percent": 91.09963740885667,
               "differenceFromS005Ms": -60.39260643683758,
-              "differenceFromS005Percent": -8.90036259114333
+              "differenceFromS005Percent": -8.90036259114333,
+              "rankWithinComparison": 3,
+              "comparedLayouts": 7,
+              "rankRatio": 0.42857142857142855
             },
             {
               "multiplier": 5,
@@ -1322,7 +1467,10 @@
               "score": 9.036036305909231,
               "relativeToS005Percent": 90.36036305909232,
               "differenceFromS005Ms": -84.24266866700407,
-              "differenceFromS005Percent": -9.639636940907682
+              "differenceFromS005Percent": -9.639636940907682,
+              "rankWithinComparison": 4,
+              "comparedLayouts": 7,
+              "rankRatio": 0.5714285714285714
             }
           ]
         },
@@ -1365,7 +1513,10 @@
               "score": 9.226957538763063,
               "relativeToS005Percent": 92.26957538763064,
               "differenceFromS005Ms": -37.35050642047537,
-              "differenceFromS005Percent": -7.730424612369369
+              "differenceFromS005Percent": -7.730424612369369,
+              "rankWithinComparison": 2,
+              "comparedLayouts": 7,
+              "rankRatio": 0.2857142857142857
             },
             {
               "multiplier": 2,
@@ -1376,7 +1527,10 @@
               "score": 8.76775461956748,
               "relativeToS005Percent": 87.6775461956748,
               "differenceFromS005Ms": -71.57518146420239,
-              "differenceFromS005Percent": -12.322453804325207
+              "differenceFromS005Percent": -12.322453804325207,
+              "rankWithinComparison": 2,
+              "comparedLayouts": 7,
+              "rankRatio": 0.2857142857142857
             },
             {
               "multiplier": 3,
@@ -1387,7 +1541,10 @@
               "score": 8.440774226235206,
               "relativeToS005Percent": 84.40774226235206,
               "differenceFromS005Ms": -105.79985650792946,
-              "differenceFromS005Percent": -15.592257737647941
+              "differenceFromS005Percent": -15.592257737647941,
+              "rankWithinComparison": 2,
+              "comparedLayouts": 7,
+              "rankRatio": 0.2857142857142857
             },
             {
               "multiplier": 5,
@@ -1398,7 +1555,10 @@
               "score": 8.00611837754065,
               "relativeToS005Percent": 80.0611837754065,
               "differenceFromS005Ms": -174.24920659538373,
-              "differenceFromS005Percent": -19.93881622459349
+              "differenceFromS005Percent": -19.93881622459349,
+              "rankWithinComparison": 2,
+              "comparedLayouts": 7,
+              "rankRatio": 0.2857142857142857
             }
           ]
         },
@@ -1441,7 +1601,10 @@
               "score": 8.956597079762767,
               "relativeToS005Percent": 89.56597079762768,
               "differenceFromS005Ms": -50.4133077102976,
-              "differenceFromS005Percent": -10.434029202372319
+              "differenceFromS005Percent": -10.434029202372319,
+              "rankWithinComparison": 1,
+              "comparedLayouts": 7,
+              "rankRatio": 0.14285714285714285
             },
             {
               "multiplier": 2,
@@ -1452,7 +1615,10 @@
               "score": 8.415076899092098,
               "relativeToS005Percent": 84.15076899092098,
               "differenceFromS005Ms": -92.06052654421103,
-              "differenceFromS005Percent": -15.849231009079023
+              "differenceFromS005Percent": -15.849231009079023,
+              "rankWithinComparison": 1,
+              "comparedLayouts": 7,
+              "rankRatio": 0.14285714285714285
             },
             {
               "multiplier": 3,
@@ -1463,7 +1629,10 @@
               "score": 8.029481611537655,
               "relativeToS005Percent": 80.29481611537656,
               "differenceFromS005Ms": -133.70774537812463,
-              "differenceFromS005Percent": -19.705183884623445
+              "differenceFromS005Percent": -19.705183884623445,
+              "rankWithinComparison": 1,
+              "comparedLayouts": 7,
+              "rankRatio": 0.14285714285714285
             },
             {
               "multiplier": 5,
@@ -1474,7 +1643,10 @@
               "score": 7.516908838422536,
               "relativeToS005Percent": 75.16908838422536,
               "differenceFromS005Ms": -217.0021830459517,
-              "differenceFromS005Percent": -24.830911615774642
+              "differenceFromS005Percent": -24.830911615774642,
+              "rankWithinComparison": 1,
+              "comparedLayouts": 7,
+              "rankRatio": 0.14285714285714285
             }
           ]
         }
