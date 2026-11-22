@@ -59,6 +59,9 @@ test('seven-layout artifact retains explicit cost tradeoffs and pairwise percent
       assert.equal(s.comparedLayouts, 7);
       assert.equal(s.rankWithinComparison, 1 + p.rows.filter(other => other.costs[i].effectiveMs < s.effectiveMs - 1e-9).length);
       near(s.rankRatio, s.rankWithinComparison / s.comparedLayouts);
+      near(s.modelWordsPerSecond, 1000 / s.effectiveMs);
+      near(s.throughputRatioToS005, reference.costs[i].effectiveMs / s.effectiveMs);
+      near(s.throughputGainVsS005Percent, 100 * (reference.costs[i].effectiveMs / s.effectiveMs - 1));
     }
     for (const r of p.pairwise) {
       const current = p.rows.find(row => row.id === r.id);
@@ -76,4 +79,17 @@ test('seven-layout artifact retains explicit cost tradeoffs and pairwise percent
   assert.ok(render(result).includes('第二张表对21×21布局是标准四码控制任务'));
   assert.ok(render(result).includes('每次仍固定四个主码、零个辅键'));
   assert.ok(render(result).includes('选重成本×5'));
+});
+
+test('report has exactly two independently ranked throughput tables with tone and key domains', () => {
+  const text = render(result);
+  assert.equal((text.match(/^\| 排名 \|/gm) || []).length, 2);
+  assert.equal((text.match(/^\|---:/gm) || []).length, 2);
+  assert.equal((text.match(/^\| 7 \| 原键道［无调21×21］（0\.00%）/gm) || []).length, 2);
+  assert.ok(text.includes('鹮道［带调21×26］（+33.03%）'));
+  assert.ok(text.includes('莲道［带调21×21］（+27.08%）'));
+  assert.ok(text.includes('小鹤［无调26×26］（+10.56%）'));
+  assert.ok(text.includes('鹤道／鹤拼［无调21×26］（+10.67%）'));
+  assert.ok(text.includes('| 3 | 鹤道／鹤拼［无调21×26］（+8.18%） | 鹤道／鹤拼［无调21×26］（+9.10%） | 鹤道／鹤拼［无调21×26］（+9.77%） | 首道［无调26×26］（+11.07%） |'));
+  assert.ok(text.includes('模型吞吐率提升率'));
 });

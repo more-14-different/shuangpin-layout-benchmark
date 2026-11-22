@@ -52,6 +52,8 @@
     "mainKeyCount": 4,
     "auxiliaryKeyCount": 0,
     "rankMeaning": "Rank only within the seven explicitly compared mappings at the same pool and multiplier; not a full catalogue ranking.",
+    "throughputMeaning": "Model word tasks per second=1000/effectiveMs; ratioToS005=S005Ms/productionMs; gainPercent=100*(ratioToS005-1). Not measured end-to-end typing speed.",
+    "tablePresentation": "Each multiplier column independently sorted by effectiveMs; cells show name, tone status, first-key x second-key domain and signed throughput gain versus S005.",
     "sign": "pairwise differencePercent=100*(productionMs/baselineMs-1); negative means production layout faster",
     "score": "S005=10 separately for each common pool and cognitive multiplier; lower is better"
   },
@@ -60,7 +62,7 @@
     "research/config/main-code-ckt-legacy-baselines.json": "240e03bcc384c26f20d89b2c3d4788a0c769dd407dfa00db68ee49d6ff41f8c4",
     "research/.cache/main-code-ckt/corpus.json": "e19c21d9980bc7520d6500febb3801122711051c224cd732459ed5d2b549e57d",
     "tools/ckt_v4_upstream_role_tables.json": "b9d85861addf4786bfcf2c8c7755e99130f073306282c224b3cda85202b1bf35",
-    "tools/compare_main_code_ckt_baselines.js": "950c5c9749cf45bbdb4985d8046823633c1bc3e42918ea55f9eff3be98b30f31",
+    "tools/compare_main_code_ckt_baselines.js": "b26009ccd871c7e86ab63e36534a613ba35db3c47ffe3571a27da0d03bee1183",
     "tools/score_main_code_ckt.js": "ec807b1e57f5de5aab9fcbdca6355bc00141ee1fac8d463b19205cd9e599df5b",
     "tools/ckt_v4_model.js": "dc6b252c946743087b53497cdfe36ba8a7249236d2aec07f68ee8727aee2081e"
   },
@@ -126,6 +128,9 @@
               "relativeToS005Percent": 100,
               "differenceFromS005Ms": 0,
               "differenceFromS005Percent": 0,
+              "modelWordsPerSecond": 2.209539193629543,
+              "throughputRatioToS005": 1,
+              "throughputGainVsS005Percent": 0,
               "rankWithinComparison": 7,
               "comparedLayouts": 7,
               "rankRatio": 1
@@ -140,6 +145,9 @@
               "relativeToS005Percent": 100,
               "differenceFromS005Ms": 0,
               "differenceFromS005Percent": 0,
+              "modelWordsPerSecond": 1.921352109877365,
+              "throughputRatioToS005": 1,
+              "throughputGainVsS005Percent": 0,
               "rankWithinComparison": 7,
               "comparedLayouts": 7,
               "rankRatio": 1
@@ -154,6 +162,9 @@
               "relativeToS005Percent": 100,
               "differenceFromS005Ms": 0,
               "differenceFromS005Percent": 0,
+              "modelWordsPerSecond": 1.6996669450853743,
+              "throughputRatioToS005": 1,
+              "throughputGainVsS005Percent": 0,
               "rankWithinComparison": 7,
               "comparedLayouts": 7,
               "rankRatio": 1
@@ -168,6 +179,9 @@
               "relativeToS005Percent": 100.00000000000001,
               "differenceFromS005Ms": 0,
               "differenceFromS005Percent": 0,
+              "modelWordsPerSecond": 1.3809902661440785,
+              "throughputRatioToS005": 1,
+              "throughputGainVsS005Percent": 0,
               "rankWithinComparison": 7,
               "comparedLayouts": 7,
               "rankRatio": 1
@@ -213,6 +227,9 @@
               "relativeToS005Percent": 95.64987424417453,
               "differenceFromS005Ms": -19.687932073654054,
               "differenceFromS005Percent": -4.350125755825484,
+              "modelWordsPerSecond": 2.3100283310242964,
+              "throughputRatioToS005": 1.045479680869423,
+              "throughputGainVsS005Percent": 4.547968086942289,
               "rankWithinComparison": 4,
               "comparedLayouts": 7,
               "rankRatio": 0.5714285714285714
@@ -227,6 +244,9 @@
               "relativeToS005Percent": 94.78211797658844,
               "differenceFromS005Ms": -27.157344021365247,
               "differenceFromS005Percent": -5.2178820234115575,
+              "modelWordsPerSecond": 2.027125106396068,
+              "throughputRatioToS005": 1.0550513338887446,
+              "throughputGainVsS005Percent": 5.505133388874461,
               "rankWithinComparison": 4,
               "comparedLayouts": 7,
               "rankRatio": 0.5714285714285714
@@ -241,6 +261,9 @@
               "relativeToS005Percent": 94.11460474638233,
               "differenceFromS005Ms": -34.626755969076385,
               "differenceFromS005Percent": -5.885395253617675,
+              "modelWordsPerSecond": 1.8059545058554878,
+              "throughputRatioToS005": 1.0625343459655119,
+              "throughputGainVsS005Percent": 6.253434596551188,
               "rankWithinComparison": 4,
               "comparedLayouts": 7,
               "rankRatio": 0.5714285714285714
@@ -255,6 +278,9 @@
               "relativeToS005Percent": 93.155041667134,
               "differenceFromS005Ms": -49.565579864498886,
               "differenceFromS005Percent": -6.844958332865991,
+              "modelWordsPerSecond": 1.4824643319668065,
+              "throughputRatioToS005": 1.0734792042423718,
+              "throughputGainVsS005Percent": 7.347920424237175,
               "rankWithinComparison": 4,
               "comparedLayouts": 7,
               "rankRatio": 0.5714285714285714
@@ -300,6 +326,9 @@
               "relativeToS005Percent": 98.07778626350884,
               "differenceFromS005Ms": -8.69961366620339,
               "differenceFromS005Percent": -1.922213736491163,
+              "modelWordsPerSecond": 2.252843664000634,
+              "throughputRatioToS005": 1.0195988695271596,
+              "throughputGainVsS005Percent": 1.9598869527159613,
               "rankWithinComparison": 6,
               "comparedLayouts": 7,
               "rankRatio": 0.8571428571428571
@@ -314,6 +343,9 @@
               "relativeToS005Percent": 96.8009809837404,
               "differenceFromS005Ms": -16.649832166701515,
               "differenceFromS005Percent": -3.1990190162595966,
+              "modelWordsPerSecond": 1.9848477674003047,
+              "throughputRatioToS005": 1.0330473822036672,
+              "throughputGainVsS005Percent": 3.304738220366721,
               "rankWithinComparison": 6,
               "comparedLayouts": 7,
               "rankRatio": 0.8571428571428571
@@ -328,6 +360,9 @@
               "relativeToS005Percent": 95.81881070335353,
               "differenceFromS005Ms": -24.60005066719964,
               "differenceFromS005Percent": -4.181189296646459,
+              "modelWordsPerSecond": 1.77383431563077,
+              "throughputRatioToS005": 1.0436364140397343,
+              "throughputGainVsS005Percent": 4.363641403973428,
               "rankWithinComparison": 5,
               "comparedLayouts": 7,
               "rankRatio": 0.7142857142857143
@@ -342,6 +377,9 @@
               "relativeToS005Percent": 94.40692207561334,
               "differenceFromS005Ms": -40.500487668195774,
               "differenceFromS005Percent": -5.5930779243866695,
+              "modelWordsPerSecond": 1.4628061542330573,
+              "throughputRatioToS005": 1.0592443626104768,
+              "throughputGainVsS005Percent": 5.924436261047683,
               "rankWithinComparison": 5,
               "comparedLayouts": 7,
               "rankRatio": 0.7142857142857143
@@ -388,6 +426,9 @@
               "relativeToS005Percent": 96.8425896436476,
               "differenceFromS005Ms": -14.28990427260004,
               "differenceFromS005Percent": -3.157410356352408,
+              "modelWordsPerSecond": 2.281577972831996,
+              "throughputRatioToS005": 1.032603530822242,
+              "throughputGainVsS005Percent": 3.26035308222421,
               "rankWithinComparison": 5,
               "comparedLayouts": 7,
               "rankRatio": 0.7142857142857143
@@ -402,6 +443,9 @@
               "relativeToS005Percent": 96.32711908327346,
               "differenceFromS005Ms": -19.11612607519902,
               "differenceFromS005Percent": -3.6728809167265397,
+              "modelWordsPerSecond": 1.9946118270353155,
+              "throughputRatioToS005": 1.0381292511566902,
+              "throughputGainVsS005Percent": 3.812925115669019,
               "rankWithinComparison": 5,
               "comparedLayouts": 7,
               "rankRatio": 0.7142857142857143
@@ -416,6 +460,9 @@
               "relativeToS005Percent": 95.93059827243717,
               "differenceFromS005Ms": -23.942347877798056,
               "differenceFromS005Percent": -4.069401727562827,
+              "modelWordsPerSecond": 1.7717672731055232,
+              "throughputRatioToS005": 1.04242026841119,
+              "throughputGainVsS005Percent": 4.2420268411190065,
               "rankWithinComparison": 6,
               "comparedLayouts": 7,
               "rankRatio": 0.8571428571428571
@@ -430,6 +477,9 @@
               "relativeToS005Percent": 95.36059199688425,
               "differenceFromS005Ms": -33.594791482996015,
               "differenceFromS005Percent": -4.6394080031157525,
+              "modelWordsPerSecond": 1.448177110927751,
+              "throughputRatioToS005": 1.0486512080720654,
+              "throughputGainVsS005Percent": 4.8651208072065355,
               "rankWithinComparison": 6,
               "comparedLayouts": 7,
               "rankRatio": 0.8571428571428571
@@ -476,6 +526,9 @@
               "relativeToS005Percent": 92.95871035000945,
               "differenceFromS005Ms": -31.867683860470663,
               "differenceFromS005Percent": -7.041289649990556,
+              "modelWordsPerSecond": 2.376903880561762,
+              "throughputRatioToS005": 1.0757464214324681,
+              "throughputGainVsS005Percent": 7.5746421432468125,
               "rankWithinComparison": 3,
               "comparedLayouts": 7,
               "rankRatio": 0.42857142857142855
@@ -490,6 +543,9 @@
               "relativeToS005Percent": 92.69045029576786,
               "differenceFromS005Ms": -38.043780037271176,
               "differenceFromS005Percent": -7.309549704232133,
+              "modelWordsPerSecond": 2.072869539145061,
+              "throughputRatioToS005": 1.0788597927931944,
+              "throughputGainVsS005Percent": 7.885979279319444,
               "rankWithinComparison": 3,
               "comparedLayouts": 7,
               "rankRatio": 0.42857142857142855
@@ -504,6 +560,9 @@
               "relativeToS005Percent": 92.48409380831752,
               "differenceFromS005Ms": -44.219876214071746,
               "differenceFromS005Percent": -7.515906191682475,
+              "modelWordsPerSecond": 1.8377938033410404,
+              "throughputRatioToS005": 1.0812670144907288,
+              "throughputGainVsS005Percent": 8.126701449072883,
               "rankWithinComparison": 3,
               "comparedLayouts": 7,
               "rankRatio": 0.42857142857142855
@@ -518,6 +577,9 @@
               "relativeToS005Percent": 92.18745239724085,
               "differenceFromS005Ms": -56.57206856767277,
               "differenceFromS005Percent": -7.812547602759146,
+              "modelWordsPerSecond": 1.4980241130792016,
+              "throughputRatioToS005": 1.0847463228411438,
+              "throughputGainVsS005Percent": 8.474632284114382,
               "rankWithinComparison": 3,
               "comparedLayouts": 7,
               "rankRatio": 0.42857142857142855
@@ -564,6 +626,9 @@
               "relativeToS005Percent": 92.59410070525425,
               "differenceFromS005Ms": -33.51784533217676,
               "differenceFromS005Percent": -7.405899294745755,
+              "modelWordsPerSecond": 2.3862634625751733,
+              "throughputRatioToS005": 1.0799824096604191,
+              "throughputGainVsS005Percent": 7.998240966041914,
               "rankWithinComparison": 2,
               "comparedLayouts": 7,
               "rankRatio": 0.2857142857142857
@@ -578,6 +643,9 @@
               "relativeToS005Percent": 87.75730982658514,
               "differenceFromS005Ms": -63.71913877980586,
               "differenceFromS005Percent": -12.24269017341486,
+              "modelWordsPerSecond": 2.1893926713046437,
+              "throughputRatioToS005": 1.1395062154663504,
+              "throughputGainVsS005Percent": 13.950621546635045,
               "rankWithinComparison": 2,
               "comparedLayouts": 7,
               "rankRatio": 0.2857142857142857
@@ -592,6 +660,9 @@
               "relativeToS005Percent": 84.03665458748978,
               "differenceFromS005Ms": -93.9204322274349,
               "differenceFromS005Percent": -15.963345412510222,
+              "modelWordsPerSecond": 2.0225304701008375,
+              "throughputRatioToS005": 1.1899569359450277,
+              "throughputGainVsS005Percent": 18.99569359450277,
               "rankWithinComparison": 2,
               "comparedLayouts": 7,
               "rankRatio": 0.2857142857142857
@@ -606,6 +677,9 @@
               "relativeToS005Percent": 78.68814127495945,
               "differenceFromS005Ms": -154.32301912269304,
               "differenceFromS005Percent": -21.311858725040555,
+              "modelWordsPerSecond": 1.7550170124345592,
+              "throughputRatioToS005": 1.27083952397059,
+              "throughputGainVsS005Percent": 27.083952397059008,
               "rankWithinComparison": 2,
               "comparedLayouts": 7,
               "rankRatio": 0.2857142857142857
@@ -652,6 +726,9 @@
               "relativeToS005Percent": 90.62277334556111,
               "differenceFromS005Ms": -42.43973893504557,
               "differenceFromS005Percent": -9.377226654438886,
+              "modelWordsPerSecond": 2.4381721195004356,
+              "throughputRatioToS005": 1.1034753882303052,
+              "throughputGainVsS005Percent": 10.347538823030522,
               "rankWithinComparison": 1,
               "comparedLayouts": 7,
               "rankRatio": 0.14285714285714285
@@ -666,6 +743,9 @@
               "relativeToS005Percent": 85.37266361034675,
               "differenceFromS005Ms": -76.13043082762624,
               "differenceFromS005Percent": -14.627336389653244,
+              "modelWordsPerSecond": 2.2505472227582066,
+              "throughputRatioToS005": 1.1713351296665,
+              "throughputGainVsS005Percent": 17.13351296665,
               "rankWithinComparison": 1,
               "comparedLayouts": 7,
               "rankRatio": 0.14285714285714285
@@ -680,6 +760,9 @@
               "relativeToS005Percent": 81.33406678403,
               "differenceFromS005Ms": -109.82112272020686,
               "differenceFromS005Percent": -18.66593321597,
+              "modelWordsPerSecond": 2.0897355957849446,
+              "throughputRatioToS005": 1.229497109317483,
+              "throughputGainVsS005Percent": 22.949710931748292,
               "rankWithinComparison": 1,
               "comparedLayouts": 7,
               "rankRatio": 0.14285714285714285
@@ -694,6 +777,9 @@
               "relativeToS005Percent": 75.52850633797537,
               "differenceFromS005Ms": -177.2025065053682,
               "differenceFromS005Percent": -24.471493662024624,
+              "modelWordsPerSecond": 1.8284358225812327,
+              "throughputRatioToS005": 1.3240034107455991,
+              "throughputGainVsS005Percent": 32.40034107455991,
               "rankWithinComparison": 1,
               "comparedLayouts": 7,
               "rankRatio": 0.14285714285714285
@@ -1076,6 +1162,9 @@
               "relativeToS005Percent": 100,
               "differenceFromS005Ms": 0,
               "differenceFromS005Percent": 0,
+              "modelWordsPerSecond": 2.069697402585038,
+              "throughputRatioToS005": 1,
+              "throughputGainVsS005Percent": 0,
               "rankWithinComparison": 7,
               "comparedLayouts": 7,
               "rankRatio": 1
@@ -1090,6 +1179,9 @@
               "relativeToS005Percent": 100,
               "differenceFromS005Ms": 0,
               "differenceFromS005Percent": 0,
+              "modelWordsPerSecond": 1.721609858647464,
+              "throughputRatioToS005": 1,
+              "throughputGainVsS005Percent": 0,
               "rankWithinComparison": 7,
               "comparedLayouts": 7,
               "rankRatio": 1
@@ -1104,6 +1196,9 @@
               "relativeToS005Percent": 100,
               "differenceFromS005Ms": 0,
               "differenceFromS005Percent": 0,
+              "modelWordsPerSecond": 1.4737503671830912,
+              "throughputRatioToS005": 1,
+              "throughputGainVsS005Percent": 0,
               "rankWithinComparison": 7,
               "comparedLayouts": 7,
               "rankRatio": 1
@@ -1118,6 +1213,9 @@
               "relativeToS005Percent": 100,
               "differenceFromS005Ms": 0,
               "differenceFromS005Percent": 0,
+              "modelWordsPerSecond": 1.1442701297855848,
+              "throughputRatioToS005": 1,
+              "throughputGainVsS005Percent": 0,
               "rankWithinComparison": 7,
               "comparedLayouts": 7,
               "rankRatio": 1
@@ -1163,6 +1261,9 @@
               "relativeToS005Percent": 94.45613881486793,
               "differenceFromS005Ms": -26.7858537108267,
               "differenceFromS005Percent": -5.543861185132082,
+              "modelWordsPerSecond": 2.1911729915634197,
+              "throughputRatioToS005": 1.0586924392071322,
+              "throughputGainVsS005Percent": 5.8692439207132185,
               "rankWithinComparison": 4,
               "comparedLayouts": 7,
               "rankRatio": 0.5714285714285714
@@ -1177,6 +1278,9 @@
               "relativeToS005Percent": 92.79310389685278,
               "differenceFromS005Ms": -41.86137798263485,
               "differenceFromS005Percent": -7.2068961031472085,
+              "modelWordsPerSecond": 1.8553209089343274,
+              "throughputRatioToS005": 1.0776662898479856,
+              "throughputGainVsS005Percent": 7.766628984798563,
               "rankWithinComparison": 4,
               "comparedLayouts": 7,
               "rankRatio": 0.5714285714285714
@@ -1191,6 +1295,9 @@
               "relativeToS005Percent": 91.60892193962465,
               "differenceFromS005Ms": -56.936902254443226,
               "differenceFromS005Percent": -8.391078060375346,
+              "modelWordsPerSecond": 1.6087410876359558,
+              "throughputRatioToS005": 1.091596734059435,
+              "throughputGainVsS005Percent": 9.159673405943503,
               "rankWithinComparison": 4,
               "comparedLayouts": 7,
               "rankRatio": 0.5714285714285714
@@ -1205,6 +1312,9 @@
               "relativeToS005Percent": 90.03478592375431,
               "differenceFromS005Ms": -87.08795079805998,
               "differenceFromS005Percent": -9.965214076245676,
+              "modelWordsPerSecond": 1.270920031680429,
+              "throughputRatioToS005": 1.110681821187254,
+              "throughputGainVsS005Percent": 11.0681821187254,
               "rankWithinComparison": 3,
               "comparedLayouts": 7,
               "rankRatio": 0.42857142857142855
@@ -1250,6 +1360,9 @@
               "relativeToS005Percent": 96.59815037037943,
               "differenceFromS005Ms": -16.43645890153647,
               "differenceFromS005Percent": -3.401849629620579,
+              "modelWordsPerSecond": 2.142584919741573,
+              "throughputRatioToS005": 1.0352165089763843,
+              "throughputGainVsS005Percent": 3.5216508976384286,
               "rankWithinComparison": 6,
               "comparedLayouts": 7,
               "rankRatio": 0.8571428571428571
@@ -1264,6 +1377,9 @@
               "relativeToS005Percent": 94.28604153700344,
               "differenceFromS005Ms": -33.18962443375858,
               "differenceFromS005Percent": -5.713958462996549,
+              "modelWordsPerSecond": 1.8259435125100696,
+              "throughputRatioToS005": 1.0606023794174673,
+              "throughputGainVsS005Percent": 6.060237941746727,
               "rankWithinComparison": 5,
               "comparedLayouts": 7,
               "rankRatio": 0.7142857142857143
@@ -1278,6 +1394,9 @@
               "relativeToS005Percent": 92.63967949494877,
               "differenceFromS005Ms": -49.942789965980865,
               "differenceFromS005Percent": -7.360320505051233,
+              "modelWordsPerSecond": 1.5908413923900162,
+              "throughputRatioToS005": 1.079451057529323,
+              "throughputGainVsS005Percent": 7.945105752932302,
               "rankWithinComparison": 5,
               "comparedLayouts": 7,
               "rankRatio": 0.7142857142857143
@@ -1292,6 +1411,9 @@
               "relativeToS005Percent": 90.4511663448022,
               "differenceFromS005Ms": -83.44912103042543,
               "differenceFromS005Percent": -9.548833655197786,
+              "modelWordsPerSecond": 1.2650695132261724,
+              "throughputRatioToS005": 1.1055689389211123,
+              "throughputGainVsS005Percent": 10.55689389211123,
               "rankWithinComparison": 5,
               "comparedLayouts": 7,
               "rankRatio": 0.7142857142857143
@@ -1338,6 +1460,9 @@
               "relativeToS005Percent": 96.14814679270411,
               "differenceFromS005Ms": -18.61070706512436,
               "differenceFromS005Percent": -3.8518532072958855,
+              "modelWordsPerSecond": 2.15261289127841,
+              "throughputRatioToS005": 1.0400616479441929,
+              "throughputGainVsS005Percent": 4.006164794419287,
               "rankWithinComparison": 5,
               "comparedLayouts": 7,
               "rankRatio": 0.7142857142857143
@@ -1352,6 +1477,9 @@
               "relativeToS005Percent": 95.10729925632059,
               "differenceFromS005Ms": -28.419335072367858,
               "differenceFromS005Percent": -4.892700743679413,
+              "modelWordsPerSecond": 1.8101763714345513,
+              "throughputRatioToS005": 1.0514440088398815,
+              "throughputGainVsS005Percent": 5.144400883988154,
               "rankWithinComparison": 6,
               "comparedLayouts": 7,
               "rankRatio": 0.8571428571428571
@@ -1366,6 +1494,9 @@
               "relativeToS005Percent": 94.36615253747608,
               "differenceFromS005Ms": -38.22796307961153,
               "differenceFromS005Percent": -5.633847462523911,
+              "modelWordsPerSecond": 1.5617362026048627,
+              "throughputRatioToS005": 1.0597019938932715,
+              "throughputGainVsS005Percent": 5.9701993893271466,
               "rankWithinComparison": 6,
               "comparedLayouts": 7,
               "rankRatio": 0.8571428571428571
@@ -1380,6 +1511,9 @@
               "relativeToS005Percent": 93.38094436397199,
               "differenceFromS005Ms": -57.845219094098866,
               "differenceFromS005Percent": -6.6190556360280155,
+              "modelWordsPerSecond": 1.225378622565167,
+              "throughputRatioToS005": 1.0708822948955072,
+              "throughputGainVsS005Percent": 7.088229489550724,
               "rankWithinComparison": 6,
               "comparedLayouts": 7,
               "rankRatio": 0.8571428571428571
@@ -1426,6 +1560,9 @@
               "relativeToS005Percent": 92.43679911716042,
               "differenceFromS005Ms": -36.54254420667098,
               "differenceFromS005Percent": -7.563200882839583,
+              "modelWordsPerSecond": 2.2390405361849113,
+              "throughputRatioToS005": 1.0818202377740653,
+              "throughputGainVsS005Percent": 8.182023777406533,
               "rankWithinComparison": 3,
               "comparedLayouts": 7,
               "rankRatio": 0.42857142857142855
@@ -1440,6 +1577,9 @@
               "relativeToS005Percent": 91.65577445013294,
               "differenceFromS005Ms": -48.467575321754225,
               "differenceFromS005Percent": -8.344225549867057,
+              "modelWordsPerSecond": 1.8783430383692175,
+              "throughputRatioToS005": 1.0910387326922528,
+              "throughputGainVsS005Percent": 9.103873269225282,
               "rankWithinComparison": 3,
               "comparedLayouts": 7,
               "rankRatio": 0.42857142857142855
@@ -1454,6 +1594,9 @@
               "relativeToS005Percent": 91.09963740885667,
               "differenceFromS005Ms": -60.39260643683758,
               "differenceFromS005Percent": -8.90036259114333,
+              "modelWordsPerSecond": 1.6177346135516164,
+              "throughputRatioToS005": 1.0976992098354723,
+              "throughputGainVsS005Percent": 9.76992098354723,
               "rankWithinComparison": 3,
               "comparedLayouts": 7,
               "rankRatio": 0.42857142857142855
@@ -1468,6 +1611,9 @@
               "relativeToS005Percent": 90.36036305909232,
               "differenceFromS005Ms": -84.24266866700407,
               "differenceFromS005Percent": -9.639636940907682,
+              "modelWordsPerSecond": 1.2663407837762612,
+              "throughputRatioToS005": 1.1066799270671779,
+              "throughputGainVsS005Percent": 10.667992706717788,
               "rankWithinComparison": 4,
               "comparedLayouts": 7,
               "rankRatio": 0.5714285714285714
@@ -1514,6 +1660,9 @@
               "relativeToS005Percent": 92.26957538763064,
               "differenceFromS005Ms": -37.35050642047537,
               "differenceFromS005Percent": -7.730424612369369,
+              "modelWordsPerSecond": 2.243098436174764,
+              "throughputRatioToS005": 1.0837808625421037,
+              "throughputGainVsS005Percent": 8.37808625421037,
               "rankWithinComparison": 2,
               "comparedLayouts": 7,
               "rankRatio": 0.2857142857142857
@@ -1528,6 +1677,9 @@
               "relativeToS005Percent": 87.6775461956748,
               "differenceFromS005Ms": -71.57518146420239,
               "differenceFromS005Percent": -12.322453804325207,
+              "modelWordsPerSecond": 1.9635698458134911,
+              "throughputRatioToS005": 1.1405428680317364,
+              "throughputGainVsS005Percent": 14.054286803173643,
               "rankWithinComparison": 2,
               "comparedLayouts": 7,
               "rankRatio": 0.2857142857142857
@@ -1542,6 +1694,9 @@
               "relativeToS005Percent": 84.40774226235206,
               "differenceFromS005Ms": -105.79985650792946,
               "differenceFromS005Percent": -15.592257737647941,
+              "modelWordsPerSecond": 1.7459895593492498,
+              "throughputRatioToS005": 1.1847254448434936,
+              "throughputGainVsS005Percent": 18.472544484349363,
               "rankWithinComparison": 2,
               "comparedLayouts": 7,
               "rankRatio": 0.2857142857142857
@@ -1556,6 +1711,9 @@
               "relativeToS005Percent": 80.0611837754065,
               "differenceFromS005Ms": -174.24920659538373,
               "differenceFromS005Percent": -19.93881622459349,
+              "modelWordsPerSecond": 1.429244579989693,
+              "throughputRatioToS005": 1.2490447340939566,
+              "throughputGainVsS005Percent": 24.904473409395656,
               "rankWithinComparison": 2,
               "comparedLayouts": 7,
               "rankRatio": 0.2857142857142857
@@ -1602,6 +1760,9 @@
               "relativeToS005Percent": 89.56597079762768,
               "differenceFromS005Ms": -50.4133077102976,
               "differenceFromS005Percent": -10.434029202372319,
+              "modelWordsPerSecond": 2.3108077589662632,
+              "throughputRatioToS005": 1.1164954626121095,
+              "throughputGainVsS005Percent": 11.649546261210952,
               "rankWithinComparison": 1,
               "comparedLayouts": 7,
               "rankRatio": 0.14285714285714285
@@ -1616,6 +1777,9 @@
               "relativeToS005Percent": 84.15076899092098,
               "differenceFromS005Ms": -92.06052654421103,
               "differenceFromS005Percent": -15.849231009079023,
+              "modelWordsPerSecond": 2.045863489177631,
+              "throughputRatioToS005": 1.1883432700512695,
+              "throughputGainVsS005Percent": 18.83432700512695,
               "rankWithinComparison": 1,
               "comparedLayouts": 7,
               "rankRatio": 0.14285714285714285
@@ -1630,6 +1794,9 @@
               "relativeToS005Percent": 80.29481611537656,
               "differenceFromS005Ms": -133.70774537812463,
               "differenceFromS005Percent": -19.705183884623445,
+              "modelWordsPerSecond": 1.8354240516167846,
+              "throughputRatioToS005": 1.2454104117544629,
+              "throughputGainVsS005Percent": 24.54104117544629,
               "rankWithinComparison": 1,
               "comparedLayouts": 7,
               "rankRatio": 0.14285714285714285
@@ -1644,6 +1811,9 @@
               "relativeToS005Percent": 75.16908838422536,
               "differenceFromS005Ms": -217.0021830459517,
               "differenceFromS005Percent": -24.830911615774642,
+              "modelWordsPerSecond": 1.5222615497698602,
+              "throughputRatioToS005": 1.3303340794669734,
+              "throughputGainVsS005Percent": 33.03340794669734,
               "rankWithinComparison": 1,
               "comparedLayouts": 7,
               "rankRatio": 0.14285714285714285

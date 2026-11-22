@@ -40,7 +40,10 @@ function comparePool(rows, pool) {
         return {...s, score: 10 * (s.effectiveMs / baseline.effectiveMs),
           relativeToS005Percent: 100 * s.effectiveMs / baseline.effectiveMs,
           differenceFromS005Ms: s.effectiveMs - baseline.effectiveMs,
-          differenceFromS005Percent: 100 * (s.effectiveMs / baseline.effectiveMs - 1)};
+          differenceFromS005Percent: 100 * (s.effectiveMs / baseline.effectiveMs - 1),
+          modelWordsPerSecond: 1000 / s.effectiveMs,
+          throughputRatioToS005: baseline.effectiveMs / s.effectiveMs,
+          throughputGainVsS005Percent: 100 * (baseline.effectiveMs / s.effectiveMs - 1)};
       })};
   });
   for (const row of normalized) for (const [i, cost] of row.costs.entries()) {
@@ -66,28 +69,33 @@ function render(result) {
     '第一张表只比较二／四字词；第二张加入三字词AAAU。第二张表对21×21布局是标准四码控制任务，不是其生产环境中三字词AAA加形辅的回放。两张表均不含辅码、简码、提前退出、连续文本移手或固顶学习。', '',
     '选重成本倍率不表示辅键数量或输入码长。每次仍固定四个主码、零个辅键；无辅主码重码时，直接按候选名次选词。模型总耗时＝四键CKT＋倍率×（非首选判断＋候选扫描＋翻页成本），四键CKT不随倍率放大。', '',
     '基础选重参数为非首选判断600毫秒、每排除一个候选50毫秒、翻页300毫秒、每页6候选；首选的这项认知成本按0处理，另计选重动作的运动成本默认0。×1／×2／×3／×5是这些工程参数的敏感性分析。', '',
-    '表内为相对原键道的模型耗时，原键道在各词池、各选重成本倍率下均为100%，越低越好；95%表示比原键道少耗时5%。括号内为名次／参评总数，只在表内七种布局间排名；完整CKT分和百分比差仍保存在JSON中。', ''];
+    '表内为相对原键道的模型吞吐率提升率，计算为100×（原键道耗时÷当前方案耗时－1），越大越好；原键道为0%。模型任务吞吐率的单位是词／秒，等于1000÷模型毫秒／词。这不是耗时减少率，也不是真人实测输入速度。所有百分比直接从未舍入耗时换算。', '',
+    '每列独立按耗时从低到高排序，只比较表内七种布局。每格格式为「方案名［主码是否带调＋首键×次键键域］（吞吐率提升百分比）」。带调／无调仅指双拼主码；形辅、调辅均不参与本次评分。完整CKT分、模型耗时、候选成本分解和各基线间的差值保留在JSON中。', ''];
   for (const p of result.pools) {
     lines.push(`## ${p.pool === '24' ? '二字词与四字词共池' : '二字词三字词四字词共池'}`, '',
-      '| 布局 | 记忆项 | 选重成本×1 | 选重成本×2 | 选重成本×3 | 选重成本×5 |',
-      '|---|---|---:|---:|---:|---:|');
-    for (const r of p.rows) {
-      const memory = r.toned ? `M-T1 ${r.memory.lower}／${r.memory.guard}` : `M-R2 ${r.memory.M}`;
-      lines.push(`| ${r.name} | ${memory} | ${r.costs.map(s => `${s.relativeToS005Percent.toFixed(2)}%（${s.rankWithinComparison}/${s.comparedLayouts}）`).join(' | ')} |`);
+      '| 排名 | 选重成本×1 | 选重成本×2 | 选重成本×3 | 选重成本×5 |',
+      '|---:|---|---|---|---|');
+    const columns = DISPLAY_MULTIPLIERS.map(multiplier => p.rows.map(row => ({row,
+      cost: row.costs.find(s => s.multiplier === multiplier)}))
+      .sort((a, b) => a.cost.effectiveMs - b.cost.effectiveMs || (a.row.id < b.row.id ? -1 : a.row.id > b.row.id ? 1 : 0)));
+    for (let i = 0; i < p.rows.length; i++) {
+      const cells = columns.map(column => {
+        const {row, cost} = column[i], gain = cost.throughputGainVsS005Percent;
+        const percent = Math.abs(gain) < 1e-10 ? '0.00%' : `${gain > 0 ? '+' : ''}${gain.toFixed(2)}%`;
+        return `${row.name}［${row.toned ? '带调' : '无调'}${row.capacity.join('×')}］（${percent}）`;
+      });
+      lines.push(`| ${i + 1} | ${cells.join(' | ')} |`);
     }
-    lines.push('', '选重成本×1的分解如下，单位为模型毫秒／词；跨词长碰撞已进入候选成本，不另重复加罚分。', '',
-      '| 布局 | 四键运动及既有错误当量 | 选重成本 | 合计 | 非首选率 |',
-      '|---|---:|---:|---:|---:|');
-    for (const r of p.rows) lines.push(`| ${r.name} | ${r.aggregate.motorMs.toFixed(3)} | ${r.aggregate.cognitiveMs.toFixed(3)} | ${r.aggregate.effectiveMs.toFixed(3)} | ${(100 * r.aggregate.nonFirst).toFixed(3)}% |`);
     lines.push('');
   }
   lines.push('## 比较结论', '',
-    '在本次两种统一四码任务、四档候选成本下，四种现行布局均低于原键道S005的模型耗时。首道在三套传统基线中均最好；标准小鹤次之。', '',
-    '兰道／兰拼优于原键道，但不优于首道。相对标准小鹤，二／四字词池在×1／×2时较快，×3／×5时较慢；加入三字词后，仅×1较快。这反映出M41及21×21键域约束下的运动与消歧取舍。', '',
-    '鹤道／鹤拼在两个词池的四档成本中均优于小鹤，对首道则有七档较快；唯一反例是二／三／四字词池的×5成本。莲道和鹮道在两种词池、四档成本中均优于三套传统基线，其中鹮道始终为本表七种布局中最低耗时者。', '',
+    '在本次两种统一四码任务、四档选重成本下，四种现行布局均优于原键道S005。默认选重成本×1时，两个词池的顺序一致：鹮道、莲道、鹤道／鹤拼、首道、兰道／兰拼、小鹤、原键道。三套传统基线中，首道始终最好，小鹤次之。', '',
+    '鹮道始终为本表七种布局中最低耗时者；其相对原键道的模型吞吐率提升，在二／四字词池为+10.35%至+32.40%，在二／三／四字词池为+11.65%至+33.03%。莲道始终第二，两个词池的提升分别为+8.00%至+27.08%、+8.38%至+24.90%。两套带调布局随选重成本增加而获益更明显。', '',
+    '鹤道／鹤拼在两个词池的四档成本中均优于小鹤，对首道则有七档较快；唯一反例是二／三／四字词池的×5选重成本，此时首道提升+11.07%，鹤道／鹤拼为+10.67%。', '',
+    '兰道／兰拼优于原键道，但不优于首道。相对小鹤，二／四字词池在×1／×2时较快，×3／×5时较慢；加入三字词后，仅×1较快。兰道／兰拼使用21×21键域、M-R2为41；首道与小鹤使用26×26键域、M-R2分别为51与47，本次性能横比并未强制相同键域和记忆预算。', '',
     '带调布局仍保留第二个主码中的声调信息，能够降低四码主码的剩余候选成本。这个优势属于当前四码编码任务，不应解释成输入法全功能、学习难度或真人实打速度的全面支配。', '');
   lines.push('## 数据和复现', '',
-    '- [完整比较数据](2026-11-22-main-code-ckt-legacy-comparison.json)包含两种词池、四档候选成本，以及现行布局分别相对首道、小鹤、原键道的毫秒差和百分比差。',
+    '- [完整比较数据](2026-11-22-main-code-ckt-legacy-comparison.json)包含两种词池、四档选重成本、表内排名、模型词／秒、相对原键道的吞吐率提升，以及相对首道、小鹤、原键道的毫秒差和耗时百分比差。',
     '- `just main-code-ckt-legacy`按冻结夹具补算三套传统基线，独立复算首道和原键道并校验与此前690套结果一致，然后生成本报告。',
     '- 词典缓存必须匹配原报告的三份词典哈希；没有缓存时从生产目录重建，仍须通过同一哈希检查。',
     '- 原始四套生产布局使用已提交的四码结果，未改动其主码、辅序或生产配置。', '');
@@ -142,6 +150,8 @@ function main() {
       multiplierMeaning: 'Scale only non-first selection decision, candidate scanning and page costs; never scale main-code CKT or append auxiliary keys.',
       mainKeyCount: 4, auxiliaryKeyCount: 0,
       rankMeaning: 'Rank only within the seven explicitly compared mappings at the same pool and multiplier; not a full catalogue ranking.',
+      throughputMeaning: 'Model word tasks per second=1000/effectiveMs; ratioToS005=S005Ms/productionMs; gainPercent=100*(ratioToS005-1). Not measured end-to-end typing speed.',
+      tablePresentation: 'Each multiplier column independently sorted by effectiveMs; cells show name, tone status, first-key x second-key domain and signed throughput gain versus S005.',
       sign: 'pairwise differencePercent=100*(productionMs/baselineMs-1); negative means production layout faster',
       score: 'S005=10 separately for each common pool and cognitive multiplier; lower is better'},
     sourceHashes: Object.fromEntries([originalPath, fixturePath, corpusPath, snapshotPath, __filename,
