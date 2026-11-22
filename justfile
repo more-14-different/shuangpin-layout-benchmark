@@ -1007,3 +1007,153 @@ u7e-grouped-cpu-prune:
 
 u7e-grouped-cpu-prune-test:
     python -X utf8 -m unittest discover -s tests -p test_u7e_cpu_pruning.py
+
+# Restored historical v5.1 research entry points.
+
+untoned-2121-oc21-robust-benchmark html="a7_CKT_R11.html":
+    python -X utf8 tools/integrate_a7_qz_empty_six.py --candidate-file research/config/untoned-2121-oc21-robust-candidates.json --replace-existing --fresh --html "{{html}}" --audit research/notes/2026-11-15-untoned-2121-oc21-robust-html-benchmark.json
+    node tools/sync_keymap_link_colors.js --html "{{html}}"
+
+untoned-2121-candidate-aux-components html="a7_CKT_R11.html":
+    node --expose-gc --max-old-space-size=4096 tools/export_untoned_2121_candidate_aux_orders.js --html "{{html}}"
+
+untoned-2121-candidate-aux-robustness:
+    $env:OPENBLAS_NUM_THREADS='2'; $env:MKL_NUM_THREADS='2'; python -X utf8 tools/analyze_untoned_2121_candidate_aux.py --input research/notes/2026-11-15-untoned-2121-candidates-aux-components.json.gz --output research/notes/2026-11-15-untoned-2121-candidates-aux-robustness.json
+    python -X utf8 tools/verify_untoned_2121_candidate_aux.py --components research/notes/2026-11-15-untoned-2121-candidates-aux-components.json.gz --report research/notes/2026-11-15-untoned-2121-candidates-aux-robustness.json
+
+untoned-2121-oc21-benchmark html="a7_CKT_R11.html":
+    python -X utf8 tools/integrate_a7_qz_empty_six.py --candidate-file research/config/untoned-2121-oc21-production-candidate.json --html "{{html}}" --audit research/notes/2026-11-15-untoned-2121-oc21-html-benchmark.json
+    node tools/sync_keymap_link_colors.js --html "{{html}}"
+
+untoned-2121-anneal-2k:
+    node tools/anneal_untoned_2121_multicenter_2k.js
+    python -X utf8 tools/report_untoned_2121_anneal_2k.py
+    node tools/verify_untoned_2121_anneal_2k.js
+    python -X utf8 tools/summarize_untoned_2121_anneal_2k.py
+
+untoned-2121-anneal-2k-test:
+    node --test tests/untoned-2121-anneal-2k.test.mjs tests/untoned-2121-local-closure.test.mjs tests/auxiliary-semantics.test.mjs
+
+untoned-2121-three-step:
+    node tools/probe_untoned_2121_three_step.js
+    python -X utf8 tools/report_untoned_2121_three_step.py
+    node tools/verify_untoned_2121_three_step.js
+
+untoned-2121-other-centers:
+    node tools/probe_untoned_2121_other_centers.js
+    python -X utf8 tools/audit_untoned_2121_other_centers.py
+    node tools/verify_untoned_2121_other_centers.js
+
+untoned-2121-multicenter-report:
+    python -X utf8 tools/report_untoned_2121_multicenter.py
+
+untoned-2121-two-step:
+    node tools/probe_untoned_2121_two_step.js
+    python -X utf8 tools/report_untoned_2121_two_step.py
+    node tools/verify_untoned_2121_two_step.js
+    node tools/audit_untoned_v51_finalists.js research/notes/2026-11-15-untoned-2121-two-step-finalists.json
+
+untoned-2121-local-closure workers="2":
+    node tools/close_untoned_2121_local.js --workers "{{workers}}" --max-centers 8
+    node tools/verify_untoned_2121_local.js
+    python -X utf8 tools/report_untoned_2121_local.py
+
+untoned-2121-local-closure-test:
+    node --test tests/untoned-2121-local-closure.test.mjs tests/untoned-production-v51.test.mjs tests/auxiliary-semantics.test.mjs
+
+untoned-2126-anneal-100k workers="16":
+    node --max-old-space-size=8192 tools/anneal_untoned_2126_v51.js --workers "{{workers}}"
+
+untoned-2126-anneal-100k-audit:
+    python -X utf8 tools/verify_untoned_2126_anneal_memory.py
+    node --max-old-space-size=8192 tools/verify_untoned_2126_anneal.js
+    python -X utf8 tools/report_untoned_2126_anneal.py
+
+untoned-2126-anneal-100k-test:
+    node --test tests/untoned-2126-anneal.test.mjs tests/untoned-2126-threehop.test.mjs tests/untoned-2126-recenter.test.mjs tests/untoned-2126-twohop.test.mjs tests/untoned-2126-coupled-search.test.mjs tests/untoned-double-empty-closure.test.mjs tests/untoned-production-v51.test.mjs tests/auxiliary-semantics.test.mjs
+
+untoned-2126-threehop-search workers="12":
+    node --max-old-space-size=8192 tools/explore_untoned_2126_threehop.js --workers "{{workers}}"
+
+untoned-2126-threehop-audit:
+    python -X utf8 tools/verify_untoned_2126_threehop_memory.py
+    node --max-old-space-size=8192 tools/verify_untoned_2126_threehop.js
+    python -X utf8 tools/report_untoned_2126_threehop.py
+
+untoned-2126-threehop-test:
+    node --test tests/untoned-2126-threehop.test.mjs tests/untoned-2126-recenter.test.mjs tests/untoned-2126-twohop.test.mjs tests/untoned-2126-coupled-search.test.mjs tests/untoned-double-empty-closure.test.mjs tests/untoned-production-v51.test.mjs tests/auxiliary-semantics.test.mjs
+
+untoned-2126-recenter-search workers="8":
+    node --max-old-space-size=8192 tools/recenter_untoned_2126.js --workers "{{workers}}"
+
+untoned-2126-recenter-audit:
+    python -X utf8 tools/verify_untoned_2126_recenter_memory.py
+    node --max-old-space-size=8192 tools/verify_untoned_2126_recenter.js
+    python -X utf8 tools/report_untoned_2126_recenter.py
+
+untoned-2126-recenter-test:
+    node --test tests/untoned-2126-recenter.test.mjs tests/untoned-2126-twohop.test.mjs tests/untoned-2126-coupled-search.test.mjs tests/untoned-double-empty-closure.test.mjs tests/untoned-production-v51.test.mjs tests/auxiliary-semantics.test.mjs
+
+# Prepare once for a new frozen run; resume with twohop-search directly.
+
+untoned-2126-twohop-prepare:
+    node --max-old-space-size=8192 tools/export_untoned_v51_templates.js
+    cargo build --release --manifest-path research/ckt-v4-core/Cargo.toml --bin score-untoned-v51-stream
+    node tools/verify_untoned_v51_stream.js
+
+untoned-2126-twohop-search workers="4":
+    node --max-old-space-size=8192 tools/exhaust_untoned_2126_twohop.js --workers "{{workers}}"
+
+untoned-2126-twohop-audit:
+    python -X utf8 tools/verify_untoned_2126_twohop_memory.py
+    node --max-old-space-size=8192 tools/audit_untoned_2126_head_perturbations.js
+    node --max-old-space-size=8192 tools/verify_untoned_2126_twohop.js
+    python -X utf8 tools/report_untoned_2126_twohop.py
+
+untoned-2126-twohop-test:
+    node --test tests/untoned-2126-twohop.test.mjs tests/untoned-2126-coupled-search.test.mjs tests/untoned-double-empty-closure.test.mjs tests/untoned-production-v51.test.mjs tests/auxiliary-semantics.test.mjs
+    cargo test --manifest-path research/ckt-v4-core/Cargo.toml
+
+untoned-2126-coupled-search workers="3" local="112" far="80":
+    node --max-old-space-size=8192 tools/search_untoned_2126_coupled.js --workers "{{workers}}" --local "{{local}}" --far "{{far}}"
+
+untoned-2126-coupled-report:
+    node tools/verify_untoned_2126_coupled.js
+    python -X utf8 tools/report_untoned_2126_coupled.py
+
+untoned-2126-coupled-far-refine:
+    node tools/refine_untoned_2126_far.js
+
+untoned-2126-coupled-test:
+    node --test tests/untoned-2126-coupled-search.test.mjs tests/untoned-double-empty-closure.test.mjs tests/auxiliary-semantics.test.mjs
+
+untoned-2126-double-empty-closure workers="3" centers="6":
+    node tools/close_untoned_2126_double_empty.js --workers "{{workers}}" --max-centers "{{centers}}"
+
+untoned-2126-double-empty-closure-report:
+    node tools/verify_untoned_2126_closure.js
+    python -X utf8 tools/report_untoned_2126_closure.py
+
+untoned-2126-double-empty-closure-test:
+    node --test tests/untoned-double-empty-closure.test.mjs tests/untoned-production-v51.test.mjs tests/auxiliary-semantics.test.mjs
+    python -m unittest discover -s tests -p test_untoned_closure_report.py
+
+untoned-production-v51-search family="26" rounds="2" retain="32":
+    node tools/search_untoned_production_v51.js --only "{{family}}" --rounds "{{rounds}}" --retain "{{retain}}" --output "research/notes/2026-11-14-untoned-21{{family}}-v51-descent.json"
+
+untoned-production-v51-audit:
+    node tools/audit_untoned_v51_finalists.js research/notes/2026-11-14-untoned-2126-v51-descent.json research/notes/2026-11-14-untoned-2126-v51-combinations.json
+
+untoned-production-v51-combine:
+    node tools/refine_untoned_v51_finalists.js
+
+untoned-production-v51-report:
+    python -X utf8 tools/report_untoned_v51_descent.py
+
+untoned-production-v51-test:
+    node --test tests/untoned-production-v51.test.mjs tests/auxiliary-semantics.test.mjs
+    python -X utf8 tools/verify_untoned_v51_results.py
+
+untoned-2121-v51-neighbors:
+    python -X utf8 tools/explore_untoned_2121_v51.py
+    python -X utf8 tools/audit_untoned_2121_neighbors.py
