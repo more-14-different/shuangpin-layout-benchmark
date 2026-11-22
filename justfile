@@ -1181,3 +1181,54 @@ untoned-candidates-ac-r11:
 untoned-candidate-a-r11-test:
     node --test tests/untoned-candidate-a-r11.test.mjs tests/auxiliary-semantics.test.mjs
     node tools/audit_keymap_link_colors.mjs
+
+r2-restore399-v52-construct:
+    node tools/export_untoned_r2_restore399_v52.js
+    python -X utf8 tools/restore_untoned_r2_399_v52.py
+    python -X utf8 tools/restore_untoned_r2_399_v52.py --certificate
+    python -X utf8 tools/restore_untoned_r2_399_v52.py --rhymes
+
+r2-restore399-v52-search:
+    node --max-old-space-size=4096 tools/untoned_r2_search_inputs.js
+    node --max-old-space-size=4096 tools/search_untoned_r2_restored399_v52.js
+
+r2-restore399-v52-diverse:
+    python -X utf8 tools/restore_untoned_r2_399_v52.py --diverse
+    node --max-old-space-size=4096 tools/untoned_r2_search_inputs.js
+    node --max-old-space-size=4096 tools/search_untoned_r2_restored399_v52.js
+
+r2-restore399-v52-twohop:
+    node --max-old-space-size=4096 tools/untoned_r2_search_inputs.js
+    node --max-old-space-size=4096 tools/search_untoned_r2_restored399_twohop_v52.js
+
+r2-restore399-v52-threehop:
+    node --max-old-space-size=4096 tools/untoned_r2_search_inputs.js
+    node --max-old-space-size=4096 tools/search_untoned_r2_restored399_threehop_v52.js
+
+r2-restore399-v52-verify:
+    node --max-old-space-size=6144 tools/verify_untoned_r2_v52.js research/notes/2026-11-20-untoned-r2-restored399-v52-search.json
+    python -m unittest discover -s tests -p test_untoned_r2_restore399_v52.py
+    node --test --test-concurrency=1 tests/untoned-r2-restored399-v52.test.mjs tests/untoned-r2-empty-finals-v52.test.mjs tests/untoned-r2-v52.test.mjs tests/auxiliary-semantics.test.mjs tests/ckt-v52.test.mjs
+    node tools/report_untoned_r2_restored399_v52.js
+
+r2-empty-finals-v52-search:
+    node --max-old-space-size=4096 tools/search_untoned_r2_v52_empty_finals.js
+
+r2-empty-finals-v52-verify:
+    node --max-old-space-size=6144 tools/verify_untoned_r2_v52.js research/notes/2026-11-20-untoned-r2-empty-finals-v52-search.json
+    node --test --test-concurrency=1 tests/untoned-r2-empty-finals-v52.test.mjs tests/untoned-r2-v52.test.mjs tests/auxiliary-semantics.test.mjs tests/ckt-v52.test.mjs
+    node tools/report_untoned_r2_v52_empty_finals.js
+
+r2-onsets-v52-search:
+    node --max-old-space-size=6144 tools/audit_untoned_r2_onsets_v52.js
+    node --max-old-space-size=6144 tools/export_untoned_r2_v52_templates.js
+    cargo build --release --manifest-path research/ckt-v4-core/Cargo.toml --bin score-untoned-r2-v52-stream
+    node --max-old-space-size=4096 tools/search_untoned_r2_v52.js
+    node --max-old-space-size=4096 tools/search_untoned_r2_v52_vowel_pairs.js
+
+r2-onsets-v52-verify:
+    node tools/finalize_untoned_r2_v52.js
+    node --max-old-space-size=6144 tools/verify_untoned_r2_v52.js
+    node --test --test-concurrency=1 tests/untoned-r2-v52.test.mjs tests/auxiliary-semantics.test.mjs tests/ckt-v52.test.mjs
+    cargo test --manifest-path research/ckt-v4-core/Cargo.toml --bin score-untoned-r2-v52-stream
+    node tools/report_untoned_r2_v52.js
