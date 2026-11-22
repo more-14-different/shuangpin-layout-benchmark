@@ -1,0 +1,613 @@
+{
+  "version": "main-branch-ancestry-coverage-v1",
+  "target": "main",
+  "auditedMainCommit": "09d9fb6db99367e5b0fdd5c9767a95af1814508a",
+  "definition": "Every recorded branch tip must be an ancestor of the audited main commit. Main and symbolic aliases are excluded; refs are a fetched snapshot.",
+  "scope": "Local branches plus fetched GitHub origin and Gitee gitee-audit heads. Historical archive compaction and conflict resolutions remain as integrated into main; ancestry is not a claim that every historical generated file is retained byte-for-byte.",
+  "reproduction": "node tools/audit_main_branch_coverage.js main",
+  "summary": {
+    "local": {
+      "branches": 34,
+      "absorbed": 34
+    },
+    "github": {
+      "branches": 32,
+      "absorbed": 32
+    },
+    "gitee": {
+      "branches": 32,
+      "absorbed": 32
+    }
+  },
+  "refs": [
+    {
+      "ref": "refs/heads/experiment/u357-flypy-low-memory",
+      "tip": "517f19e1020aed41e8e94d8a9a7e63912c2c9373",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/feature/ckt-v4-autonomous-explorer",
+      "tip": "79e9ab1359c10bfe424818e96d39572daa24c941",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/feature/ckt-v4-cuda-full-score",
+      "tip": "b68c7787241b6f4eac39f8acbf03a41eecd05365",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/integrate/research-history-20261122",
+      "tip": "8cfe1837a5c7ce79651e9781af23de7360879ae6",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/production/ckt-v4-2121-20261021",
+      "tip": "9ac017487cc0965978ec47050cd0fe544faf6be6",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/production/ckt-v4-2121-descent-20261023",
+      "tip": "d2d08d2d4b74f6a514272a78d05f9e54efae669e",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/production/ckt-v4-2121-finetune-20261024",
+      "tip": "4a1df31794234de8c3e926e0fa6c10c5f1995ff8",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/production/ckt-v4-2121-strict-avuio-20261024",
+      "tip": "0c0ef4444e756a169ca588b859d49cda9acccf88",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/production/ckt-v4-2126-20261025",
+      "tip": "3e380f8fbf72087b39e8b36e962a254ce39a1b1f",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/production/ckt-v4-2126-low-disp-20261026",
+      "tip": "dc3b0ca4852d923f2384385910e3907eeb766d6e",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/production/ckt-v4-2126-m40-d3-20261031",
+      "tip": "b0d93b887ed067883f89f89f916ef5077ac600cf",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/production/ckt-v4-2126-m40-d3-v2-20261108",
+      "tip": "7ab6982e6a1f13116e5e12f2e3298b872fd896ff",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/production/ckt-v4-2126-strict-d0-20261030",
+      "tip": "0eee489c4cafa7558b69ae8df89718f3aa8b84b7",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/research/ckt-v51-2121-toned-3x7-shape5",
+      "tip": "83032babcdd33c64b16652eaa2053e1773f3ad04",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/research/cr-frontier-gpu-anneal",
+      "tip": "2e098a65466b3bba45f4ea365b06390087804bba",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/research/mars10-qz-empty",
+      "tip": "0ca64c7e196619f6b9e0e9725f55c038f3b1c26d",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/research/pindu-nextgen-26x26-memory36-audit",
+      "tip": "928ab2d3de1905bcfea9d68e4825fd7df2c64bdd",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/research/toned-2126-full26-polish",
+      "tip": "cd5497a5d11ae3fa7fb0c58636aa67402a5b24ca",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/research/toned-2126-gpu-anneal",
+      "tip": "b73e299f9c21f3e3e8ec30237b27c4d1d833b9f7",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/research/toned-2126-polish-robustness",
+      "tip": "99f3a905b5168132959bd79b070068418d014ea7",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/research/toned-2126-r11-display",
+      "tip": "2986daadc193a749b5d506416fc441f2368b8016",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/research/toned-2126-representatives-r11",
+      "tip": "bf87ae4e9c568b37f7651f79466e2297e050961b",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/research/toned-2126-um40-fixed-onsets",
+      "tip": "2898e491f913d4a8352df7643b2683107f83e7e5",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/research/toned-2126-v52-m19",
+      "tip": "e553f35c261a03fd906fa2e0e56bf57349860bb5",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/research/toned-2126-v52-m4-refine",
+      "tip": "00dedee46c3850f1a84c2b5c74534664fe217386",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/research/toned-2126-v52-onsets",
+      "tip": "a8bb84abddf110115b72bfbb8ca8a9e523b9c982",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/research/toned-2126-v52-r2-refine",
+      "tip": "cfd57b7eef8bd0e53dab788f869248f7f6d87e92",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/research/toned-2126-v52-robustness",
+      "tip": "d88bc05c8aa4206378d17dd473d1249c494d9e88",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/research/toned-2126-v52-seed-refine",
+      "tip": "b1e700c2d291e91bf3640c5abc84408de3104e76",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/research/toned-21x26-shape-ckt51",
+      "tip": "0f8021f1c0fba2e9bb3f58ba9108f3f96dd69cfa",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/research/untoned-2121-2k-20261115",
+      "tip": "c232454be421eb4fd5a45b4233592a1b4c6ff407",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/research/untoned-cr7e-v52-20261119",
+      "tip": "e5256af179fbe477ffc37065847cb6922ae994e5",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/research/untoned-production-v51-descent-20261114",
+      "tip": "be1b35f1c9a4bad867bced2c5cff40c85f48aade",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/heads/research/untoned-r2-onsets-v52-20261120",
+      "tip": "64f25f3d36fe405644894b949d1d98190584d7d2",
+      "source": "local",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/experiment/u357-flypy-low-memory",
+      "tip": "517f19e1020aed41e8e94d8a9a7e63912c2c9373",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/feature/ckt-v4-autonomous-explorer",
+      "tip": "79e9ab1359c10bfe424818e96d39572daa24c941",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/feature/ckt-v4-cuda-full-score",
+      "tip": "b68c7787241b6f4eac39f8acbf03a41eecd05365",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/production/ckt-v4-2121-descent-20261023",
+      "tip": "d2d08d2d4b74f6a514272a78d05f9e54efae669e",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/production/ckt-v4-2121-finetune-20261024",
+      "tip": "4a1df31794234de8c3e926e0fa6c10c5f1995ff8",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/production/ckt-v4-2121-strict-avuio-20261024",
+      "tip": "0c0ef4444e756a169ca588b859d49cda9acccf88",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/production/ckt-v4-2126-20261025",
+      "tip": "3e380f8fbf72087b39e8b36e962a254ce39a1b1f",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/production/ckt-v4-2126-low-disp-20261026",
+      "tip": "dc3b0ca4852d923f2384385910e3907eeb766d6e",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/production/ckt-v4-2126-m40-d3-20261031",
+      "tip": "b0d93b887ed067883f89f89f916ef5077ac600cf",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/production/ckt-v4-2126-m40-d3-v2-20261108",
+      "tip": "7ab6982e6a1f13116e5e12f2e3298b872fd896ff",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/production/ckt-v4-2126-strict-d0-20261030",
+      "tip": "0eee489c4cafa7558b69ae8df89718f3aa8b84b7",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/research/ckt-v51-2121-toned-3x7-shape5",
+      "tip": "83032babcdd33c64b16652eaa2053e1773f3ad04",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/research/cr-frontier-gpu-anneal",
+      "tip": "b88d35de649c0174aa25e99ae8b27142be0d77f6",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/research/mars10-qz-empty",
+      "tip": "0ca64c7e196619f6b9e0e9725f55c038f3b1c26d",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/research/pindu-nextgen-26x26-memory36-audit",
+      "tip": "928ab2d3de1905bcfea9d68e4825fd7df2c64bdd",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/research/toned-2126-full26-polish",
+      "tip": "cd5497a5d11ae3fa7fb0c58636aa67402a5b24ca",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/research/toned-2126-gpu-anneal",
+      "tip": "b73e299f9c21f3e3e8ec30237b27c4d1d833b9f7",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/research/toned-2126-polish-robustness",
+      "tip": "99f3a905b5168132959bd79b070068418d014ea7",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/research/toned-2126-r11-display",
+      "tip": "2986daadc193a749b5d506416fc441f2368b8016",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/research/toned-2126-representatives-r11",
+      "tip": "bf87ae4e9c568b37f7651f79466e2297e050961b",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/research/toned-2126-um40-fixed-onsets",
+      "tip": "2898e491f913d4a8352df7643b2683107f83e7e5",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/research/toned-2126-v52-m19",
+      "tip": "e553f35c261a03fd906fa2e0e56bf57349860bb5",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/research/toned-2126-v52-m4-refine",
+      "tip": "00dedee46c3850f1a84c2b5c74534664fe217386",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/research/toned-2126-v52-onsets",
+      "tip": "a8bb84abddf110115b72bfbb8ca8a9e523b9c982",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/research/toned-2126-v52-r2-refine",
+      "tip": "cfd57b7eef8bd0e53dab788f869248f7f6d87e92",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/research/toned-2126-v52-robustness",
+      "tip": "d88bc05c8aa4206378d17dd473d1249c494d9e88",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/research/toned-2126-v52-seed-refine",
+      "tip": "b1e700c2d291e91bf3640c5abc84408de3104e76",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/research/toned-21x26-shape-ckt51",
+      "tip": "0f8021f1c0fba2e9bb3f58ba9108f3f96dd69cfa",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/research/untoned-2121-2k-20261115",
+      "tip": "c232454be421eb4fd5a45b4233592a1b4c6ff407",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/research/untoned-cr7e-v52-20261119",
+      "tip": "e5256af179fbe477ffc37065847cb6922ae994e5",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/research/untoned-production-v51-descent-20261114",
+      "tip": "be1b35f1c9a4bad867bced2c5cff40c85f48aade",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/gitee-audit/research/untoned-r2-onsets-v52-20261120",
+      "tip": "64f25f3d36fe405644894b949d1d98190584d7d2",
+      "source": "gitee",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/experiment/u357-flypy-low-memory",
+      "tip": "517f19e1020aed41e8e94d8a9a7e63912c2c9373",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/feature/ckt-v4-autonomous-explorer",
+      "tip": "79e9ab1359c10bfe424818e96d39572daa24c941",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/feature/ckt-v4-cuda-full-score",
+      "tip": "b68c7787241b6f4eac39f8acbf03a41eecd05365",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/production/ckt-v4-2121-descent-20261023",
+      "tip": "d2d08d2d4b74f6a514272a78d05f9e54efae669e",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/production/ckt-v4-2121-finetune-20261024",
+      "tip": "4a1df31794234de8c3e926e0fa6c10c5f1995ff8",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/production/ckt-v4-2121-strict-avuio-20261024",
+      "tip": "0c0ef4444e756a169ca588b859d49cda9acccf88",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/production/ckt-v4-2126-20261025",
+      "tip": "3e380f8fbf72087b39e8b36e962a254ce39a1b1f",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/production/ckt-v4-2126-low-disp-20261026",
+      "tip": "dc3b0ca4852d923f2384385910e3907eeb766d6e",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/production/ckt-v4-2126-m40-d3-20261031",
+      "tip": "b0d93b887ed067883f89f89f916ef5077ac600cf",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/production/ckt-v4-2126-m40-d3-v2-20261108",
+      "tip": "7ab6982e6a1f13116e5e12f2e3298b872fd896ff",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/production/ckt-v4-2126-strict-d0-20261030",
+      "tip": "0eee489c4cafa7558b69ae8df89718f3aa8b84b7",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/research/ckt-v51-2121-toned-3x7-shape5",
+      "tip": "83032babcdd33c64b16652eaa2053e1773f3ad04",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/research/cr-frontier-gpu-anneal",
+      "tip": "b88d35de649c0174aa25e99ae8b27142be0d77f6",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/research/mars10-qz-empty",
+      "tip": "0ca64c7e196619f6b9e0e9725f55c038f3b1c26d",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/research/pindu-nextgen-26x26-memory36-audit",
+      "tip": "928ab2d3de1905bcfea9d68e4825fd7df2c64bdd",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/research/toned-2126-full26-polish",
+      "tip": "cd5497a5d11ae3fa7fb0c58636aa67402a5b24ca",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/research/toned-2126-gpu-anneal",
+      "tip": "b73e299f9c21f3e3e8ec30237b27c4d1d833b9f7",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/research/toned-2126-polish-robustness",
+      "tip": "99f3a905b5168132959bd79b070068418d014ea7",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/research/toned-2126-r11-display",
+      "tip": "2986daadc193a749b5d506416fc441f2368b8016",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/research/toned-2126-representatives-r11",
+      "tip": "bf87ae4e9c568b37f7651f79466e2297e050961b",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/research/toned-2126-um40-fixed-onsets",
+      "tip": "2898e491f913d4a8352df7643b2683107f83e7e5",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/research/toned-2126-v52-m19",
+      "tip": "e553f35c261a03fd906fa2e0e56bf57349860bb5",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/research/toned-2126-v52-m4-refine",
+      "tip": "00dedee46c3850f1a84c2b5c74534664fe217386",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/research/toned-2126-v52-onsets",
+      "tip": "a8bb84abddf110115b72bfbb8ca8a9e523b9c982",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/research/toned-2126-v52-r2-refine",
+      "tip": "cfd57b7eef8bd0e53dab788f869248f7f6d87e92",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/research/toned-2126-v52-robustness",
+      "tip": "d88bc05c8aa4206378d17dd473d1249c494d9e88",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/research/toned-2126-v52-seed-refine",
+      "tip": "b1e700c2d291e91bf3640c5abc84408de3104e76",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/research/toned-21x26-shape-ckt51",
+      "tip": "0f8021f1c0fba2e9bb3f58ba9108f3f96dd69cfa",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/research/untoned-2121-2k-20261115",
+      "tip": "c232454be421eb4fd5a45b4233592a1b4c6ff407",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/research/untoned-cr7e-v52-20261119",
+      "tip": "e5256af179fbe477ffc37065847cb6922ae994e5",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/research/untoned-production-v51-descent-20261114",
+      "tip": "be1b35f1c9a4bad867bced2c5cff40c85f48aade",
+      "source": "github",
+      "absorbed": true
+    },
+    {
+      "ref": "refs/remotes/origin/research/untoned-r2-onsets-v52-20261120",
+      "tip": "64f25f3d36fe405644894b949d1d98190584d7d2",
+      "source": "github",
+      "absorbed": true
+    }
+  ],
+  "allAbsorbed": true
+}

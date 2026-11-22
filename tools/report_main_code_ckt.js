@@ -16,7 +16,10 @@ const SPECS = [
 ];
 const MULTIPLIERS = [1, 2, 3, 5];
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const sha = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+// Git checkout may translate LF to CRLF on Windows. These two provenance
+// inputs are UTF-8 text, so hash their canonical Git text representation.
+const canonicalTextHash = text => crypto.createHash('sha256').update(text.replace(/\r\n/g, '\n'), 'utf8').digest('hex');
+const sha = file => canonicalTextHash(fs.readFileSync(file, 'utf8'));
 
 function withinMemory(candidate, target, budget) {
   if (candidate.toned !== target.toned || !same(candidate.capacity, target.capacity)
@@ -131,7 +134,8 @@ function main() {
       fixed: ['key capacity', 'tone status', 'zero-onset scope', 'coverage', 'corpus', 'cognitive multiplier'],
       multipliers: MULTIPLIERS, memory: 'M-R2 and M-T1 remain separate; toned ceilings constrain lower and guard'},
     source: {file: path.relative(ROOT, input).replaceAll('\\', '/'), sha256: sha(input)},
-    generatorSha256: sha(__filename), groups: expandedMemoryComparisons(report)};
+    generatorSha256: sha(__filename), hashNormalization: 'UTF-8 text with CRLF normalized to LF',
+    groups: expandedMemoryComparisons(report)};
   fs.mkdirSync(path.dirname(output), {recursive: true});
   fs.writeFileSync(output, JSON.stringify(result, null, 2) + '\n');
   const markdown = output.replace(/\.json$/, '.md');
@@ -140,4 +144,4 @@ function main() {
   console.log(JSON.stringify({output, report: markdown, groups: result.groups.length}));
 }
 if (require.main === module) main();
-module.exports = {SPECS, MULTIPLIERS, withinMemory, expandedMemoryComparisons, renderReport};
+module.exports = {SPECS, MULTIPLIERS, canonicalTextHash, withinMemory, expandedMemoryComparisons, renderReport};

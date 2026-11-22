@@ -2,9 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 const require = createRequire(import.meta.url);
-const {withinMemory, expandedMemoryComparisons, renderReport} = require('../tools/report_main_code_ckt');
+const {withinMemory, expandedMemoryComparisons, renderReport, canonicalTextHash} = require('../tools/report_main_code_ckt');
 const report = require('../research/notes/2026-11-22-main-code-ckt.json');
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-10, `${a} != ${b}`);
+
+test('report provenance is stable across Windows and Git newline conventions', () => {
+  assert.equal(canonicalTextHash('主码\nCKT\n'), canonicalTextHash('主码\r\nCKT\r\n'));
+  assert.notEqual(canonicalTextHash('主码\nCKT\n'), canonicalTextHash('主码\nCKT'));
+});
 
 test('expanding only memory admits higher D/V but never mixes tone or key domain', () => {
   const target = {toned: false, capacity: [21, 21], scope: 'pure-y', memory: {definition: 'M-R2', M: 41, D: 2, V: 5}};
