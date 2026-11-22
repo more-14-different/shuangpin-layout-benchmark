@@ -1,0 +1,1806 @@
+{
+  "version": "main-code-ckt-legacy-comparison-v1",
+  "contract": {
+    "comparison": "Every row in each pool uses the same fixed-four code families and corpus; no memory filter.",
+    "original": {
+      "name": "无辅四码 CKT",
+      "mainCodeLength": 4,
+      "cutPerWordLength": 10000,
+      "codes": {
+        "2": "AUAU",
+        "3": "AAAU",
+        "4": "AAAA"
+      },
+      "primaryPools": {
+        "21x21": "24",
+        "21x26": "234"
+      },
+      "controlPool": "234 for every layout; same three word lengths",
+      "routing": "Exactly four main keys, then rank selection. No AAA early exit, no auxiliary, short code, fixed candidate, user learning, or length balancing.",
+      "corpus": "Same globally ranked three Snow dictionaries as the existing collision benchmark; one word once at max recorded frequency; all eligible readings are alternatives.",
+      "ranking": "Descending frozen word frequency; Unicode word order and word length tie-break. Choose lowest candidate rank, then lowest four-key motor cost.",
+      "motor": "Frozen original CKT native four-key tables, including their native error/recovery allowance. No continuous-text timing or long-code model.",
+      "prior": {
+        "firstAuxMs": 0,
+        "secondAuxMs": 0,
+        "selectionDecisionMs": 600,
+        "scanPerCandidateMs": 50,
+        "selectionActionMs": 0,
+        "pageSize": 6,
+        "pageActionMs": 300
+      },
+      "priorStatus": "Engineering scenario coefficients, not measured human selection times. Selection action has no separate motor charge at the inherited default of zero.",
+      "effectiveMs": "Frequency-weighted four-key motor + non-first decision + rank-1 scan + pages; cross-length collisions already included in joint ranks, never added again.",
+      "score": "10 * effective milliseconds per word / S005 on exactly the same pool and cognitive multiplier; lower is better.",
+      "memory": "Hard cohort filters, not an added time penalty; M-R2 and M-T1 remain separate.",
+      "sensitivityMultipliers": [
+        0,
+        0.5,
+        1,
+        2,
+        3,
+        5
+      ],
+      "limitations": "Fixed-four-code cross-section; no one-key start-time estimate and no full production 1-to-4-key routing simulation."
+    },
+    "baselineIds": [
+      "B04",
+      "S004",
+      "S005"
+    ],
+    "sign": "pairwise differencePercent=100*(productionMs/baselineMs-1); negative means production layout faster",
+    "score": "S005=10 separately for each common pool and cognitive multiplier; lower is better"
+  },
+  "sourceHashes": {
+    "research/notes/2026-11-22-main-code-ckt.json": "fd7abc5a5c46892a82afbba36215924676ba3288fbbaac501b4ea3a54c953669",
+    "research/config/main-code-ckt-legacy-baselines.json": "240e03bcc384c26f20d89b2c3d4788a0c769dd407dfa00db68ee49d6ff41f8c4",
+    "research/.cache/main-code-ckt/corpus.json": "e19c21d9980bc7520d6500febb3801122711051c224cd732459ed5d2b549e57d",
+    "tools/ckt_v4_upstream_role_tables.json": "b9d85861addf4786bfcf2c8c7755e99130f073306282c224b3cda85202b1bf35",
+    "tools/compare_main_code_ckt_baselines.js": "d57bab681d1df4cbae6caf977af26fceca063b0de6a84a2bd2a37a604dcf4a6f",
+    "tools/score_main_code_ckt.js": "ec807b1e57f5de5aab9fcbdca6355bc00141ee1fac8d463b19205cd9e599df5b",
+    "tools/ckt_v4_model.js": "dc6b252c946743087b53497cdfe36ba8a7249236d2aec07f68ee8727aee2081e"
+  },
+  "hashNormalization": "UTF-8 text with CRLF normalized to LF",
+  "validation": {
+    "baselineMappingIds": [
+      "B04",
+      "S004",
+      "S005"
+    ],
+    "independentFrozenReplays": 4,
+    "sameCorpusDictionaryHashes": true,
+    "sameCoveragePerPool": true
+  },
+  "pools": [
+    {
+      "pool": "24",
+      "codeFamilies": [
+        "AUAU",
+        "AAAA"
+      ],
+      "coverage": {
+        "2": 9995,
+        "4": 10000
+      },
+      "rows": [
+        {
+          "id": "S005",
+          "name": "原键道",
+          "capacity": [
+            21,
+            21
+          ],
+          "toned": false,
+          "memory": {
+            "definition": "M-R2",
+            "M": 44,
+            "D": 0
+          },
+          "aggregate": {
+            "count": 19995,
+            "totalWeight": 3044939054,
+            "totalHanWeight": 7137255190,
+            "motorMs": 384.6993032819598,
+            "cognitiveMs": 67.88375244439293,
+            "nonFirst": 0.10142634401640802,
+            "rejected": 0.13603754546609062,
+            "pages": 0.0007535625374786237,
+            "affected": 0.29032382596909606,
+            "crossAffected": 0.06730985788722456,
+            "crossLoss": 0.016979322765781703,
+            "effectiveMs": 452.58305572635277,
+            "effectiveMsPerHan": 193.0837254482181
+          },
+          "costs": [
+            {
+              "multiplier": 1,
+              "motorMs": 384.6993032819598,
+              "cognitiveMs": 67.88375244439293,
+              "effectiveMs": 452.58305572635277,
+              "effectiveMsPerHan": 193.0837254482181,
+              "score": 10,
+              "relativeToS005Percent": 100,
+              "differenceFromS005Ms": 0,
+              "differenceFromS005Percent": 0
+            },
+            {
+              "multiplier": 2,
+              "motorMs": 384.6993032819598,
+              "cognitiveMs": 135.76750488878585,
+              "effectiveMs": 520.4668081707457,
+              "effectiveMsPerHan": 222.044703225727,
+              "score": 10,
+              "relativeToS005Percent": 100,
+              "differenceFromS005Ms": 0,
+              "differenceFromS005Percent": 0
+            },
+            {
+              "multiplier": 3,
+              "motorMs": 384.6993032819598,
+              "cognitiveMs": 203.65125733317876,
+              "effectiveMs": 588.3505606151386,
+              "effectiveMsPerHan": 251.0056810032359,
+              "score": 10,
+              "relativeToS005Percent": 100,
+              "differenceFromS005Ms": 0,
+              "differenceFromS005Percent": 0
+            },
+            {
+              "multiplier": 5,
+              "motorMs": 384.6993032819598,
+              "cognitiveMs": 339.41876222196464,
+              "effectiveMs": 724.1180655039245,
+              "effectiveMsPerHan": 308.9276365582537,
+              "score": 10,
+              "relativeToS005Percent": 100.00000000000001,
+              "differenceFromS005Ms": 0,
+              "differenceFromS005Percent": 0
+            }
+          ]
+        },
+        {
+          "id": "B04",
+          "name": "首道",
+          "capacity": [
+            26,
+            26
+          ],
+          "toned": false,
+          "memory": {
+            "definition": "M-R2",
+            "M": 51,
+            "D": 0
+          },
+          "aggregate": {
+            "count": 19995,
+            "totalWeight": 3044939054,
+            "totalHanWeight": 7137255190,
+            "motorMs": 372.48078315601697,
+            "cognitiveMs": 60.414340496681746,
+            "nonFirst": 0.09016611699972632,
+            "rejected": 0.12194686770896532,
+            "pages": 0.0007244230379922737,
+            "affected": 0.2515941601503069,
+            "crossAffected": 0.039470222513031616,
+            "crossLoss": 0.010289630578596139,
+            "effectiveMs": 432.8951236526987,
+            "effectiveMsPerHan": 184.68434057718784
+          },
+          "costs": [
+            {
+              "multiplier": 1,
+              "motorMs": 372.48078315601697,
+              "cognitiveMs": 60.414340496681746,
+              "effectiveMs": 432.8951236526987,
+              "effectiveMsPerHan": 184.68434057718784,
+              "score": 9.56498742441745,
+              "relativeToS005Percent": 95.64987424417453,
+              "differenceFromS005Ms": -19.687932073654054,
+              "differenceFromS005Percent": -4.350125755825484
+            },
+            {
+              "multiplier": 2,
+              "motorMs": 372.48078315601697,
+              "cognitiveMs": 120.82868099336349,
+              "effectiveMs": 493.30946414938046,
+              "effectiveMsPerHan": 210.45867257217427,
+              "score": 9.478211797658844,
+              "relativeToS005Percent": 94.78211797658844,
+              "differenceFromS005Ms": -27.157344021365247,
+              "differenceFromS005Percent": -5.2178820234115575
+            },
+            {
+              "multiplier": 3,
+              "motorMs": 372.48078315601697,
+              "cognitiveMs": 181.24302149004524,
+              "effectiveMs": 553.7238046460623,
+              "effectiveMsPerHan": 236.23300456716075,
+              "score": 9.411460474638233,
+              "relativeToS005Percent": 94.11460474638233,
+              "differenceFromS005Ms": -34.626755969076385,
+              "differenceFromS005Percent": -5.885395253617675
+            },
+            {
+              "multiplier": 5,
+              "motorMs": 372.48078315601697,
+              "cognitiveMs": 302.0717024834087,
+              "effectiveMs": 674.5524856394256,
+              "effectiveMsPerHan": 287.78166855713357,
+              "score": 9.315504166713401,
+              "relativeToS005Percent": 93.155041667134,
+              "differenceFromS005Ms": -49.565579864498886,
+              "differenceFromS005Percent": -6.844958332865991
+            }
+          ]
+        },
+        {
+          "id": "S004",
+          "name": "小鹤",
+          "capacity": [
+            26,
+            26
+          ],
+          "toned": false,
+          "memory": {
+            "definition": "M-R2",
+            "M": 47,
+            "D": 0
+          },
+          "aggregate": {
+            "count": 19995,
+            "totalWeight": 3044939054,
+            "totalHanWeight": 7137255190,
+            "motorMs": 383.94990811625456,
+            "cognitiveMs": 59.93353394389482,
+            "nonFirst": 0.08947110407419012,
+            "rejected": 0.12070728066532921,
+            "pages": 0.000718358220380985,
+            "affected": 0.2507302233182891,
+            "crossAffected": 0.03667212874205528,
+            "crossLoss": 0.009046406023731206,
+            "effectiveMs": 443.8834420601494,
+            "effectiveMsPerHan": 189.37224355472358
+          },
+          "costs": [
+            {
+              "multiplier": 1,
+              "motorMs": 383.94990811625456,
+              "cognitiveMs": 59.93353394389482,
+              "effectiveMs": 443.8834420601494,
+              "effectiveMsPerHan": 189.37224355472358,
+              "score": 9.807778626350883,
+              "relativeToS005Percent": 98.07778626350884,
+              "differenceFromS005Ms": -8.69961366620339,
+              "differenceFromS005Percent": -1.922213736491163
+            },
+            {
+              "multiplier": 2,
+              "motorMs": 383.94990811625456,
+              "cognitiveMs": 119.86706788778964,
+              "effectiveMs": 503.8169760040442,
+              "effectiveMsPerHan": 214.94145094493882,
+              "score": 9.68009809837404,
+              "relativeToS005Percent": 96.8009809837404,
+              "differenceFromS005Ms": -16.649832166701515,
+              "differenceFromS005Percent": -3.1990190162595966
+            },
+            {
+              "multiplier": 3,
+              "motorMs": 383.94990811625456,
+              "cognitiveMs": 179.80060183168447,
+              "effectiveMs": 563.750509947939,
+              "effectiveMsPerHan": 240.51065833515406,
+              "score": 9.581881070335355,
+              "relativeToS005Percent": 95.81881070335353,
+              "differenceFromS005Ms": -24.60005066719964,
+              "differenceFromS005Percent": -4.181189296646459
+            },
+            {
+              "multiplier": 5,
+              "motorMs": 383.94990811625456,
+              "cognitiveMs": 299.66766971947413,
+              "effectiveMs": 683.6175778357288,
+              "effectiveMsPerHan": 291.64907311558454,
+              "score": 9.440692207561334,
+              "relativeToS005Percent": 94.40692207561334,
+              "differenceFromS005Ms": -40.500487668195774,
+              "differenceFromS005Percent": -5.5930779243866695
+            }
+          ]
+        },
+        {
+          "id": "UED-3158ce08b5bc",
+          "name": "兰道／兰拼",
+          "capacity": [
+            21,
+            21
+          ],
+          "toned": false,
+          "memory": {
+            "definition": "M-R2",
+            "M": 41,
+            "D": 2,
+            "V": 5
+          },
+          "aggregate": {
+            "count": 19995,
+            "totalWeight": 3044939054,
+            "totalHanWeight": 7137255190,
+            "motorMs": 375.2356208119588,
+            "cognitiveMs": 63.057530641793925,
+            "nonFirst": 0.09422587576033632,
+            "rejected": 0.126171488225787,
+            "pages": 0.000711435914342606,
+            "affected": 0.2681213191861803,
+            "crossAffected": 0.04338827860165112,
+            "crossLoss": 0.00934516307070887,
+            "effectiveMs": 438.2931514537527,
+            "effectiveMsPerHan": 186.98727990448504
+          },
+          "costs": [
+            {
+              "multiplier": 1,
+              "motorMs": 375.2356208119588,
+              "cognitiveMs": 63.057530641793925,
+              "effectiveMs": 438.2931514537527,
+              "effectiveMsPerHan": 186.98727990448504,
+              "score": 9.684258964364759,
+              "relativeToS005Percent": 96.8425896436476,
+              "differenceFromS005Ms": -14.28990427260004,
+              "differenceFromS005Percent": -3.157410356352408
+            },
+            {
+              "multiplier": 2,
+              "motorMs": 375.2356208119588,
+              "cognitiveMs": 126.11506128358785,
+              "effectiveMs": 501.3506820955467,
+              "effectiveMsPerHan": 213.88926569434722,
+              "score": 9.632711908327346,
+              "relativeToS005Percent": 96.32711908327346,
+              "differenceFromS005Ms": -19.11612607519902,
+              "differenceFromS005Percent": -3.6728809167265397
+            },
+            {
+              "multiplier": 3,
+              "motorMs": 375.2356208119588,
+              "cognitiveMs": 189.17259192538177,
+              "effectiveMs": 564.4082127373406,
+              "effectiveMsPerHan": 240.79125148420937,
+              "score": 9.593059827243717,
+              "relativeToS005Percent": 95.93059827243717,
+              "differenceFromS005Ms": -23.942347877798056,
+              "differenceFromS005Percent": -4.069401727562827
+            },
+            {
+              "multiplier": 5,
+              "motorMs": 375.2356208119588,
+              "cognitiveMs": 315.28765320896963,
+              "effectiveMs": 690.5232740209285,
+              "effectiveMsPerHan": 294.59522306393376,
+              "score": 9.536059199688424,
+              "relativeToS005Percent": 95.36059199688425,
+              "differenceFromS005Ms": -33.594791482996015,
+              "differenceFromS005Percent": -4.6394080031157525
+            }
+          ]
+        },
+        {
+          "id": "RC26-39a5bfdc045342cd",
+          "name": "鹤道／鹤拼",
+          "capacity": [
+            21,
+            26
+          ],
+          "toned": false,
+          "memory": {
+            "definition": "M-R2",
+            "M": 40,
+            "D": 3,
+            "V": 1
+          },
+          "aggregate": {
+            "count": 19995,
+            "totalWeight": 3044939054,
+            "totalHanWeight": 7137255190,
+            "motorMs": 359.0077155982897,
+            "cognitiveMs": 61.70765626759241,
+            "nonFirst": 0.09214922040275424,
+            "rejected": 0.12405621304760604,
+            "pages": 0.0007177112451985386,
+            "affected": 0.2530097638532242,
+            "crossAffected": 0.023788105349710556,
+            "crossLoss": 0.0054828568664021604,
+            "effectiveMs": 420.7153718658821,
+            "effectiveMsPerHan": 179.48814107241654
+          },
+          "costs": [
+            {
+              "multiplier": 1,
+              "motorMs": 359.0077155982897,
+              "cognitiveMs": 61.70765626759241,
+              "effectiveMs": 420.7153718658821,
+              "effectiveMsPerHan": 179.48814107241657,
+              "score": 9.295871035000944,
+              "relativeToS005Percent": 92.95871035000945,
+              "differenceFromS005Ms": -31.867683860470663,
+              "differenceFromS005Percent": -7.041289649990556
+            },
+            {
+              "multiplier": 2,
+              "motorMs": 359.0077155982897,
+              "cognitiveMs": 123.41531253518482,
+              "effectiveMs": 482.42302813347453,
+              "effectiveMsPerHan": 205.81423527782778,
+              "score": 9.269045029576787,
+              "relativeToS005Percent": 92.69045029576786,
+              "differenceFromS005Ms": -38.043780037271176,
+              "differenceFromS005Percent": -7.309549704232133
+            },
+            {
+              "multiplier": 3,
+              "motorMs": 359.0077155982897,
+              "cognitiveMs": 185.12296880277722,
+              "effectiveMs": 544.1306844010669,
+              "effectiveMsPerHan": 232.14032948323893,
+              "score": 9.248409380831752,
+              "relativeToS005Percent": 92.48409380831752,
+              "differenceFromS005Ms": -44.219876214071746,
+              "differenceFromS005Percent": -7.515906191682475
+            },
+            {
+              "multiplier": 5,
+              "motorMs": 359.0077155982897,
+              "cognitiveMs": 308.5382813379621,
+              "effectiveMs": 667.5459969362518,
+              "effectiveMsPerHan": 284.79251789406135,
+              "score": 9.218745239724086,
+              "relativeToS005Percent": 92.18745239724085,
+              "differenceFromS005Ms": -56.57206856767277,
+              "differenceFromS005Percent": -7.812547602759146
+            }
+          ]
+        },
+        {
+          "id": "CR-REF-7e650f7a4c",
+          "name": "莲道",
+          "capacity": [
+            21,
+            21
+          ],
+          "toned": true,
+          "memory": {
+            "definition": "M-T1",
+            "lower": 21,
+            "guard": 24,
+            "D": 2
+          },
+          "aggregate": {
+            "count": 19995,
+            "totalWeight": 3044939054,
+            "totalHanWeight": 7137255190,
+            "motorMs": 381.3827513974121,
+            "cognitiveMs": 37.68245899676388,
+            "nonFirst": 0.05750045104186837,
+            "rejected": 0.06364376743285713,
+            "pages": 0,
+            "affected": 0.1912373901983524,
+            "crossAffected": 0.043946825741622876,
+            "crossLoss": 0.009034515802167513,
+            "effectiveMs": 419.065210394176,
+            "effectiveMsPerHan": 178.78413918697967
+          },
+          "costs": [
+            {
+              "multiplier": 1,
+              "motorMs": 381.3827513974121,
+              "cognitiveMs": 37.68245899676388,
+              "effectiveMs": 419.065210394176,
+              "effectiveMsPerHan": 178.78413918697973,
+              "score": 9.259410070525425,
+              "relativeToS005Percent": 92.59410070525425,
+              "differenceFromS005Ms": -33.51784533217676,
+              "differenceFromS005Percent": -7.405899294745755
+            },
+            {
+              "multiplier": 2,
+              "motorMs": 381.3827513974121,
+              "cognitiveMs": 75.36491799352775,
+              "effectiveMs": 456.74766939093985,
+              "effectiveMsPerHan": 194.86045816332273,
+              "score": 8.775730982658514,
+              "relativeToS005Percent": 87.75730982658514,
+              "differenceFromS005Ms": -63.71913877980586,
+              "differenceFromS005Percent": -12.24269017341486
+            },
+            {
+              "multiplier": 3,
+              "motorMs": 381.3827513974121,
+              "cognitiveMs": 113.04737699029164,
+              "effectiveMs": 494.43012838770375,
+              "effectiveMsPerHan": 210.9367771396658,
+              "score": 8.403665458748979,
+              "relativeToS005Percent": 84.03665458748978,
+              "differenceFromS005Ms": -93.9204322274349,
+              "differenceFromS005Percent": -15.963345412510222
+            },
+            {
+              "multiplier": 5,
+              "motorMs": 381.3827513974121,
+              "cognitiveMs": 188.41229498381938,
+              "effectiveMs": 569.7950463812315,
+              "effectiveMsPerHan": 243.0894150923519,
+              "score": 7.868814127495945,
+              "relativeToS005Percent": 78.68814127495945,
+              "differenceFromS005Ms": -154.32301912269304,
+              "differenceFromS005Percent": -21.311858725040555
+            }
+          ]
+        },
+        {
+          "id": "T2126-V52-M4-ec60a3637a99",
+          "name": "鹮道",
+          "capacity": [
+            21,
+            26
+          ],
+          "toned": true,
+          "memory": {
+            "definition": "M-T1",
+            "lower": 18,
+            "guard": 21,
+            "D": 2
+          },
+          "aggregate": {
+            "count": 19995,
+            "totalWeight": 3044939054,
+            "totalHanWeight": 7137255190,
+            "motorMs": 375.95025623949493,
+            "cognitiveMs": 34.19306055181228,
+            "nonFirst": 0.05215576311498812,
+            "rejected": 0.05799205365638822,
+            "pages": 0,
+            "affected": 0.16172600412251142,
+            "crossAffected": 0.019982902751392802,
+            "crossLoss": 0.003876778415151819,
+            "effectiveMs": 410.1433167913072,
+            "effectiveMsPerHan": 174.9778268801042
+          },
+          "costs": [
+            {
+              "multiplier": 1,
+              "motorMs": 375.95025623949493,
+              "cognitiveMs": 34.19306055181228,
+              "effectiveMs": 410.1433167913072,
+              "effectiveMsPerHan": 174.9778268801042,
+              "score": 9.06227733455611,
+              "relativeToS005Percent": 90.62277334556111,
+              "differenceFromS005Ms": -42.43973893504557,
+              "differenceFromS005Percent": -9.377226654438886
+            },
+            {
+              "multiplier": 2,
+              "motorMs": 375.95025623949493,
+              "cognitiveMs": 68.38612110362456,
+              "effectiveMs": 444.33637734311947,
+              "effectiveMsPerHan": 189.5654775494927,
+              "score": 8.537266361034675,
+              "relativeToS005Percent": 85.37266361034675,
+              "differenceFromS005Ms": -76.13043082762624,
+              "differenceFromS005Percent": -14.627336389653244
+            },
+            {
+              "multiplier": 3,
+              "motorMs": 375.95025623949493,
+              "cognitiveMs": 102.57918165543684,
+              "effectiveMs": 478.5294378949318,
+              "effectiveMsPerHan": 204.1531282188812,
+              "score": 8.133406678403,
+              "relativeToS005Percent": 81.33406678403,
+              "differenceFromS005Ms": -109.82112272020686,
+              "differenceFromS005Percent": -18.66593321597
+            },
+            {
+              "multiplier": 5,
+              "motorMs": 375.95025623949493,
+              "cognitiveMs": 170.9653027590614,
+              "effectiveMs": 546.9155589985563,
+              "effectiveMsPerHan": 233.32842955765818,
+              "score": 7.552850633797537,
+              "relativeToS005Percent": 75.52850633797537,
+              "differenceFromS005Ms": -177.2025065053682,
+              "differenceFromS005Percent": -24.471493662024624
+            }
+          ]
+        }
+      ],
+      "pairwise": [
+        {
+          "id": "UED-3158ce08b5bc",
+          "comparisons": [
+            {
+              "baselineId": "S005",
+              "costs": [
+                {
+                  "multiplier": 1,
+                  "differenceMs": -14.28990427260004,
+                  "differencePercent": -3.157410356352408
+                },
+                {
+                  "multiplier": 2,
+                  "differenceMs": -19.11612607519902,
+                  "differencePercent": -3.6728809167265397
+                },
+                {
+                  "multiplier": 3,
+                  "differenceMs": -23.942347877798056,
+                  "differencePercent": -4.069401727562827
+                },
+                {
+                  "multiplier": 5,
+                  "differenceMs": -33.594791482996015,
+                  "differencePercent": -4.6394080031157525
+                }
+              ]
+            },
+            {
+              "baselineId": "B04",
+              "costs": [
+                {
+                  "multiplier": 1,
+                  "differenceMs": 5.398027801054013,
+                  "differencePercent": 1.2469597152091616
+                },
+                {
+                  "multiplier": 2,
+                  "differenceMs": 8.041217946166228,
+                  "differencePercent": 1.630055478467618
+                },
+                {
+                  "multiplier": 3,
+                  "differenceMs": 10.684408091278328,
+                  "differencePercent": 1.9295554934843029
+                },
+                {
+                  "multiplier": 5,
+                  "differenceMs": 15.97078838150287,
+                  "differencePercent": 2.36761241289678
+                }
+              ]
+            },
+            {
+              "baselineId": "S004",
+              "costs": [
+                {
+                  "multiplier": 1,
+                  "differenceMs": -5.59029060639665,
+                  "differencePercent": -1.2594050772542942
+                },
+                {
+                  "multiplier": 2,
+                  "differenceMs": -2.466293908497505,
+                  "differencePercent": -0.48952179580342703
+                },
+                {
+                  "multiplier": 3,
+                  "differenceMs": 0.6577027894015828,
+                  "differencePercent": 0.11666557773266639
+                },
+                {
+                  "multiplier": 5,
+                  "differenceMs": 6.9056961851997585,
+                  "differencePercent": 1.0101694878974055
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RC26-39a5bfdc045342cd",
+          "comparisons": [
+            {
+              "baselineId": "S005",
+              "costs": [
+                {
+                  "multiplier": 1,
+                  "differenceMs": -31.867683860470663,
+                  "differencePercent": -7.041289649990556
+                },
+                {
+                  "multiplier": 2,
+                  "differenceMs": -38.043780037271176,
+                  "differencePercent": -7.309549704232133
+                },
+                {
+                  "multiplier": 3,
+                  "differenceMs": -44.219876214071746,
+                  "differencePercent": -7.515906191682475
+                },
+                {
+                  "multiplier": 5,
+                  "differenceMs": -56.57206856767277,
+                  "differencePercent": -7.812547602759146
+                }
+              ]
+            },
+            {
+              "baselineId": "B04",
+              "costs": [
+                {
+                  "multiplier": 1,
+                  "differenceMs": -12.17975178681661,
+                  "differencePercent": -2.8135571692390116
+                },
+                {
+                  "multiplier": 2,
+                  "differenceMs": -10.886436015905929,
+                  "differencePercent": -2.2068167767017255
+                },
+                {
+                  "multiplier": 3,
+                  "differenceMs": -9.593120244995362,
+                  "differencePercent": -1.7324738731662848
+                },
+                {
+                  "multiplier": 5,
+                  "differenceMs": -7.006488703173886,
+                  "differencePercent": -1.0386869594783632
+                }
+              ]
+            },
+            {
+              "baselineId": "S004",
+              "costs": [
+                {
+                  "multiplier": 1,
+                  "differenceMs": -23.168070194267273,
+                  "differencePercent": -5.219404014427697
+                },
+                {
+                  "multiplier": 2,
+                  "differenceMs": -21.39394787056966,
+                  "differencePercent": -4.246372966677869
+                },
+                {
+                  "multiplier": 3,
+                  "differenceMs": -19.619825546872107,
+                  "differencePercent": -3.4802319821730987
+                },
+                {
+                  "multiplier": 5,
+                  "differenceMs": -16.071580899477,
+                  "differencePercent": -2.350960744800945
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CR-REF-7e650f7a4c",
+          "comparisons": [
+            {
+              "baselineId": "S005",
+              "costs": [
+                {
+                  "multiplier": 1,
+                  "differenceMs": -33.51784533217676,
+                  "differencePercent": -7.405899294745755
+                },
+                {
+                  "multiplier": 2,
+                  "differenceMs": -63.71913877980586,
+                  "differencePercent": -12.24269017341486
+                },
+                {
+                  "multiplier": 3,
+                  "differenceMs": -93.9204322274349,
+                  "differencePercent": -15.963345412510222
+                },
+                {
+                  "multiplier": 5,
+                  "differenceMs": -154.32301912269304,
+                  "differencePercent": -21.311858725040555
+                }
+              ]
+            },
+            {
+              "baselineId": "B04",
+              "costs": [
+                {
+                  "multiplier": 1,
+                  "differenceMs": -13.829913258522708,
+                  "differencePercent": -3.194749144279596
+                },
+                {
+                  "multiplier": 2,
+                  "differenceMs": -36.56179475844061,
+                  "differencePercent": -7.411533208973509
+                },
+                {
+                  "multiplier": 3,
+                  "differenceMs": -59.293676258358516,
+                  "differencePercent": -10.708168180751908
+                },
+                {
+                  "multiplier": 5,
+                  "differenceMs": -104.75743925819415,
+                  "differencePercent": -15.529916720845216
+                }
+              ]
+            },
+            {
+              "baselineId": "S004",
+              "costs": [
+                {
+                  "multiplier": 1,
+                  "differenceMs": -24.81823166597337,
+                  "differencePercent": -5.591159596038797
+                },
+                {
+                  "multiplier": 2,
+                  "differenceMs": -47.069306613104345,
+                  "differencePercent": -9.34254081441006
+                },
+                {
+                  "multiplier": 3,
+                  "differenceMs": -69.32038156023526,
+                  "differencePercent": -12.296287158416375
+                },
+                {
+                  "multiplier": 5,
+                  "differenceMs": -113.82253145449727,
+                  "differencePercent": -16.650029950202427
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "T2126-V52-M4-ec60a3637a99",
+          "comparisons": [
+            {
+              "baselineId": "S005",
+              "costs": [
+                {
+                  "multiplier": 1,
+                  "differenceMs": -42.43973893504557,
+                  "differencePercent": -9.377226654438886
+                },
+                {
+                  "multiplier": 2,
+                  "differenceMs": -76.13043082762624,
+                  "differencePercent": -14.627336389653244
+                },
+                {
+                  "multiplier": 3,
+                  "differenceMs": -109.82112272020686,
+                  "differencePercent": -18.66593321597
+                },
+                {
+                  "multiplier": 5,
+                  "differenceMs": -177.2025065053682,
+                  "differencePercent": -24.471493662024624
+                }
+              ]
+            },
+            {
+              "baselineId": "B04",
+              "costs": [
+                {
+                  "multiplier": 1,
+                  "differenceMs": -22.751806861391515,
+                  "differencePercent": -5.255731843180733
+                },
+                {
+                  "multiplier": 2,
+                  "differenceMs": -48.973086806260994,
+                  "differencePercent": -9.927457380268567
+                },
+                {
+                  "multiplier": 3,
+                  "differenceMs": -75.19436675113047,
+                  "differencePercent": -13.57976054491542
+                },
+                {
+                  "multiplier": 5,
+                  "differenceMs": -127.63692664086932,
+                  "differencePercent": -18.92171911869527
+                }
+              ]
+            },
+            {
+              "baselineId": "S004",
+              "costs": [
+                {
+                  "multiplier": 1,
+                  "differenceMs": -33.74012526884218,
+                  "differencePercent": -7.6011227434498725
+                },
+                {
+                  "multiplier": 2,
+                  "differenceMs": -59.48059866092473,
+                  "differencePercent": -11.805993345577004
+                },
+                {
+                  "multiplier": 3,
+                  "differenceMs": -85.22107205300722,
+                  "differencePercent": -15.116806202246657
+                },
+                {
+                  "multiplier": 5,
+                  "differenceMs": -136.70201883717243,
+                  "differencePercent": -19.99685544510992
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pool": "234",
+      "codeFamilies": [
+        "AUAU",
+        "AAAU",
+        "AAAA"
+      ],
+      "coverage": {
+        "2": 9995,
+        "3": 9995,
+        "4": 10000
+      },
+      "rows": [
+        {
+          "id": "S005",
+          "name": "原键道",
+          "capacity": [
+            21,
+            21
+          ],
+          "toned": false,
+          "memory": {
+            "definition": "M-R2",
+            "M": 44,
+            "D": 0
+          },
+          "aggregate": {
+            "count": 29990,
+            "totalWeight": 3836820840,
+            "totalHanWeight": 9512900548,
+            "motorMs": 385.473142119096,
+            "cognitiveMs": 97.6892751265394,
+            "nonFirst": 0.14329103518943564,
+            "rejected": 0.21857095443632962,
+            "pages": 0.002620354303538447,
+            "affected": 0.407093509740215,
+            "crossAffected": 0.21741015147321813,
+            "crossLoss": 0.07448641933460724,
+            "effectiveMs": 483.1624172456354,
+            "effectiveMsPerHan": 194.87301714539373
+          },
+          "costs": [
+            {
+              "multiplier": 1,
+              "motorMs": 385.473142119096,
+              "cognitiveMs": 97.6892751265394,
+              "effectiveMs": 483.1624172456354,
+              "effectiveMsPerHan": 194.87301714539373,
+              "score": 10,
+              "relativeToS005Percent": 100,
+              "differenceFromS005Ms": 0,
+              "differenceFromS005Percent": 0
+            },
+            {
+              "multiplier": 2,
+              "motorMs": 385.473142119096,
+              "cognitiveMs": 195.3785502530788,
+              "effectiveMs": 580.8516923721747,
+              "effectiveMsPerHan": 234.27385443563549,
+              "score": 10,
+              "relativeToS005Percent": 100,
+              "differenceFromS005Ms": 0,
+              "differenceFromS005Percent": 0
+            },
+            {
+              "multiplier": 3,
+              "motorMs": 385.473142119096,
+              "cognitiveMs": 293.06782537961817,
+              "effectiveMs": 678.5409674987142,
+              "effectiveMsPerHan": 273.67469172587727,
+              "score": 10,
+              "relativeToS005Percent": 100,
+              "differenceFromS005Ms": 0,
+              "differenceFromS005Percent": 0
+            },
+            {
+              "multiplier": 5,
+              "motorMs": 385.473142119096,
+              "cognitiveMs": 488.446375632697,
+              "effectiveMs": 873.919517751793,
+              "effectiveMsPerHan": 352.47636630636094,
+              "score": 10,
+              "relativeToS005Percent": 100,
+              "differenceFromS005Ms": 0,
+              "differenceFromS005Percent": 0
+            }
+          ]
+        },
+        {
+          "id": "B04",
+          "name": "首道",
+          "capacity": [
+            26,
+            26
+          ],
+          "toned": false,
+          "memory": {
+            "definition": "M-R2",
+            "M": 51,
+            "D": 0
+          },
+          "aggregate": {
+            "count": 29990,
+            "totalWeight": 3836820840,
+            "totalHanWeight": 9512900548,
+            "motorMs": 373.7628126800777,
+            "cognitiveMs": 82.61375085473108,
+            "nonFirst": 0.12182690552733758,
+            "rejected": 0.1796693454677962,
+            "pages": 0.0017804675497957315,
+            "affected": 0.34967982398677755,
+            "crossAffected": 0.15297292171713706,
+            "crossLoss": 0.050276753083941236,
+            "effectiveMs": 456.3765635348087,
+            "effectiveMsPerHan": 184.06952758757447
+          },
+          "costs": [
+            {
+              "multiplier": 1,
+              "motorMs": 373.7628126800777,
+              "cognitiveMs": 82.61375085473108,
+              "effectiveMs": 456.3765635348087,
+              "effectiveMsPerHan": 184.06952758757447,
+              "score": 9.445613881486793,
+              "relativeToS005Percent": 94.45613881486793,
+              "differenceFromS005Ms": -26.7858537108267,
+              "differenceFromS005Percent": -5.543861185132082
+            },
+            {
+              "multiplier": 2,
+              "motorMs": 373.7628126800777,
+              "cognitiveMs": 165.22750170946216,
+              "effectiveMs": 538.9903143895399,
+              "effectiveMsPerHan": 217.38998114962092,
+              "score": 9.279310389685278,
+              "relativeToS005Percent": 92.79310389685278,
+              "differenceFromS005Ms": -41.86137798263485,
+              "differenceFromS005Percent": -7.2068961031472085
+            },
+            {
+              "multiplier": 3,
+              "motorMs": 373.7628126800777,
+              "cognitiveMs": 247.84125256419324,
+              "effectiveMs": 621.6040652442709,
+              "effectiveMsPerHan": 250.71043471166735,
+              "score": 9.160892193962466,
+              "relativeToS005Percent": 91.60892193962465,
+              "differenceFromS005Ms": -56.936902254443226,
+              "differenceFromS005Percent": -8.391078060375346
+            },
+            {
+              "multiplier": 5,
+              "motorMs": 373.7628126800777,
+              "cognitiveMs": 413.0687542736554,
+              "effectiveMs": 786.831566953733,
+              "effectiveMsPerHan": 317.3513418357602,
+              "score": 9.003478592375432,
+              "relativeToS005Percent": 90.03478592375431,
+              "differenceFromS005Ms": -87.08795079805998,
+              "differenceFromS005Percent": -9.965214076245676
+            }
+          ]
+        },
+        {
+          "id": "S004",
+          "name": "小鹤",
+          "capacity": [
+            26,
+            26
+          ],
+          "toned": false,
+          "memory": {
+            "definition": "M-R2",
+            "M": 47,
+            "D": 0
+          },
+          "aggregate": {
+            "count": 29990,
+            "totalWeight": 3836820840,
+            "totalHanWeight": 9512900548,
+            "motorMs": 385.7898487497818,
+            "cognitiveMs": 80.93610959431716,
+            "nonFirst": 0.11956358457435819,
+            "rejected": 0.17449028607757458,
+            "pages": 0.0015781484860783856,
+            "affected": 0.345337571196053,
+            "crossAffected": 0.1443726491539803,
+            "crossLoss": 0.04632054594449086,
+            "effectiveMs": 466.72595834409896,
+            "effectiveMsPerHan": 188.24373013340272
+          },
+          "costs": [
+            {
+              "multiplier": 1,
+              "motorMs": 385.7898487497818,
+              "cognitiveMs": 80.93610959431716,
+              "effectiveMs": 466.72595834409896,
+              "effectiveMsPerHan": 188.24373013340272,
+              "score": 9.659815037037943,
+              "relativeToS005Percent": 96.59815037037943,
+              "differenceFromS005Ms": -16.43645890153647,
+              "differenceFromS005Percent": -3.401849629620579
+            },
+            {
+              "multiplier": 2,
+              "motorMs": 385.7898487497818,
+              "cognitiveMs": 161.87221918863432,
+              "effectiveMs": 547.6620679384162,
+              "effectiveMsPerHan": 220.88754370352225,
+              "score": 9.428604153700345,
+              "relativeToS005Percent": 94.28604153700344,
+              "differenceFromS005Ms": -33.18962443375858,
+              "differenceFromS005Percent": -5.713958462996549
+            },
+            {
+              "multiplier": 3,
+              "motorMs": 385.7898487497818,
+              "cognitiveMs": 242.8083287829515,
+              "effectiveMs": 628.5981775327333,
+              "effectiveMsPerHan": 253.5313572736418,
+              "score": 9.263967949494877,
+              "relativeToS005Percent": 92.63967949494877,
+              "differenceFromS005Ms": -49.942789965980865,
+              "differenceFromS005Percent": -7.360320505051233
+            },
+            {
+              "multiplier": 5,
+              "motorMs": 385.7898487497818,
+              "cognitiveMs": 404.6805479715858,
+              "effectiveMs": 790.4703967213676,
+              "effectiveMsPerHan": 318.81898441388086,
+              "score": 9.045116634480221,
+              "relativeToS005Percent": 90.4511663448022,
+              "differenceFromS005Ms": -83.44912103042543,
+              "differenceFromS005Percent": -9.548833655197786
+            }
+          ]
+        },
+        {
+          "id": "UED-3158ce08b5bc",
+          "name": "兰道／兰拼",
+          "capacity": [
+            21,
+            21
+          ],
+          "toned": false,
+          "memory": {
+            "definition": "M-R2",
+            "M": 41,
+            "D": 2,
+            "V": 5
+          },
+          "aggregate": {
+            "count": 29990,
+            "totalWeight": 3836820840,
+            "totalHanWeight": 9512900548,
+            "motorMs": 376.6710630612153,
+            "cognitiveMs": 87.88064711929577,
+            "nonFirst": 0.13023981854727415,
+            "rejected": 0.18643310903200785,
+            "pages": 0.0013836684644363015,
+            "affected": 0.37439992011719786,
+            "crossAffected": 0.17185683655742445,
+            "crossLoss": 0.055162743538475986,
+            "effectiveMs": 464.55171018051107,
+            "effectiveMsPerHan": 187.36679458432462
+          },
+          "costs": [
+            {
+              "multiplier": 1,
+              "motorMs": 376.6710630612153,
+              "cognitiveMs": 87.88064711929577,
+              "effectiveMs": 464.55171018051107,
+              "effectiveMsPerHan": 187.36679458432462,
+              "score": 9.614814679270411,
+              "relativeToS005Percent": 96.14814679270411,
+              "differenceFromS005Ms": -18.61070706512436,
+              "differenceFromS005Percent": -3.8518532072958855
+            },
+            {
+              "multiplier": 2,
+              "motorMs": 376.6710630612153,
+              "cognitiveMs": 175.76129423859155,
+              "effectiveMs": 552.4323572998069,
+              "effectiveMsPerHan": 222.8115358174167,
+              "score": 9.51072992563206,
+              "relativeToS005Percent": 95.10729925632059,
+              "differenceFromS005Ms": -28.419335072367858,
+              "differenceFromS005Percent": -4.892700743679413
+            },
+            {
+              "multiplier": 3,
+              "motorMs": 376.6710630612153,
+              "cognitiveMs": 263.64194135788733,
+              "effectiveMs": 640.3130044191026,
+              "effectiveMsPerHan": 258.2562770505088,
+              "score": 9.43661525374761,
+              "relativeToS005Percent": 94.36615253747608,
+              "differenceFromS005Ms": -38.22796307961153,
+              "differenceFromS005Percent": -5.633847462523911
+            },
+            {
+              "multiplier": 5,
+              "motorMs": 376.6710630612153,
+              "cognitiveMs": 439.40323559647885,
+              "effectiveMs": 816.0742986576942,
+              "effectiveMsPerHan": 329.145759516693,
+              "score": 9.3380944363972,
+              "relativeToS005Percent": 93.38094436397199,
+              "differenceFromS005Ms": -57.845219094098866,
+              "differenceFromS005Percent": -6.6190556360280155
+            }
+          ]
+        },
+        {
+          "id": "RC26-39a5bfdc045342cd",
+          "name": "鹤道／鹤拼",
+          "capacity": [
+            21,
+            26
+          ],
+          "toned": false,
+          "memory": {
+            "definition": "M-R2",
+            "M": 40,
+            "D": 3,
+            "V": 1
+          },
+          "aggregate": {
+            "count": 29990,
+            "totalWeight": 3836820840,
+            "totalHanWeight": 9512900548,
+            "motorMs": 360.8556290275083,
+            "cognitiveMs": 85.76424401145611,
+            "nonFirst": 0.12633837706115045,
+            "rejected": 0.18742751850774456,
+            "pages": 0.001966139497928707,
+            "affected": 0.353066781455451,
+            "crossAffected": 0.12207613295803513,
+            "crossLoss": 0.03979171646701127,
+            "effectiveMs": 446.61987303896444,
+            "effectiveMsPerHan": 180.13437939223715
+          },
+          "costs": [
+            {
+              "multiplier": 1,
+              "motorMs": 360.8556290275083,
+              "cognitiveMs": 85.76424401145611,
+              "effectiveMs": 446.61987303896444,
+              "effectiveMsPerHan": 180.13437939223718,
+              "score": 9.243679911716042,
+              "relativeToS005Percent": 92.43679911716042,
+              "differenceFromS005Ms": -36.54254420667098,
+              "differenceFromS005Percent": -7.563200882839583
+            },
+            {
+              "multiplier": 2,
+              "motorMs": 360.8556290275083,
+              "cognitiveMs": 171.52848802291223,
+              "effectiveMs": 532.3841170504205,
+              "effectiveMsPerHan": 214.72551561715883,
+              "score": 9.165577445013295,
+              "relativeToS005Percent": 91.65577445013294,
+              "differenceFromS005Ms": -48.467575321754225,
+              "differenceFromS005Percent": -8.344225549867057
+            },
+            {
+              "multiplier": 3,
+              "motorMs": 360.8556290275083,
+              "cognitiveMs": 257.2927320343683,
+              "effectiveMs": 618.1483610618766,
+              "effectiveMsPerHan": 249.3166518420805,
+              "score": 9.109963740885668,
+              "relativeToS005Percent": 91.09963740885667,
+              "differenceFromS005Ms": -60.39260643683758,
+              "differenceFromS005Percent": -8.90036259114333
+            },
+            {
+              "multiplier": 5,
+              "motorMs": 360.8556290275083,
+              "cognitiveMs": 428.8212200572806,
+              "effectiveMs": 789.676849084789,
+              "effectiveMsPerHan": 318.49892429192386,
+              "score": 9.036036305909231,
+              "relativeToS005Percent": 90.36036305909232,
+              "differenceFromS005Ms": -84.24266866700407,
+              "differenceFromS005Percent": -9.639636940907682
+            }
+          ]
+        },
+        {
+          "id": "CR-REF-7e650f7a4c",
+          "name": "莲道",
+          "capacity": [
+            21,
+            21
+          ],
+          "toned": true,
+          "memory": {
+            "definition": "M-T1",
+            "lower": 21,
+            "guard": 24,
+            "D": 2
+          },
+          "aggregate": {
+            "count": 29990,
+            "totalWeight": 3836820840,
+            "totalHanWeight": 9512900548,
+            "motorMs": 382.34731074234776,
+            "cognitiveMs": 63.46460008281231,
+            "nonFirst": 0.09518682425630277,
+            "rejected": 0.12346216509812327,
+            "pages": 0.0005979909137482687,
+            "affected": 0.30559506734747616,
+            "crossAffected": 0.1510602866721293,
+            "crossLoss": 0.043665040664239096,
+            "effectiveMs": 445.81191082516006,
+            "effectiveMsPerHan": 179.80850546511945
+          },
+          "costs": [
+            {
+              "multiplier": 1,
+              "motorMs": 382.34731074234776,
+              "cognitiveMs": 63.46460008281231,
+              "effectiveMs": 445.81191082516006,
+              "effectiveMsPerHan": 179.80850546511945,
+              "score": 9.226957538763063,
+              "relativeToS005Percent": 92.26957538763064,
+              "differenceFromS005Ms": -37.35050642047537,
+              "differenceFromS005Percent": -7.730424612369369
+            },
+            {
+              "multiplier": 2,
+              "motorMs": 382.34731074234776,
+              "cognitiveMs": 126.92920016562462,
+              "effectiveMs": 509.27651090797235,
+              "effectiveMsPerHan": 205.40556694719223,
+              "score": 8.76775461956748,
+              "relativeToS005Percent": 87.6775461956748,
+              "differenceFromS005Ms": -71.57518146420239,
+              "differenceFromS005Percent": -12.322453804325207
+            },
+            {
+              "multiplier": 3,
+              "motorMs": 382.34731074234776,
+              "cognitiveMs": 190.39380024843695,
+              "effectiveMs": 572.7411109907847,
+              "effectiveMsPerHan": 231.00262842926503,
+              "score": 8.440774226235206,
+              "relativeToS005Percent": 84.40774226235206,
+              "differenceFromS005Ms": -105.79985650792946,
+              "differenceFromS005Percent": -15.592257737647941
+            },
+            {
+              "multiplier": 5,
+              "motorMs": 382.34731074234776,
+              "cognitiveMs": 317.32300041406154,
+              "effectiveMs": 699.6703111564093,
+              "effectiveMsPerHan": 282.19675139341064,
+              "score": 8.00611837754065,
+              "relativeToS005Percent": 80.0611837754065,
+              "differenceFromS005Ms": -174.24920659538373,
+              "differenceFromS005Percent": -19.93881622459349
+            }
+          ]
+        },
+        {
+          "id": "T2126-V52-M4-ec60a3637a99",
+          "name": "鹮道",
+          "capacity": [
+            21,
+            26
+          ],
+          "toned": true,
+          "memory": {
+            "definition": "M-T1",
+            "lower": 18,
+            "guard": 21,
+            "D": 2
+          },
+          "aggregate": {
+            "count": 29990,
+            "totalWeight": 3836820840,
+            "totalHanWeight": 9512900548,
+            "motorMs": 376.707053242712,
+            "cognitiveMs": 56.04205629262585,
+            "nonFirst": 0.08404228486206826,
+            "rejected": 0.10897514724716727,
+            "pages": 0.0005597600434217825,
+            "affected": 0.2632705917537708,
+            "crossAffected": 0.10170402222898685,
+            "crossLoss": 0.028606107654481985,
+            "effectiveMs": 432.7491095353378,
+            "effectiveMsPerHan": 174.53990962889932
+          },
+          "costs": [
+            {
+              "multiplier": 1,
+              "motorMs": 376.707053242712,
+              "cognitiveMs": 56.04205629262585,
+              "effectiveMs": 432.7491095353378,
+              "effectiveMsPerHan": 174.53990962889932,
+              "score": 8.956597079762767,
+              "relativeToS005Percent": 89.56597079762768,
+              "differenceFromS005Ms": -50.4133077102976,
+              "differenceFromS005Percent": -10.434029202372319
+            },
+            {
+              "multiplier": 2,
+              "motorMs": 376.707053242712,
+              "cognitiveMs": 112.0841125852517,
+              "effectiveMs": 488.7911658279637,
+              "effectiveMsPerHan": 197.14325005225808,
+              "score": 8.415076899092098,
+              "relativeToS005Percent": 84.15076899092098,
+              "differenceFromS005Ms": -92.06052654421103,
+              "differenceFromS005Percent": -15.849231009079023
+            },
+            {
+              "multiplier": 3,
+              "motorMs": 376.707053242712,
+              "cognitiveMs": 168.12616887787755,
+              "effectiveMs": 544.8332221205895,
+              "effectiveMsPerHan": 219.74659047561684,
+              "score": 8.029481611537655,
+              "relativeToS005Percent": 80.29481611537656,
+              "differenceFromS005Ms": -133.70774537812463,
+              "differenceFromS005Percent": -19.705183884623445
+            },
+            {
+              "multiplier": 5,
+              "motorMs": 376.707053242712,
+              "cognitiveMs": 280.21028146312926,
+              "effectiveMs": 656.9173347058413,
+              "effectiveMsPerHan": 264.9532713223344,
+              "score": 7.516908838422536,
+              "relativeToS005Percent": 75.16908838422536,
+              "differenceFromS005Ms": -217.0021830459517,
+              "differenceFromS005Percent": -24.830911615774642
+            }
+          ]
+        }
+      ],
+      "pairwise": [
+        {
+          "id": "UED-3158ce08b5bc",
+          "comparisons": [
+            {
+              "baselineId": "S005",
+              "costs": [
+                {
+                  "multiplier": 1,
+                  "differenceMs": -18.61070706512436,
+                  "differencePercent": -3.8518532072958855
+                },
+                {
+                  "multiplier": 2,
+                  "differenceMs": -28.419335072367858,
+                  "differencePercent": -4.892700743679413
+                },
+                {
+                  "multiplier": 3,
+                  "differenceMs": -38.22796307961153,
+                  "differencePercent": -5.633847462523911
+                },
+                {
+                  "multiplier": 5,
+                  "differenceMs": -57.845219094098866,
+                  "differencePercent": -6.6190556360280155
+                }
+              ]
+            },
+            {
+              "baselineId": "B04",
+              "costs": [
+                {
+                  "multiplier": 1,
+                  "differenceMs": 8.175146645702341,
+                  "differencePercent": 1.791316053213321
+                },
+                {
+                  "multiplier": 2,
+                  "differenceMs": 13.442042910266991,
+                  "differencePercent": 2.4939303270210766
+                },
+                {
+                  "multiplier": 3,
+                  "differenceMs": 18.7089391748317,
+                  "differencePercent": 3.0097839156633777
+                },
+                {
+                  "multiplier": 5,
+                  "differenceMs": 29.242731703961113,
+                  "differencePercent": 3.7165173503620474
+                }
+              ]
+            },
+            {
+              "baselineId": "S004",
+              "costs": [
+                {
+                  "multiplier": 1,
+                  "differenceMs": -2.1742481635878903,
+                  "differencePercent": -0.46585113270791734
+                },
+                {
+                  "multiplier": 2,
+                  "differenceMs": 4.770289361390724,
+                  "differencePercent": 0.8710278912227087
+                },
+                {
+                  "multiplier": 3,
+                  "differenceMs": 11.714826886369337,
+                  "differencePercent": 1.8636431515519858
+                },
+                {
+                  "multiplier": 5,
+                  "differenceMs": 25.603901936326565,
+                  "differencePercent": 3.239071575927932
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RC26-39a5bfdc045342cd",
+          "comparisons": [
+            {
+              "baselineId": "S005",
+              "costs": [
+                {
+                  "multiplier": 1,
+                  "differenceMs": -36.54254420667098,
+                  "differencePercent": -7.563200882839583
+                },
+                {
+                  "multiplier": 2,
+                  "differenceMs": -48.467575321754225,
+                  "differencePercent": -8.344225549867057
+                },
+                {
+                  "multiplier": 3,
+                  "differenceMs": -60.39260643683758,
+                  "differencePercent": -8.90036259114333
+                },
+                {
+                  "multiplier": 5,
+                  "differenceMs": -84.24266866700407,
+                  "differencePercent": -9.639636940907682
+                }
+              ]
+            },
+            {
+              "baselineId": "B04",
+              "costs": [
+                {
+                  "multiplier": 1,
+                  "differenceMs": -9.756690495844282,
+                  "differencePercent": -2.1378596701537522
+                },
+                {
+                  "multiplier": 2,
+                  "differenceMs": -6.606197339119376,
+                  "differencePercent": -1.2256616051814495
+                },
+                {
+                  "multiplier": 3,
+                  "differenceMs": -3.4557041823943564,
+                  "differencePercent": -0.555933330493319
+                },
+                {
+                  "multiplier": 5,
+                  "differenceMs": 2.84528213105591,
+                  "differencePercent": 0.36161260561413666
+                }
+              ]
+            },
+            {
+              "baselineId": "S004",
+              "costs": [
+                {
+                  "multiplier": 1,
+                  "differenceMs": -20.106085305134513,
+                  "differencePercent": -4.307899516981884
+                },
+                {
+                  "multiplier": 2,
+                  "differenceMs": -15.277950887995644,
+                  "differencePercent": -2.7896675308383134
+                },
+                {
+                  "multiplier": 3,
+                  "differenceMs": -10.449816470856717,
+                  "differencePercent": -1.6624000584717802
+                },
+                {
+                  "multiplier": 5,
+                  "differenceMs": -0.7935476365786371,
+                  "differencePercent": -0.10038929223282755
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CR-REF-7e650f7a4c",
+          "comparisons": [
+            {
+              "baselineId": "S005",
+              "costs": [
+                {
+                  "multiplier": 1,
+                  "differenceMs": -37.35050642047537,
+                  "differencePercent": -7.730424612369369
+                },
+                {
+                  "multiplier": 2,
+                  "differenceMs": -71.57518146420239,
+                  "differencePercent": -12.322453804325207
+                },
+                {
+                  "multiplier": 3,
+                  "differenceMs": -105.79985650792946,
+                  "differencePercent": -15.592257737647941
+                },
+                {
+                  "multiplier": 5,
+                  "differenceMs": -174.24920659538373,
+                  "differencePercent": -19.93881622459349
+                }
+              ]
+            },
+            {
+              "baselineId": "B04",
+              "costs": [
+                {
+                  "multiplier": 1,
+                  "differenceMs": -10.56465270964867,
+                  "differencePercent": -2.3148981682629466
+                },
+                {
+                  "multiplier": 2,
+                  "differenceMs": -29.71380348156754,
+                  "differencePercent": -5.512864088331781
+                },
+                {
+                  "multiplier": 3,
+                  "differenceMs": -48.86295425348624,
+                  "differencePercent": -7.8607842170859366
+                },
+                {
+                  "multiplier": 5,
+                  "differenceMs": -87.16125579732375,
+                  "differencePercent": -11.077498597924063
+                }
+              ]
+            },
+            {
+              "baselineId": "S004",
+              "costs": [
+                {
+                  "multiplier": 1,
+                  "differenceMs": -20.9140475189389,
+                  "differencePercent": -4.481012282483709
+                },
+                {
+                  "multiplier": 2,
+                  "differenceMs": -38.385557030443806,
+                  "differencePercent": -7.008985883382413
+                },
+                {
+                  "multiplier": 3,
+                  "differenceMs": -55.8570665419486,
+                  "differencePercent": -8.885973351241528
+                },
+                {
+                  "multiplier": 5,
+                  "differenceMs": -90.8000855649583,
+                  "differencePercent": -11.486842004655662
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "T2126-V52-M4-ec60a3637a99",
+          "comparisons": [
+            {
+              "baselineId": "S005",
+              "costs": [
+                {
+                  "multiplier": 1,
+                  "differenceMs": -50.4133077102976,
+                  "differencePercent": -10.434029202372319
+                },
+                {
+                  "multiplier": 2,
+                  "differenceMs": -92.06052654421103,
+                  "differencePercent": -15.849231009079023
+                },
+                {
+                  "multiplier": 3,
+                  "differenceMs": -133.70774537812463,
+                  "differencePercent": -19.705183884623445
+                },
+                {
+                  "multiplier": 5,
+                  "differenceMs": -217.0021830459517,
+                  "differencePercent": -24.830911615774642
+                }
+              ]
+            },
+            {
+              "baselineId": "B04",
+              "costs": [
+                {
+                  "multiplier": 1,
+                  "differenceMs": -23.6274539994709,
+                  "differencePercent": -5.177183906304772
+                },
+                {
+                  "multiplier": 2,
+                  "differenceMs": -50.19914856157618,
+                  "differencePercent": -9.31355299369928
+                },
+                {
+                  "multiplier": 3,
+                  "differenceMs": -76.7708431236814,
+                  "differencePercent": -12.350440966552057
+                },
+                {
+                  "multiplier": 5,
+                  "differenceMs": -129.91423224789173,
+                  "differencePercent": -16.511060016422917
+                }
+              ]
+            },
+            {
+              "baselineId": "S004",
+              "costs": [
+                {
+                  "multiplier": 1,
+                  "differenceMs": -33.97684880876113,
+                  "differencePercent": -7.279828387799103
+                },
+                {
+                  "multiplier": 2,
+                  "differenceMs": -58.87090211045245,
+                  "differencePercent": -10.749494178419605
+                },
+                {
+                  "multiplier": 3,
+                  "differenceMs": -83.76495541214376,
+                  "differencePercent": -13.325675830134243
+                },
+                {
+                  "multiplier": 5,
+                  "differenceMs": -133.55306201552628,
+                  "differencePercent": -16.89539071538466
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

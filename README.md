@@ -8,6 +8,8 @@
 
 [现行四套双拼布局的无辅四码CKT评估](research/notes/2026-11-22-main-code-ckt-expanded-memory.md)固定四个主码后直接选重，比较兰道／兰拼、鹤道／鹤拼、莲道、鹮道在扩大M预算后距同口径第一名的耗时差，并列出对手数量及候选成本×1／×2／×3／×5的结果。690套原始评分和分组数据均已提交；`just main-code-ckt-report`可直接从已提交结果重建报告。
 
+[首道、小鹤、原键道与现行布局的四码CKT比较](research/notes/2026-11-22-main-code-ckt-legacy-comparison.md)补算标准小鹤S004，并将七种布局放在相同二／四字词池及二／三／四字词池下比较；`just main-code-ckt-legacy`可复算三套传统基线及其候选成本分解。
+
 新的[连续双拼移手分（5500 字实验口径）](docs/continuous-shuangpin.md)按每字两个声韵键计算连续间隔耗时，替换原 daily/default 测试文本；提供毫秒/字、f19=100 的相对分及词内/跨词拆分。历史几何移手分保留原定义，两者数值不能直接比较。运行 `just continuous-shuangpin-5500` 可复现。
 
 当前性能选型以 CKT v5.2 为主。[f19 的辅序与生产候选复核](research/notes/2026-11-19-f19-v52-production-audit.md)比较 63 个带调 21×21 布局各自的全部 144 辅序，并列出 M、D 和人体工学指标：f19 仍是默认参数下的冠军，但未满足宽参数范围稳居第一的生产替换前提。

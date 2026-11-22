@@ -24,6 +24,12 @@ main-code-ckt:
 main-code-ckt-report:
     node tools/report_main_code_ckt.js
 
+main-code-ckt-legacy:
+    node tools/compare_main_code_ckt_baselines.js
+
+main-code-ckt-legacy-test:
+    node --test tests/main-code-ckt-legacy.test.mjs tests/main-code-ckt.test.mjs
+
 main-code-ckt-test:
     node --test tests/main-code-ckt.test.mjs tests/main-code-ckt-report.test.mjs tests/auxiliary-semantics.test.mjs
 
