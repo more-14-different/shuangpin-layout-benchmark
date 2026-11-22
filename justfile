@@ -1157,3 +1157,27 @@ untoned-production-v51-test:
 untoned-2121-v51-neighbors:
     python -X utf8 tools/explore_untoned_2121_v51.py
     python -X utf8 tools/audit_untoned_2121_neighbors.py
+
+untoned-aux-comparison:
+    node --max-old-space-size=8192 tools/prepare_untoned_aux_comparison.js
+    $env:OPENBLAS_NUM_THREADS='1'; $env:MKL_NUM_THREADS='1'; $env:OMP_NUM_THREADS='1'; python -X utf8 tools/analyze_untoned_aux_comparison.py
+    node --max-old-space-size=6144 tools/verify_untoned_aux_policies.js
+    $env:OPENBLAS_NUM_THREADS='1'; $env:MKL_NUM_THREADS='1'; $env:OMP_NUM_THREADS='1'; python -X utf8 tools/compare_untoned_aux_pairwise.py
+    python -X utf8 tools/export_untoned_aux_comparison.py
+    python -X utf8 tools/report_untoned_aux_comparison.py
+
+untoned-aux-comparison-test:
+    python -X utf8 -m unittest discover -s tests -p test_untoned_aux_comparison.py
+
+untoned-candidate-a-r11:
+    python -X utf8 tools/integrate_untoned_candidate_a_r11.py --candidate A --refresh --robust
+    node tools/sync_keymap_link_colors.js
+
+untoned-candidates-ac-r11:
+    python -X utf8 tools/integrate_untoned_candidate_a_r11.py --candidate A --refresh --robust
+    python -X utf8 tools/integrate_untoned_candidate_a_r11.py --candidate C --refresh --robust
+    node tools/sync_keymap_link_colors.js
+
+untoned-candidate-a-r11-test:
+    node --test tests/untoned-candidate-a-r11.test.mjs tests/auxiliary-semantics.test.mjs
+    node tools/audit_keymap_link_colors.mjs
