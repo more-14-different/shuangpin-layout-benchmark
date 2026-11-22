@@ -1,0 +1,2804 @@
+{
+  "version": "main-code-ckt-expanded-memory-v1",
+  "contract": {
+    "comparison": "Fixed-four main-code CKT; frozen production layouts; increase only memory ceiling without separate D/V limits.",
+    "milliseconds": "frequency-weighted milliseconds per word; each group and multiplier compared to its own minimum",
+    "percent": "100 * (targetMs - bestMs) / bestMs",
+    "count": "mapping-deduplicated opponent count excludes target; added opponents relative to original memory ceiling",
+    "fixed": [
+      "key capacity",
+      "tone status",
+      "zero-onset scope",
+      "coverage",
+      "corpus",
+      "cognitive multiplier"
+    ],
+    "multipliers": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "memory": "M-R2 and M-T1 remain separate; toned ceilings constrain lower and guard"
+  },
+  "source": {
+    "file": "research/notes/2026-11-22-main-code-ckt.json",
+    "sha256": "fd7abc5a5c46892a82afbba36215924676ba3288fbbaac501b4ea3a54c953669"
+  },
+  "generatorSha256": "a5164fc0387310b80639a45854dcda440613c20968b039e168967a1ff567b126",
+  "groups": [
+    {
+      "id": "UED-3158ce08b5bc",
+      "name": "兰道与兰拼",
+      "budgets": [
+        41,
+        42,
+        44,
+        48,
+        null
+      ],
+      "displayBudgets": [
+        41,
+        42,
+        44,
+        null
+      ],
+      "capacity": [
+        21,
+        21
+      ],
+      "toned": false,
+      "memory": {
+        "definition": "M-R2",
+        "M": 41,
+        "D": 2,
+        "V": 5
+      },
+      "scope": "pure-y",
+      "pool": "24",
+      "rows": [
+        {
+          "budget": 41,
+          "layoutCount": 113,
+          "opponentCount": 112,
+          "addedOpponents": 0,
+          "coverage": {
+            "2": 9995,
+            "4": 10000
+          },
+          "ranks": [
+            {
+              "multiplier": 1,
+              "rank": 8,
+              "tied": 1,
+              "rankRatio": 0.07079646017699115,
+              "targetMs": 438.2931514537527,
+              "bestMs": 436.34856577128636,
+              "differenceMs": 1.9445856824663679,
+              "differenceMsPerHan": 0.8296109261564766,
+              "slowerThanBestPercent": 0.4456496101984736,
+              "bestId": "BCW-8d00e8d69e57",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 41,
+                "D": 1,
+                "V": 5
+              },
+              "second": {
+                "id": "BCW-9241c65d20a3",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 41,
+                  "D": 1,
+                  "V": 5
+                },
+                "multiplier": 1,
+                "motorMs": 363.32934017422565,
+                "cognitiveMs": 73.83441000392516,
+                "effectiveMs": 437.1637501781508,
+                "effectiveMsPerHan": 186.5054478892117,
+                "score": 9.659304400526983
+              }
+            },
+            {
+              "multiplier": 2,
+              "rank": 2,
+              "tied": 1,
+              "rankRatio": 0.017699115044247787,
+              "targetMs": 501.3506820955467,
+              "bestMs": 501.12407196867457,
+              "differenceMs": 0.22661012687211723,
+              "differenceMsPerHan": 0.09667778536370975,
+              "slowerThanBestPercent": 0.04522036348840227,
+              "bestId": "U7R-ba54b6e08e04",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 41,
+                "D": 2,
+                "V": 5
+              },
+              "second": {
+                "id": "UED-3158ce08b5bc",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 41,
+                  "D": 2,
+                  "V": 5
+                },
+                "multiplier": 2,
+                "motorMs": 375.2356208119588,
+                "cognitiveMs": 126.11506128358785,
+                "effectiveMs": 501.3506820955467,
+                "effectiveMsPerHan": 213.88926569434722,
+                "score": 9.632711908327346
+              }
+            },
+            {
+              "multiplier": 3,
+              "rank": 2,
+              "tied": 1,
+              "rankRatio": 0.017699115044247787,
+              "targetMs": 564.4082127373406,
+              "bestMs": 564.4054529531143,
+              "differenceMs": 0.0027597842263276107,
+              "differenceMsPerHan": 0.0011773958682397279,
+              "slowerThanBestPercent": 0.0004889719282277857,
+              "bestId": "UED-18c004bd1f31",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 41,
+                "D": 2,
+                "V": 5
+              },
+              "second": {
+                "id": "UED-3158ce08b5bc",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 41,
+                  "D": 2,
+                  "V": 5
+                },
+                "multiplier": 3,
+                "motorMs": 375.2356208119588,
+                "cognitiveMs": 189.17259192538177,
+                "effectiveMs": 564.4082127373406,
+                "effectiveMsPerHan": 240.79125148420937,
+                "score": 9.593059827243716
+              }
+            },
+            {
+              "multiplier": 5,
+              "rank": 2,
+              "tied": 1,
+              "rankRatio": 0.017699115044247787,
+              "targetMs": 690.5232740209285,
+              "bestMs": 690.0580442906615,
+              "differenceMs": 0.46522973026696945,
+              "differenceMsPerHan": 0.19847912636731735,
+              "slowerThanBestPercent": 0.06741892716361242,
+              "bestId": "UED-18c004bd1f31",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 41,
+                "D": 2,
+                "V": 5
+              },
+              "second": {
+                "id": "UED-3158ce08b5bc",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 41,
+                  "D": 2,
+                  "V": 5
+                },
+                "multiplier": 5,
+                "motorMs": 375.2356208119588,
+                "cognitiveMs": 315.28765320896963,
+                "effectiveMs": 690.5232740209285,
+                "effectiveMsPerHan": 294.59522306393376,
+                "score": 9.536059199688426
+              }
+            }
+          ]
+        },
+        {
+          "budget": 42,
+          "layoutCount": 167,
+          "opponentCount": 166,
+          "addedOpponents": 54,
+          "coverage": {
+            "2": 9995,
+            "4": 10000
+          },
+          "ranks": [
+            {
+              "multiplier": 1,
+              "rank": 36,
+              "tied": 1,
+              "rankRatio": 0.2155688622754491,
+              "targetMs": 438.2931514537527,
+              "bestMs": 432.2509386694866,
+              "differenceMs": 6.042212784266155,
+              "differenceMsPerHan": 2.577765427971201,
+              "slowerThanBestPercent": 1.3978483893787983,
+              "bestId": "BCW-ff28d7a89fcb",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 42,
+                "D": 2,
+                "V": 5
+              },
+              "second": {
+                "id": "BCW-7ad2072e18c3",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 42,
+                  "D": 2,
+                  "V": 5
+                },
+                "multiplier": 1,
+                "motorMs": 363.5247047072087,
+                "cognitiveMs": 68.8651588032737,
+                "effectiveMs": 432.38986351048237,
+                "effectiveMsPerHan": 184.46878343392922,
+                "score": 9.553823503545393
+              }
+            },
+            {
+              "multiplier": 2,
+              "rank": 17,
+              "tied": 1,
+              "rankRatio": 0.10179640718562874,
+              "targetMs": 501.3506820955467,
+              "bestMs": 497.5774968106624,
+              "differenceMs": 3.7731852848842777,
+              "differenceMsPerHan": 1.6097391680795567,
+              "slowerThanBestPercent": 0.7583110789915899,
+              "bestId": "RLB-d30aab69c897",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 42,
+                "D": 2,
+                "V": 5
+              },
+              "second": {
+                "id": "U7R-143cf16e1fa2",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 42,
+                  "D": 2,
+                  "V": 5
+                },
+                "multiplier": 2,
+                "motorMs": 370.5520547883763,
+                "cognitiveMs": 127.38887768227889,
+                "effectiveMs": 497.9409324706552,
+                "effectiveMsPerHan": 212.43457764960127,
+                "score": 9.567198611967958
+              }
+            },
+            {
+              "multiplier": 3,
+              "rank": 12,
+              "tied": 1,
+              "rankRatio": 0.0718562874251497,
+              "targetMs": 564.4082127373406,
+              "bestMs": 561.2719356518019,
+              "differenceMs": 3.1362770855387225,
+              "differenceMsPerHan": 1.3380175330289887,
+              "slowerThanBestPercent": 0.5587803141977128,
+              "bestId": "RLB-d30aab69c897",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 42,
+                "D": 2,
+                "V": 5
+              },
+              "second": {
+                "id": "RLB-4b5b6d5fe2d7",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 42,
+                  "D": 2,
+                  "V": 5
+                },
+                "multiplier": 3,
+                "motorMs": 370.93027807674656,
+                "cognitiveMs": 190.52464228730668,
+                "effectiveMs": 561.4549203640532,
+                "effectiveMsPerHan": 239.5312999978309,
+                "score": 9.542863692983223
+              }
+            },
+            {
+              "multiplier": 5,
+              "rank": 7,
+              "tied": 1,
+              "rankRatio": 0.041916167664670656,
+              "targetMs": 690.5232740209285,
+              "bestMs": 688.471348555591,
+              "differenceMs": 2.05192546533749,
+              "differenceMsPerHan": 0.8754048746999388,
+              "slowerThanBestPercent": 0.29804079278570095,
+              "bestId": "RLB-4b5b6d5fe2d7",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 42,
+                "D": 2,
+                "V": 5
+              },
+              "second": {
+                "id": "RLB-d30aab69c897",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 42,
+                  "D": 2,
+                  "V": 5
+                },
+                "multiplier": 5,
+                "motorMs": 370.18861912838355,
+                "cognitiveMs": 318.47219420569724,
+                "effectiveMs": 688.6608133340808,
+                "effectiveMsPerHan": 293.8006488010059,
+                "score": 9.510338798892297
+              }
+            }
+          ]
+        },
+        {
+          "budget": 44,
+          "layoutCount": 238,
+          "opponentCount": 237,
+          "addedOpponents": 125,
+          "coverage": {
+            "2": 9995,
+            "4": 10000
+          },
+          "ranks": [
+            {
+              "multiplier": 1,
+              "rank": 83,
+              "tied": 1,
+              "rankRatio": 0.3487394957983193,
+              "targetMs": 438.2931514537527,
+              "bestMs": 432.2509386694866,
+              "differenceMs": 6.042212784266155,
+              "differenceMsPerHan": 2.577765427971201,
+              "slowerThanBestPercent": 1.3978483893787983,
+              "bestId": "BCW-ff28d7a89fcb",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 42,
+                "D": 2,
+                "V": 5
+              },
+              "second": {
+                "id": "BCW-556099144f4e",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 43,
+                  "D": 2,
+                  "V": 5
+                },
+                "multiplier": 1,
+                "motorMs": 363.32429863583474,
+                "cognitiveMs": 68.98729671585735,
+                "effectiveMs": 432.31159535169206,
+                "effectiveMsPerHan": 184.435392197797,
+                "score": 9.55209413790079
+              }
+            },
+            {
+              "multiplier": 2,
+              "rank": 39,
+              "tied": 1,
+              "rankRatio": 0.1638655462184874,
+              "targetMs": 501.3506820955467,
+              "bestMs": 497.5774968106624,
+              "differenceMs": 3.7731852848842777,
+              "differenceMsPerHan": 1.6097391680795567,
+              "slowerThanBestPercent": 0.7583110789915899,
+              "bestId": "RLB-d30aab69c897",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 42,
+                "D": 2,
+                "V": 5
+              },
+              "second": {
+                "id": "U7R-143cf16e1fa2",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 42,
+                  "D": 2,
+                  "V": 5
+                },
+                "multiplier": 2,
+                "motorMs": 370.5520547883763,
+                "cognitiveMs": 127.38887768227889,
+                "effectiveMs": 497.9409324706552,
+                "effectiveMsPerHan": 212.43457764960127,
+                "score": 9.567198611967958
+              }
+            },
+            {
+              "multiplier": 3,
+              "rank": 12,
+              "tied": 1,
+              "rankRatio": 0.05042016806722689,
+              "targetMs": 564.4082127373406,
+              "bestMs": 561.2719356518019,
+              "differenceMs": 3.1362770855387225,
+              "differenceMsPerHan": 1.3380175330289887,
+              "slowerThanBestPercent": 0.5587803141977128,
+              "bestId": "RLB-d30aab69c897",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 42,
+                "D": 2,
+                "V": 5
+              },
+              "second": {
+                "id": "RLB-4b5b6d5fe2d7",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 42,
+                  "D": 2,
+                  "V": 5
+                },
+                "multiplier": 3,
+                "motorMs": 370.93027807674656,
+                "cognitiveMs": 190.52464228730668,
+                "effectiveMs": 561.4549203640532,
+                "effectiveMsPerHan": 239.5312999978309,
+                "score": 9.542863692983223
+              }
+            },
+            {
+              "multiplier": 5,
+              "rank": 7,
+              "tied": 1,
+              "rankRatio": 0.029411764705882353,
+              "targetMs": 690.5232740209285,
+              "bestMs": 688.471348555591,
+              "differenceMs": 2.05192546533749,
+              "differenceMsPerHan": 0.8754048746999388,
+              "slowerThanBestPercent": 0.29804079278570095,
+              "bestId": "RLB-4b5b6d5fe2d7",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 42,
+                "D": 2,
+                "V": 5
+              },
+              "second": {
+                "id": "RLB-d30aab69c897",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 42,
+                  "D": 2,
+                  "V": 5
+                },
+                "multiplier": 5,
+                "motorMs": 370.18861912838355,
+                "cognitiveMs": 318.47219420569724,
+                "effectiveMs": 688.6608133340808,
+                "effectiveMsPerHan": 293.8006488010059,
+                "score": 9.510338798892297
+              }
+            }
+          ]
+        },
+        {
+          "budget": 48,
+          "layoutCount": 316,
+          "opponentCount": 315,
+          "addedOpponents": 203,
+          "coverage": {
+            "2": 9995,
+            "4": 10000
+          },
+          "ranks": [
+            {
+              "multiplier": 1,
+              "rank": 131,
+              "tied": 1,
+              "rankRatio": 0.41455696202531644,
+              "targetMs": 438.2931514537527,
+              "bestMs": 430.67997656589466,
+              "differenceMs": 7.613174887858065,
+              "differenceMsPerHan": 3.247978799111877,
+              "slowerThanBestPercent": 1.7677104351502717,
+              "bestId": "BCW-cdf451dbb5af",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 46,
+                "D": 5,
+                "V": 5
+              },
+              "second": {
+                "id": "BCW-2992c2dd117a",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 46,
+                  "D": 5,
+                  "V": 5
+                },
+                "multiplier": 1,
+                "motorMs": 363.91666045957214,
+                "cognitiveMs": 66.873684066847,
+                "effectiveMs": 430.7903445264192,
+                "effectiveMsPerHan": 183.7863869534149,
+                "score": 9.518481504682972
+              }
+            },
+            {
+              "multiplier": 2,
+              "rank": 66,
+              "tied": 1,
+              "rankRatio": 0.2088607594936709,
+              "targetMs": 501.3506820955467,
+              "bestMs": 497.4441691473334,
+              "differenceMs": 3.906512948213276,
+              "differenceMsPerHan": 1.6666202236452818,
+              "slowerThanBestPercent": 0.785316863781801,
+              "bestId": "BCW-cdf451dbb5af",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 46,
+                "D": 5,
+                "V": 5
+              },
+              "second": {
+                "id": "RLB-d30aab69c897",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 42,
+                  "D": 2,
+                  "V": 5
+                },
+                "multiplier": 2,
+                "motorMs": 370.18861912838355,
+                "cognitiveMs": 127.38887768227889,
+                "effectiveMs": 497.5774968106624,
+                "effectiveMsPerHan": 212.27952652626766,
+                "score": 9.56021573324664
+              }
+            },
+            {
+              "multiplier": 3,
+              "rank": 13,
+              "tied": 1,
+              "rankRatio": 0.04113924050632911,
+              "targetMs": 564.4082127373406,
+              "bestMs": 561.2719356518019,
+              "differenceMs": 3.1362770855387225,
+              "differenceMsPerHan": 1.3380175330289887,
+              "slowerThanBestPercent": 0.5587803141977128,
+              "bestId": "RLB-d30aab69c897",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 42,
+                "D": 2,
+                "V": 5
+              },
+              "second": {
+                "id": "RLB-4b5b6d5fe2d7",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 42,
+                  "D": 2,
+                  "V": 5
+                },
+                "multiplier": 3,
+                "motorMs": 370.93027807674656,
+                "cognitiveMs": 190.52464228730668,
+                "effectiveMs": 561.4549203640532,
+                "effectiveMsPerHan": 239.5312999978309,
+                "score": 9.542863692983223
+              }
+            },
+            {
+              "multiplier": 5,
+              "rank": 7,
+              "tied": 1,
+              "rankRatio": 0.022151898734177215,
+              "targetMs": 690.5232740209285,
+              "bestMs": 688.471348555591,
+              "differenceMs": 2.05192546533749,
+              "differenceMsPerHan": 0.8754048746999388,
+              "slowerThanBestPercent": 0.29804079278570095,
+              "bestId": "RLB-4b5b6d5fe2d7",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 42,
+                "D": 2,
+                "V": 5
+              },
+              "second": {
+                "id": "RLB-d30aab69c897",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 42,
+                  "D": 2,
+                  "V": 5
+                },
+                "multiplier": 5,
+                "motorMs": 370.18861912838355,
+                "cognitiveMs": 318.47219420569724,
+                "effectiveMs": 688.6608133340808,
+                "effectiveMsPerHan": 293.8006488010059,
+                "score": 9.510338798892297
+              }
+            }
+          ]
+        },
+        {
+          "budget": null,
+          "layoutCount": 318,
+          "opponentCount": 317,
+          "addedOpponents": 205,
+          "coverage": {
+            "2": 9995,
+            "4": 10000
+          },
+          "ranks": [
+            {
+              "multiplier": 1,
+              "rank": 131,
+              "tied": 1,
+              "rankRatio": 0.4119496855345912,
+              "targetMs": 438.2931514537527,
+              "bestMs": 430.67997656589466,
+              "differenceMs": 7.613174887858065,
+              "differenceMsPerHan": 3.247978799111877,
+              "slowerThanBestPercent": 1.7677104351502717,
+              "bestId": "BCW-cdf451dbb5af",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 46,
+                "D": 5,
+                "V": 5
+              },
+              "second": {
+                "id": "BCW-2992c2dd117a",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 46,
+                  "D": 5,
+                  "V": 5
+                },
+                "multiplier": 1,
+                "motorMs": 363.91666045957214,
+                "cognitiveMs": 66.873684066847,
+                "effectiveMs": 430.7903445264192,
+                "effectiveMsPerHan": 183.7863869534149,
+                "score": 9.518481504682972
+              }
+            },
+            {
+              "multiplier": 2,
+              "rank": 66,
+              "tied": 1,
+              "rankRatio": 0.20754716981132076,
+              "targetMs": 501.3506820955467,
+              "bestMs": 497.4441691473334,
+              "differenceMs": 3.906512948213276,
+              "differenceMsPerHan": 1.6666202236452818,
+              "slowerThanBestPercent": 0.785316863781801,
+              "bestId": "BCW-cdf451dbb5af",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 46,
+                "D": 5,
+                "V": 5
+              },
+              "second": {
+                "id": "RLB-d30aab69c897",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 42,
+                  "D": 2,
+                  "V": 5
+                },
+                "multiplier": 2,
+                "motorMs": 370.18861912838355,
+                "cognitiveMs": 127.38887768227889,
+                "effectiveMs": 497.5774968106624,
+                "effectiveMsPerHan": 212.27952652626766,
+                "score": 9.56021573324664
+              }
+            },
+            {
+              "multiplier": 3,
+              "rank": 13,
+              "tied": 1,
+              "rankRatio": 0.040880503144654086,
+              "targetMs": 564.4082127373406,
+              "bestMs": 561.2719356518019,
+              "differenceMs": 3.1362770855387225,
+              "differenceMsPerHan": 1.3380175330289887,
+              "slowerThanBestPercent": 0.5587803141977128,
+              "bestId": "RLB-d30aab69c897",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 42,
+                "D": 2,
+                "V": 5
+              },
+              "second": {
+                "id": "RLB-4b5b6d5fe2d7",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 42,
+                  "D": 2,
+                  "V": 5
+                },
+                "multiplier": 3,
+                "motorMs": 370.93027807674656,
+                "cognitiveMs": 190.52464228730668,
+                "effectiveMs": 561.4549203640532,
+                "effectiveMsPerHan": 239.5312999978309,
+                "score": 9.542863692983223
+              }
+            },
+            {
+              "multiplier": 5,
+              "rank": 7,
+              "tied": 1,
+              "rankRatio": 0.0220125786163522,
+              "targetMs": 690.5232740209285,
+              "bestMs": 688.471348555591,
+              "differenceMs": 2.05192546533749,
+              "differenceMsPerHan": 0.8754048746999388,
+              "slowerThanBestPercent": 0.29804079278570095,
+              "bestId": "RLB-4b5b6d5fe2d7",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 42,
+                "D": 2,
+                "V": 5
+              },
+              "second": {
+                "id": "RLB-d30aab69c897",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 42,
+                  "D": 2,
+                  "V": 5
+                },
+                "multiplier": 5,
+                "motorMs": 370.18861912838355,
+                "cognitiveMs": 318.47219420569724,
+                "effectiveMs": 688.6608133340808,
+                "effectiveMsPerHan": 293.8006488010059,
+                "score": 9.510338798892297
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RC26-39a5bfdc045342cd",
+      "name": "鹤道与鹤拼",
+      "budgets": [
+        40,
+        42,
+        44,
+        48,
+        null
+      ],
+      "displayBudgets": [
+        40,
+        42,
+        44,
+        null
+      ],
+      "capacity": [
+        21,
+        26
+      ],
+      "toned": false,
+      "memory": {
+        "definition": "M-R2",
+        "M": 40,
+        "D": 3,
+        "V": 1
+      },
+      "scope": "pure-y",
+      "pool": "234",
+      "rows": [
+        {
+          "budget": 40,
+          "layoutCount": 246,
+          "opponentCount": 245,
+          "addedOpponents": 0,
+          "coverage": {
+            "2": 9995,
+            "3": 9995,
+            "4": 10000
+          },
+          "ranks": [
+            {
+              "multiplier": 1,
+              "rank": 21,
+              "tied": 1,
+              "rankRatio": 0.08536585365853659,
+              "targetMs": 446.61987303896444,
+              "bestMs": 443.17747539271323,
+              "differenceMs": 3.4423976462512087,
+              "differenceMsPerHan": 1.3884159686164708,
+              "slowerThanBestPercent": 0.7767537470627978,
+              "bestId": "SY26-V3-R2-M40-D6-V0-LP-01",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 40,
+                "D": 6,
+                "V": 0
+              },
+              "second": {
+                "id": "SY26-V3-R2-M40-D6-V0-ULP-01",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 40,
+                  "D": 6,
+                  "V": 0
+                },
+                "multiplier": 1,
+                "motorMs": 354.8402047795504,
+                "cognitiveMs": 88.68813891502946,
+                "effectiveMs": 443.52834369457986,
+                "effectiveMsPerHan": 178.88747849632693,
+                "score": 9.17969460917516
+              }
+            },
+            {
+              "multiplier": 2,
+              "rank": 7,
+              "tied": 1,
+              "rankRatio": 0.028455284552845527,
+              "targetMs": 532.3841170504205,
+              "bestMs": 530.265463197316,
+              "differenceMs": 2.118653853104547,
+              "differenceMsPerHan": 0.8545127971559623,
+              "slowerThanBestPercent": 0.3995458878897756,
+              "bestId": "UM40-ac9707a932d1",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 40,
+                "D": 3,
+                "V": 1
+              },
+              "second": {
+                "id": "UM40-dff81aa57dd2",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 40,
+                  "D": 3,
+                  "V": 1
+                },
+                "multiplier": 2,
+                "motorMs": 360.55793585051947,
+                "cognitiveMs": 169.84283282302022,
+                "effectiveMs": 530.4007686735397,
+                "effectiveMsPerHan": 213.9255753311231,
+                "score": 9.131431923825588
+              }
+            },
+            {
+              "multiplier": 3,
+              "rank": 11,
+              "tied": 1,
+              "rankRatio": 0.044715447154471545,
+              "targetMs": 618.1483610618766,
+              "bestMs": 613.9141203785424,
+              "differenceMs": 4.234240683334178,
+              "differenceMsPerHan": 1.7077885775656512,
+              "slowerThanBestPercent": 0.6897122158915852,
+              "bestId": "SY26-V3-R2-M38-D5-V0-CANYON-331-01",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 38,
+                "D": 5,
+                "V": 0
+              },
+              "second": {
+                "id": "SY26-V3-R2-M38-D4-V1-CANYON-326-01",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 38,
+                  "D": 4,
+                  "V": 1
+                },
+                "multiplier": 3,
+                "motorMs": 372.9770256522381,
+                "cognitiveMs": 241.84092032037648,
+                "effectiveMs": 614.8179459726146,
+                "effectiveMsPerHan": 247.97340159407727,
+                "score": 9.060881736278946
+              }
+            },
+            {
+              "multiplier": 5,
+              "rank": 29,
+              "tied": 1,
+              "rankRatio": 0.11788617886178862,
+              "targetMs": 789.676849084789,
+              "bestMs": 776.0031298565038,
+              "differenceMs": 13.673719228285108,
+              "differenceMsPerHan": 5.514996254893333,
+              "slowerThanBestPercent": 1.7620701131467873,
+              "bestId": "SY26-V3-R2-M38-D5-V0-CANYON-331-01",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 38,
+                "D": 5,
+                "V": 0
+              },
+              "second": {
+                "id": "SY26-V3-R2-M38-D4-V1-CANYON-326-01",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 38,
+                  "D": 4,
+                  "V": 1
+                },
+                "multiplier": 5,
+                "motorMs": 372.9770256522381,
+                "cognitiveMs": 403.0682005339608,
+                "effectiveMs": 776.045226186199,
+                "effectiveMsPerHan": 313.0009066729625,
+                "score": 8.880053716875656
+              }
+            }
+          ]
+        },
+        {
+          "budget": 42,
+          "layoutCount": 280,
+          "opponentCount": 279,
+          "addedOpponents": 34,
+          "coverage": {
+            "2": 9995,
+            "3": 9995,
+            "4": 10000
+          },
+          "ranks": [
+            {
+              "multiplier": 1,
+              "rank": 31,
+              "tied": 1,
+              "rankRatio": 0.11071428571428571,
+              "targetMs": 446.61987303896444,
+              "bestMs": 442.96025900650136,
+              "differenceMs": 3.6596140324630824,
+              "differenceMsPerHan": 1.4760254577730052,
+              "slowerThanBestPercent": 0.8261720906230032,
+              "bestId": "SY26-V3-R2-M41-D6-V1-ULP-01",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 41,
+                "D": 6,
+                "V": 1
+              },
+              "second": {
+                "id": "SY26-V3-R2-M40-D6-V0-LP-01",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 40,
+                  "D": 6,
+                  "V": 0
+                },
+                "multiplier": 1,
+                "motorMs": 354.9046830149487,
+                "cognitiveMs": 88.2727923777645,
+                "effectiveMs": 443.17747539271323,
+                "effectiveMsPerHan": 178.7459634236207,
+                "score": 9.17243269704493
+              }
+            },
+            {
+              "multiplier": 2,
+              "rank": 9,
+              "tied": 1,
+              "rankRatio": 0.03214285714285714,
+              "targetMs": 532.3841170504205,
+              "bestMs": 530.265463197316,
+              "differenceMs": 2.118653853104547,
+              "differenceMsPerHan": 0.8545127971559623,
+              "slowerThanBestPercent": 0.3995458878897756,
+              "bestId": "UM40-ac9707a932d1",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 40,
+                "D": 3,
+                "V": 1
+              },
+              "second": {
+                "id": "UM40-dff81aa57dd2",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 40,
+                  "D": 3,
+                  "V": 1
+                },
+                "multiplier": 2,
+                "motorMs": 360.55793585051947,
+                "cognitiveMs": 169.84283282302022,
+                "effectiveMs": 530.4007686735397,
+                "effectiveMsPerHan": 213.9255753311231,
+                "score": 9.131431923825588
+              }
+            },
+            {
+              "multiplier": 3,
+              "rank": 11,
+              "tied": 1,
+              "rankRatio": 0.039285714285714285,
+              "targetMs": 618.1483610618766,
+              "bestMs": 613.9141203785424,
+              "differenceMs": 4.234240683334178,
+              "differenceMsPerHan": 1.7077885775656512,
+              "slowerThanBestPercent": 0.6897122158915852,
+              "bestId": "SY26-V3-R2-M38-D5-V0-CANYON-331-01",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 38,
+                "D": 5,
+                "V": 0
+              },
+              "second": {
+                "id": "SY26-V3-R2-M38-D4-V1-CANYON-326-01",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 38,
+                  "D": 4,
+                  "V": 1
+                },
+                "multiplier": 3,
+                "motorMs": 372.9770256522381,
+                "cognitiveMs": 241.84092032037648,
+                "effectiveMs": 614.8179459726146,
+                "effectiveMsPerHan": 247.97340159407727,
+                "score": 9.060881736278946
+              }
+            },
+            {
+              "multiplier": 5,
+              "rank": 29,
+              "tied": 1,
+              "rankRatio": 0.10357142857142858,
+              "targetMs": 789.676849084789,
+              "bestMs": 776.0031298565038,
+              "differenceMs": 13.673719228285108,
+              "differenceMsPerHan": 5.514996254893333,
+              "slowerThanBestPercent": 1.7620701131467873,
+              "bestId": "SY26-V3-R2-M38-D5-V0-CANYON-331-01",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 38,
+                "D": 5,
+                "V": 0
+              },
+              "second": {
+                "id": "SY26-V3-R2-M38-D4-V1-CANYON-326-01",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 38,
+                  "D": 4,
+                  "V": 1
+                },
+                "multiplier": 5,
+                "motorMs": 372.9770256522381,
+                "cognitiveMs": 403.0682005339608,
+                "effectiveMs": 776.045226186199,
+                "effectiveMsPerHan": 313.0009066729625,
+                "score": 8.880053716875656
+              }
+            }
+          ]
+        },
+        {
+          "budget": 44,
+          "layoutCount": 292,
+          "opponentCount": 291,
+          "addedOpponents": 46,
+          "coverage": {
+            "2": 9995,
+            "3": 9995,
+            "4": 10000
+          },
+          "ranks": [
+            {
+              "multiplier": 1,
+              "rank": 37,
+              "tied": 1,
+              "rankRatio": 0.1267123287671233,
+              "targetMs": 446.61987303896444,
+              "bestMs": 441.15554134618765,
+              "differenceMs": 5.4643316927767955,
+              "differenceMsPerHan": 2.203918942464554,
+              "slowerThanBestPercent": 1.2386406109968309,
+              "bestId": "SY26-V3-R2-M44-D9-HOME-SPEED",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 44,
+                "D": 9,
+                "V": 0
+              },
+              "second": {
+                "id": "SY26-V3-R2-M43-D9-ULTIMATE-387",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 43,
+                  "D": 9,
+                  "V": 0
+                },
+                "multiplier": 1,
+                "motorMs": 352.2516971683259,
+                "cognitiveMs": 89.11585071561485,
+                "effectiveMs": 441.36754788394074,
+                "effectiveMsPerHan": 178.01596866024565,
+                "score": 9.134972674407194
+              }
+            },
+            {
+              "multiplier": 2,
+              "rank": 15,
+              "tied": 1,
+              "rankRatio": 0.05136986301369863,
+              "targetMs": 532.3841170504205,
+              "bestMs": 525.2844784142774,
+              "differenceMs": 7.0996386361431405,
+              "differenceMsPerHan": 2.8634843114543003,
+              "slowerThanBestPercent": 1.3515797492390116,
+              "bestId": "SY26-V3-R2-M43-D9-V1-CANYON-FAST-01",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 43,
+                "D": 9,
+                "V": 1
+              },
+              "second": {
+                "id": "SY26-V3-R2-M44-D9-HOME-SPEED",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 44,
+                  "D": 9,
+                  "V": 0
+                },
+                "multiplier": 2,
+                "motorMs": 352.1199153042899,
+                "cognitiveMs": 178.0712520837955,
+                "effectiveMs": 530.1911673880854,
+                "effectiveMsPerHan": 213.841037226676,
+                "score": 9.127823407431357
+              }
+            },
+            {
+              "multiplier": 3,
+              "rank": 13,
+              "tied": 1,
+              "rankRatio": 0.04452054794520548,
+              "targetMs": 618.1483610618766,
+              "bestMs": 606.4292257280456,
+              "differenceMs": 11.719135333830991,
+              "differenceMsPerHan": 4.726657495129217,
+              "slowerThanBestPercent": 1.932481951172726,
+              "bestId": "SY26-V3-R2-M43-D9-V1-CANYON-FAST-01",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 43,
+                "D": 9,
+                "V": 1
+              },
+              "second": {
+                "id": "SY26-V3-R2-M43-D9-V1-CANYON-293-01",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 43,
+                  "D": 9,
+                  "V": 1
+                },
+                "multiplier": 3,
+                "motorMs": 372.5540558513422,
+                "cognitiveMs": 239.30192604458438,
+                "effectiveMs": 611.8559818959266,
+                "effectiveMsPerHan": 246.77875802144396,
+                "score": 9.017229779822927
+              }
+            },
+            {
+              "multiplier": 5,
+              "rank": 31,
+              "tied": 1,
+              "rankRatio": 0.10616438356164383,
+              "targetMs": 789.676849084789,
+              "bestMs": 768.718720355582,
+              "differenceMs": 20.95812872920692,
+              "differenceMsPerHan": 8.453003862479136,
+              "slowerThanBestPercent": 2.7263715809486766,
+              "bestId": "SY26-V3-R2-M43-D9-V1-CANYON-FAST-01",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 43,
+                "D": 9,
+                "V": 1
+              },
+              "second": {
+                "id": "SY26-V3-R2-M43-D9-V1-CANYON-293-01",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 43,
+                  "D": 9,
+                  "V": 1
+                },
+                "multiplier": 5,
+                "motorMs": 372.5540558513422,
+                "cognitiveMs": 398.8365434076406,
+                "effectiveMs": 771.3905992589828,
+                "effectiveMsPerHan": 311.1235644778396,
+                "score": 8.826792211294563
+              }
+            }
+          ]
+        },
+        {
+          "budget": 48,
+          "layoutCount": 298,
+          "opponentCount": 297,
+          "addedOpponents": 52,
+          "coverage": {
+            "2": 9995,
+            "3": 9995,
+            "4": 10000
+          },
+          "ranks": [
+            {
+              "multiplier": 1,
+              "rank": 38,
+              "tied": 1,
+              "rankRatio": 0.12751677852348994,
+              "targetMs": 446.61987303896444,
+              "bestMs": 441.15554134618765,
+              "differenceMs": 5.4643316927767955,
+              "differenceMsPerHan": 2.203918942464554,
+              "slowerThanBestPercent": 1.2386406109968309,
+              "bestId": "SY26-V3-R2-M44-D9-HOME-SPEED",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 44,
+                "D": 9,
+                "V": 0
+              },
+              "second": {
+                "id": "SY26-V3-R2-M43-D9-ULTIMATE-387",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 43,
+                  "D": 9,
+                  "V": 0
+                },
+                "multiplier": 1,
+                "motorMs": 352.2516971683259,
+                "cognitiveMs": 89.11585071561485,
+                "effectiveMs": 441.36754788394074,
+                "effectiveMsPerHan": 178.01596866024565,
+                "score": 9.134972674407194
+              }
+            },
+            {
+              "multiplier": 2,
+              "rank": 15,
+              "tied": 1,
+              "rankRatio": 0.050335570469798654,
+              "targetMs": 532.3841170504205,
+              "bestMs": 525.2844784142774,
+              "differenceMs": 7.0996386361431405,
+              "differenceMsPerHan": 2.8634843114543003,
+              "slowerThanBestPercent": 1.3515797492390116,
+              "bestId": "SY26-V3-R2-M43-D9-V1-CANYON-FAST-01",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 43,
+                "D": 9,
+                "V": 1
+              },
+              "second": {
+                "id": "SY26-V3-R2-M44-D9-HOME-SPEED",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 44,
+                  "D": 9,
+                  "V": 0
+                },
+                "multiplier": 2,
+                "motorMs": 352.1199153042899,
+                "cognitiveMs": 178.0712520837955,
+                "effectiveMs": 530.1911673880854,
+                "effectiveMsPerHan": 213.841037226676,
+                "score": 9.127823407431357
+              }
+            },
+            {
+              "multiplier": 3,
+              "rank": 13,
+              "tied": 1,
+              "rankRatio": 0.0436241610738255,
+              "targetMs": 618.1483610618766,
+              "bestMs": 606.4292257280456,
+              "differenceMs": 11.719135333830991,
+              "differenceMsPerHan": 4.726657495129217,
+              "slowerThanBestPercent": 1.932481951172726,
+              "bestId": "SY26-V3-R2-M43-D9-V1-CANYON-FAST-01",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 43,
+                "D": 9,
+                "V": 1
+              },
+              "second": {
+                "id": "SY26-V3-R2-M43-D9-V1-CANYON-293-01",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 43,
+                  "D": 9,
+                  "V": 1
+                },
+                "multiplier": 3,
+                "motorMs": 372.5540558513422,
+                "cognitiveMs": 239.30192604458438,
+                "effectiveMs": 611.8559818959266,
+                "effectiveMsPerHan": 246.77875802144396,
+                "score": 9.017229779822927
+              }
+            },
+            {
+              "multiplier": 5,
+              "rank": 31,
+              "tied": 1,
+              "rankRatio": 0.1040268456375839,
+              "targetMs": 789.676849084789,
+              "bestMs": 768.718720355582,
+              "differenceMs": 20.95812872920692,
+              "differenceMsPerHan": 8.453003862479136,
+              "slowerThanBestPercent": 2.7263715809486766,
+              "bestId": "SY26-V3-R2-M43-D9-V1-CANYON-FAST-01",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 43,
+                "D": 9,
+                "V": 1
+              },
+              "second": {
+                "id": "SY26-V3-R2-M43-D9-V1-CANYON-293-01",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 43,
+                  "D": 9,
+                  "V": 1
+                },
+                "multiplier": 5,
+                "motorMs": 372.5540558513422,
+                "cognitiveMs": 398.8365434076406,
+                "effectiveMs": 771.3905992589828,
+                "effectiveMsPerHan": 311.1235644778396,
+                "score": 8.826792211294563
+              }
+            }
+          ]
+        },
+        {
+          "budget": null,
+          "layoutCount": 302,
+          "opponentCount": 301,
+          "addedOpponents": 56,
+          "coverage": {
+            "2": 9995,
+            "3": 9995,
+            "4": 10000
+          },
+          "ranks": [
+            {
+              "multiplier": 1,
+              "rank": 38,
+              "tied": 1,
+              "rankRatio": 0.12582781456953643,
+              "targetMs": 446.61987303896444,
+              "bestMs": 441.15554134618765,
+              "differenceMs": 5.4643316927767955,
+              "differenceMsPerHan": 2.203918942464554,
+              "slowerThanBestPercent": 1.2386406109968309,
+              "bestId": "SY26-V3-R2-M44-D9-HOME-SPEED",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 44,
+                "D": 9,
+                "V": 0
+              },
+              "second": {
+                "id": "SY26-V3-R2-M43-D9-ULTIMATE-387",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 43,
+                  "D": 9,
+                  "V": 0
+                },
+                "multiplier": 1,
+                "motorMs": 352.2516971683259,
+                "cognitiveMs": 89.11585071561485,
+                "effectiveMs": 441.36754788394074,
+                "effectiveMsPerHan": 178.01596866024565,
+                "score": 9.134972674407194
+              }
+            },
+            {
+              "multiplier": 2,
+              "rank": 15,
+              "tied": 1,
+              "rankRatio": 0.04966887417218543,
+              "targetMs": 532.3841170504205,
+              "bestMs": 525.2844784142774,
+              "differenceMs": 7.0996386361431405,
+              "differenceMsPerHan": 2.8634843114543003,
+              "slowerThanBestPercent": 1.3515797492390116,
+              "bestId": "SY26-V3-R2-M43-D9-V1-CANYON-FAST-01",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 43,
+                "D": 9,
+                "V": 1
+              },
+              "second": {
+                "id": "SY26-V3-R2-M44-D9-HOME-SPEED",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 44,
+                  "D": 9,
+                  "V": 0
+                },
+                "multiplier": 2,
+                "motorMs": 352.1199153042899,
+                "cognitiveMs": 178.0712520837955,
+                "effectiveMs": 530.1911673880854,
+                "effectiveMsPerHan": 213.841037226676,
+                "score": 9.127823407431357
+              }
+            },
+            {
+              "multiplier": 3,
+              "rank": 13,
+              "tied": 1,
+              "rankRatio": 0.04304635761589404,
+              "targetMs": 618.1483610618766,
+              "bestMs": 606.4292257280456,
+              "differenceMs": 11.719135333830991,
+              "differenceMsPerHan": 4.726657495129217,
+              "slowerThanBestPercent": 1.932481951172726,
+              "bestId": "SY26-V3-R2-M43-D9-V1-CANYON-FAST-01",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 43,
+                "D": 9,
+                "V": 1
+              },
+              "second": {
+                "id": "SY26-V3-R2-M43-D9-V1-CANYON-293-01",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 43,
+                  "D": 9,
+                  "V": 1
+                },
+                "multiplier": 3,
+                "motorMs": 372.5540558513422,
+                "cognitiveMs": 239.30192604458438,
+                "effectiveMs": 611.8559818959266,
+                "effectiveMsPerHan": 246.77875802144396,
+                "score": 9.017229779822927
+              }
+            },
+            {
+              "multiplier": 5,
+              "rank": 31,
+              "tied": 1,
+              "rankRatio": 0.10264900662251655,
+              "targetMs": 789.676849084789,
+              "bestMs": 768.718720355582,
+              "differenceMs": 20.95812872920692,
+              "differenceMsPerHan": 8.453003862479136,
+              "slowerThanBestPercent": 2.7263715809486766,
+              "bestId": "SY26-V3-R2-M43-D9-V1-CANYON-FAST-01",
+              "bestMemory": {
+                "definition": "M-R2",
+                "M": 43,
+                "D": 9,
+                "V": 1
+              },
+              "second": {
+                "id": "SY26-V3-R2-M43-D9-V1-CANYON-293-01",
+                "memory": {
+                  "definition": "M-R2",
+                  "M": 43,
+                  "D": 9,
+                  "V": 1
+                },
+                "multiplier": 5,
+                "motorMs": 372.5540558513422,
+                "cognitiveMs": 398.8365434076406,
+                "effectiveMs": 771.3905992589828,
+                "effectiveMsPerHan": 311.1235644778396,
+                "score": 8.826792211294563
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CR-REF-7e650f7a4c",
+      "name": "莲道",
+      "budgets": [
+        [
+          21,
+          24
+        ],
+        [
+          22,
+          24
+        ],
+        [
+          24,
+          25
+        ],
+        null
+      ],
+      "displayBudgets": [
+        [
+          21,
+          24
+        ],
+        [
+          22,
+          24
+        ],
+        null
+      ],
+      "capacity": [
+        21,
+        21
+      ],
+      "toned": true,
+      "memory": {
+        "definition": "M-T1",
+        "lower": 21,
+        "guard": 24,
+        "D": 2
+      },
+      "scope": "pure-y",
+      "pool": "24",
+      "rows": [
+        {
+          "budget": [
+            21,
+            24
+          ],
+          "layoutCount": 10,
+          "opponentCount": 9,
+          "addedOpponents": 0,
+          "coverage": {
+            "2": 9995,
+            "4": 10000
+          },
+          "ranks": [
+            {
+              "multiplier": 1,
+              "rank": 1,
+              "tied": 1,
+              "rankRatio": 0.1,
+              "targetMs": 419.065210394176,
+              "bestMs": 419.065210394176,
+              "differenceMs": 0,
+              "differenceMsPerHan": 0,
+              "slowerThanBestPercent": 0,
+              "bestId": "CR-REF-7e650f7a4c",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 21,
+                "guard": 24,
+                "D": 2
+              },
+              "second": {
+                "id": "CR-REF-f89a91f7a5",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 21,
+                  "guard": 24,
+                  "D": 2
+                },
+                "multiplier": 1,
+                "motorMs": 381.1068586448635,
+                "cognitiveMs": 38.70001770485354,
+                "effectiveMs": 419.8068763497171,
+                "effectiveMsPerHan": 179.1005532107088,
+                "score": 9.275797470498912
+              }
+            },
+            {
+              "multiplier": 2,
+              "rank": 1,
+              "tied": 1,
+              "rankRatio": 0.1,
+              "targetMs": 456.74766939093985,
+              "bestMs": 456.74766939093985,
+              "differenceMs": 0,
+              "differenceMsPerHan": 0,
+              "slowerThanBestPercent": 0,
+              "bestId": "CR-REF-7e650f7a4c",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 21,
+                "guard": 24,
+                "D": 2
+              },
+              "second": {
+                "id": "CR-REF-f89a91f7a5",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 21,
+                  "guard": 24,
+                  "D": 2
+                },
+                "multiplier": 2,
+                "motorMs": 381.1068586448635,
+                "cognitiveMs": 77.40003540970709,
+                "effectiveMs": 458.5068940545706,
+                "effectiveMsPerHan": 195.61098924851564,
+                "score": 8.809531882850667
+              }
+            },
+            {
+              "multiplier": 3,
+              "rank": 1,
+              "tied": 1,
+              "rankRatio": 0.1,
+              "targetMs": 494.43012838770375,
+              "bestMs": 494.43012838770375,
+              "differenceMs": 0,
+              "differenceMsPerHan": 0,
+              "slowerThanBestPercent": 0,
+              "bestId": "CR-REF-7e650f7a4c",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 21,
+                "guard": 24,
+                "D": 2
+              },
+              "second": {
+                "id": "CR-REF-f89a91f7a5",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 21,
+                  "guard": 24,
+                  "D": 2
+                },
+                "multiplier": 3,
+                "motorMs": 381.1068586448635,
+                "cognitiveMs": 116.10005311456064,
+                "effectiveMs": 497.20691175942414,
+                "effectiveMsPerHan": 212.1214252863225,
+                "score": 8.450861527854736
+              }
+            },
+            {
+              "multiplier": 5,
+              "rank": 1,
+              "tied": 1,
+              "rankRatio": 0.1,
+              "targetMs": 569.7950463812315,
+              "bestMs": 569.7950463812315,
+              "differenceMs": 0,
+              "differenceMsPerHan": 0,
+              "slowerThanBestPercent": 0,
+              "bestId": "CR-REF-7e650f7a4c",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 21,
+                "guard": 24,
+                "D": 2
+              },
+              "second": {
+                "id": "CR-REF-f89a91f7a5",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 21,
+                  "guard": 24,
+                  "D": 2
+                },
+                "multiplier": 5,
+                "motorMs": 381.1068586448635,
+                "cognitiveMs": 193.5000885242677,
+                "effectiveMs": 574.6069471691312,
+                "effectiveMsPerHan": 245.1422973619362,
+                "score": 7.9352660089933496
+              }
+            }
+          ]
+        },
+        {
+          "budget": [
+            22,
+            24
+          ],
+          "layoutCount": 23,
+          "opponentCount": 22,
+          "addedOpponents": 13,
+          "coverage": {
+            "2": 9995,
+            "4": 10000
+          },
+          "ranks": [
+            {
+              "multiplier": 1,
+              "rank": 8,
+              "tied": 1,
+              "rankRatio": 0.34782608695652173,
+              "targetMs": 419.065210394176,
+              "bestMs": 416.17634986762135,
+              "differenceMs": 2.8888605265546516,
+              "differenceMsPerHan": 1.2324631815309317,
+              "slowerThanBestPercent": 0.694143366741899,
+              "bestId": "CR-REF-17983edeb8",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 22,
+                "guard": 24,
+                "D": 2
+              },
+              "second": {
+                "id": "CR-GPU-29ce221cfe",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 22,
+                  "guard": 24,
+                  "D": 2
+                },
+                "multiplier": 1,
+                "motorMs": 379.010497095393,
+                "cognitiveMs": 39.341405222096114,
+                "effectiveMs": 418.35190231748913,
+                "effectiveMsPerHan": 178.47982337334864,
+                "score": 9.243649248999702
+              }
+            },
+            {
+              "multiplier": 2,
+              "rank": 2,
+              "tied": 1,
+              "rankRatio": 0.08695652173913043,
+              "targetMs": 456.74766939093985,
+              "bestMs": 455.72763081749616,
+              "differenceMs": 1.020038573443685,
+              "differenceMsPerHan": 0.43517503664671153,
+              "slowerThanBestPercent": 0.2238263612881916,
+              "bestId": "CR-REF-17983edeb8",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 22,
+                "guard": 24,
+                "D": 2
+              },
+              "second": {
+                "id": "CR-REF-7e650f7a4c",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 21,
+                  "guard": 24,
+                  "D": 2
+                },
+                "multiplier": 2,
+                "motorMs": 381.3827513974121,
+                "cognitiveMs": 75.36491799352775,
+                "effectiveMs": 456.74766939093985,
+                "effectiveMsPerHan": 194.86045816332273,
+                "score": 8.775730982658514
+              }
+            },
+            {
+              "multiplier": 3,
+              "rank": 1,
+              "tied": 1,
+              "rankRatio": 0.043478260869565216,
+              "targetMs": 494.43012838770375,
+              "bestMs": 494.43012838770375,
+              "differenceMs": 0,
+              "differenceMsPerHan": 0,
+              "slowerThanBestPercent": 0,
+              "bestId": "CR-REF-7e650f7a4c",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 21,
+                "guard": 24,
+                "D": 2
+              },
+              "second": {
+                "id": "CR-REF-17983edeb8",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 22,
+                  "guard": 24,
+                  "D": 2
+                },
+                "multiplier": 3,
+                "motorMs": 376.62506891774655,
+                "cognitiveMs": 118.6538428496244,
+                "effectiveMs": 495.2789117673709,
+                "effectiveMsPerHan": 211.29889024790324,
+                "score": 8.41809194928856
+              }
+            },
+            {
+              "multiplier": 5,
+              "rank": 1,
+              "tied": 1,
+              "rankRatio": 0.043478260869565216,
+              "targetMs": 569.7950463812315,
+              "bestMs": 569.7950463812315,
+              "differenceMs": 0,
+              "differenceMsPerHan": 0,
+              "slowerThanBestPercent": 0,
+              "bestId": "CR-REF-7e650f7a4c",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 21,
+                "guard": 24,
+                "D": 2
+              },
+              "second": {
+                "id": "CR-REF-cd3cc7adfe",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 22,
+                  "guard": 24,
+                  "D": 2
+                },
+                "multiplier": 5,
+                "motorMs": 382.1607233819695,
+                "cognitiveMs": 189.5265164640632,
+                "effectiveMs": 571.6872398460328,
+                "effectiveMsPerHan": 243.89667413316212,
+                "score": 7.894945135061464
+              }
+            }
+          ]
+        },
+        {
+          "budget": [
+            24,
+            25
+          ],
+          "layoutCount": 24,
+          "opponentCount": 23,
+          "addedOpponents": 14,
+          "coverage": {
+            "2": 9995,
+            "4": 10000
+          },
+          "ranks": [
+            {
+              "multiplier": 1,
+              "rank": 9,
+              "tied": 1,
+              "rankRatio": 0.375,
+              "targetMs": 419.065210394176,
+              "bestMs": 416.04485406275734,
+              "differenceMs": 3.020356331418668,
+              "differenceMsPerHan": 1.2885627185389978,
+              "slowerThanBestPercent": 0.7259689194384482,
+              "bestId": "CR-LAN-f19a0ad1dc",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 24,
+                "guard": 25,
+                "D": 2
+              },
+              "second": {
+                "id": "CR-REF-17983edeb8",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 22,
+                  "guard": 24,
+                  "D": 2
+                },
+                "multiplier": 1,
+                "motorMs": 376.62506891774655,
+                "cognitiveMs": 39.5512809498748,
+                "effectiveMs": 416.17634986762135,
+                "effectiveMsPerHan": 177.5516760054488,
+                "score": 9.195579564941905
+              }
+            },
+            {
+              "multiplier": 2,
+              "rank": 3,
+              "tied": 1,
+              "rankRatio": 0.125,
+              "targetMs": 456.74766939093985,
+              "bestMs": 455.2564758662064,
+              "differenceMs": 1.4911935247334327,
+              "differenceMsPerHan": 0.6361820167078349,
+              "slowerThanBestPercent": 0.32755020604510277,
+              "bestId": "CR-LAN-f19a0ad1dc",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 24,
+                "guard": 25,
+                "D": 2
+              },
+              "second": {
+                "id": "CR-REF-17983edeb8",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 22,
+                  "guard": 24,
+                  "D": 2
+                },
+                "multiplier": 2,
+                "motorMs": 376.62506891774655,
+                "cognitiveMs": 79.1025618997496,
+                "effectiveMs": 455.72763081749616,
+                "effectiveMsPerHan": 194.42528312667602,
+                "score": 8.75613245000609
+              }
+            },
+            {
+              "multiplier": 3,
+              "rank": 1,
+              "tied": 1,
+              "rankRatio": 0.041666666666666664,
+              "targetMs": 494.43012838770375,
+              "bestMs": 494.43012838770375,
+              "differenceMs": 0,
+              "differenceMsPerHan": 0,
+              "slowerThanBestPercent": 0,
+              "bestId": "CR-REF-7e650f7a4c",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 21,
+                "guard": 24,
+                "D": 2
+              },
+              "second": {
+                "id": "CR-LAN-f19a0ad1dc",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 24,
+                  "guard": 25,
+                  "D": 2
+                },
+                "multiplier": 3,
+                "motorMs": 376.83323225930826,
+                "cognitiveMs": 117.63486541034723,
+                "effectiveMs": 494.4680976696555,
+                "effectiveMsPerHan": 210.9529758247891,
+                "score": 8.404310810083599
+              }
+            },
+            {
+              "multiplier": 5,
+              "rank": 1,
+              "tied": 1,
+              "rankRatio": 0.041666666666666664,
+              "targetMs": 569.7950463812315,
+              "bestMs": 569.7950463812315,
+              "differenceMs": 0,
+              "differenceMsPerHan": 0,
+              "slowerThanBestPercent": 0,
+              "bestId": "CR-REF-7e650f7a4c",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 21,
+                "guard": 24,
+                "D": 2
+              },
+              "second": {
+                "id": "CR-REF-cd3cc7adfe",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 22,
+                  "guard": 24,
+                  "D": 2
+                },
+                "multiplier": 5,
+                "motorMs": 382.1607233819695,
+                "cognitiveMs": 189.5265164640632,
+                "effectiveMs": 571.6872398460328,
+                "effectiveMsPerHan": 243.89667413316212,
+                "score": 7.894945135061464
+              }
+            }
+          ]
+        },
+        {
+          "budget": null,
+          "layoutCount": 24,
+          "opponentCount": 23,
+          "addedOpponents": 14,
+          "coverage": {
+            "2": 9995,
+            "4": 10000
+          },
+          "ranks": [
+            {
+              "multiplier": 1,
+              "rank": 9,
+              "tied": 1,
+              "rankRatio": 0.375,
+              "targetMs": 419.065210394176,
+              "bestMs": 416.04485406275734,
+              "differenceMs": 3.020356331418668,
+              "differenceMsPerHan": 1.2885627185389978,
+              "slowerThanBestPercent": 0.7259689194384482,
+              "bestId": "CR-LAN-f19a0ad1dc",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 24,
+                "guard": 25,
+                "D": 2
+              },
+              "second": {
+                "id": "CR-REF-17983edeb8",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 22,
+                  "guard": 24,
+                  "D": 2
+                },
+                "multiplier": 1,
+                "motorMs": 376.62506891774655,
+                "cognitiveMs": 39.5512809498748,
+                "effectiveMs": 416.17634986762135,
+                "effectiveMsPerHan": 177.5516760054488,
+                "score": 9.195579564941905
+              }
+            },
+            {
+              "multiplier": 2,
+              "rank": 3,
+              "tied": 1,
+              "rankRatio": 0.125,
+              "targetMs": 456.74766939093985,
+              "bestMs": 455.2564758662064,
+              "differenceMs": 1.4911935247334327,
+              "differenceMsPerHan": 0.6361820167078349,
+              "slowerThanBestPercent": 0.32755020604510277,
+              "bestId": "CR-LAN-f19a0ad1dc",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 24,
+                "guard": 25,
+                "D": 2
+              },
+              "second": {
+                "id": "CR-REF-17983edeb8",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 22,
+                  "guard": 24,
+                  "D": 2
+                },
+                "multiplier": 2,
+                "motorMs": 376.62506891774655,
+                "cognitiveMs": 79.1025618997496,
+                "effectiveMs": 455.72763081749616,
+                "effectiveMsPerHan": 194.42528312667602,
+                "score": 8.75613245000609
+              }
+            },
+            {
+              "multiplier": 3,
+              "rank": 1,
+              "tied": 1,
+              "rankRatio": 0.041666666666666664,
+              "targetMs": 494.43012838770375,
+              "bestMs": 494.43012838770375,
+              "differenceMs": 0,
+              "differenceMsPerHan": 0,
+              "slowerThanBestPercent": 0,
+              "bestId": "CR-REF-7e650f7a4c",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 21,
+                "guard": 24,
+                "D": 2
+              },
+              "second": {
+                "id": "CR-LAN-f19a0ad1dc",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 24,
+                  "guard": 25,
+                  "D": 2
+                },
+                "multiplier": 3,
+                "motorMs": 376.83323225930826,
+                "cognitiveMs": 117.63486541034723,
+                "effectiveMs": 494.4680976696555,
+                "effectiveMsPerHan": 210.9529758247891,
+                "score": 8.404310810083599
+              }
+            },
+            {
+              "multiplier": 5,
+              "rank": 1,
+              "tied": 1,
+              "rankRatio": 0.041666666666666664,
+              "targetMs": 569.7950463812315,
+              "bestMs": 569.7950463812315,
+              "differenceMs": 0,
+              "differenceMsPerHan": 0,
+              "slowerThanBestPercent": 0,
+              "bestId": "CR-REF-7e650f7a4c",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 21,
+                "guard": 24,
+                "D": 2
+              },
+              "second": {
+                "id": "CR-REF-cd3cc7adfe",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 22,
+                  "guard": 24,
+                  "D": 2
+                },
+                "multiplier": 5,
+                "motorMs": 382.1607233819695,
+                "cognitiveMs": 189.5265164640632,
+                "effectiveMs": 571.6872398460328,
+                "effectiveMsPerHan": 243.89667413316212,
+                "score": 7.894945135061464
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T2126-V52-M4-ec60a3637a99",
+      "name": "鹮道",
+      "budgets": [
+        [
+          18,
+          21
+        ],
+        [
+          20,
+          23
+        ],
+        [
+          22,
+          23
+        ],
+        null
+      ],
+      "displayBudgets": [
+        [
+          18,
+          21
+        ],
+        [
+          20,
+          23
+        ],
+        null
+      ],
+      "capacity": [
+        21,
+        26
+      ],
+      "toned": true,
+      "memory": {
+        "definition": "M-T1",
+        "lower": 18,
+        "guard": 21,
+        "D": 2
+      },
+      "scope": "pure-y",
+      "pool": "234",
+      "rows": [
+        {
+          "budget": [
+            18,
+            21
+          ],
+          "layoutCount": 3,
+          "opponentCount": 2,
+          "addedOpponents": 0,
+          "coverage": {
+            "2": 9995,
+            "3": 9995,
+            "4": 10000
+          },
+          "ranks": [
+            {
+              "multiplier": 1,
+              "rank": 2,
+              "tied": 1,
+              "rankRatio": 0.6666666666666666,
+              "targetMs": 432.7491095353378,
+              "bestMs": 432.29547008371327,
+              "differenceMs": 0.45363945162455366,
+              "differenceMsPerHan": 0.18296557322940998,
+              "slowerThanBestPercent": 0.10493735951864293,
+              "bestId": "T2126-V52-R1-bf064ef92931",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 18,
+                "guard": 21,
+                "D": 2
+              },
+              "second": {
+                "id": "T2126-V52-M4-ec60a3637a99",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 18,
+                  "guard": 21,
+                  "D": 2
+                },
+                "multiplier": 1,
+                "motorMs": 376.707053242712,
+                "cognitiveMs": 56.04205629262585,
+                "effectiveMs": 432.7491095353378,
+                "effectiveMsPerHan": 174.53990962889932,
+                "score": 8.956597079762767
+              }
+            },
+            {
+              "multiplier": 2,
+              "rank": 1,
+              "tied": 1,
+              "rankRatio": 0.3333333333333333,
+              "targetMs": 488.7911658279637,
+              "bestMs": 488.7911658279637,
+              "differenceMs": 0,
+              "differenceMsPerHan": 0,
+              "slowerThanBestPercent": 0,
+              "bestId": "T2126-V52-M4-ec60a3637a99",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 18,
+                "guard": 21,
+                "D": 2
+              },
+              "second": {
+                "id": "T2126-V52-R1-bf064ef92931",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 18,
+                  "guard": 21,
+                  "D": 2
+                },
+                "multiplier": 2,
+                "motorMs": 374.4399638568445,
+                "cognitiveMs": 115.71101245373761,
+                "effectiveMs": 490.1509763105821,
+                "effectiveMsPerHan": 197.69169993584882,
+                "score": 8.438487530419778
+              }
+            },
+            {
+              "multiplier": 3,
+              "rank": 1,
+              "tied": 1,
+              "rankRatio": 0.3333333333333333,
+              "targetMs": 544.8332221205895,
+              "bestMs": 544.8332221205895,
+              "differenceMs": 0,
+              "differenceMsPerHan": 0,
+              "slowerThanBestPercent": 0,
+              "bestId": "T2126-V52-M4-ec60a3637a99",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 18,
+                "guard": 21,
+                "D": 2
+              },
+              "second": {
+                "id": "T2126-V52-R1-bf064ef92931",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 18,
+                  "guard": 21,
+                  "D": 2
+                },
+                "multiplier": 3,
+                "motorMs": 374.4399638568445,
+                "cognitiveMs": 173.5665186806064,
+                "effectiveMs": 548.0064825374509,
+                "effectiveMsPerHan": 221.0264558160277,
+                "score": 8.076247548582826
+              }
+            },
+            {
+              "multiplier": 5,
+              "rank": 1,
+              "tied": 1,
+              "rankRatio": 0.3333333333333333,
+              "targetMs": 656.9173347058413,
+              "bestMs": 656.9173347058413,
+              "differenceMs": 0,
+              "differenceMsPerHan": 0,
+              "slowerThanBestPercent": 0,
+              "bestId": "T2126-V52-M4-ec60a3637a99",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 18,
+                "guard": 21,
+                "D": 2
+              },
+              "second": {
+                "id": "T2126-V52-R1-bf064ef92931",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 18,
+                  "guard": 21,
+                  "D": 2
+                },
+                "multiplier": 5,
+                "motorMs": 374.4399638568445,
+                "cognitiveMs": 289.27753113434403,
+                "effectiveMs": 663.7174949911885,
+                "effectiveMsPerHan": 267.6959675763855,
+                "score": 7.594721041345306
+              }
+            }
+          ]
+        },
+        {
+          "budget": [
+            20,
+            23
+          ],
+          "layoutCount": 7,
+          "opponentCount": 6,
+          "addedOpponents": 4,
+          "coverage": {
+            "2": 9995,
+            "3": 9995,
+            "4": 10000
+          },
+          "ranks": [
+            {
+              "multiplier": 1,
+              "rank": 2,
+              "tied": 1,
+              "rankRatio": 0.2857142857142857,
+              "targetMs": 432.7491095353378,
+              "bestMs": 432.29547008371327,
+              "differenceMs": 0.45363945162455366,
+              "differenceMsPerHan": 0.18296557322940998,
+              "slowerThanBestPercent": 0.10493735951864293,
+              "bestId": "T2126-V52-R1-bf064ef92931",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 18,
+                "guard": 21,
+                "D": 2
+              },
+              "second": {
+                "id": "T2126-V52-M4-ec60a3637a99",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 18,
+                  "guard": 21,
+                  "D": 2
+                },
+                "multiplier": 1,
+                "motorMs": 376.707053242712,
+                "cognitiveMs": 56.04205629262585,
+                "effectiveMs": 432.7491095353378,
+                "effectiveMsPerHan": 174.53990962889932,
+                "score": 8.956597079762767
+              }
+            },
+            {
+              "multiplier": 2,
+              "rank": 1,
+              "tied": 1,
+              "rankRatio": 0.14285714285714285,
+              "targetMs": 488.7911658279637,
+              "bestMs": 488.7911658279637,
+              "differenceMs": 0,
+              "differenceMsPerHan": 0,
+              "slowerThanBestPercent": 0,
+              "bestId": "T2126-V52-M4-ec60a3637a99",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 18,
+                "guard": 21,
+                "D": 2
+              },
+              "second": {
+                "id": "T2126-V52-R1-bf064ef92931",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 18,
+                  "guard": 21,
+                  "D": 2
+                },
+                "multiplier": 2,
+                "motorMs": 374.4399638568445,
+                "cognitiveMs": 115.71101245373761,
+                "effectiveMs": 490.1509763105821,
+                "effectiveMsPerHan": 197.69169993584882,
+                "score": 8.438487530419778
+              }
+            },
+            {
+              "multiplier": 3,
+              "rank": 1,
+              "tied": 1,
+              "rankRatio": 0.14285714285714285,
+              "targetMs": 544.8332221205895,
+              "bestMs": 544.8332221205895,
+              "differenceMs": 0,
+              "differenceMsPerHan": 0,
+              "slowerThanBestPercent": 0,
+              "bestId": "T2126-V52-M4-ec60a3637a99",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 18,
+                "guard": 21,
+                "D": 2
+              },
+              "second": {
+                "id": "T2126-V52-R1-bf064ef92931",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 18,
+                  "guard": 21,
+                  "D": 2
+                },
+                "multiplier": 3,
+                "motorMs": 374.4399638568445,
+                "cognitiveMs": 173.5665186806064,
+                "effectiveMs": 548.0064825374509,
+                "effectiveMsPerHan": 221.0264558160277,
+                "score": 8.076247548582826
+              }
+            },
+            {
+              "multiplier": 5,
+              "rank": 1,
+              "tied": 1,
+              "rankRatio": 0.14285714285714285,
+              "targetMs": 656.9173347058413,
+              "bestMs": 656.9173347058413,
+              "differenceMs": 0,
+              "differenceMsPerHan": 0,
+              "slowerThanBestPercent": 0,
+              "bestId": "T2126-V52-M4-ec60a3637a99",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 18,
+                "guard": 21,
+                "D": 2
+              },
+              "second": {
+                "id": "T2126-V52-R1-bf064ef92931",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 18,
+                  "guard": 21,
+                  "D": 2
+                },
+                "multiplier": 5,
+                "motorMs": 374.4399638568445,
+                "cognitiveMs": 289.27753113434403,
+                "effectiveMs": 663.7174949911885,
+                "effectiveMsPerHan": 267.6959675763855,
+                "score": 7.594721041345306
+              }
+            }
+          ]
+        },
+        {
+          "budget": [
+            22,
+            23
+          ],
+          "layoutCount": 9,
+          "opponentCount": 8,
+          "addedOpponents": 6,
+          "coverage": {
+            "2": 9995,
+            "3": 9995,
+            "4": 10000
+          },
+          "ranks": [
+            {
+              "multiplier": 1,
+              "rank": 2,
+              "tied": 1,
+              "rankRatio": 0.2222222222222222,
+              "targetMs": 432.7491095353378,
+              "bestMs": 432.29547008371327,
+              "differenceMs": 0.45363945162455366,
+              "differenceMsPerHan": 0.18296557322940998,
+              "slowerThanBestPercent": 0.10493735951864293,
+              "bestId": "T2126-V52-R1-bf064ef92931",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 18,
+                "guard": 21,
+                "D": 2
+              },
+              "second": {
+                "id": "T2126-V52-M4-ec60a3637a99",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 18,
+                  "guard": 21,
+                  "D": 2
+                },
+                "multiplier": 1,
+                "motorMs": 376.707053242712,
+                "cognitiveMs": 56.04205629262585,
+                "effectiveMs": 432.7491095353378,
+                "effectiveMsPerHan": 174.53990962889932,
+                "score": 8.956597079762767
+              }
+            },
+            {
+              "multiplier": 2,
+              "rank": 1,
+              "tied": 1,
+              "rankRatio": 0.1111111111111111,
+              "targetMs": 488.7911658279637,
+              "bestMs": 488.7911658279637,
+              "differenceMs": 0,
+              "differenceMsPerHan": 0,
+              "slowerThanBestPercent": 0,
+              "bestId": "T2126-V52-M4-ec60a3637a99",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 18,
+                "guard": 21,
+                "D": 2
+              },
+              "second": {
+                "id": "T2126-V52-R1-bf064ef92931",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 18,
+                  "guard": 21,
+                  "D": 2
+                },
+                "multiplier": 2,
+                "motorMs": 374.4399638568445,
+                "cognitiveMs": 115.71101245373761,
+                "effectiveMs": 490.1509763105821,
+                "effectiveMsPerHan": 197.69169993584882,
+                "score": 8.438487530419778
+              }
+            },
+            {
+              "multiplier": 3,
+              "rank": 1,
+              "tied": 1,
+              "rankRatio": 0.1111111111111111,
+              "targetMs": 544.8332221205895,
+              "bestMs": 544.8332221205895,
+              "differenceMs": 0,
+              "differenceMsPerHan": 0,
+              "slowerThanBestPercent": 0,
+              "bestId": "T2126-V52-M4-ec60a3637a99",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 18,
+                "guard": 21,
+                "D": 2
+              },
+              "second": {
+                "id": "T2126-V52-R1-bf064ef92931",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 18,
+                  "guard": 21,
+                  "D": 2
+                },
+                "multiplier": 3,
+                "motorMs": 374.4399638568445,
+                "cognitiveMs": 173.5665186806064,
+                "effectiveMs": 548.0064825374509,
+                "effectiveMsPerHan": 221.0264558160277,
+                "score": 8.076247548582826
+              }
+            },
+            {
+              "multiplier": 5,
+              "rank": 1,
+              "tied": 1,
+              "rankRatio": 0.1111111111111111,
+              "targetMs": 656.9173347058413,
+              "bestMs": 656.9173347058413,
+              "differenceMs": 0,
+              "differenceMsPerHan": 0,
+              "slowerThanBestPercent": 0,
+              "bestId": "T2126-V52-M4-ec60a3637a99",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 18,
+                "guard": 21,
+                "D": 2
+              },
+              "second": {
+                "id": "T2126-V52-R1-bf064ef92931",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 18,
+                  "guard": 21,
+                  "D": 2
+                },
+                "multiplier": 5,
+                "motorMs": 374.4399638568445,
+                "cognitiveMs": 289.27753113434403,
+                "effectiveMs": 663.7174949911885,
+                "effectiveMsPerHan": 267.6959675763855,
+                "score": 7.594721041345306
+              }
+            }
+          ]
+        },
+        {
+          "budget": null,
+          "layoutCount": 9,
+          "opponentCount": 8,
+          "addedOpponents": 6,
+          "coverage": {
+            "2": 9995,
+            "3": 9995,
+            "4": 10000
+          },
+          "ranks": [
+            {
+              "multiplier": 1,
+              "rank": 2,
+              "tied": 1,
+              "rankRatio": 0.2222222222222222,
+              "targetMs": 432.7491095353378,
+              "bestMs": 432.29547008371327,
+              "differenceMs": 0.45363945162455366,
+              "differenceMsPerHan": 0.18296557322940998,
+              "slowerThanBestPercent": 0.10493735951864293,
+              "bestId": "T2126-V52-R1-bf064ef92931",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 18,
+                "guard": 21,
+                "D": 2
+              },
+              "second": {
+                "id": "T2126-V52-M4-ec60a3637a99",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 18,
+                  "guard": 21,
+                  "D": 2
+                },
+                "multiplier": 1,
+                "motorMs": 376.707053242712,
+                "cognitiveMs": 56.04205629262585,
+                "effectiveMs": 432.7491095353378,
+                "effectiveMsPerHan": 174.53990962889932,
+                "score": 8.956597079762767
+              }
+            },
+            {
+              "multiplier": 2,
+              "rank": 1,
+              "tied": 1,
+              "rankRatio": 0.1111111111111111,
+              "targetMs": 488.7911658279637,
+              "bestMs": 488.7911658279637,
+              "differenceMs": 0,
+              "differenceMsPerHan": 0,
+              "slowerThanBestPercent": 0,
+              "bestId": "T2126-V52-M4-ec60a3637a99",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 18,
+                "guard": 21,
+                "D": 2
+              },
+              "second": {
+                "id": "T2126-V52-R1-bf064ef92931",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 18,
+                  "guard": 21,
+                  "D": 2
+                },
+                "multiplier": 2,
+                "motorMs": 374.4399638568445,
+                "cognitiveMs": 115.71101245373761,
+                "effectiveMs": 490.1509763105821,
+                "effectiveMsPerHan": 197.69169993584882,
+                "score": 8.438487530419778
+              }
+            },
+            {
+              "multiplier": 3,
+              "rank": 1,
+              "tied": 1,
+              "rankRatio": 0.1111111111111111,
+              "targetMs": 544.8332221205895,
+              "bestMs": 544.8332221205895,
+              "differenceMs": 0,
+              "differenceMsPerHan": 0,
+              "slowerThanBestPercent": 0,
+              "bestId": "T2126-V52-M4-ec60a3637a99",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 18,
+                "guard": 21,
+                "D": 2
+              },
+              "second": {
+                "id": "T2126-V52-R1-bf064ef92931",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 18,
+                  "guard": 21,
+                  "D": 2
+                },
+                "multiplier": 3,
+                "motorMs": 374.4399638568445,
+                "cognitiveMs": 173.5665186806064,
+                "effectiveMs": 548.0064825374509,
+                "effectiveMsPerHan": 221.0264558160277,
+                "score": 8.076247548582826
+              }
+            },
+            {
+              "multiplier": 5,
+              "rank": 1,
+              "tied": 1,
+              "rankRatio": 0.1111111111111111,
+              "targetMs": 656.9173347058413,
+              "bestMs": 656.9173347058413,
+              "differenceMs": 0,
+              "differenceMsPerHan": 0,
+              "slowerThanBestPercent": 0,
+              "bestId": "T2126-V52-M4-ec60a3637a99",
+              "bestMemory": {
+                "definition": "M-T1",
+                "lower": 18,
+                "guard": 21,
+                "D": 2
+              },
+              "second": {
+                "id": "T2126-V52-R1-bf064ef92931",
+                "memory": {
+                  "definition": "M-T1",
+                  "lower": 18,
+                  "guard": 21,
+                  "D": 2
+                },
+                "multiplier": 5,
+                "motorMs": 374.4399638568445,
+                "cognitiveMs": 289.27753113434403,
+                "effectiveMs": 663.7174949911885,
+                "effectiveMsPerHan": 267.6959675763855,
+                "score": 7.594721041345306
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
