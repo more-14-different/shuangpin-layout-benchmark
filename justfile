@@ -16,6 +16,17 @@ research-history-python-test:
     python -X utf8 -m unittest discover -s tests -p test_full26_robust_metrics.py
     python -X utf8 -m unittest discover -s tests -p test_toned_2126_v52.py
 
+main-code-ckt:
+    node --max-old-space-size=8192 tools/score_main_code_ckt.js
+    node --max-old-space-size=8192 tools/analyze_main_code_ckt.js
+    node tools/report_main_code_ckt.js
+
+main-code-ckt-report:
+    node tools/report_main_code_ckt.js
+
+main-code-ckt-test:
+    node --test tests/main-code-ckt.test.mjs tests/main-code-ckt-report.test.mjs tests/auxiliary-semantics.test.mjs
+
 a-locked-rhymes-report:
     python -X utf8 tools/report_a_locked_rhymes.py
     node --expose-gc --max-old-space-size=1536 tools/verify_a_locked_rhyme_finalists.js
