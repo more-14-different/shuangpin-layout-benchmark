@@ -11,3 +11,7 @@
 ## Keymap link colors
 
 - Treat `tools/keymap_link_colors.js` as the source of truth for moved-initial link colors; regenerate or check the ignored R11 HTML with `tools/sync_keymap_link_colors.js`, and preserve the universal per-key OKLab chain constraint documented in `docs/keymap-link-colors.md`.
+
+## Cold storage
+
+- Follow `docs/cold-storage/README.md` for archive paths, versioning and restore rules. Preserve existing batches and use `catalog.json` to locate them; do not create links to the cold drive. Run `just cold-storage-check` after catalog changes, and the mounted check when updating both disks.

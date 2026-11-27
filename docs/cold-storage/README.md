@@ -1,6 +1,6 @@
 # 本地研究材料冷存索引
 
-冷盘根目录：`N:\shuangpin_layout_benchmark`。每个批次采用 `日期-捕获分支-捕获提交短哈希` 命名，`payload/` 下保持仓库原始相对路径。
+冷盘根目录：`N:\shuangpin_layout_benchmark`。首批沿用 `日期-捕获分支-捕获提交短哈希` 命名；新批次使用下述秒级 UTC 时间与随机后缀。`payload/` 下保持仓库原始相对路径。
 
 | 批次 | 捕获分支与提交 | 说明 |
 | --- | --- | --- |
@@ -9,6 +9,31 @@
 每批两端均保存相同的 README、manifest、校验程序和清理回执。manifest 的 `sourceRelative` 对应冷盘批次的 `coldRelative`；其中包含各批材料相关的历史时期、完整 commit 和分支谱系。缓存精确版本由逐文件 SHA-256 标识，不以目录日期代替生成来源。
 
 冷盘内的这些材料没有进入 Git。运行依赖它们的历史实验、报告或测试之前，请按批次说明恢复所需目录。不要使用 `git clean -fdx` 清理研究工作区。
+
+## 目录职责与维护入口
+
+| 职责 | 仓库端 | 冷盘端 |
+| --- | --- | --- |
+| 可变总索引／规则 | `docs/cold-storage/{README.md,catalog.json}` | 根目录 `{README.md,catalog.json}` |
+| 新批次清单和说明 | `docs/cold-storage/batches/<archiveId>/` | `archives/<archiveId>/`，与 payload 同目录 |
+| 首批兼容路径 | `docs/cold-storage/2026-11-28-main-fe5e46a/` | `2026-11-28-main-fe5e46a/` |
+| 大型数据 | 不提交；当前使用的数据仍在原工作路径 | 批次内 `payload/<sourceRelative>` |
+| 维护／发布回执 | 小型关键回执可随批次提交；本机发布回执在忽略目录 `research/scratch/cold-storage-operations/` | `operations/`，引用 archiveId 和元数据哈希 |
+
+只在实际产生新批次时创建 `batches/` 和 `archives/`，不预建空目录。路径由 catalog 的 `metadataRelative` 与 `archiveRelative` 分别解析，不要求两端父目录同名。现有首批原址和全部 hash-bound 元数据保持不变；没有备份需求时也不预建 `snapshots/` 或内容寻址对象库。
+
+`.gitattributes` 为本目录关闭 Git 换行转换，避免 Windows checkout 改变哈希绑定的元数据字节。所有机器生成文件应明确使用 UTF-8；已冻结文件按原字节保存。
+
+在仓库根运行：
+
+```powershell
+just cold-storage-check
+just cold-storage-check-mounted
+# 更换冷盘位置后：
+just cold-storage-check-mounted 'X:/shuangpin_layout_benchmark'
+```
+
+第一项不访问 N 盘，检查批次 ID、元数据哈希、路径边界、重复文件路径、捕获提交的一致性及清单数量／字节数。第二项还检查两端索引和元数据一致；不会扫描大型 payload，也不验证 commit 对象是否存在。全量数据校验继续使用各批次的校验入口，例如首批 `verify.py --root '<批次冷目录>'`。
 
 ## 持续归档与版本控制
 
@@ -48,4 +73,4 @@ manifest 一经成功发布就冻结。以后补充来源说明、空目录处�
 - `E:\MCP\Projects\event-logger\docs\youtube-summary-pipeline\storage-generations.md`、`ops\windows\youtube-summary\archive-storage-generation.ps1`：generation、仓库 commit、payload hash、独立校验与 cutover 回执。
 - `N:\event-logger\catalog\README.md`：`archives/`、`catalog/`、`operations/`、`snapshots/` 的职责分离；冷盘不作运行依赖，不建立 junction／软链，冻结证据不原地改写。
 
-本项目暂不重排首批物理目录，也不照搬数据库轮换工具；保留现有批次原址，将上述约定用于后续归档。
+本项目保留首批物理目录原址，新批次按 `batches/`／`archives/` 约定落盘；不照搬数据库轮换工具。

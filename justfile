@@ -1,5 +1,11 @@
 set shell := ["pwsh", "-NoLogo", "-NoProfile", "-Command"]
 
+cold-storage-check:
+    python -X utf8 tools/verify_cold_storage.py
+
+cold-storage-check-mounted cold_root="N:/shuangpin_layout_benchmark":
+    python -X utf8 tools/verify_cold_storage.py --cold-root "{{cold_root}}"
+
 research-history-check:
     python -X utf8 tools/verify_research_history.py
 

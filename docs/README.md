@@ -1,5 +1,7 @@
 # 发布审计资料
 
+- [冷存索引与持续归档规则](cold-storage/README.md)：历史研究材料的冷热路径、版本清单、恢复与校验入口。
+
 - `snapshot.json`、`review.md`、`release-audit.json`、`sources.md`：已发布 NF3 的冻结证据，保留原文件名与内容，避免破坏历史引用。
 - `R11_release-audit.json`：当前 R11 离线页的文件、方案保留和浏览器验证记录。
 - `CKT_v4_SPEC.md`：CKT v4 的联合候选池、21×21/四码顶编码合约、随排名/视觉扫描/翻页递增的认知公式与发布门槛。
