@@ -49,3 +49,16 @@ Run `just ckt-v4-ergonomic-smoke` to prove exact load/MX reproduction,
 CKT-only trajectory preservation, guarded rejection and schema-aware merging.
 Run `just ckt-v4-rank-stats` to export bounded-memory all-scheme rank/page
 statistics from the Rust native corpus before refreshing the HTML payload.
+
+The 2026-11-27 cleanup retired the one-off 2026-10-29 helpers
+`check_progress.py`, `inspect_results.py`, `extract_pareto.py`,
+`generate_final_report.py`, `run_audit_candidates.py`, and
+`export_a7_closure_seeds.py` from `tools/`, together with
+`selected_pareto_preview.json`. These helpers hard-coded a retired worktree
+or private agent-session output and had no callers elsewhere in the repository.
+All six preview state keys and Hamming distances were checked against the retained
+`notes/2026-10-29-pareto-audit-full.json`; the final reports, seed files and
+milestones remain historical evidence. The removed helpers can be recovered from
+commit `9839def` with `git show 9839def:tools/<filename>` if their original
+external inputs become available. Local replay caches and frozen publication
+assets are not disposable solely because they are old or ignored by Git.
