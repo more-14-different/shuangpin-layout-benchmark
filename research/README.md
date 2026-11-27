@@ -41,6 +41,12 @@ Both `.cache/` and `checkpoints/` are ignored. The first 21×21/21×26 CPU
 annealer now calls the Rust core here; old v3 scripts in Snow Pinyin are
 historical evidence, not the place for new v4 algorithm changes.
 
+Eleven historical cache groups were moved to the N: cold archive on 2026-11-28.
+See [the cold-storage inventory and restore instructions](../docs/cold-storage/2026-11-28-main-fe5e46a/README.md)
+for original paths, SHA-256 hashes, related branches and commits. Restore the
+required groups before running historical replay-dependent tools or tests;
+Git checkout alone does not restore ignored caches such as `R11_integrated_replay`.
+
 Run `just ckt-v4-capability-audit` to rebuild the ignored all-scheme fixture and
 capability JSON and to assert the documented regular/special topology boundary.
 Run `just ckt-v4-frontier-smoke` for a real 21x26 archive/merge path, and
