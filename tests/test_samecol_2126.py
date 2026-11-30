@@ -1,0 +1,80 @@
+"""Automated regression & verification tests for 21x26 same-column-same-rhyme (4~7 cols) finalists."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tools"))
+
+from samecol_2126_common import (
+    COLUMN_FAMILIES,
+    FIRST_KEYS,
+    TONE_REGIONS,
+    Toned2126Space,
+    is_admissible,
+)
+
+
+class TestSamecol2126(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.space = Toned2126Space()
+        cls.stage0 = json.loads(
+            (ROOT / "research/notes/2026-12-01-samecol-2126-stage0-calibration.json").read_text(encoding="utf8")
+        )
+        cls.bundle = json.loads(
+            (ROOT / "research/notes/2026-12-01-samecol-2126-finalists-bundle.json").read_text(encoding="utf8")
+        )
+        cls.js_ver = json.loads(
+            (ROOT / "research/notes/2026-12-01-samecol-2126-js-verification.json").read_text(encoding="utf8")
+        )
+
+    def test_stage0_baseline_parity(self):
+        b = self.stage0["baseline"]
+        self.assertLess(b["jsDiffV52"], 1e-12)
+        self.assertLess(b["jsDiffDoubleV52"], 1e-12)
+        self.assertLess(b["jsDiffV51"], 1e-12)
+        self.assertEqual(b["memory"]["lower"], 18)
+        self.assertEqual(b["memory"]["guard"], 21)
+        self.assertEqual(b["memory"]["D"], 2)
+
+    def test_all_finalists_structural_and_memory_bounds(self):
+        self.assertGreaterEqual(len(self.bundle["candidates"]), 9)
+        for item in self.bundle["candidates"]:
+            st = item["state"]
+            mem = self.space.memory(st, require_full_rows=True)
+            self.assertTrue(is_admissible(mem, max_lower=18, max_guard=21, max_d=2), f"{item['id']}: {mem}")
+            self.assertEqual(set(st["firstKeys"]), set(FIRST_KEYS), item["id"])
+            for r in range(3):
+                self.assertEqual(set(st["groupKeys"][r]), set(TONE_REGIONS[r]), f"{item['id']} row {r}")
+            fam = item.get("family")
+            if fam:
+                self.assertTrue(self.space.has_family(st, fam), f"{item['id']} missing {fam}")
+
+    def test_independent_js_verification_parity(self):
+        self.assertEqual(self.js_ver["verifiedCount"], len(self.bundle["candidates"]))
+        self.assertLess(self.js_ver["maxScoreDiff"], 1e-9)
+        self.assertLess(self.js_ver["maxDoubleDiff"], 1e-9)
+        self.assertLess(self.js_ver["maxV51Diff"], 1e-9)
+        self.assertLess(self.js_ver["maxErgoDiff"], 1e-12)
+
+    def test_all_column_tiers_beat_huandao(self):
+        base_v52 = self.stage0["baseline"]["cktV52"]
+        base_v51 = self.stage0["baseline"]["cktV51"]
+        by_fam = {}
+        for row in self.js_ver["results"]:
+            fam = row.get("family")
+            if fam and row.get("role") == "best_cktV52":
+                by_fam[fam] = row
+        for fam in ("qaz7", "wsz7", "wsx6", "vsplit6", "wsx5", "vsplit5", "wsx4", "wsz4"):
+            self.assertIn(fam, by_fam, f"missing verified champion for {fam}")
+            self.assertLess(by_fam[fam]["cktV52"], base_v52, f"{fam} did not beat huandao v5.2")
+            self.assertLess(by_fam[fam]["cktV51"], base_v51, f"{fam} did not beat huandao v5.1")
+
+
+if __name__ == "__main__":
+    unittest.main()
