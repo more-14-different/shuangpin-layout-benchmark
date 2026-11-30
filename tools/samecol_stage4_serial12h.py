@@ -930,14 +930,29 @@ def run_coarse_fine_sa(
         return base + pen
 
     cur_e = energy(cur_mem, cur_met, 0.0)
-    t_hi, t_lo = 0.012, 0.00008
-    batch_sz = 16
+    t_hi, t_lo = 0.014, 0.00006
+    batch_sz = 8
+    did_mid_gpu = False
 
     step = 0
     while step < steps and time.perf_counter() < deadline:
         frac = step / max(1, steps)
         temp = t_hi * ((t_lo / t_hi) ** frac)
         soft = frac < 0.45
+        # Mid-chain RTX 3070 GPU exhaustive relabeling at 50% to align fresh partitions!
+        if not did_mid_gpu and frac >= 0.50 and is_admissible_d2(cur_mem, allow_wy=False):
+            did_mid_gpu = True
+            g_h, g_ev = gpu_pareto_relabel(gpu, cpu, space, cur, family, limits, board, tag=f"{tag}_midgpu", topk_pure=64, topk_aux=24)
+            total_evals += g_ev
+            if mode in g_h:
+                st_g, m_g, met_g = g_h[mode]
+                ge = energy(m_g, met_g, frac)
+                if ge < cur_e - 1e-9:
+                    cur, cur_mem, cur_met, cur_e = st_g, m_g, met_g, ge
+                    ao = track_objective(met_g, limits, mode, pen_scale=2.5)
+                    if ao < best_adm_obj - 1e-12:
+                        best_adm_obj = ao
+                        best_adm = (copy.deepcopy(st_g), m_g, met_g)
         # Propose a small batch of parallel neighbors for fast C++ evaluation, then Metropolis pick
         props = []
         for _ in range(batch_sz):
@@ -1388,23 +1403,22 @@ def main():
                     if mode_pick in (1, 4, 7) and 10 in allowed_gs_345:
                         fk_src = basins[rd % len(basins)]["firstKeys"]
                         perturbed = make_fresh_g10_state(space, fk_src, fam, rng) or basins[rd % len(basins)]
-                        # Quick GPU relabel of fresh random seed before SA so it starts aligned!
                         g_h, g_ev = gpu_pareto_relabel(gpu, cpu, space, perturbed, fam, limits, board, tag=f"p3_fresh_r{rd}", topk_pure=64, topk_aux=16)
                         total_evals += g_ev
                         if "pure" in g_h:
                             perturbed = g_h["pure"][0]
-                        sa_steps = 48 if args.smoke else 2200
+                        sa_steps = 48 if args.smoke else 3600
                     elif mode_pick in (2, 5, 8):
                         seed = board.families[fam]["pure_d2_wy0"]["state"] if rd % 2 == 0 else basins[rd % len(basins)]
                         perturbed = shake_noncol_topology(space, seed, fam, rng) or seed
-                        sa_steps = 48 if args.smoke else 1800
+                        sa_steps = 48 if args.smoke else 3200
                     else:
                         seed = board.families[fam]["pure_d2_wy0"]["state"] if rd % 4 == 0 else basins[rd % len(basins)]
                         n_ruin = rng.randint(4, 7)
                         perturbed = ruin_and_recreate_partition(
                             space, seed, fam, rng, n_ruin=n_ruin, allow_g_jump=allow_gj, allowed_gs=allowed_gs_345
                         ) or seed
-                        sa_steps = 48 if args.smoke else 1800
+                        sa_steps = 48 if args.smoke else 3200
                     st_p, m_p, met_p, n_ev = run_coarse_fine_sa(
                         space,
                         gpu,
@@ -1429,17 +1443,17 @@ def main():
                         and m_p is not None
                         and is_admissible_d2(m_p, allow_wy=False)
                         and time.perf_counter() < f_deadline - 25
-                        and met_p["cktV52"] <= board.families[fam]["pure_d2_wy0"]["metrics"]["cktV52"] + 0.006
+                        and met_p["cktV52"] <= board.families[fam]["pure_d2_wy0"]["metrics"]["cktV52"] + 0.015
                     ):
                         st2, m2, met2, n_ev2 = two_root_exact_pass(space, gpu, cpu, st_p, fam, limits, ergo_weight=0.0)
                         total_evals += n_ev2
                         board.record(fam, st2, m2, met2, f"p3_r{rd}_2r")
-                        st3, m3, met3, n_ev3 = two_step_rhyme_polish(space, gpu, cpu, st2, fam, limits, ergo_weight=0.0, max_rounds=2)
+                        st3, m3, met3, n_ev3 = two_step_rhyme_polish(space, gpu, cpu, st2, fam, limits, ergo_weight=0.0)
                         total_evals += n_ev3
                         board.record(fam, st3, m3, met3, f"p3_r{rd}_2s")
                     rd += 1
-                    if rd % 3 == 0:
-                        log(f"    P3 [{fam}] rd={rd} evals={total_evals} | {board.summary_line(fam)}")
+                    if rd % 2 == 0:
+                        log(f"    P3 [{fam}] rd={rd} last={met_p['cktV52']:.6f} evals={total_evals} | {board.summary_line(fam)}")
                         checkpoint(f"phase3_{fam}_r{rd}")
                     if args.smoke and rd >= 1:
                         break
@@ -1591,7 +1605,7 @@ def main():
                         st2, m2, met2, n_ev2 = two_root_exact_pass(space, gpu, cpu, st_d, fam, limits, ergo_weight=ew)
                         total_evals += n_ev2
                         board.record(fam, st2, m2, met2, f"p5_ils{rd}_2r")
-                        st3, m3, met3, n_ev3 = two_step_rhyme_polish(space, gpu, cpu, st2, fam, limits, ergo_weight=ew, max_rounds=3)
+                        st3, m3, met3, n_ev3 = two_step_rhyme_polish(space, gpu, cpu, st2, fam, limits, ergo_weight=ew)
                         total_evals += n_ev3
                         board.record(fam, st3, m3, met3, f"p5_ils{rd}_2s")
                         _, g_ev = gpu_pareto_relabel(
