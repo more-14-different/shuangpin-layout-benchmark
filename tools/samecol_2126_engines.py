@@ -327,8 +327,28 @@ class GpuQap2126Relabeler:
         ]
         self.lib.gpu_prepare_layout.restype = ctypes.c_int
 
+        self.lib.gpu_set_bias.argtypes = [f64p]
+        self.lib.gpu_set_bias.restype = ctypes.c_int
+
         self.lib.gpu_score_perms.argtypes = [u8p, ctypes.c_int, f64p]
         self.lib.gpu_score_perms.restype = ctypes.c_int
+
+        # Precompute word4/word3 token weights for fast per-layout overlap bias
+        rows = cpu.rows
+        w4 = rows[rows[:, 0] == 3]
+        w3 = rows[rows[:, 0] == 2]
+        self._tok_w_p1 = np.bincount(
+            np.concatenate([w4[:, 3], w3[:, 3]]),
+            weights=np.concatenate([w4[:, 1], w3[:, 1]]).astype(np.float64),
+            minlength=1407,
+        )
+        self._tok_w_p1 /= self._tok_w_p1.sum()
+        self._tok_w_p3 = np.bincount(
+            w4[:, 5],
+            weights=w4[:, 1].astype(np.float64),
+            minlength=1407,
+        )
+        self._tok_w_p3 /= self._tok_w_p3.sum()
 
         rc = self.lib.gpu_init(
             *(arr.ctypes.data_as(f32p) for arr in cpu.motor),
@@ -339,7 +359,7 @@ class GpuQap2126Relabeler:
         if rc != 0:
             raise RuntimeError(f"gpu_init failed: {rc}")
 
-    def prepare(self, space: Toned2126Space, state: dict) -> None:
+    def prepare(self, space: Toned2126Space, state: dict, use_overlap_bias: bool = True) -> None:
         codes = space.expand_codes_int(state).astype(np.uint8)
         ext = self.cpu.extract_qap_rows(codes)
         u8p = ctypes.POINTER(ctypes.c_uint8)
@@ -361,6 +381,34 @@ class GpuQap2126Relabeler:
         )
         if rc != 0:
             raise RuntimeError(f"gpu_prepare_layout failed: {rc}")
+        if not use_overlap_bias:
+            self.lib.gpu_set_bias(None)
+            return
+        # Compute 230-state cross-length word2<->word3/word4 overlap bias (r=0.9943 vs exact)
+        fk_p1 = np.bincount(codes[:, 0], weights=self._tok_w_p1, minlength=26)
+        fk_p3 = np.bincount(codes[:, 0], weights=self._tok_w_p3, minlength=26)
+        w2_u8 = ext["w2_u8"]
+        w2_w = ext["w2_w"]
+        tot_w2 = float(w2_w.sum())
+        slot_p1 = np.bincount(w2_u8[:, 1], weights=w2_w, minlength=26) / tot_w2
+        slot_p3 = np.bincount(w2_u8[:, 3], weights=w2_w, minlength=26) / tot_w2
+        u_bias = np.zeros(230, dtype=np.float64)
+        base = 0
+        for r in range(3):
+            reg = TONE_REGIONS[r]
+            n = len(reg)
+            r_start = SLOT_REG_START[r]
+            reg_phys = [KEY_TO_IDX[ch] for ch in reg]
+            for s_off in range(n):
+                s = r_start + s_off
+                orig_phys = reg_phys[s_off]
+                orig_val = 4.97 * slot_p1[s] * fk_p1[orig_phys] + 4.38 * slot_p3[s] * fk_p3[orig_phys]
+                for o in range(n):
+                    new_phys = reg_phys[o]
+                    new_val = 4.97 * slot_p1[s] * fk_p1[new_phys] + 4.38 * slot_p3[s] * fk_p3[new_phys]
+                    u_bias[base + o] = new_val - orig_val
+                base += n
+        self.lib.gpu_set_bias(u_bias.ctypes.data_as(f64p))
 
     def score_perms(self, perms_u8: np.ndarray) -> np.ndarray:
         """Score (B, 26) uint8 local-offset perms -> (B, 2) float64 [cktV52, doubleScoreV52]."""

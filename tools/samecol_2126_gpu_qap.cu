@@ -71,6 +71,7 @@ struct GpuContext {
     double* d_u_char = nullptr;    // 230
     double* d_u_w3 = nullptr;      // 230
     double* d_u_w2_diag = nullptr; // 230
+    double* d_u_bias = nullptr;    // 230 (optional cross-length overlap bias in CKT units)
     double* d_q_w2 = nullptr;      // 230 * 230
     double* d_q_w2_sym = nullptr;  // 230 * 230
 
@@ -252,6 +253,7 @@ __global__ void score_perms_kernel(
     const double* __restrict__ u_char,
     const double* __restrict__ u_w3,
     const double* __restrict__ u_w2_diag,
+    const double* __restrict__ u_bias,
     const double* __restrict__ q_w2_sym,
     double inv_w0, double inv_w1, double inv_w2,
     double cog0, double cog1, double cog2,
@@ -269,6 +271,7 @@ __global__ void score_perms_kernel(
     double m_char = 0.0;
     double m_w3 = w3_const_motor;
     double m_w2 = 0.0;
+    double bias = 0.0;
 
     #pragma unroll
     for (int s = 0; s < N_SLOTS; ++s) {
@@ -277,6 +280,7 @@ __global__ void score_perms_kernel(
         m_char += u_char[idx];
         m_w3 += u_w3[idx];
         m_w2 += u_w2_diag[idx];
+        bias += u_bias[idx];
     }
 
     for (int s1 = 0; s1 < N_SLOTS; ++s1) {
@@ -300,8 +304,8 @@ __global__ void score_perms_kernel(
     double d2 = (mc2 + 2.0 * cog2) / ref_dbl2;
     double p_dbl = d0*d0*d0*d0 + 3.0*d1*d1*d1*d1 + d2*d2*d2*d2 + p_w4_dbl;
 
-    out[(size_t)tid * 2]     = 10.0 * pow(p_v52 / 6.0, 0.25);
-    out[(size_t)tid * 2 + 1] = 10.0 * pow(p_dbl / 6.0, 0.25);
+    out[(size_t)tid * 2]     = 10.0 * pow(p_v52 / 6.0, 0.25) + bias;
+    out[(size_t)tid * 2 + 1] = 10.0 * pow(p_dbl / 6.0, 0.25) + 1.45 * bias;
 }
 
 static void alloc_upload(float** dst, const float* src, size_t count) {
@@ -345,6 +349,8 @@ API int gpu_init(
     cudaMalloc(&g->d_u_char, N_STATES * sizeof(double));
     cudaMalloc(&g->d_u_w3, N_STATES * sizeof(double));
     cudaMalloc(&g->d_u_w2_diag, N_STATES * sizeof(double));
+    cudaMalloc(&g->d_u_bias, N_STATES * sizeof(double));
+    cudaMemset(g->d_u_bias, 0, N_STATES * sizeof(double));
     cudaMalloc(&g->d_q_w2, N_STATES * N_STATES * sizeof(double));
     cudaMalloc(&g->d_q_w2_sym, N_STATES * N_STATES * sizeof(double));
     cudaMalloc(&g->d_pair_s1, N_STATES * N_STATES * sizeof(int));
@@ -487,6 +493,16 @@ API int gpu_prepare_layout(
     return (cudaDeviceSynchronize() == cudaSuccess) ? 0 : -2;
 }
 
+API int gpu_set_bias(const double* u_bias) {
+    if (!g_gpu) return -1;
+    if (!u_bias) {
+        cudaMemset(g_gpu->d_u_bias, 0, N_STATES * sizeof(double));
+    } else {
+        cudaMemcpy(g_gpu->d_u_bias, u_bias, N_STATES * sizeof(double), cudaMemcpyHostToDevice);
+    }
+    return 0;
+}
+
 API int gpu_score_perms(const uint8_t* perms, int n_perms, double* out_scores) {
     if (!g_gpu) return -1;
     auto* g = g_gpu;
@@ -529,7 +545,7 @@ API int gpu_score_perms(const uint8_t* perms, int n_perms, double* out_scores) {
     int blocks = (n_perms + threads - 1) / threads;
     score_perms_kernel<<<blocks, threads>>>(
         g->d_perms, n_perms,
-        g->d_u_char, g->d_u_w3, g->d_u_w2_diag, g->d_q_w2_sym,
+        g->d_u_char, g->d_u_w3, g->d_u_w2_diag, g->d_u_bias, g->d_q_w2_sym,
         inv_w0, inv_w1, inv_w2,
         cog0, cog1, cog2,
         g->w3_const_motor,
