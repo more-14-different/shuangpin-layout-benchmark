@@ -353,6 +353,8 @@ def run_stage2_v3(family: str, cycles: int, steps_per_cycle: int, seed: int, thr
             seed_targets.append((f"G9_m{idx}", st, 24, False))
         for idx, st in enumerate(g8_seeds[:2]):
             seed_targets.append((f"G8_m{idx}", st, 24, False))
+        if g8_seeds:
+            seed_targets.append(("G8_ergo", g8_seeds[0], 24, True))
 
         polished_seeds = {}
         for name, st, mg, em in seed_targets:
@@ -376,7 +378,7 @@ def run_stage2_v3(family: str, cycles: int, steps_per_cycle: int, seed: int, thr
         g9_0 = polished_seeds.get("G9_m0", polished_seeds["G10_s1"])[0]
         g9_1 = polished_seeds.get("G9_m1", (g9_0,))[0]
         g8_0 = polished_seeds.get("G8_m0", (g9_0,))[0]
-        g8_1 = polished_seeds.get("G8_m1", (g8_0,))[0]
+        g8_ergo_0 = polished_seeds.get("G8_ergo", (g8_0,))[0]
 
         chain_specs = [
             ("g10_deep_1", "G10", "deep", "pure", False, copy.deepcopy(g10_0)),
@@ -387,7 +389,7 @@ def run_stage2_v3(family: str, cycles: int, steps_per_cycle: int, seed: int, thr
             ("g9_exp_1", "G9", "explore", "pure", False, copy.deepcopy(g9_0)),
             ("g9_ergo", "G9", "deep", "ergo_guided", False, copy.deepcopy(g9_0)),
             ("g8_deep_1", "G8", "deep", "pure", False, copy.deepcopy(g8_0)),
-            ("g8_deep_2", "G8", "deep", "pure", False, copy.deepcopy(g8_1)),
+            ("g8_ergo", "G8", "deep", "ergo_guided", False, copy.deepcopy(g8_ergo_0)),
             ("g8_exp_1", "G8", "explore", "pure", False, copy.deepcopy(g8_0)),
             ("dynG_exp", "DYN", "explore", "pure", True, copy.deepcopy(g9_0)),
             ("openG_deep", "OPEN", "deep", "m21_open_guard", True, copy.deepcopy(g10_open_0)),
