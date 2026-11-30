@@ -350,6 +350,108 @@ def make_g_up_state(state: dict, family: str, target_g: int, rng: random.Random)
     return st
 
 
+def make_fresh_g10_state(
+    space: Toned2121Space,
+    first_keys: list[str],
+    family: str,
+    rng: random.Random,
+) -> dict | None:
+    """Construct a completely fresh random G=10, rules<=5, merges=9 (full 21-key coverage)
+    same-column state to escape the Stage 3 rhyme-partition lineage completely!"""
+    cols = COLUMN_FAMILIES[family]
+    k_cols = len(cols)
+    g_count = 10
+    for _ in range(120):
+        # 1. Build a fresh random partition of 18 roots into 10 non-empty groups with rules <= 5
+        #    (i.e. 5 singletons + 5 multi-root groups, or fewer multi-root groups)
+        n_multi = rng.choice([4, 5, 5, 5])
+        roots_perm = list(range(18))
+        rng.shuffle(roots_perm)
+        p = [0] * 18
+        for g in range(g_count):
+            p[roots_perm[g]] = g
+        multi_gs = rng.sample(range(g_count), n_multi)
+        for r_i in roots_perm[g_count:]:
+            p[r_i] = rng.choice(multi_gs)
+
+        # 2. Build fresh non-column triples ensuring every tone row covers ALL keys (merges=9 -> guard=24)
+        gk = [[cols[g][r] for g in range(k_cols)] for r in range(3)]
+        rem_g = g_count - k_cols
+        row_extras = []
+        for r in range(3):
+            col_used = set(gk[r])
+            missing = [k for k in TONE_REGIONS[r] if k not in col_used]
+            pool = list(missing)
+            while len(pool) < rem_g:
+                pool.append(rng.choice(TONE_REGIONS[r]))
+            rng.shuffle(pool)
+            row_extras.append(pool)
+        used_triples = set(cols)
+        ok = True
+        for i in range(rem_g):
+            t = (row_extras[0][i], row_extras[1][i], row_extras[2][i])
+            if t in used_triples:
+                ok = False
+                break
+            used_triples.add(t)
+            for r in range(3):
+                gk[r].append(t[r])
+        if not ok:
+            continue
+        st = {"firstKeys": list(first_keys), "groupKeys": gk, "partition": p}
+        m = valid_samecol_state(space, st, family)
+        if is_admissible_d2(m, allow_wy=False):
+            return st
+    return None
+
+
+def shake_noncol_topology(
+    space: Toned2121Space,
+    state: dict,
+    family: str,
+    rng: random.Random,
+) -> dict | None:
+    """Keep partition & columns (with minor 2-3 root shuffle), completely rebuild the non-column
+    tone-key triples at merges=9 (all 21 keys covered) to jump across non-col key topologies."""
+    cols = COLUMN_FAMILIES[family]
+    k_cols = len(cols)
+    g_count = len(state["groupKeys"][0])
+    rem_g = g_count - k_cols
+    for _ in range(100):
+        st = reorder_columns_first(state, family) or copy.deepcopy(state)
+        gk = [[cols[g][r] for g in range(k_cols)] for r in range(3)]
+        row_extras = []
+        for r in range(3):
+            col_used = set(gk[r])
+            missing = [k for k in TONE_REGIONS[r] if k not in col_used]
+            pool = list(missing)
+            while len(pool) < rem_g:
+                pool.append(rng.choice(TONE_REGIONS[r]))
+            rng.shuffle(pool)
+            row_extras.append(pool)
+        used_triples = set(cols)
+        ok = True
+        for i in range(rem_g):
+            t = (row_extras[0][i], row_extras[1][i], row_extras[2][i])
+            if t in used_triples:
+                ok = False
+                break
+            used_triples.add(t)
+            for r in range(3):
+                gk[r].append(t[r])
+        if not ok:
+            continue
+        st["groupKeys"] = gk
+        # Optional 2-3 root swap to co-adapt partition
+        for _sw in range(rng.randint(1, 3)):
+            a, b = rng.sample(range(18), 2)
+            st["partition"][a], st["partition"][b] = st["partition"][b], st["partition"][a]
+        m = valid_samecol_state(space, st, family)
+        if is_admissible_d2(m, allow_wy=False):
+            return st
+    return None
+
+
 def ruin_and_recreate_partition(
     space: Toned2121Space,
     state: dict,
@@ -1278,16 +1380,31 @@ def main():
 
                 rd = 0
                 while time.perf_counter() < f_deadline:
-                    if rd % 4 == 0:
-                        seed = board.families[fam]["pure_d2_wy0"]["state"]
-                        n_ruin = rng.randint(4, 7)
+                    # Mix 3 distinct escape operators so we truly explore NEW G=10 basins:
+                    #   - 30% completely fresh random G=10, rules<=5 partition on Top-8 free-{K,P} onset basins
+                    #   - 30% full non-column 5-triple topology reshake
+                    #   - 40% large-neighborhood ruin-and-recreate (4-7 roots)
+                    mode_pick = rd % 10
+                    if mode_pick in (1, 4, 7) and 10 in allowed_gs_345:
+                        fk_src = basins[rd % len(basins)]["firstKeys"]
+                        perturbed = make_fresh_g10_state(space, fk_src, fam, rng) or basins[rd % len(basins)]
+                        # Quick GPU relabel of fresh random seed before SA so it starts aligned!
+                        g_h, g_ev = gpu_pareto_relabel(gpu, cpu, space, perturbed, fam, limits, board, tag=f"p3_fresh_r{rd}", topk_pure=64, topk_aux=16)
+                        total_evals += g_ev
+                        if "pure" in g_h:
+                            perturbed = g_h["pure"][0]
+                        sa_steps = 48 if args.smoke else 2200
+                    elif mode_pick in (2, 5, 8):
+                        seed = board.families[fam]["pure_d2_wy0"]["state"] if rd % 2 == 0 else basins[rd % len(basins)]
+                        perturbed = shake_noncol_topology(space, seed, fam, rng) or seed
+                        sa_steps = 48 if args.smoke else 1800
                     else:
-                        seed = basins[rd % len(basins)]
-                        n_ruin = rng.randint(3, 6)
-                    perturbed = ruin_and_recreate_partition(
-                        space, seed, fam, rng, n_ruin=n_ruin, allow_g_jump=allow_gj, allowed_gs=allowed_gs_345
-                    ) or seed
-                    sa_steps = 48 if args.smoke else 1800
+                        seed = board.families[fam]["pure_d2_wy0"]["state"] if rd % 4 == 0 else basins[rd % len(basins)]
+                        n_ruin = rng.randint(4, 7)
+                        perturbed = ruin_and_recreate_partition(
+                            space, seed, fam, rng, n_ruin=n_ruin, allow_g_jump=allow_gj, allowed_gs=allowed_gs_345
+                        ) or seed
+                        sa_steps = 48 if args.smoke else 1800
                     st_p, m_p, met_p, n_ev = run_coarse_fine_sa(
                         space,
                         gpu,
