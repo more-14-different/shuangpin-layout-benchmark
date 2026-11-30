@@ -1,0 +1,337 @@
+{
+  "version": "samecol-2126-stage0-v1",
+  "baselineId": "T2126-V52-M4-ec60a3637a99",
+  "policy": [
+    "21",
+    "12",
+    "23"
+  ],
+  "contract": {
+    "capacity": [
+      21,
+      26
+    ],
+    "firstKeys": "BCDFGHJKLMNPQRSTVWXYZ",
+    "toneRegions": [
+      "QWERTYUIOP",
+      "ASDFGHJKL",
+      "ZXCVBNM"
+    ],
+    "toneRowsByTone": {
+      "1": 2,
+      "2": 0,
+      "3": 0,
+      "4": 1,
+      "5": 2
+    },
+    "shapeKeysByMeaning": "AEUIO",
+    "toneKeysByTone": "IEUAO",
+    "toneDigitsByShapeMeaning": "42310",
+    "maxMemoryLower": 18,
+    "maxMemoryGuard": 21,
+    "maxD": 2
+  },
+  "families": {
+    "qaz7": [
+      "QAZ",
+      "WSX",
+      "EDC",
+      "RFV",
+      "TGB",
+      "YHN",
+      "UJM"
+    ],
+    "wsz7": [
+      "WSZ",
+      "EDX",
+      "RFC",
+      "TGV",
+      "YHB",
+      "UJN",
+      "IKM"
+    ],
+    "wsx6": [
+      "WSX",
+      "EDC",
+      "RFV",
+      "TGB",
+      "YHN",
+      "UJM"
+    ],
+    "vsplit6": [
+      "WSZ",
+      "EDX",
+      "RFC",
+      "TGB",
+      "YHN",
+      "UJM"
+    ],
+    "vsplit5": [
+      "WSZ",
+      "EDX",
+      "RFC",
+      "TGB",
+      "YHN"
+    ],
+    "wsx5": [
+      "WSX",
+      "EDC",
+      "RFV",
+      "TGB",
+      "YHN"
+    ],
+    "wsx4": [
+      "WSX",
+      "EDC",
+      "TGB",
+      "YHN"
+    ],
+    "wsz4": [
+      "WSZ",
+      "EDX",
+      "RFC",
+      "YHB"
+    ]
+  },
+  "baseline": {
+    "state": {
+      "firstKeys": [
+        "B",
+        "C",
+        "S",
+        "D",
+        "F",
+        "G",
+        "H",
+        "J",
+        "K",
+        "W",
+        "M",
+        "N",
+        "P",
+        "Q",
+        "R",
+        "S",
+        "V",
+        "T",
+        "Y",
+        "Z",
+        "R",
+        "R",
+        "R",
+        "P",
+        "L",
+        "X"
+      ],
+      "groupKeys": [
+        [
+          "W",
+          "Q",
+          "U",
+          "E",
+          "P",
+          "I",
+          "Y",
+          "O",
+          "T",
+          "R"
+        ],
+        [
+          "J",
+          "G",
+          "H",
+          "S",
+          "F",
+          "A",
+          "L",
+          "K",
+          "D",
+          "L"
+        ],
+        [
+          "N",
+          "B",
+          "V",
+          "X",
+          "C",
+          "M",
+          "M",
+          "Z",
+          "B",
+          "N"
+        ]
+      ],
+      "partition": [
+        4,
+        2,
+        5,
+        3,
+        1,
+        0,
+        3,
+        6,
+        9,
+        4,
+        7,
+        4,
+        9,
+        7,
+        4,
+        8,
+        2,
+        2
+      ]
+    },
+    "memory": {
+      "valid": true,
+      "reason": "",
+      "G": 10,
+      "D": 2,
+      "wy": 2,
+      "zero": 1,
+      "rules": 5,
+      "links": 8,
+      "usedRows": [
+        10,
+        9,
+        7
+      ],
+      "regionMerges": 4,
+      "lower": 18,
+      "guard": 21
+    },
+    "cktV52": 8.640932204060546,
+    "doubleScoreV52": 8.234488645251982,
+    "cktV51": 8.628672874812741,
+    "jsDiffV52": 8.881784197001252e-15,
+    "jsDiffDoubleV52": 8.881784197001252e-15,
+    "jsDiffV51": 8.881784197001252e-15,
+    "tracksV52": {
+      "character": {
+        "motorUpperMs": 98.6425889429469,
+        "firstAuxRate": 0.1710322828666206,
+        "secondAuxRate": 0.028450703797064488,
+        "thirdAuxRate": 0.0,
+        "selectionRate": 0.002371038177422145,
+        "meanRejectedCandidates": 0.002749856934225298,
+        "meanPageActions": 4.3858300031238806e-07,
+        "meanKeys": 2.199482986663685,
+        "count": 6233,
+        "totalWeight": 34201052.0,
+        "effectiveMs": 160.04773227011705
+      },
+      "word2": {
+        "motorUpperMs": 391.4501836360655,
+        "firstAuxRate": 0.11915876264767734,
+        "secondAuxRate": 0.014061273815432155,
+        "thirdAuxRate": 0.0,
+        "selectionRate": 0.0007777601516222451,
+        "meanRejectedCandidates": 0.0008534773130381049,
+        "meanPageActions": 0.0,
+        "meanKeys": 4.1332200364631095,
+        "count": 132814,
+        "totalWeight": 3604044247.0,
+        "effectiveMs": 431.92552453162364
+      },
+      "word3": {
+        "motorUpperMs": 338.4945721748772,
+        "firstAuxRate": 0.20079721212935345,
+        "secondAuxRate": 0.03830249458430628,
+        "thirdAuxRate": 0.0,
+        "selectionRate": 0.004022689505030642,
+        "meanRejectedCandidates": 0.004743763069866336,
+        "meanPageActions": 1.4997985884887077e-06,
+        "meanKeys": 3.729792790096685,
+        "count": 72923,
+        "totalWeight": 1101481234.0,
+        "effectiveMs": 412.87573598506333
+      },
+      "word4": {
+        "motorUpperMs": 429.6859938870027,
+        "firstAuxRate": 0.2098315037115146,
+        "secondAuxRate": 0.02740302051960369,
+        "thirdAuxRate": 0.0,
+        "selectionRate": 0.0018605933388839745,
+        "meanRejectedCandidates": 0.0021615977876911214,
+        "meanPageActions": 0.0,
+        "meanKeys": 4.237234524231118,
+        "count": 77674,
+        "totalWeight": 828363172.0,
+        "effectiveMs": 502.08078704905313
+      }
+    },
+    "ergonomics": {
+      "character": {
+        "leftPinky": 0.10079639871152843,
+        "rightPinky": 0.03440039427510925,
+        "home": 0.3518523959013851,
+        "maxFinger": 0.24949838239155497,
+        "leftIndex": 0.17200908340767956,
+        "rightIndex": 0.24949838239155497,
+        "bothIndex": 0.42150746579923454,
+        "differentKeySameFingerRate": 0.05679887030824711
+      },
+      "word2": {
+        "leftPinky": 0.0927189069820659,
+        "rightPinky": 0.04536351455733411,
+        "home": 0.39005247577759283,
+        "maxFinger": 0.2404446484650514,
+        "leftIndex": 0.21169509944609635,
+        "rightIndex": 0.2404446484650514,
+        "bothIndex": 0.45213974791114775,
+        "differentKeySameFingerRate": 0.09056136395395657
+      },
+      "word3": {
+        "leftPinky": 0.08292156542883045,
+        "rightPinky": 0.04238670669644285,
+        "home": 0.4128370134916483,
+        "maxFinger": 0.24160751931463742,
+        "leftIndex": 0.23365324413218236,
+        "rightIndex": 0.24160751931463742,
+        "bothIndex": 0.4752607634468198,
+        "differentKeySameFingerRate": 0.10482040243259605
+      },
+      "word4": {
+        "leftPinky": 0.06978892088122243,
+        "rightPinky": 0.05094640904824553,
+        "home": 0.43869543617064466,
+        "maxFinger": 0.26945521674034395,
+        "leftIndex": 0.26945521674034395,
+        "rightIndex": 0.23669189860723877,
+        "bothIndex": 0.5061471153475827,
+        "differentKeySameFingerRate": 0.11062177911209584
+      }
+    },
+    "ergoSummary": {
+      "leftPinkyPeak": 0.10079639871152843,
+      "rightPinkyPeak": 0.05094640904824553,
+      "minHome": 0.3518523959013851,
+      "maxFingerPeak": 0.26945521674034395,
+      "charSFB": 0.05679887030824711,
+      "word2SFB": 0.09056136395395657,
+      "word3SFB": 0.10482040243259605,
+      "word4SFB": 0.11062177911209584,
+      "bothIndexPeak": 0.5061471153475827
+    },
+    "satisfiedFamilies": [],
+    "familyColCounts": {
+      "qaz7": 0,
+      "wsz7": 0,
+      "wsx6": 0,
+      "vsplit6": 0,
+      "vsplit5": 0,
+      "wsx5": 0,
+      "wsx4": 0,
+      "wsz4": 0
+    }
+  },
+  "sourceHashes": {
+    "html": "d0d15d9969b504714a37c6c04a4e8ff0d21b0e8c82b20a963f0009205c00d36b",
+    "errorProfile": "4a1b9a67327915c2dd74ec6251867d80c7ac410a71c3e247d0f30c7e1fcbd70c",
+    "roleTables": "b9d85861addf4786bfcf2c8c7755e99130f073306282c224b3cda85202b1bf35",
+    "baseDict": "fbb591096db8521012220b80cf3730ed72e94c32dc9c92b4e01e0cf14298e4be",
+    "huandaoConfig": "808aaa17f1df68112a503c4ccf673f21187c0954f726cf61edcf3df930ca57be"
+  },
+  "templateSha256": "a04243a578927114e4356a2f978a335c1e762b3448c3a113d760bb946c8e0089",
+  "templateRows": 289644
+}
