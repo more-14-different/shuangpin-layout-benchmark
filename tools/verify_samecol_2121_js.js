@@ -114,18 +114,21 @@ function main() {
   const pub = read(path.join(ROOT, 'research/notes/2026-11-18-ckt-v52-all-schemes.json'));
   const data = corpus.loadPayload(MAIN_HTML);
   const words = corpus.multiwords(path.join(SNOW, 'snow_pinyin.base.dict.yaml'), data, 0.99);
-  const motor = model.projectedMotor(
-    blockErrorMotor(
-      read(path.join(ROOT, 'tools/ckt_v4_upstream_role_tables.json')),
-      read(path.join(ROOT, 'research/.cache/ckt-long-code-audit-20261118/error-profile-all-roles.json')),
-    ),
+  const rawRoleTables = read(path.join(ROOT, 'tools/ckt_v4_upstream_role_tables.json'));
+  const errorProfile = read(path.join(ROOT, 'research/.cache/ckt-long-code-audit-20261118/error-profile-all-roles.json'));
+  const motorV51 = model.projectedMotor(
+    model.upstreamMotor(rawRoleTables),
     'ABCDEFGHIJKLMNOPQRSTUVWXYZ;,./',
     data.ckt.calibration.extension_maps,
   );
-  const reference = {
-    tracks: pub.references.v52.keytao,
-    summarize: require(path.join(SNOW, 'scripts/research/evaluate_ckt51_aux_order.js')).summarize,
-  };
+  const motor = model.projectedMotor(
+    blockErrorMotor(rawRoleTables, errorProfile),
+    'ABCDEFGHIJKLMNOPQRSTUVWXYZ;,./',
+    data.ckt.calibration.extension_maps,
+  );
+  const summarize = require(path.join(SNOW, 'scripts/research/evaluate_ckt51_aux_order.js')).summarize;
+  const referenceV51 = { tracks: pub.references.v51.keytao, summarize };
+  const reference = { tracks: pub.references.v52.keytao, summarize };
 
   // Collect baseline + all non-null finalists across all families
   const targets = [
@@ -165,7 +168,7 @@ function main() {
       }
     }
 
-    // 4. Full independent JS CKT v5.2 evaluation
+    // 4. Full independent JS CKT v5.2 & error-table-free CKT v5.1 evaluation
     const evaluated = native.evaluateLayoutPolicy({
       layout: { id: t.id, tonedCodes: exp.flatTonedCodes },
       layouts: { tokenKeys: exp.tokenKeys },
@@ -173,6 +176,16 @@ function main() {
       words,
       motor,
       reference,
+      shapeKeysByMeaning: 'AVUIO',
+      policy: POLICY,
+    });
+    const evaluatedV51 = native.evaluateLayoutPolicy({
+      layout: { id: t.id, tonedCodes: exp.flatTonedCodes },
+      layouts: { tokenKeys: exp.tokenKeys },
+      data,
+      words,
+      motor: motorV51,
+      reference: referenceV51,
       shapeKeysByMeaning: 'AVUIO',
       policy: POLICY,
     });
@@ -203,14 +216,17 @@ function main() {
       id: t.id,
       family: t.family,
       cktV52: evaluated.score,
+      cktV51: evaluatedV51.score,
       scoreDiff,
       memory: { lower: mem.lower, guard: mem.guard, D: mem.D, F: mem.F, audit: mem.audit },
       ergonomics: { leftPinkyPeak: lp, rightPinkyPeak: rp, maxFingerPeak: mf, s2SameFinger: sfb, homeS2 },
       tracks: evaluated.tracks,
+      tracksV51: evaluatedV51.tracks,
     });
     console.log(JSON.stringify({
       id: t.id,
       cktV52: evaluated.score,
+      cktV51: evaluatedV51.score,
       diff: scoreDiff,
       M: `${mem.lower}/${mem.guard}`,
       D: mem.D,
