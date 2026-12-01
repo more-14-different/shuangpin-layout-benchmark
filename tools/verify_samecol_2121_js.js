@@ -233,7 +233,10 @@ function main() {
     }));
   }
 
-  const outPath = path.join(ROOT, 'research/notes/2026-11-30-samecol-2121-d2-js-verification.json');
+  const outArg = process.argv.indexOf('--output');
+  const outPath = outArg >= 0
+    ? path.resolve(process.argv[outArg + 1])
+    : path.join(ROOT, 'research/notes/2026-11-30-samecol-2121-d2-js-verification.json');
   fs.writeFileSync(outPath, JSON.stringify({
     version: 'samecol-2121-d2-js-verification-v1',
     auxiliarySemantics: aux,

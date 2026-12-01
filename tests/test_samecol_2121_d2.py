@@ -6,6 +6,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BREAKTHROUGH_JSON = ROOT / "research" / "notes" / "2026-11-30-samecol-2121-d2-breakthrough.json"
 JS_VERIFY_JSON = ROOT / "research" / "notes" / "2026-11-30-samecol-2121-d2-js-verification.json"
+STAGE4_JSON = ROOT / "research" / "notes" / "2026-12-01-samecol-2121-stage4-serial12h.json"
+STAGE4_JS_VERIFY_JSON = ROOT / "research" / "notes" / "2026-12-01-samecol-2121-stage4-js-verification.json"
 
 COLUMN_FAMILIES = {
     "wsx4": ("WSX", "EDC", "TGB", "YHN"),
@@ -108,6 +110,47 @@ class SameCol2121D2VerificationTests(unittest.TestCase):
             self.assertLessEqual(ergo["rightPinkyPeak"], base_e["rightPinkyPeak"] + 1e-12)
             self.assertLessEqual(ergo["maxFingerPeak"], base_e["maxFingerPeak"] + 1e-12)
             self.assertLessEqual(ergo["s2SameFinger"], base_e["s2SameFinger"] + 1e-12)
+
+    def test_stage4_all_21_layouts_verified_and_consistent(self):
+        s4 = json.loads(STAGE4_JSON.read_text(encoding="utf-8"))
+        s4_js = json.loads(STAGE4_JS_VERIFY_JSON.read_text(encoding="utf-8"))
+        self.assertLess(s4_js["maxScoreDiff"], 1e-12)
+        self.assertLess(s4_js["maxErgoDiff"], 1e-12)
+        s4_map = {row["id"]: row for row in s4_js["verified"]}
+        base = s4_map["baseline_7e650f7a4c"]
+
+        for fam, group in s4["families"].items():
+            req_cols = set(COLUMN_FAMILIES[fam])
+            for role, entry in group.items():
+                if entry is None:
+                    continue
+                vid = f"{fam}:{role}"
+                self.assertIn(vid, s4_map)
+                v = s4_map[vid]
+                m = entry["metrics"]
+                self.assertLessEqual(m["m"], 21)
+                self.assertLessEqual(m["guard"], 24)
+                self.assertLessEqual(m["d"], 2)
+                self.assertEqual(m["wy"], 0)
+                self.assertEqual(v["memory"]["lower"], m["m"])
+                self.assertEqual(v["memory"]["guard"], m["guard"])
+                self.assertEqual(v["memory"]["D"], m["d"])
+                self.assertEqual(len(v["memory"]["audit"]["carrierMoves"]), 0)
+                gk = entry["state"]["groupKeys"]
+                triples = {gk[0][i] + gk[1][i] + gk[2][i] for i in range(len(gk[0]))}
+                self.assertTrue(req_cols.issubset(triples))
+                self.assertAlmostEqual(v["cktV52"], m["cktV52"], delta=1e-12)
+                self.assertAlmostEqual(v["ergonomics"]["leftPinkyPeak"], m["pinky"], delta=1e-12)
+                self.assertAlmostEqual(v["ergonomics"]["rightPinkyPeak"], m["rightPinky"], delta=1e-12)
+
+        # All 4 families beat baseline on both v5.2 and v5.1; wsz4 reaches 9.1120 and vsplit5 lpStrict beats baseline
+        for fam in ("vsplit5", "wsz4", "wsx4", "center4"):
+            ch = s4_map[f"{fam}:pure_d2_wy0"]
+            self.assertLess(ch["cktV52"], base["cktV52"] - 0.019)
+            self.assertLess(ch["cktV51"], base["cktV51"] - 0.016)
+        self.assertLess(s4_map["vsplit5:lpStrict_d2_wy0"]["cktV52"], base["cktV52"])
+        self.assertLess(s4_map["wsx4:balanced_d2_wy0"]["cktV52"], base["cktV52"])
+        self.assertLess(s4_map["wsz4:lpStrict_d2_wy0"]["cktV52"], base["cktV52"])
 
 
 if __name__ == "__main__":
