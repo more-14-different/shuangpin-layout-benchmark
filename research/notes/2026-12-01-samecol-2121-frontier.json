@@ -1,0 +1,2262 @@
+{
+  "version": "samecol-2121-d2-frontier-v1",
+  "date": "2026-12-01",
+  "contract": {
+    "capacity": [
+      21,
+      21
+    ],
+    "auxiliarySemantics": {
+      "toneKeyClass": "AVUIO",
+      "toneKeySet": "AIOUV",
+      "shapeKeysByMeaning": "AVUIO",
+      "toneKeysByTone": "IVUAO",
+      "toneDigitsByShapeMeaning": "42310"
+    },
+    "toneRows": {
+      "upper_4": "QWERTYP",
+      "home_23": "SDFGHJKL",
+      "lower_15": "ZXCBNM"
+    },
+    "wordAuxPolicy": {
+      "word2": "21",
+      "word3": "231",
+      "word4": "14"
+    },
+    "memoryConstraints": {
+      "maxM": 21,
+      "maxGuard": 24,
+      "maxD": 2,
+      "wy": 0,
+      "carriers": 1
+    }
+  },
+  "explorationSummary": {
+    "stage1GpuExhaustivePerms": 508714560,
+    "stage4ExactEvals": 4751031,
+    "stage4SerialHours": 9.75,
+    "jsVerification": {
+      "verifiedCount": 10,
+      "maxScoreDiff": 3.552713678800501e-15,
+      "maxErgoDiff": 5.551115123125783e-17,
+      "sourceHashes": {
+        "motor": "b9d85861addf4786bfcf2c8c7755e99130f073306282c224b3cda85202b1bf35",
+        "errorProfile": "70af65c9f2ceaf1f8ba0f8c4929e07ffac58709d91c7d4dfbd4865dd3889575a"
+      }
+    }
+  },
+  "baseline": {
+    "id": "CR-REF-7e650f7a4c",
+    "verifyId": "baseline_7e650f7a4c",
+    "family": null,
+    "role": "baseline",
+    "description": "Production 冰雪莲道 21x21 toned baseline (snow_liandao_common.yaml)",
+    "scores": {
+      "cktV52": 9.132289541791307,
+      "cktV51": 9.127012207314616,
+      "doubledV52": 8.861639954704048,
+      "jsDiff": 1.7763568394002505e-15
+    },
+    "memory": {
+      "g": 10,
+      "lower": 21,
+      "guard": 24,
+      "D": 2,
+      "wy": 0,
+      "occupiedBuckets": 433
+    },
+    "ergonomics": {
+      "leftPinkyPeak": 0.09032422256372921,
+      "rightPinkyPeak": 0.053308937462417536,
+      "maxFingerPeak": 0.2782993590920707,
+      "s2SameFinger": 0.05776644532377569,
+      "homeS2": 0.3822906796870961
+    },
+    "tracksV52": {
+      "character": {
+        "effectiveMs": 164.39780074852362,
+        "motorUpperMs": 99.3229311217063,
+        "meanKeys": 2.2116609161612923
+      },
+      "word2": {
+        "effectiveMs": 443.5276993932589,
+        "motorUpperMs": 399.11410095221845,
+        "meanKeys": 4.146303132498695
+      },
+      "word3": {
+        "effectiveMs": 544.3142059958358,
+        "motorUpperMs": 331.4832434576214,
+        "meanKeys": 3.6983229475519144
+      },
+      "word4": {
+        "effectiveMs": 510.148373671255,
+        "motorUpperMs": 433.9149227109315,
+        "meanKeys": 4.250127249742097
+      }
+    },
+    "summary": {
+      "movedOrdinary": [
+        "k->P",
+        "s->C"
+      ],
+      "specialOnsets": {
+        "zh": "E",
+        "ch": "S",
+        "sh": "K",
+        "zeroAEO": "R",
+        "zeroW": "W",
+        "zeroY": "Y"
+      },
+      "rhymeGroups": [
+        {
+          "keys": "RSX",
+          "roots": [
+            "a"
+          ]
+        },
+        {
+          "keys": "ESM",
+          "roots": [
+            "en",
+            "ou"
+          ]
+        },
+        {
+          "keys": "EGZ",
+          "roots": [
+            "ng"
+          ]
+        },
+        {
+          "keys": "TLC",
+          "roots": [
+            "ao",
+            "eng",
+            "er",
+            "v"
+          ]
+        },
+        {
+          "keys": "WDN",
+          "roots": [
+            "e",
+            "ei"
+          ]
+        },
+        {
+          "keys": "PJN",
+          "roots": [
+            "n",
+            "ong",
+            "u"
+          ]
+        },
+        {
+          "keys": "PGB",
+          "roots": [
+            "o"
+          ]
+        },
+        {
+          "keys": "RFB",
+          "roots": [
+            "i"
+          ]
+        },
+        {
+          "keys": "YHZ",
+          "roots": [
+            "ai",
+            "ang"
+          ]
+        },
+        {
+          "keys": "QKM",
+          "roots": [
+            "an"
+          ]
+        }
+      ]
+    },
+    "state": {
+      "firstKeys": [
+        "B",
+        "C",
+        "S",
+        "D",
+        "F",
+        "G",
+        "H",
+        "J",
+        "P",
+        "L",
+        "M",
+        "N",
+        "P",
+        "Q",
+        "R",
+        "C",
+        "K",
+        "T",
+        "X",
+        "Z",
+        "R",
+        "R",
+        "R",
+        "W",
+        "Y",
+        "E"
+      ],
+      "groupKeys": [
+        [
+          "R",
+          "E",
+          "E",
+          "T",
+          "W",
+          "P",
+          "P",
+          "R",
+          "Y",
+          "Q"
+        ],
+        [
+          "S",
+          "S",
+          "G",
+          "L",
+          "D",
+          "J",
+          "G",
+          "F",
+          "H",
+          "K"
+        ],
+        [
+          "X",
+          "M",
+          "Z",
+          "C",
+          "N",
+          "N",
+          "B",
+          "B",
+          "Z",
+          "M"
+        ]
+      ],
+      "partition": [
+        0,
+        8,
+        9,
+        8,
+        3,
+        4,
+        4,
+        1,
+        3,
+        3,
+        7,
+        5,
+        2,
+        6,
+        5,
+        1,
+        5,
+        3
+      ]
+    }
+  },
+  "frontier": [
+    {
+      "id": "vsplit5_pure_5col",
+      "verifyId": "vsplit5:pure_d2_wy0",
+      "family": "vsplit5",
+      "role": "pure_d2_wy0",
+      "description": "5-col overall CKT v5.2 & v5.1 champion",
+      "scores": {
+        "cktV52": 9.110954956773892,
+        "cktV51": 9.107814014078581,
+        "doubledV52": 8.856985956715256,
+        "jsDiff": 1.7763568394002505e-15
+      },
+      "memory": {
+        "g": 10,
+        "lower": 21,
+        "guard": 24,
+        "D": 2,
+        "wy": 0,
+        "occupiedBuckets": 434
+      },
+      "ergonomics": {
+        "leftPinkyPeak": 0.10722200728806777,
+        "rightPinkyPeak": 0.07457791822967076,
+        "maxFingerPeak": 0.25959371303833995,
+        "s2SameFinger": 0.06279901246155062,
+        "homeS2": 0.38843457579038854
+      },
+      "tracksV52": {
+        "character": {
+          "effectiveMs": 163.7580909242518,
+          "motorUpperMs": 99.24538382974487,
+          "meanKeys": 2.2092309909063617
+        },
+        "word2": {
+          "effectiveMs": 444.41674808622014,
+          "motorUpperMs": 398.9133161468065,
+          "meanKeys": 4.149783085890066
+        },
+        "word3": {
+          "effectiveMs": 541.2160044997015,
+          "motorUpperMs": 328.2359504064693,
+          "meanKeys": 3.698575817951702
+        },
+        "word4": {
+          "effectiveMs": 504.86242337600163,
+          "motorUpperMs": 426.9954022066925,
+          "meanKeys": 4.255841844692728
+        }
+      },
+      "summary": {
+        "movedOrdinary": [
+          "k->R",
+          "p->S"
+        ],
+        "specialOnsets": {
+          "zh": "K",
+          "ch": "E",
+          "sh": "P",
+          "zeroAEO": "C",
+          "zeroW": "W",
+          "zeroY": "Y"
+        },
+        "rhymeGroups": [
+          {
+            "keys": "WSZ",
+            "roots": [
+              "ou"
+            ]
+          },
+          {
+            "keys": "EDX",
+            "roots": [
+              "e",
+              "ei"
+            ]
+          },
+          {
+            "keys": "RFC",
+            "roots": [
+              "i"
+            ]
+          },
+          {
+            "keys": "TGB",
+            "roots": [
+              "ao",
+              "eng",
+              "n"
+            ]
+          },
+          {
+            "keys": "YHN",
+            "roots": [
+              "ang",
+              "o"
+            ]
+          },
+          {
+            "keys": "PLM",
+            "roots": [
+              "en",
+              "ong",
+              "v"
+            ]
+          },
+          {
+            "keys": "RLZ",
+            "roots": [
+              "a"
+            ]
+          },
+          {
+            "keys": "QKN",
+            "roots": [
+              "an"
+            ]
+          },
+          {
+            "keys": "WJM",
+            "roots": [
+              "er",
+              "ng",
+              "u"
+            ]
+          },
+          {
+            "keys": "PSC",
+            "roots": [
+              "ai"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          "E",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          "R",
+          "L",
+          "M",
+          "N",
+          "S",
+          "Q",
+          "R",
+          "S",
+          "P",
+          "T",
+          "X",
+          "Z",
+          "C",
+          "C",
+          "C",
+          "W",
+          "Y",
+          "K"
+        ],
+        "groupKeys": [
+          [
+            "W",
+            "E",
+            "R",
+            "T",
+            "Y",
+            "P",
+            "R",
+            "Q",
+            "W",
+            "P"
+          ],
+          [
+            "S",
+            "D",
+            "F",
+            "G",
+            "H",
+            "L",
+            "L",
+            "K",
+            "J",
+            "S"
+          ],
+          [
+            "Z",
+            "X",
+            "C",
+            "B",
+            "N",
+            "M",
+            "Z",
+            "N",
+            "M",
+            "C"
+          ]
+        ],
+        "partition": [
+          6,
+          9,
+          7,
+          4,
+          3,
+          1,
+          1,
+          5,
+          3,
+          8,
+          2,
+          3,
+          8,
+          4,
+          5,
+          0,
+          8,
+          5
+        ]
+      }
+    },
+    {
+      "id": "wsz4_pure_5col_dbl",
+      "verifyId": "wsz4:pure_d2_wy0",
+      "family": "wsz4",
+      "role": "pure_d2_wy0",
+      "description": "5-col (WSZ EDX RFC TGB YHB) all-time doubledV52 champion",
+      "scores": {
+        "cktV52": 9.11198944130193,
+        "cktV51": 9.109917164004127,
+        "doubledV52": 8.843841294072664,
+        "jsDiff": 0
+      },
+      "memory": {
+        "g": 10,
+        "lower": 21,
+        "guard": 24,
+        "D": 2,
+        "wy": 0,
+        "occupiedBuckets": 434
+      },
+      "ergonomics": {
+        "leftPinkyPeak": 0.1072171199598013,
+        "rightPinkyPeak": 0.07456508509954278,
+        "maxFingerPeak": 0.26779444568495714,
+        "s2SameFinger": 0.0687895205864565,
+        "homeS2": 0.38867197468331527
+      },
+      "tracksV52": {
+        "character": {
+          "effectiveMs": 164.3454135513993,
+          "motorUpperMs": 100.47604485478729,
+          "meanKeys": 2.207329207300407
+        },
+        "word2": {
+          "effectiveMs": 444.0774233170525,
+          "motorUpperMs": 399.78574106790273,
+          "meanKeys": 4.145956197246432
+        },
+        "word3": {
+          "effectiveMs": 540.5465573098946,
+          "motorUpperMs": 327.80865005654226,
+          "meanKeys": 3.697905732999533
+        },
+        "word4": {
+          "effectiveMs": 505.7406889113202,
+          "motorUpperMs": 427.5490855308648,
+          "meanKeys": 4.256574302412372
+        }
+      },
+      "summary": {
+        "movedOrdinary": [
+          "k->C",
+          "p->S"
+        ],
+        "specialOnsets": {
+          "zh": "K",
+          "ch": "E",
+          "sh": "P",
+          "zeroAEO": "R",
+          "zeroW": "W",
+          "zeroY": "Y"
+        },
+        "rhymeGroups": [
+          {
+            "keys": "WSZ",
+            "roots": [
+              "ou"
+            ]
+          },
+          {
+            "keys": "EDX",
+            "roots": [
+              "e",
+              "ei"
+            ]
+          },
+          {
+            "keys": "RFC",
+            "roots": [
+              "ao",
+              "eng",
+              "v"
+            ]
+          },
+          {
+            "keys": "YHB",
+            "roots": [
+              "ai",
+              "ng"
+            ]
+          },
+          {
+            "keys": "TGB",
+            "roots": [
+              "i"
+            ]
+          },
+          {
+            "keys": "YJN",
+            "roots": [
+              "ang",
+              "er"
+            ]
+          },
+          {
+            "keys": "WHN",
+            "roots": [
+              "u"
+            ]
+          },
+          {
+            "keys": "TSZ",
+            "roots": [
+              "a"
+            ]
+          },
+          {
+            "keys": "PLM",
+            "roots": [
+              "en",
+              "n",
+              "o",
+              "ong"
+            ]
+          },
+          {
+            "keys": "QKN",
+            "roots": [
+              "an"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          "E",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          "C",
+          "L",
+          "M",
+          "N",
+          "S",
+          "Q",
+          "R",
+          "S",
+          "P",
+          "T",
+          "X",
+          "Z",
+          "R",
+          "R",
+          "R",
+          "W",
+          "Y",
+          "K"
+        ],
+        "groupKeys": [
+          [
+            "W",
+            "E",
+            "R",
+            "Y",
+            "T",
+            "Y",
+            "W",
+            "T",
+            "P",
+            "Q"
+          ],
+          [
+            "S",
+            "D",
+            "F",
+            "H",
+            "G",
+            "J",
+            "H",
+            "S",
+            "L",
+            "K"
+          ],
+          [
+            "Z",
+            "X",
+            "C",
+            "B",
+            "B",
+            "N",
+            "N",
+            "Z",
+            "M",
+            "N"
+          ]
+        ],
+        "partition": [
+          7,
+          3,
+          9,
+          5,
+          2,
+          1,
+          1,
+          8,
+          2,
+          5,
+          4,
+          8,
+          3,
+          8,
+          8,
+          0,
+          6,
+          2
+        ]
+      }
+    },
+    {
+      "id": "wsx4_pure_lp_4col",
+      "verifyId": "wsx4:pure_d2_wy0",
+      "family": "wsx4",
+      "role": "pure_d2_wy0",
+      "description": "4-col finger-aligned champion with low left-pinky (9.05%)",
+      "scores": {
+        "cktV52": 9.113146736613842,
+        "cktV51": 9.110975200633897,
+        "doubledV52": 8.855319436509026,
+        "jsDiff": 0
+      },
+      "memory": {
+        "g": 10,
+        "lower": 21,
+        "guard": 24,
+        "D": 2,
+        "wy": 0,
+        "occupiedBuckets": 430
+      },
+      "ergonomics": {
+        "leftPinkyPeak": 0.09050733939099737,
+        "rightPinkyPeak": 0.07463390674332565,
+        "maxFingerPeak": 0.2575077392075775,
+        "s2SameFinger": 0.06329089950961723,
+        "homeS2": 0.388597683768876
+      },
+      "tracksV52": {
+        "character": {
+          "effectiveMs": 164.6999996744785,
+          "motorUpperMs": 100.1973507501121,
+          "meanKeys": 2.2088466460037544
+        },
+        "word2": {
+          "effectiveMs": 444.4359344450975,
+          "motorUpperMs": 398.93131570005465,
+          "meanKeys": 4.149798929480235
+        },
+        "word3": {
+          "effectiveMs": 541.2160044997015,
+          "motorUpperMs": 328.2359504064693,
+          "meanKeys": 3.698575817951702
+        },
+        "word4": {
+          "effectiveMs": 503.5018567004265,
+          "motorUpperMs": 426.5964690596539,
+          "meanKeys": 4.252649217244535
+        }
+      },
+      "summary": {
+        "movedOrdinary": [
+          "k->R",
+          "p->S"
+        ],
+        "specialOnsets": {
+          "zh": "K",
+          "ch": "E",
+          "sh": "P",
+          "zeroAEO": "C",
+          "zeroW": "W",
+          "zeroY": "Y"
+        },
+        "rhymeGroups": [
+          {
+            "keys": "WSX",
+            "roots": [
+              "ou"
+            ]
+          },
+          {
+            "keys": "EDC",
+            "roots": [
+              "e",
+              "ei",
+              "n"
+            ]
+          },
+          {
+            "keys": "TGB",
+            "roots": [
+              "ao",
+              "eng",
+              "v"
+            ]
+          },
+          {
+            "keys": "YHN",
+            "roots": [
+              "ang",
+              "o"
+            ]
+          },
+          {
+            "keys": "RFZ",
+            "roots": [
+              "i"
+            ]
+          },
+          {
+            "keys": "PLM",
+            "roots": [
+              "en",
+              "ng",
+              "ong"
+            ]
+          },
+          {
+            "keys": "RLX",
+            "roots": [
+              "a"
+            ]
+          },
+          {
+            "keys": "QKN",
+            "roots": [
+              "an"
+            ]
+          },
+          {
+            "keys": "WJM",
+            "roots": [
+              "er",
+              "u"
+            ]
+          },
+          {
+            "keys": "PSZ",
+            "roots": [
+              "ai"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          "E",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          "R",
+          "L",
+          "M",
+          "N",
+          "S",
+          "Q",
+          "R",
+          "S",
+          "P",
+          "T",
+          "X",
+          "Z",
+          "C",
+          "C",
+          "C",
+          "W",
+          "Y",
+          "K"
+        ],
+        "groupKeys": [
+          [
+            "W",
+            "E",
+            "T",
+            "Y",
+            "R",
+            "P",
+            "R",
+            "Q",
+            "W",
+            "P"
+          ],
+          [
+            "S",
+            "D",
+            "G",
+            "H",
+            "F",
+            "L",
+            "L",
+            "K",
+            "J",
+            "S"
+          ],
+          [
+            "X",
+            "C",
+            "B",
+            "N",
+            "Z",
+            "M",
+            "X",
+            "N",
+            "M",
+            "Z"
+          ]
+        ],
+        "partition": [
+          6,
+          9,
+          7,
+          3,
+          2,
+          1,
+          1,
+          5,
+          2,
+          8,
+          4,
+          1,
+          5,
+          3,
+          5,
+          0,
+          8,
+          2
+        ]
+      }
+    },
+    {
+      "id": "center4_lp_4col",
+      "verifyId": "center4:lpStrict_d2_wy0",
+      "family": "center4",
+      "role": "lpStrict_d2_wy0",
+      "description": "4-col center low-left-pinky champion (9.05%)",
+      "scores": {
+        "cktV52": 9.117668447317529,
+        "cktV51": 9.115623439733584,
+        "doubledV52": 8.86186613322116,
+        "jsDiff": 1.7763568394002505e-15
+      },
+      "memory": {
+        "g": 10,
+        "lower": 21,
+        "guard": 24,
+        "D": 2,
+        "wy": 0,
+        "occupiedBuckets": 434
+      },
+      "ergonomics": {
+        "leftPinkyPeak": 0.09050733939099737,
+        "rightPinkyPeak": 0.07456559631739555,
+        "maxFingerPeak": 0.2621539138382784,
+        "s2SameFinger": 0.06696271918902771,
+        "homeS2": 0.3887438036953712
+      },
+      "tracksV52": {
+        "character": {
+          "effectiveMs": 164.04905066628803,
+          "motorUpperMs": 100.21861498261373,
+          "meanKeys": 2.2064620994699227
+        },
+        "word2": {
+          "effectiveMs": 444.78496239131704,
+          "motorUpperMs": 399.06076931650324,
+          "meanKeys": 4.150395033981946
+        },
+        "word3": {
+          "effectiveMs": 541.2160044997015,
+          "motorUpperMs": 328.2359504064693,
+          "meanKeys": 3.698575817951702
+        },
+        "word4": {
+          "effectiveMs": 505.12526195162957,
+          "motorUpperMs": 427.023218926472,
+          "meanKeys": 4.256545119560192
+        }
+      },
+      "summary": {
+        "movedOrdinary": [
+          "k->R",
+          "p->S"
+        ],
+        "specialOnsets": {
+          "zh": "K",
+          "ch": "E",
+          "sh": "P",
+          "zeroAEO": "C",
+          "zeroW": "W",
+          "zeroY": "Y"
+        },
+        "rhymeGroups": [
+          {
+            "keys": "EDX",
+            "roots": [
+              "e",
+              "ei"
+            ]
+          },
+          {
+            "keys": "RFC",
+            "roots": [
+              "i"
+            ]
+          },
+          {
+            "keys": "TGB",
+            "roots": [
+              "ao",
+              "eng",
+              "v"
+            ]
+          },
+          {
+            "keys": "YHN",
+            "roots": [
+              "ang",
+              "o"
+            ]
+          },
+          {
+            "keys": "WSB",
+            "roots": [
+              "ou"
+            ]
+          },
+          {
+            "keys": "PLM",
+            "roots": [
+              "en",
+              "ng",
+              "ong"
+            ]
+          },
+          {
+            "keys": "RLZ",
+            "roots": [
+              "a"
+            ]
+          },
+          {
+            "keys": "QKN",
+            "roots": [
+              "an"
+            ]
+          },
+          {
+            "keys": "WJM",
+            "roots": [
+              "er",
+              "n",
+              "u"
+            ]
+          },
+          {
+            "keys": "PSC",
+            "roots": [
+              "ai"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          "E",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          "R",
+          "L",
+          "M",
+          "N",
+          "S",
+          "Q",
+          "R",
+          "S",
+          "P",
+          "T",
+          "X",
+          "Z",
+          "C",
+          "C",
+          "C",
+          "W",
+          "Y",
+          "K"
+        ],
+        "groupKeys": [
+          [
+            "E",
+            "R",
+            "T",
+            "Y",
+            "W",
+            "P",
+            "R",
+            "Q",
+            "W",
+            "P"
+          ],
+          [
+            "D",
+            "F",
+            "G",
+            "H",
+            "S",
+            "L",
+            "L",
+            "K",
+            "J",
+            "S"
+          ],
+          [
+            "X",
+            "C",
+            "B",
+            "N",
+            "B",
+            "M",
+            "Z",
+            "N",
+            "M",
+            "C"
+          ]
+        ],
+        "partition": [
+          6,
+          9,
+          7,
+          3,
+          2,
+          0,
+          0,
+          5,
+          2,
+          8,
+          1,
+          8,
+          5,
+          3,
+          5,
+          4,
+          8,
+          2
+        ]
+      }
+    },
+    {
+      "id": "vsplit5_g9_lowM_5col",
+      "verifyId": "vsplit5:g9_lowM_d2_wy0",
+      "family": "vsplit5",
+      "role": "g9_lowM_d2_wy0",
+      "description": "5-col ultra-low-memory (G=9, M=18/22) champion beating liandao",
+      "scores": {
+        "cktV52": 9.127113860890008,
+        "cktV51": 9.124040694811526,
+        "doubledV52": 8.88600601445496,
+        "jsDiff": 0
+      },
+      "memory": {
+        "g": 9,
+        "lower": 18,
+        "guard": 22,
+        "D": 2,
+        "wy": 0,
+        "occupiedBuckets": null
+      },
+      "ergonomics": {
+        "leftPinkyPeak": 0.10725500227877892,
+        "rightPinkyPeak": 0.07445216664687104,
+        "maxFingerPeak": 0.26559768503994485,
+        "s2SameFinger": 0.06280791266875163,
+        "homeS2": 0.3872156220275901
+      },
+      "tracksV52": {
+        "character": {
+          "effectiveMs": 167.45407093496738,
+          "motorUpperMs": 100.1209257439949,
+          "meanKeys": 2.2191103946159316
+        },
+        "word2": {
+          "effectiveMs": 442.62632559835276,
+          "motorUpperMs": 397.3276747879761,
+          "meanKeys": 4.149174346138376
+        },
+        "word3": {
+          "effectiveMs": 541.2160044997015,
+          "motorUpperMs": 328.2359504064693,
+          "meanKeys": 3.698575817951702
+        },
+        "word4": {
+          "effectiveMs": 507.95939694135063,
+          "motorUpperMs": 427.76816591448414,
+          "meanKeys": 4.263030068652062
+        }
+      },
+      "summary": {
+        "movedOrdinary": [
+          "k->R",
+          "p->S"
+        ],
+        "specialOnsets": {
+          "zh": "K",
+          "ch": "E",
+          "sh": "P",
+          "zeroAEO": "C",
+          "zeroW": "W",
+          "zeroY": "Y"
+        },
+        "rhymeGroups": [
+          {
+            "keys": "WSZ",
+            "roots": [
+              "ou"
+            ]
+          },
+          {
+            "keys": "EDX",
+            "roots": [
+              "e",
+              "ei"
+            ]
+          },
+          {
+            "keys": "RFC",
+            "roots": [
+              "ao",
+              "eng",
+              "n"
+            ]
+          },
+          {
+            "keys": "TGB",
+            "roots": [
+              "i"
+            ]
+          },
+          {
+            "keys": "YHN",
+            "roots": [
+              "ai",
+              "ang"
+            ]
+          },
+          {
+            "keys": "PLM",
+            "roots": [
+              "en",
+              "o",
+              "ong",
+              "v"
+            ]
+          },
+          {
+            "keys": "QKN",
+            "roots": [
+              "an"
+            ]
+          },
+          {
+            "keys": "WJM",
+            "roots": [
+              "er",
+              "ng",
+              "u"
+            ]
+          },
+          {
+            "keys": "PSZ",
+            "roots": [
+              "a"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          "E",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          "R",
+          "L",
+          "M",
+          "N",
+          "S",
+          "Q",
+          "R",
+          "S",
+          "P",
+          "T",
+          "X",
+          "Z",
+          "C",
+          "C",
+          "C",
+          "W",
+          "Y",
+          "K"
+        ],
+        "groupKeys": [
+          [
+            "W",
+            "E",
+            "R",
+            "T",
+            "Y",
+            "P",
+            "Q",
+            "W",
+            "P"
+          ],
+          [
+            "S",
+            "D",
+            "F",
+            "G",
+            "H",
+            "L",
+            "K",
+            "J",
+            "S"
+          ],
+          [
+            "Z",
+            "X",
+            "C",
+            "B",
+            "N",
+            "M",
+            "N",
+            "M",
+            "Z"
+          ]
+        ],
+        "partition": [
+          8,
+          4,
+          6,
+          4,
+          2,
+          1,
+          1,
+          5,
+          2,
+          7,
+          3,
+          2,
+          7,
+          5,
+          5,
+          0,
+          7,
+          5
+        ]
+      }
+    },
+    {
+      "id": "vsplit5_lp_5col",
+      "verifyId": "vsplit5:lpStrict_d2_wy0",
+      "family": "vsplit5",
+      "role": "lpStrict_d2_wy0",
+      "description": "5-col low-left-pinky (9.06%) champion beating liandao",
+      "scores": {
+        "cktV52": 9.127204577225246,
+        "cktV51": 9.124578639640731,
+        "doubledV52": 8.888217635832625,
+        "jsDiff": 0
+      },
+      "memory": {
+        "g": 10,
+        "lower": 21,
+        "guard": 24,
+        "D": 2,
+        "wy": 0,
+        "occupiedBuckets": 436
+      },
+      "ergonomics": {
+        "leftPinkyPeak": 0.0905649438954921,
+        "rightPinkyPeak": 0.07456080868807623,
+        "maxFingerPeak": 0.2754684555447513,
+        "s2SameFinger": 0.06209205315144042,
+        "homeS2": 0.3883227580395748
+      },
+      "tracksV52": {
+        "character": {
+          "effectiveMs": 164.86626688904758,
+          "motorUpperMs": 99.70092489898246,
+          "meanKeys": 2.2108116440394876
+        },
+        "word2": {
+          "effectiveMs": 444.6864162850627,
+          "motorUpperMs": 397.9777857264546,
+          "meanKeys": 4.153777282135571
+        },
+        "word3": {
+          "effectiveMs": 543.4003425582589,
+          "motorUpperMs": 328.61468457581896,
+          "meanKeys": 3.7043937209737337
+        },
+        "word4": {
+          "effectiveMs": 504.62698496406944,
+          "motorUpperMs": 426.4253251853076,
+          "meanKeys": 4.256818436877587
+        }
+      },
+      "summary": {
+        "movedOrdinary": [
+          "k->R",
+          "p->S"
+        ],
+        "specialOnsets": {
+          "zh": "K",
+          "ch": "E",
+          "sh": "P",
+          "zeroAEO": "N",
+          "zeroW": "W",
+          "zeroY": "Y"
+        },
+        "rhymeGroups": [
+          {
+            "keys": "WSZ",
+            "roots": [
+              "ou"
+            ]
+          },
+          {
+            "keys": "EDX",
+            "roots": [
+              "e",
+              "ei",
+              "er"
+            ]
+          },
+          {
+            "keys": "RFC",
+            "roots": [
+              "i"
+            ]
+          },
+          {
+            "keys": "TGB",
+            "roots": [
+              "ao",
+              "eng",
+              "n"
+            ]
+          },
+          {
+            "keys": "YHN",
+            "roots": [
+              "ang",
+              "o"
+            ]
+          },
+          {
+            "keys": "QKN",
+            "roots": [
+              "an"
+            ]
+          },
+          {
+            "keys": "PLM",
+            "roots": [
+              "en",
+              "ng",
+              "v"
+            ]
+          },
+          {
+            "keys": "RLC",
+            "roots": [
+              "a"
+            ]
+          },
+          {
+            "keys": "WJM",
+            "roots": [
+              "ong",
+              "u"
+            ]
+          },
+          {
+            "keys": "PSZ",
+            "roots": [
+              "ai"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          "E",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          "R",
+          "L",
+          "M",
+          "N",
+          "S",
+          "Q",
+          "R",
+          "S",
+          "P",
+          "T",
+          "X",
+          "Z",
+          "N",
+          "N",
+          "N",
+          "W",
+          "Y",
+          "K"
+        ],
+        "groupKeys": [
+          [
+            "W",
+            "E",
+            "R",
+            "T",
+            "Y",
+            "Q",
+            "P",
+            "R",
+            "W",
+            "P"
+          ],
+          [
+            "S",
+            "D",
+            "F",
+            "G",
+            "H",
+            "K",
+            "L",
+            "L",
+            "J",
+            "S"
+          ],
+          [
+            "Z",
+            "X",
+            "C",
+            "B",
+            "N",
+            "N",
+            "M",
+            "C",
+            "M",
+            "Z"
+          ]
+        ],
+        "partition": [
+          7,
+          9,
+          5,
+          4,
+          3,
+          1,
+          1,
+          6,
+          3,
+          1,
+          2,
+          3,
+          6,
+          4,
+          8,
+          0,
+          8,
+          6
+        ]
+      }
+    },
+    {
+      "id": "wsx4_balanced_4col",
+      "verifyId": "wsx4:balanced_d2_wy0",
+      "family": "wsx4",
+      "role": "balanced_d2_wy0",
+      "description": "4-col balanced right-pinky (6.38%) champion beating liandao",
+      "scores": {
+        "cktV52": 9.131073366187012,
+        "cktV51": 9.128246027041737,
+        "doubledV52": 8.874288063086933,
+        "jsDiff": 0
+      },
+      "memory": {
+        "g": 10,
+        "lower": 21,
+        "guard": 24,
+        "D": 2,
+        "wy": 0,
+        "occupiedBuckets": 430
+      },
+      "ergonomics": {
+        "leftPinkyPeak": 0.09050733939099737,
+        "rightPinkyPeak": 0.06375169668164081,
+        "maxFingerPeak": 0.2575077392075775,
+        "s2SameFinger": 0.06329089950961723,
+        "homeS2": 0.38340800042846057
+      },
+      "tracksV52": {
+        "character": {
+          "effectiveMs": 164.59972955135794,
+          "motorUpperMs": 100.09708062699153,
+          "meanKeys": 2.2088466460037544
+        },
+        "word2": {
+          "effectiveMs": 445.03190517122067,
+          "motorUpperMs": 399.35989563997924,
+          "meanKeys": 4.15031357271791
+        },
+        "word3": {
+          "effectiveMs": 542.1068464958012,
+          "motorUpperMs": 329.126792402569,
+          "meanKeys": 3.698575817951702
+        },
+        "word4": {
+          "effectiveMs": 506.49698599205055,
+          "motorUpperMs": 428.7325017930837,
+          "meanKeys": 4.255189379664986
+        }
+      },
+      "summary": {
+        "movedOrdinary": [
+          "k->R",
+          "p->S"
+        ],
+        "specialOnsets": {
+          "zh": "P",
+          "ch": "E",
+          "sh": "K",
+          "zeroAEO": "C",
+          "zeroW": "W",
+          "zeroY": "Y"
+        },
+        "rhymeGroups": [
+          {
+            "keys": "WSX",
+            "roots": [
+              "ou"
+            ]
+          },
+          {
+            "keys": "EDC",
+            "roots": [
+              "e",
+              "ei",
+              "n"
+            ]
+          },
+          {
+            "keys": "TGB",
+            "roots": [
+              "ao",
+              "eng",
+              "v"
+            ]
+          },
+          {
+            "keys": "YHN",
+            "roots": [
+              "ang",
+              "o"
+            ]
+          },
+          {
+            "keys": "RFZ",
+            "roots": [
+              "i"
+            ]
+          },
+          {
+            "keys": "PLM",
+            "roots": [
+              "en",
+              "ng",
+              "ong"
+            ]
+          },
+          {
+            "keys": "RLX",
+            "roots": [
+              "a"
+            ]
+          },
+          {
+            "keys": "QKN",
+            "roots": [
+              "an"
+            ]
+          },
+          {
+            "keys": "WJM",
+            "roots": [
+              "er",
+              "u"
+            ]
+          },
+          {
+            "keys": "PSZ",
+            "roots": [
+              "ai"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          "E",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          "R",
+          "L",
+          "M",
+          "N",
+          "S",
+          "Q",
+          "R",
+          "S",
+          "K",
+          "T",
+          "X",
+          "Z",
+          "C",
+          "C",
+          "C",
+          "W",
+          "Y",
+          "P"
+        ],
+        "groupKeys": [
+          [
+            "W",
+            "E",
+            "T",
+            "Y",
+            "R",
+            "P",
+            "R",
+            "Q",
+            "W",
+            "P"
+          ],
+          [
+            "S",
+            "D",
+            "G",
+            "H",
+            "F",
+            "L",
+            "L",
+            "K",
+            "J",
+            "S"
+          ],
+          [
+            "X",
+            "C",
+            "B",
+            "N",
+            "Z",
+            "M",
+            "X",
+            "N",
+            "M",
+            "Z"
+          ]
+        ],
+        "partition": [
+          6,
+          9,
+          7,
+          3,
+          2,
+          1,
+          1,
+          5,
+          2,
+          8,
+          4,
+          1,
+          5,
+          3,
+          5,
+          0,
+          8,
+          2
+        ]
+      }
+    },
+    {
+      "id": "center4_ergoStrict_4col",
+      "verifyId": "center4:ergoStrict_d2_wy0",
+      "family": "center4",
+      "role": "ergoStrict_d2_wy0",
+      "description": "4-col strict all-4-ergonomics <= liandao champion (sfb=4.54%)",
+      "scores": {
+        "cktV52": 9.176614133743175,
+        "cktV51": 9.174671251667174,
+        "doubledV52": 8.93535405902991,
+        "jsDiff": 3.552713678800501e-15
+      },
+      "memory": {
+        "g": 10,
+        "lower": 21,
+        "guard": 24,
+        "D": 2,
+        "wy": 0,
+        "occupiedBuckets": 425
+      },
+      "ergonomics": {
+        "leftPinkyPeak": 0.09032422256372921,
+        "rightPinkyPeak": 0.04968758128577987,
+        "maxFingerPeak": 0.2572914396051016,
+        "s2SameFinger": 0.0453711161303711,
+        "homeS2": 0.3871520461714535
+      },
+      "tracksV52": {
+        "character": {
+          "effectiveMs": 165.58968570912975,
+          "motorUpperMs": 99.32849731059747,
+          "meanKeys": 2.2152294321239006
+        },
+        "word2": {
+          "effectiveMs": 448.7947390806258,
+          "motorUpperMs": 401.0794937855255,
+          "meanKeys": 4.156869352664193
+        },
+        "word3": {
+          "effectiveMs": 541.7848979064611,
+          "motorUpperMs": 328.95393536824673,
+          "meanKeys": 3.6983229475519144
+        },
+        "word4": {
+          "effectiveMs": 506.3236946027956,
+          "motorUpperMs": 429.97869057840137,
+          "meanKeys": 4.25030510651432
+        }
+      },
+      "summary": {
+        "movedOrdinary": [
+          "k->P",
+          "s->C"
+        ],
+        "specialOnsets": {
+          "zh": "K",
+          "ch": "S",
+          "sh": "E",
+          "zeroAEO": "R",
+          "zeroW": "W",
+          "zeroY": "Y"
+        },
+        "rhymeGroups": [
+          {
+            "keys": "EDX",
+            "roots": [
+              "ou"
+            ]
+          },
+          {
+            "keys": "RFC",
+            "roots": [
+              "i"
+            ]
+          },
+          {
+            "keys": "TGB",
+            "roots": [
+              "ao",
+              "n"
+            ]
+          },
+          {
+            "keys": "YHN",
+            "roots": [
+              "ng",
+              "o",
+              "u"
+            ]
+          },
+          {
+            "keys": "WKZ",
+            "roots": [
+              "e",
+              "ei",
+              "eng",
+              "er"
+            ]
+          },
+          {
+            "keys": "PSN",
+            "roots": [
+              "ong",
+              "v"
+            ]
+          },
+          {
+            "keys": "RSX",
+            "roots": [
+              "a"
+            ]
+          },
+          {
+            "keys": "QLM",
+            "roots": [
+              "an",
+              "en"
+            ]
+          },
+          {
+            "keys": "PJM",
+            "roots": [
+              "ang"
+            ]
+          },
+          {
+            "keys": "PDC",
+            "roots": [
+              "ai"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          "S",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          "P",
+          "L",
+          "M",
+          "N",
+          "P",
+          "Q",
+          "R",
+          "C",
+          "E",
+          "T",
+          "X",
+          "Z",
+          "R",
+          "R",
+          "R",
+          "W",
+          "Y",
+          "K"
+        ],
+        "groupKeys": [
+          [
+            "E",
+            "R",
+            "T",
+            "Y",
+            "W",
+            "P",
+            "R",
+            "Q",
+            "P",
+            "P"
+          ],
+          [
+            "D",
+            "F",
+            "G",
+            "H",
+            "K",
+            "S",
+            "S",
+            "L",
+            "J",
+            "D"
+          ],
+          [
+            "X",
+            "C",
+            "B",
+            "N",
+            "Z",
+            "N",
+            "X",
+            "M",
+            "M",
+            "C"
+          ]
+        ],
+        "partition": [
+          6,
+          9,
+          7,
+          8,
+          2,
+          4,
+          4,
+          7,
+          4,
+          4,
+          1,
+          2,
+          3,
+          3,
+          5,
+          0,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "id": "vsplit5_ergoStrict_5col",
+      "verifyId": "vsplit5:ergoStrict_d2_wy0",
+      "family": "vsplit5",
+      "role": "ergoStrict_d2_wy0",
+      "description": "5-col strict all-4-ergonomics <= liandao champion (rp=4.37%)",
+      "scores": {
+        "cktV52": 9.191482121335588,
+        "cktV51": 9.188603464433127,
+        "doubledV52": 8.927112354132724,
+        "jsDiff": 0
+      },
+      "memory": {
+        "g": 10,
+        "lower": 21,
+        "guard": 24,
+        "D": 2,
+        "wy": 0,
+        "occupiedBuckets": 434
+      },
+      "ergonomics": {
+        "leftPinkyPeak": 0.09032422256372921,
+        "rightPinkyPeak": 0.043663195521267295,
+        "maxFingerPeak": 0.2572169651615395,
+        "s2SameFinger": 0.05744719931774313,
+        "homeS2": 0.3879493751924568
+      },
+      "tracksV52": {
+        "character": {
+          "effectiveMs": 164.36126371821754,
+          "motorUpperMs": 99.70107431819557,
+          "meanKeys": 2.210119033765394
+        },
+        "word2": {
+          "effectiveMs": 450.57502376180616,
+          "motorUpperMs": 404.6535084841387,
+          "meanKeys": 4.151187940728964
+        },
+        "word3": {
+          "effectiveMs": 541.7848979064611,
+          "motorUpperMs": 328.95393536824673,
+          "meanKeys": 3.6983229475519144
+        },
+        "word4": {
+          "effectiveMs": 507.49998228091374,
+          "motorUpperMs": 430.33406748575425,
+          "meanKeys": 4.252919634867592
+        }
+      },
+      "summary": {
+        "movedOrdinary": [
+          "k->P",
+          "s->C"
+        ],
+        "specialOnsets": {
+          "zh": "K",
+          "ch": "S",
+          "sh": "E",
+          "zeroAEO": "R",
+          "zeroW": "W",
+          "zeroY": "Y"
+        },
+        "rhymeGroups": [
+          {
+            "keys": "WSZ",
+            "roots": [
+              "e",
+              "ei"
+            ]
+          },
+          {
+            "keys": "EDX",
+            "roots": [
+              "ou"
+            ]
+          },
+          {
+            "keys": "RFC",
+            "roots": [
+              "i"
+            ]
+          },
+          {
+            "keys": "TGB",
+            "roots": [
+              "ao",
+              "eng",
+              "n"
+            ]
+          },
+          {
+            "keys": "YHN",
+            "roots": [
+              "ng",
+              "o",
+              "u"
+            ]
+          },
+          {
+            "keys": "PLN",
+            "roots": [
+              "en",
+              "ong",
+              "v"
+            ]
+          },
+          {
+            "keys": "RLX",
+            "roots": [
+              "a"
+            ]
+          },
+          {
+            "keys": "QKM",
+            "roots": [
+              "an"
+            ]
+          },
+          {
+            "keys": "EJM",
+            "roots": [
+              "ang",
+              "er"
+            ]
+          },
+          {
+            "keys": "PDC",
+            "roots": [
+              "ai"
+            ]
+          }
+        ]
+      },
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          "S",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          "P",
+          "L",
+          "M",
+          "N",
+          "P",
+          "Q",
+          "R",
+          "C",
+          "E",
+          "T",
+          "X",
+          "Z",
+          "R",
+          "R",
+          "R",
+          "W",
+          "Y",
+          "K"
+        ],
+        "groupKeys": [
+          [
+            "W",
+            "E",
+            "R",
+            "T",
+            "Y",
+            "P",
+            "R",
+            "Q",
+            "E",
+            "P"
+          ],
+          [
+            "S",
+            "D",
+            "F",
+            "G",
+            "H",
+            "L",
+            "L",
+            "K",
+            "J",
+            "D"
+          ],
+          [
+            "Z",
+            "X",
+            "C",
+            "B",
+            "N",
+            "N",
+            "X",
+            "M",
+            "M",
+            "C"
+          ]
+        ],
+        "partition": [
+          6,
+          9,
+          7,
+          8,
+          3,
+          0,
+          0,
+          5,
+          3,
+          8,
+          2,
+          3,
+          4,
+          4,
+          5,
+          1,
+          4,
+          5
+        ]
+      }
+    }
+  ]
+}
