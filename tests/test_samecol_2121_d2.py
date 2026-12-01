@@ -212,6 +212,63 @@ class SameCol2121FrontierTests(unittest.TestCase):
         self.assertLessEqual(by_id["wsx4_m20_bothPinky_9152"]["memory"]["lower"], 20)
         self.assertLessEqual(by_id["wsx4_m20_bothPinky_9152"]["ergonomics"]["s2SameFinger"], base["ergonomics"]["s2SameFinger"])
 
+    def test_m17_deep_both_pinky_exploration_frontier(self):
+        blk = self.data["m17DeepBothPinkyExploration"]
+        self.assertTrue(blk["m17SpeedCeilingConfirmed"])
+        self.assertLess(blk["jsMaxScoreDiff"], 1e-12)
+        self.assertLess(blk["jsMaxErgoDiff"], 1e-12)
+        base = self.data["baseline"]
+        ref_9159 = {r["id"]: r for r in self.data["bothPinkyLowSuperiors"]["layouts"]}["wsx4_m17_bothPinky_9159"]
+        ref_9152 = {r["id"]: r for r in self.data["bothPinkyLowSuperiors"]["layouts"]}["wsx4_m20_bothPinky_9152"]
+        by_id = {r["id"]: r for r in blk["layouts"]}
+
+        for row in blk["layouts"]:
+            self.assertLessEqual(row["memory"]["lower"], 20)
+            self.assertLessEqual(row["memory"]["guard"], 24)
+            self.assertLessEqual(row["memory"]["D"], 2)
+            self.assertEqual(row["memory"]["wy"], 0)
+            self.assertLess(row["scores"]["jsDiff"], 1e-12)
+            self.assertLessEqual(row["ergonomics"]["leftPinkyPeak"], 0.0906)
+            self.assertLessEqual(row["ergonomics"]["rightPinkyPeak"], base["ergonomics"]["rightPinkyPeak"] + 1e-12)
+            gk = row["state"]["groupKeys"]
+            triples = {gk[0][i] + gk[1][i] + gk[2][i] for i in range(len(gk[0]))}
+            self.assertTrue(set(COLUMN_FAMILIES[row["family"]]).issubset(triples))
+
+        # wsx4_m20_bothPinky_9146 beats old wsx4_m20_bothPinky_9152 on BOTH v5.2 and v5.1 with lower left pinky
+        w20 = by_id["wsx4_m20_bothPinky_9146"]
+        self.assertLess(w20["scores"]["cktV52"], ref_9152["scores"]["cktV52"])
+        self.assertLess(w20["scores"]["cktV51"], ref_9152["scores"]["cktV51"])
+        self.assertLess(w20["ergonomics"]["leftPinkyPeak"], ref_9152["ergonomics"]["leftPinkyPeak"])
+
+        # wsx4_m18_r5_9159 beats 9159 on error-table-free v5.1, doubled v5.2, occupiedBuckets, and sfb
+        w18 = by_id["wsx4_m18_r5_9159"]
+        self.assertLess(w18["scores"]["cktV51"], ref_9159["scores"]["cktV51"])
+        self.assertLess(w18["scores"]["doubledV52"], ref_9159["scores"]["doubledV52"])
+        self.assertGreater(w18["memory"]["occupiedBuckets"], ref_9159["memory"]["occupiedBuckets"])
+        self.assertLess(w18["ergonomics"]["s2SameFinger"], ref_9159["ergonomics"]["s2SameFinger"])
+
+        # wsx4_m17_lowRpSfb_9167 achieves rp < 4.40% and sfb < 5.15% at M=17/22
+        lsfb = by_id["wsx4_m17_lowRpSfb_9167"]
+        self.assertEqual(lsfb["memory"]["lower"], 17)
+        self.assertLess(lsfb["ergonomics"]["rightPinkyPeak"], 0.0440)
+        self.assertLess(lsfb["ergonomics"]["s2SameFinger"], 0.0515)
+
+        # wsz4_m16_bothPinky_9183 achieves M=16/22
+        self.assertEqual(by_id["wsz4_m16_bothPinky_9183"]["memory"]["lower"], 16)
+        self.assertEqual(by_id["wsz4_m16_bothPinky_9183"]["memory"]["guard"], 22)
+
+        # Strict ALL-4 ergonomics <= liandao at M=17/22 and M=18/22
+        base_e = base["ergonomics"]
+        for cid, max_m in (("wsx4_m18_ergoAll4_9185", 18), ("wsx4_m17_ergoAll4_9198", 17)):
+            row = by_id[cid]
+            self.assertLessEqual(row["memory"]["lower"], max_m)
+            self.assertLessEqual(row["memory"]["guard"], 22)
+            ergo = row["ergonomics"]
+            self.assertLessEqual(ergo["leftPinkyPeak"], base_e["leftPinkyPeak"] + 1e-12)
+            self.assertLessEqual(ergo["rightPinkyPeak"], base_e["rightPinkyPeak"] + 1e-12)
+            self.assertLessEqual(ergo["maxFingerPeak"], base_e["maxFingerPeak"] + 1e-12)
+            self.assertLessEqual(ergo["s2SameFinger"], base_e["s2SameFinger"] + 1e-12)
+
 
 if __name__ == "__main__":
     unittest.main()
