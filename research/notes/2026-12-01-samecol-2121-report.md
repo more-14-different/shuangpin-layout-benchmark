@@ -338,9 +338,27 @@
 
 ---
 
-## 6. 复核与测试证明
+## 6. R11 无损合入与探索产物清理
 
-- **独立 JS 双口径复核**：通过 `tools/verify_samecol_2121_js.js` 独立核验基线 + 全部 9 个前沿方案（`auxiliary_semantics.js` + `toned_memory_audit.js` + `score_toned_2121_ckt_v51.js` v5.2 & v5.1 + `score_snow_jiandao_toned_benchmark.js`），`maxScoreDiff = 3.55e-15`，`maxErgoDiff = 5.55e-17`。
+- **R11 正式入表**：通过独立发布脚本 `tools/publish_vsplit5_m15_r11.js`（锁定词库 `rime-snow-pinyin v0.3.14 / 5607667` 与 XGBoost 3.4.1 误差表 `70af65c9`），将 `vsplit5_g8_m15_bothPinky_9210` 以方案 ID **`T2121-VS5-G8-M15-BP`**（`带调21×21 五列超低记忆双小指 vsplit5-G8-M15`）全指标无损写入主仓库 `a7_CKT_R11.html`，并完成 OKLab 移位声母连线色同步：
+  - **HTML 指纹与规模**：`sha256: 5fbf954b5473 -> 74fc6eba3ff9`，载荷 `504.92 MB`，总方案数 `60`（无调 `25` + 带调 `35`），全部其余 59 个方案与 `289,644` 条共享词条池零损保留。
+  - **全量 R11 指标**：
+    - 原生 CKT：`v5 = 9.211324`、`v5.1 = 9.206867`、`v5.2 = 9.210136`、`2x v5.2 = 8.962850`；
+    - 历史多模型均值：`ensemble v1..v6 = 10.553934 / 10.791291 / 10.941730 / 11.000268 / 10.247713 / 8.633133`；
+    - Macroxue 当量：`日常/原生标点 = 115.497`、`默认/原生标点 = 132.928`；
+    - 记忆与工学：`M = 15/20, D = 2, F = 0`，左小指 `9.049%`、右小指 `4.386%`、单指峰值 `26.18%`、单字同指 `6.15%`、中排率 `39.41%`，含全部 `289,644` 行 `filterRows` 与声韵重码列。
+- **阶段探索产物清理**：
+  - 本研究分支裁剪掉 13 个已被后续深挖取代的中间阶段搜索脚本，仅保留核心公共库、CUDA/C++ 极速内核、终版 5 列 `M<=15` 搜索器、R11 发布脚本、JS 核验脚本、单元测试与完整前沿数据集/报告；
+  - 清除主仓库与工作树中已无用处的临时缓存、旧 HTML 备份及中间探索数据库（释放约 `318 MB` 冗余缓存），保留所有正式发布件与冷存储账本完整。
+
+---
+
+## 7. 复核与测试证明
+
+- **独立 JS 双口径复核**：通过 `tools/verify_samecol_2121_js.js` 独立核验基线 + 全部前沿方案（`auxiliary_semantics.js` + `toned_memory_audit.js` + `score_toned_2121_ckt_v51.js` v5.2 & v5.1 + `score_snow_jiandao_toned_benchmark.js`），`maxScoreDiff = 3.55e-15`，`maxErgoDiff = 5.55e-17`。
+- **R11 HTML 端到端校验**：`node tools/sync_keymap_link_colors.js --check`、独立重新解析 `a7_CKT_R11.html` 验证 `T2121-VS5-G8-M15-BP` 全部字段与 OKLab 对比度均通过。
 - **自动化测试**：
   - `python -X utf8 -m unittest -v tests/test_samecol_2121_d2.py`：全量通过。
   - `node --test tests/auxiliary-semantics.test.mjs`：3/3 通过。
+  - `node --test tests/keymap-link-colors.test.mjs`：4/4 通过。
+  - `python -X utf8 tools/verify_cold_storage.py`：通过。

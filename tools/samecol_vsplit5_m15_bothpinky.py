@@ -56,17 +56,104 @@ from samecol_gpu_relabel import (
     gpu_wait_friendly,
     set_below_normal_priority,
 )
-from samecol_stage2_anneal import reorder_columns_first, valid_samecol_state
-from samecol_d2_search import is_ergo_strict
-from samecol_m17_bothpinky_deep import log, random_partition
-from samecol_m17_bothpinky_round2 import build_fk
-
 FAM = "vsplit5"
 TRACKS = ("m15_bp", "m15_lowRpSfb", "m15_ergoAll4", "m15_d1_bp", "m14_bp", "m15_lp93")
 LP_TIGHT = 0.0906
 RP_LOW = 0.0475
 SFB_LOW = 0.0565
 LP_KNEE = 0.0935
+HIGH_FREQ_ROOTS = [10, 16, 0, 5, 2, 1, 3, 4, 6, 7, 8, 11, 13, 15]
+
+
+def log(msg: str) -> None:
+    print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
+
+
+def reorder_columns_first(state: dict, family: str) -> dict | None:
+    cols = COLUMN_FAMILIES[family]
+    gk = state["groupKeys"]
+    g_count = len(gk[0])
+    triples = [(gk[0][g], gk[1][g], gk[2][g]) for g in range(g_count)]
+    col_g = []
+    for c in cols:
+        if c not in triples:
+            return None
+        col_g.append(triples.index(c))
+    rest_g = [g for g in range(g_count) if g not in col_g]
+    order = col_g + rest_g
+    old_to_new = {old: new for new, old in enumerate(order)}
+    return {
+        "firstKeys": list(state["firstKeys"]),
+        "groupKeys": [[gk[r][old] for old in order] for r in range(3)],
+        "partition": [old_to_new[g] for g in state["partition"]],
+    }
+
+
+def valid_samecol_state(space: Toned2121Space, state: dict, family: str) -> dict | None:
+    cols = COLUMN_FAMILIES[family]
+    k_cols = len(cols)
+    gk = state["groupKeys"]
+    g_count = len(gk[0])
+    if g_count < k_cols:
+        return None
+    for g in range(k_cols):
+        if (gk[0][g], gk[1][g], gk[2][g]) != cols[g]:
+            return None
+    m = space.memory(state)
+    if m is None or m["carriers"] != 1:
+        return None
+    return m
+
+
+def is_ergo_strict(met: dict, limits: dict) -> bool:
+    return (
+        met["pinky"] <= limits["pinky"] + 1e-12
+        and met["rightPinky"] <= limits["rightPinky"] + 1e-12
+        and met["maxFinger"] <= limits["maxFinger"] + 1e-12
+        and met["sameFingerOther"] <= limits["sameFingerOther"] + 1e-12
+    )
+
+
+def random_partition(g_count: int, max_rules: int, rng: random.Random, exact_rules: int | None = None) -> list[int]:
+    """Generate a diverse random partition of 18 roots into g_count non-empty groups with rules <= max_rules."""
+    target_rules = exact_rules if exact_rules is not None else max_rules
+    n_single = g_count - target_rules
+    assert 0 <= n_single < g_count and target_rules >= 1
+    pool = list(range(18))
+    weights = [3.5 if r in HIGH_FREQ_ROOTS[:6] else (2.0 if r in HIGH_FREQ_ROOTS else 0.7) for r in pool]
+    singles = []
+    avail = list(pool)
+    w_avail = list(weights)
+    for _ in range(n_single):
+        chosen = rng.choices(avail, weights=w_avail, k=1)[0]
+        idx = avail.index(chosen)
+        singles.append(avail.pop(idx))
+        w_avail.pop(idx)
+    rem = avail
+    rng.shuffle(rem)
+    groups: list[list[int]] = [[r] for r in singles]
+    multi_groups: list[list[int]] = [[rem[2 * i], rem[2 * i + 1]] for i in range(target_rules)]
+    for r in rem[2 * target_rules :]:
+        multi_groups[rng.randrange(target_rules)].append(r)
+    groups.extend(multi_groups)
+    rng.shuffle(groups)
+    part = [0] * 18
+    for gi, grp in enumerate(groups):
+        for r in grp:
+            part[r] = gi
+    return part
+
+
+def build_fk(space: Toned2121Space, moves: list[tuple[str, str]], zhk: str, chk: str, shk: str, aeo: str) -> list[str]:
+    fk = list(space.baseline_first)
+    for nm, kch in moves:
+        fk[space.atom_idx[nm]] = kch
+    fk[space.atom_idx["zh"]] = zhk
+    fk[space.atom_idx["ch"]] = chk
+    fk[space.atom_idx["sh"]] = shk
+    for n in ("A", "E", "O"):
+        fk[space.atom_idx["zero-" + n]] = aeo
+    return fk
 
 
 def ok_mem(mem: dict | None, max_m: int = 15, max_guard: int = 20, max_d: int = 2, req_g: int | None = None) -> bool:
