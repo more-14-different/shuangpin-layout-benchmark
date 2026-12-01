@@ -131,6 +131,30 @@ class SameCol2121FrontierTests(unittest.TestCase):
         self.assertEqual(sib_by_id["vsplit5_g9_d1"]["memory"]["D"], 1)
         self.assertLessEqual(sib_by_id["vsplit5_g9_sfb"]["ergonomics"]["s2SameFinger"], base["ergonomics"]["s2SameFinger"])
 
+    def test_lowm_low_right_pinky_frontier(self):
+        blk = self.data["lowMLowRightPinkyFrontier"]
+        self.assertLess(blk["jsMaxScoreDiff"], 1e-12)
+        self.assertLess(blk["jsMaxErgoDiff"], 1e-12)
+        base = self.data["baseline"]
+        by_id = {r["id"]: r for r in blk["layouts"]}
+        for row in blk["layouts"]:
+            self.assertLessEqual(row["memory"]["lower"], 20)
+            self.assertLessEqual(row["memory"]["guard"], 24)
+            self.assertLessEqual(row["memory"]["D"], 2)
+            self.assertEqual(row["memory"]["wy"], 0)
+            self.assertLess(row["scores"]["jsDiff"], 1e-12)
+            gk = row["state"]["groupKeys"]
+            triples = {gk[0][i] + gk[1][i] + gk[2][i] for i in range(len(gk[0]))}
+            self.assertTrue(set(COLUMN_FAMILIES[row["family"]]).issubset(triples))
+        # zh->P at M=20/24 beats liandao on BOTH v5.2 and v5.1 with rp=6.37%
+        zp = by_id["vsplit5_zhP_m20_rp637"]
+        self.assertLess(zp["scores"]["cktV52"], base["scores"]["cktV52"])
+        self.assertLess(zp["scores"]["cktV51"], base["scores"]["cktV51"])
+        self.assertLess(zp["ergonomics"]["rightPinkyPeak"], 0.064)
+        # ch->P strictly beats liandao rightPinky (<= 5.33%)
+        for cid in ("vsplit5_chP_m20_rp439", "vsplit5_chP_m18_rp439", "vsplit5_chP_m18_bothPinky", "wsx4_chP_m20_rp481"):
+            self.assertLessEqual(by_id[cid]["ergonomics"]["rightPinkyPeak"], base["ergonomics"]["rightPinkyPeak"] + 1e-12)
+
 
 if __name__ == "__main__":
     unittest.main()
