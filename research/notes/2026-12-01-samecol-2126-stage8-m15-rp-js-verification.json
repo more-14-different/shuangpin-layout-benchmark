@@ -1,0 +1,2798 @@
+{
+  "version": "samecol-2126-js-verification-v1",
+  "verifiedCount": 9,
+  "maxScoreDiff": 7.460698725481052e-14,
+  "maxDoubleDiff": 6.217248937900877e-14,
+  "maxV51Diff": 7.638334409421077e-14,
+  "maxErgoDiff": 5.551115123125783e-17,
+  "sourceHashes": {
+    "input": "7e55930510c8092670daa95d2d0b776e0134cd1f3f63ae8a907bf560d74bae51",
+    "html": "d7da8658a5bc2982b87662c863d223c406e075142027d78deb15c31947b54d60",
+    "errorProfile": "4a1b9a67327915c2dd74ec6251867d80c7ac410a71c3e247d0f30c7e1fcbd70c",
+    "roleTables": "b9d85861addf4786bfcf2c8c7755e99130f073306282c224b3cda85202b1bf35",
+    "baseDict": "fbb591096db8521012220b80cf3730ed72e94c32dc9c92b4e01e0cf14298e4be"
+  },
+  "results": [
+    {
+      "id": "baseline_huandao_ec60a3637a99",
+      "family": null,
+      "role": "baseline",
+      "cktV52": 8.640932204060537,
+      "doubleScoreV52": 8.234488645251973,
+      "cktV51": 8.628672874812732,
+      "memoryLower": 18,
+      "memoryGuard": 21,
+      "D": 2,
+      "wy": 2,
+      "zero": 1,
+      "leftPinkyPeak": 0.10079639871152843,
+      "rightPinkyPeak": 0.05094640904824553,
+      "minHome": 0.3518523959013851,
+      "charSFB": 0.05679887030824711,
+      "word2SFB": 0.09056136395395657,
+      "word3SFB": 0.10482040243259605,
+      "word4SFB": 0.11062177911209584,
+      "tracksV52": {
+        "character": {
+          "count": 6233,
+          "totalWeight": 34201052,
+          "motorUpperMs": 98.6425889429469,
+          "firstAuxRate": 0.1710322828666206,
+          "secondAuxRate": 0.028450703797064488,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.002371038177422145,
+          "meanRejectedCandidates": 0.002749856934225298,
+          "meanPageActions": 4.3858300031238806e-7,
+          "meanKeys": 2.199482986663685,
+          "effectiveMs": 160.04773227011705
+        },
+        "word2": {
+          "count": 132814,
+          "totalWeight": 3604044247,
+          "motorUpperMs": 391.45018363606545,
+          "firstAuxRate": 0.11915876264767734,
+          "secondAuxRate": 0.014061273815432155,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0007777601516222451,
+          "meanRejectedCandidates": 0.0008534773130381049,
+          "meanPageActions": 0,
+          "meanKeys": 4.1332200364631095,
+          "effectiveMs": 431.9255245316235
+        },
+        "word3": {
+          "count": 72923,
+          "totalWeight": 1101481234,
+          "motorUpperMs": 338.49457217487924,
+          "firstAuxRate": 0.20079721212935345,
+          "secondAuxRate": 0.03830249458430628,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.004022689505030642,
+          "meanRejectedCandidates": 0.004743763069866336,
+          "meanPageActions": 0.0000014997985884887077,
+          "meanKeys": 3.729792790096685,
+          "effectiveMs": 412.8757359850654
+        },
+        "word4": {
+          "count": 77674,
+          "totalWeight": 828363172,
+          "motorUpperMs": 429.68599388699994,
+          "firstAuxRate": 0.2098315037115146,
+          "secondAuxRate": 0.02740302051960369,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0018605933388839745,
+          "meanRejectedCandidates": 0.0021615977876911214,
+          "meanPageActions": 0,
+          "meanKeys": 4.237234524231118,
+          "effectiveMs": 502.08078704905034
+        }
+      },
+      "tracksV51": {
+        "character": {
+          "count": 6233,
+          "totalWeight": 34201052,
+          "motorUpperMs": 98.6425889429469,
+          "firstAuxRate": 0.1710322828666206,
+          "secondAuxRate": 0.028450703797064488,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.002371038177422145,
+          "meanRejectedCandidates": 0.002749856934225298,
+          "meanPageActions": 4.3858300031238806e-7,
+          "meanKeys": 2.199482986663685,
+          "effectiveMs": 160.04773227011705
+        },
+        "word2": {
+          "count": 132814,
+          "totalWeight": 3604044247,
+          "motorUpperMs": 392.1292167083342,
+          "firstAuxRate": 0.11915876264767734,
+          "secondAuxRate": 0.014061273815432155,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0007777601516222451,
+          "meanRejectedCandidates": 0.0008534773130381049,
+          "meanPageActions": 0,
+          "meanKeys": 4.1332200364631095,
+          "effectiveMs": 432.60455760389226
+        },
+        "word3": {
+          "count": 72923,
+          "totalWeight": 1101481234,
+          "motorUpperMs": 339.6076557571504,
+          "firstAuxRate": 0.20079721212935345,
+          "secondAuxRate": 0.03830249458430628,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.004022689505030642,
+          "meanRejectedCandidates": 0.004743763069866336,
+          "meanPageActions": 0.0000014997985884887077,
+          "meanKeys": 3.729792790096685,
+          "effectiveMs": 413.9888195673365
+        },
+        "word4": {
+          "count": 77674,
+          "totalWeight": 828363172,
+          "motorUpperMs": 430.623673682372,
+          "firstAuxRate": 0.2098315037115146,
+          "secondAuxRate": 0.02740302051960369,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0018605933388839745,
+          "meanRejectedCandidates": 0.0021615977876911214,
+          "meanPageActions": 0,
+          "meanKeys": 4.237234524231118,
+          "effectiveMs": 503.0184668444224
+        }
+      },
+      "memoryAudit": {
+        "version": "M-T1-derived-v1",
+        "retroflexRules": 3,
+        "zeroCarrierRules": 1,
+        "ordinaryMoves": [
+          {
+            "name": "l",
+            "key": "W"
+          },
+          {
+            "name": "x",
+            "key": "Y"
+          }
+        ],
+        "carrierMoves": [
+          {
+            "name": "zero-W",
+            "key": "P"
+          },
+          {
+            "name": "zero-Y",
+            "key": "L"
+          }
+        ],
+        "headDeletionRules": 1,
+        "sourceRhymeColumnMergeRules": 5,
+        "sourceRhymeColumnMergeLinks": 8,
+        "toneRegionMergeLower": 4,
+        "regionMerges": [
+          {
+            "row": 0,
+            "groups": 10,
+            "usedKeys": [
+              "P",
+              "U",
+              "I",
+              "E",
+              "Q",
+              "Y",
+              "R",
+              "O",
+              "W",
+              "T"
+            ],
+            "links": 0
+          },
+          {
+            "row": 1,
+            "groups": 10,
+            "usedKeys": [
+              "F",
+              "H",
+              "A",
+              "S",
+              "G",
+              "L",
+              "K",
+              "J",
+              "D"
+            ],
+            "links": 1
+          },
+          {
+            "row": 2,
+            "groups": 10,
+            "usedKeys": [
+              "C",
+              "V",
+              "M",
+              "X",
+              "B",
+              "N",
+              "Z"
+            ],
+            "links": 3
+          }
+        ],
+        "groups": [
+          {
+            "roots": [
+              "a",
+              "er",
+              "n",
+              "ong"
+            ],
+            "keys": [
+              "P",
+              "F",
+              "C"
+            ]
+          },
+          {
+            "roots": [
+              "ai",
+              "u",
+              "v"
+            ],
+            "keys": [
+              "U",
+              "H",
+              "V"
+            ]
+          },
+          {
+            "roots": [
+              "an"
+            ],
+            "keys": [
+              "I",
+              "A",
+              "M"
+            ]
+          },
+          {
+            "roots": [
+              "ang",
+              "ei"
+            ],
+            "keys": [
+              "E",
+              "S",
+              "X"
+            ]
+          },
+          {
+            "roots": [
+              "ao"
+            ],
+            "keys": [
+              "Q",
+              "G",
+              "B"
+            ]
+          },
+          {
+            "roots": [
+              "en"
+            ],
+            "keys": [
+              "Y",
+              "L",
+              "M"
+            ]
+          },
+          {
+            "roots": [
+              "eng",
+              "ng"
+            ],
+            "keys": [
+              "R",
+              "L",
+              "N"
+            ]
+          },
+          {
+            "roots": [
+              "i",
+              "o"
+            ],
+            "keys": [
+              "O",
+              "K",
+              "Z"
+            ]
+          },
+          {
+            "roots": [
+              "e"
+            ],
+            "keys": [
+              "W",
+              "J",
+              "N"
+            ]
+          },
+          {
+            "roots": [
+              "ou"
+            ],
+            "keys": [
+              "T",
+              "D",
+              "B"
+            ]
+          }
+        ],
+        "scope": "compressed-rule lower / conservative association-link upper within the stated Mars-root model; no independent tone auxiliary; not an empirical learning bound"
+      }
+    },
+    {
+      "id": "qaz7_s6_m15_6single_fast",
+      "family": "qaz7",
+      "role": "m15_6single_fast",
+      "cktV52": 8.588856511135297,
+      "doubleScoreV52": 8.200772546409693,
+      "cktV51": 8.577851686410984,
+      "memoryLower": 15,
+      "memoryGuard": 19,
+      "D": 2,
+      "wy": 0,
+      "zero": 1,
+      "leftPinkyPeak": 0.10394288858306919,
+      "rightPinkyPeak": 0.07488950545929712,
+      "minHome": 0.3531438463121258,
+      "charSFB": 0.05731749543443412,
+      "word2SFB": 0.09577613574095836,
+      "word3SFB": 0.09704724923515727,
+      "word4SFB": 0.11338786162200322,
+      "tracksV52": {
+        "character": {
+          "count": 6233,
+          "totalWeight": 34201052,
+          "motorUpperMs": 96.93646276309214,
+          "firstAuxRate": 0.16599714535096757,
+          "secondAuxRate": 0.02886931665142932,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.001973798934605871,
+          "meanRejectedCandidates": 0.002342150177134902,
+          "meanPageActions": 3.8010526693740296e-7,
+          "meanKeys": 2.194866462002397,
+          "effectiveMs": 156.69790226501155
+        },
+        "word2": {
+          "count": 132814,
+          "totalWeight": 3604044247,
+          "motorUpperMs": 389.1715331835632,
+          "firstAuxRate": 0.12222489398310653,
+          "secondAuxRate": 0.014781308260669642,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0009367071458154603,
+          "meanRejectedCandidates": 0.0010474865848671142,
+          "meanPageActions": 0,
+          "meanKeys": 4.137006202243776,
+          "effectiveMs": 430.8877924734287
+        },
+        "word3": {
+          "count": 72923,
+          "totalWeight": 1101481234,
+          "motorUpperMs": 331.78356492724686,
+          "firstAuxRate": 0.20083527088033895,
+          "secondAuxRate": 0.03858331734410647,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0038488163657629778,
+          "meanRejectedCandidates": 0.004611217915674449,
+          "meanPageActions": 0.000001663214899583119,
+          "meanKeys": 3.723925134978741,
+          "effectiveMs": 406.14949107429186
+        },
+        "word4": {
+          "count": 77674,
+          "totalWeight": 828363172,
+          "motorUpperMs": 427.9681330118111,
+          "firstAuxRate": 0.21169248576879032,
+          "secondAuxRate": 0.026442392347205895,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0016956898223862613,
+          "meanRejectedCandidates": 0.0019689383293829002,
+          "meanPageActions": 0,
+          "meanKeys": 4.238134878115996,
+          "effectiveMs": 500.52445725651086
+        }
+      },
+      "tracksV51": {
+        "character": {
+          "count": 6233,
+          "totalWeight": 34201052,
+          "motorUpperMs": 96.93646276309214,
+          "firstAuxRate": 0.16599714535096757,
+          "secondAuxRate": 0.02886931665142932,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.001973798934605871,
+          "meanRejectedCandidates": 0.002342150177134902,
+          "meanPageActions": 3.8010526693740296e-7,
+          "meanKeys": 2.194866462002397,
+          "effectiveMs": 156.69790226501155
+        },
+        "word2": {
+          "count": 132814,
+          "totalWeight": 3604044247,
+          "motorUpperMs": 389.95854534111373,
+          "firstAuxRate": 0.12222489398310653,
+          "secondAuxRate": 0.014781308260669642,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0009367071458154603,
+          "meanRejectedCandidates": 0.0010474865848671142,
+          "meanPageActions": 0,
+          "meanKeys": 4.137006202243776,
+          "effectiveMs": 431.6748046309792
+        },
+        "word3": {
+          "count": 72923,
+          "totalWeight": 1101481234,
+          "motorUpperMs": 332.6638675415445,
+          "firstAuxRate": 0.20083527088033895,
+          "secondAuxRate": 0.03858331734410647,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0038488163657629778,
+          "meanRejectedCandidates": 0.004611217915674449,
+          "meanPageActions": 0.000001663214899583119,
+          "meanKeys": 3.723925134978741,
+          "effectiveMs": 407.0297936885895
+        },
+        "word4": {
+          "count": 77674,
+          "totalWeight": 828363172,
+          "motorUpperMs": 429.022256462422,
+          "firstAuxRate": 0.21169248576879032,
+          "secondAuxRate": 0.026442392347205895,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0016956898223862613,
+          "meanRejectedCandidates": 0.0019689383293829002,
+          "meanPageActions": 0,
+          "meanKeys": 4.238134878115996,
+          "effectiveMs": 501.5785807071217
+        }
+      },
+      "memoryAudit": {
+        "version": "M-T1-derived-v1",
+        "retroflexRules": 3,
+        "zeroCarrierRules": 1,
+        "ordinaryMoves": [
+          {
+            "name": "k",
+            "key": "S"
+          },
+          {
+            "name": "p",
+            "key": "C"
+          }
+        ],
+        "carrierMoves": [],
+        "headDeletionRules": 1,
+        "sourceRhymeColumnMergeRules": 4,
+        "sourceRhymeColumnMergeLinks": 8,
+        "toneRegionMergeLower": 4,
+        "regionMerges": [
+          {
+            "row": 0,
+            "groups": 10,
+            "usedKeys": [
+              "Q",
+              "P",
+              "U",
+              "E",
+              "W",
+              "O",
+              "I",
+              "R",
+              "Y",
+              "T"
+            ],
+            "links": 0
+          },
+          {
+            "row": 1,
+            "groups": 10,
+            "usedKeys": [
+              "A",
+              "H",
+              "J",
+              "D",
+              "S",
+              "L",
+              "K",
+              "F",
+              "G"
+            ],
+            "links": 1
+          },
+          {
+            "row": 2,
+            "groups": 10,
+            "usedKeys": [
+              "Z",
+              "B",
+              "M",
+              "C",
+              "X",
+              "N",
+              "V"
+            ],
+            "links": 3
+          }
+        ],
+        "groups": [
+          {
+            "roots": [
+              "a",
+              "er",
+              "ong"
+            ],
+            "keys": [
+              "Q",
+              "A",
+              "Z"
+            ]
+          },
+          {
+            "roots": [
+              "ai",
+              "n"
+            ],
+            "keys": [
+              "P",
+              "H",
+              "B"
+            ]
+          },
+          {
+            "roots": [
+              "an"
+            ],
+            "keys": [
+              "U",
+              "J",
+              "M"
+            ]
+          },
+          {
+            "roots": [
+              "ang"
+            ],
+            "keys": [
+              "E",
+              "D",
+              "C"
+            ]
+          },
+          {
+            "roots": [
+              "ao"
+            ],
+            "keys": [
+              "W",
+              "S",
+              "X"
+            ]
+          },
+          {
+            "roots": [
+              "e",
+              "ei",
+              "eng"
+            ],
+            "keys": [
+              "O",
+              "L",
+              "M"
+            ]
+          },
+          {
+            "roots": [
+              "en",
+              "ng",
+              "o",
+              "v"
+            ],
+            "keys": [
+              "I",
+              "K",
+              "N"
+            ]
+          },
+          {
+            "roots": [
+              "i"
+            ],
+            "keys": [
+              "R",
+              "F",
+              "V"
+            ]
+          },
+          {
+            "roots": [
+              "u"
+            ],
+            "keys": [
+              "Y",
+              "H",
+              "N"
+            ]
+          },
+          {
+            "roots": [
+              "ou"
+            ],
+            "keys": [
+              "T",
+              "G",
+              "B"
+            ]
+          }
+        ],
+        "scope": "compressed-rule lower / conservative association-link upper within the stated Mars-root model; no independent tone auxiliary; not an empirical learning bound"
+      }
+    },
+    {
+      "id": "qaz7_s6_m16_mid_rp",
+      "family": "qaz7",
+      "role": "m16_mid_rp",
+      "cktV52": 8.588582372492766,
+      "doubleScoreV52": 8.185445105066366,
+      "cktV51": 8.577139157398678,
+      "memoryLower": 16,
+      "memoryGuard": 19,
+      "D": 2,
+      "wy": 0,
+      "zero": 1,
+      "leftPinkyPeak": 0.10000266940147715,
+      "rightPinkyPeak": 0.06396885418784305,
+      "minHome": 0.34048888855304804,
+      "charSFB": 0.053805612142381096,
+      "word2SFB": 0.09695393197533543,
+      "word3SFB": 0.09700221200807517,
+      "word4SFB": 0.11380053940537993,
+      "tracksV52": {
+        "character": {
+          "count": 6233,
+          "totalWeight": 34201052,
+          "motorUpperMs": 96.6672120387631,
+          "firstAuxRate": 0.16600349018503877,
+          "secondAuxRate": 0.027950865371041803,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0019948801574875535,
+          "meanRejectedCandidates": 0.0023348112215963415,
+          "meanPageActions": 4.0934413362489553e-7,
+          "meanKeys": 2.1939543555560808,
+          "effectiveMs": 156.1673101643997
+        },
+        "word2": {
+          "count": 132814,
+          "totalWeight": 3604044247,
+          "motorUpperMs": 390.0534863367567,
+          "firstAuxRate": 0.1180604148670431,
+          "secondAuxRate": 0.013855184780698948,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0007607919914641381,
+          "meanRejectedCandidates": 0.0008327311748456455,
+          "meanPageActions": 0,
+          "meanKeys": 4.131915599647742,
+          "effectiveMs": 430.12627798470004
+        },
+        "word3": {
+          "count": 72923,
+          "totalWeight": 1101481234,
+          "motorUpperMs": 332.1507869463459,
+          "firstAuxRate": 0.20187572255997235,
+          "secondAuxRate": 0.0386540502786269,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.00372535352699436,
+          "meanRejectedCandidates": 0.004424248774809359,
+          "meanPageActions": 7.871218984380809e-7,
+          "meanKeys": 3.7244739668438145,
+          "effectiveMs": 406.76637948943227
+        },
+        "word4": {
+          "count": 77674,
+          "totalWeight": 828363172,
+          "motorUpperMs": 430.17842136683356,
+          "firstAuxRate": 0.21334536224408585,
+          "secondAuxRate": 0.027398763932494092,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0017387409878719235,
+          "meanRejectedCandidates": 0.002043039885409102,
+          "meanPageActions": 0.000002667911943337819,
+          "meanKeys": 4.24074412617658,
+          "effectiveMs": 503.54785618038414
+        }
+      },
+      "tracksV51": {
+        "character": {
+          "count": 6233,
+          "totalWeight": 34201052,
+          "motorUpperMs": 96.6672120387631,
+          "firstAuxRate": 0.16600349018503877,
+          "secondAuxRate": 0.027950865371041803,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0019948801574875535,
+          "meanRejectedCandidates": 0.0023348112215963415,
+          "meanPageActions": 4.0934413362489553e-7,
+          "meanKeys": 2.1939543555560808,
+          "effectiveMs": 156.1673101643997
+        },
+        "word2": {
+          "count": 132814,
+          "totalWeight": 3604044247,
+          "motorUpperMs": 390.8144070013603,
+          "firstAuxRate": 0.1180604148670431,
+          "secondAuxRate": 0.013855184780698948,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0007607919914641381,
+          "meanRejectedCandidates": 0.0008327311748456455,
+          "meanPageActions": 0,
+          "meanKeys": 4.131915599647742,
+          "effectiveMs": 430.8871986493036
+        },
+        "word3": {
+          "count": 72923,
+          "totalWeight": 1101481234,
+          "motorUpperMs": 333.06235113011695,
+          "firstAuxRate": 0.20187572255997235,
+          "secondAuxRate": 0.0386540502786269,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.00372535352699436,
+          "meanRejectedCandidates": 0.004424248774809359,
+          "meanPageActions": 7.871218984380809e-7,
+          "meanKeys": 3.7244739668438145,
+          "effectiveMs": 407.67794367320334
+        },
+        "word4": {
+          "count": 77674,
+          "totalWeight": 828363172,
+          "motorUpperMs": 431.1825823141928,
+          "firstAuxRate": 0.21334536224408585,
+          "secondAuxRate": 0.027398763932494092,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0017387409878719235,
+          "meanRejectedCandidates": 0.002043039885409102,
+          "meanPageActions": 0.000002667911943337819,
+          "meanKeys": 4.24074412617658,
+          "effectiveMs": 504.5520171277434
+        }
+      },
+      "memoryAudit": {
+        "version": "M-T1-derived-v1",
+        "retroflexRules": 3,
+        "zeroCarrierRules": 1,
+        "ordinaryMoves": [
+          {
+            "name": "k",
+            "key": "C"
+          },
+          {
+            "name": "p",
+            "key": "S"
+          }
+        ],
+        "carrierMoves": [],
+        "headDeletionRules": 1,
+        "sourceRhymeColumnMergeRules": 5,
+        "sourceRhymeColumnMergeLinks": 8,
+        "toneRegionMergeLower": 4,
+        "regionMerges": [
+          {
+            "row": 0,
+            "groups": 10,
+            "usedKeys": [
+              "Q",
+              "P",
+              "U",
+              "E",
+              "W",
+              "O",
+              "I",
+              "R",
+              "Y",
+              "T"
+            ],
+            "links": 0
+          },
+          {
+            "row": 1,
+            "groups": 10,
+            "usedKeys": [
+              "A",
+              "H",
+              "J",
+              "D",
+              "S",
+              "K",
+              "L",
+              "F",
+              "G"
+            ],
+            "links": 1
+          },
+          {
+            "row": 2,
+            "groups": 10,
+            "usedKeys": [
+              "Z",
+              "B",
+              "M",
+              "C",
+              "X",
+              "N",
+              "V"
+            ],
+            "links": 3
+          }
+        ],
+        "groups": [
+          {
+            "roots": [
+              "a",
+              "ong"
+            ],
+            "keys": [
+              "Q",
+              "A",
+              "Z"
+            ]
+          },
+          {
+            "roots": [
+              "ai",
+              "er",
+              "n"
+            ],
+            "keys": [
+              "P",
+              "H",
+              "B"
+            ]
+          },
+          {
+            "roots": [
+              "an"
+            ],
+            "keys": [
+              "U",
+              "J",
+              "M"
+            ]
+          },
+          {
+            "roots": [
+              "ang"
+            ],
+            "keys": [
+              "E",
+              "D",
+              "C"
+            ]
+          },
+          {
+            "roots": [
+              "ao",
+              "eng"
+            ],
+            "keys": [
+              "W",
+              "S",
+              "X"
+            ]
+          },
+          {
+            "roots": [
+              "e",
+              "ei"
+            ],
+            "keys": [
+              "O",
+              "K",
+              "M"
+            ]
+          },
+          {
+            "roots": [
+              "en",
+              "ng",
+              "o",
+              "v"
+            ],
+            "keys": [
+              "I",
+              "L",
+              "N"
+            ]
+          },
+          {
+            "roots": [
+              "i"
+            ],
+            "keys": [
+              "R",
+              "F",
+              "V"
+            ]
+          },
+          {
+            "roots": [
+              "u"
+            ],
+            "keys": [
+              "Y",
+              "H",
+              "N"
+            ]
+          },
+          {
+            "roots": [
+              "ou"
+            ],
+            "keys": [
+              "T",
+              "G",
+              "B"
+            ]
+          }
+        ],
+        "scope": "compressed-rule lower / conservative association-link upper within the stated Mars-root model; no independent tone auxiliary; not an empirical learning bound"
+      }
+    },
+    {
+      "id": "qaz7_s6_m15_low_rp",
+      "family": "qaz7",
+      "role": "m15_low_rp",
+      "cktV52": 8.638763649805929,
+      "doubleScoreV52": 8.246262202615114,
+      "cktV51": 8.627713873966124,
+      "memoryLower": 15,
+      "memoryGuard": 19,
+      "D": 2,
+      "wy": 0,
+      "zero": 1,
+      "leftPinkyPeak": 0.10021846685595126,
+      "rightPinkyPeak": 0.03162489928131,
+      "minHome": 0.35553201379389615,
+      "charSFB": 0.05635901937997123,
+      "word2SFB": 0.09693719898232765,
+      "word3SFB": 0.10575953844447161,
+      "word4SFB": 0.12323788633475367,
+      "tracksV52": {
+        "character": {
+          "count": 6233,
+          "totalWeight": 34201052,
+          "motorUpperMs": 96.70424025751787,
+          "firstAuxRate": 0.16771639071219213,
+          "secondAuxRate": 0.02863631212279669,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0022069496575719367,
+          "meanRejectedCandidates": 0.0025501847136164117,
+          "meanPageActions": 3.8010526693740296e-7,
+          "meanKeys": 2.196352702834989,
+          "effectiveMs": 157.06184416981858
+        },
+        "word2": {
+          "count": 132814,
+          "totalWeight": 3604044247,
+          "motorUpperMs": 391.2255349516799,
+          "firstAuxRate": 0.12182307094744167,
+          "secondAuxRate": 0.014764806243512249,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0009053756769818037,
+          "meanRejectedCandidates": 0.001004207981911605,
+          "meanPageActions": 0,
+          "meanKeys": 4.136587877190954,
+          "effectiveMs": 432.79533391425076
+        },
+        "word3": {
+          "count": 72923,
+          "totalWeight": 1101481234,
+          "motorUpperMs": 335.2554820857223,
+          "firstAuxRate": 0.20178963121581425,
+          "secondAuxRate": 0.038954562888177176,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.003784362249062157,
+          "meanRejectedCandidates": 0.004510969271765188,
+          "meanPageActions": 0.000001663214899583119,
+          "meanKeys": 3.7246883881092065,
+          "effectiveMs": 409.97540509441524
+        },
+        "word4": {
+          "count": 77674,
+          "totalWeight": 828363172,
+          "motorUpperMs": 432.41967816647605,
+          "firstAuxRate": 0.21287252012212826,
+          "secondAuxRate": 0.027235715882356973,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.001887150531119942,
+          "meanRejectedCandidates": 0.002237862646071378,
+          "meanPageActions": 0,
+          "meanKeys": 4.2401082360044855,
+          "effectiveMs": 505.69633241879717
+        }
+      },
+      "tracksV51": {
+        "character": {
+          "count": 6233,
+          "totalWeight": 34201052,
+          "motorUpperMs": 96.70424025751787,
+          "firstAuxRate": 0.16771639071219213,
+          "secondAuxRate": 0.02863631212279669,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0022069496575719367,
+          "meanRejectedCandidates": 0.0025501847136164117,
+          "meanPageActions": 3.8010526693740296e-7,
+          "meanKeys": 2.196352702834989,
+          "effectiveMs": 157.06184416981858
+        },
+        "word2": {
+          "count": 132814,
+          "totalWeight": 3604044247,
+          "motorUpperMs": 392.0340919415352,
+          "firstAuxRate": 0.12182307094744167,
+          "secondAuxRate": 0.014764806243512249,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0009053756769818037,
+          "meanRejectedCandidates": 0.001004207981911605,
+          "meanPageActions": 0,
+          "meanKeys": 4.136587877190954,
+          "effectiveMs": 433.6038909041061
+        },
+        "word3": {
+          "count": 72923,
+          "totalWeight": 1101481234,
+          "motorUpperMs": 336.15872137123057,
+          "firstAuxRate": 0.20178963121581425,
+          "secondAuxRate": 0.038954562888177176,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.003784362249062157,
+          "meanRejectedCandidates": 0.004510969271765188,
+          "meanPageActions": 0.000001663214899583119,
+          "meanKeys": 3.7246883881092065,
+          "effectiveMs": 410.8786443799235
+        },
+        "word4": {
+          "count": 77674,
+          "totalWeight": 828363172,
+          "motorUpperMs": 433.42434527205944,
+          "firstAuxRate": 0.21287252012212826,
+          "secondAuxRate": 0.027235715882356973,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.001887150531119942,
+          "meanRejectedCandidates": 0.002237862646071378,
+          "meanPageActions": 0,
+          "meanKeys": 4.2401082360044855,
+          "effectiveMs": 506.70099952438056
+        }
+      },
+      "memoryAudit": {
+        "version": "M-T1-derived-v1",
+        "retroflexRules": 3,
+        "zeroCarrierRules": 1,
+        "ordinaryMoves": [
+          {
+            "name": "k",
+            "key": "C"
+          },
+          {
+            "name": "s",
+            "key": "P"
+          }
+        ],
+        "carrierMoves": [],
+        "headDeletionRules": 1,
+        "sourceRhymeColumnMergeRules": 4,
+        "sourceRhymeColumnMergeLinks": 8,
+        "toneRegionMergeLower": 4,
+        "regionMerges": [
+          {
+            "row": 0,
+            "groups": 10,
+            "usedKeys": [
+              "Q",
+              "P",
+              "U",
+              "E",
+              "W",
+              "O",
+              "I",
+              "R",
+              "Y",
+              "T"
+            ],
+            "links": 0
+          },
+          {
+            "row": 1,
+            "groups": 10,
+            "usedKeys": [
+              "A",
+              "H",
+              "J",
+              "D",
+              "S",
+              "L",
+              "K",
+              "F",
+              "G"
+            ],
+            "links": 1
+          },
+          {
+            "row": 2,
+            "groups": 10,
+            "usedKeys": [
+              "Z",
+              "B",
+              "M",
+              "C",
+              "X",
+              "N",
+              "V"
+            ],
+            "links": 3
+          }
+        ],
+        "groups": [
+          {
+            "roots": [
+              "a",
+              "ong"
+            ],
+            "keys": [
+              "Q",
+              "A",
+              "Z"
+            ]
+          },
+          {
+            "roots": [
+              "ai",
+              "er",
+              "n"
+            ],
+            "keys": [
+              "P",
+              "H",
+              "B"
+            ]
+          },
+          {
+            "roots": [
+              "an"
+            ],
+            "keys": [
+              "U",
+              "J",
+              "M"
+            ]
+          },
+          {
+            "roots": [
+              "ang"
+            ],
+            "keys": [
+              "E",
+              "D",
+              "C"
+            ]
+          },
+          {
+            "roots": [
+              "ao"
+            ],
+            "keys": [
+              "W",
+              "S",
+              "X"
+            ]
+          },
+          {
+            "roots": [
+              "e",
+              "ei",
+              "eng"
+            ],
+            "keys": [
+              "O",
+              "L",
+              "M"
+            ]
+          },
+          {
+            "roots": [
+              "en",
+              "ng",
+              "o",
+              "v"
+            ],
+            "keys": [
+              "I",
+              "K",
+              "N"
+            ]
+          },
+          {
+            "roots": [
+              "i"
+            ],
+            "keys": [
+              "R",
+              "F",
+              "V"
+            ]
+          },
+          {
+            "roots": [
+              "u"
+            ],
+            "keys": [
+              "Y",
+              "H",
+              "N"
+            ]
+          },
+          {
+            "roots": [
+              "ou"
+            ],
+            "keys": [
+              "T",
+              "G",
+              "B"
+            ]
+          }
+        ],
+        "scope": "compressed-rule lower / conservative association-link upper within the stated Mars-root model; no independent tone auxiliary; not an empirical learning bound"
+      }
+    },
+    {
+      "id": "s8_qaz7_m15_rp64",
+      "family": "qaz7",
+      "role": "qaz7_m15_rp64",
+      "cktV52": 8.614428856375726,
+      "doubleScoreV52": 8.21788162477442,
+      "cktV51": 8.603243976996387,
+      "memoryLower": 15,
+      "memoryGuard": 19,
+      "D": 2,
+      "wy": 0,
+      "zero": 1,
+      "leftPinkyPeak": 0.10377615690335074,
+      "rightPinkyPeak": 0.06397924723868206,
+      "minHome": 0.3402894451343808,
+      "charSFB": 0.05577876248248802,
+      "word2SFB": 0.09933557848314158,
+      "word3SFB": 0.09724852814144737,
+      "word4SFB": 0.11390111489417866,
+      "tracksV52": {
+        "character": {
+          "count": 6233,
+          "totalWeight": 34201052,
+          "motorUpperMs": 97.29255097359078,
+          "firstAuxRate": 0.16792384047133987,
+          "secondAuxRate": 0.027524153350604538,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0019679511612683727,
+          "meanRejectedCandidates": 0.0023138469541814093,
+          "meanPageActions": 3.8010526693740296e-7,
+          "meanKeys": 2.1954479938219444,
+          "effectiveMs": 157.22352619622424
+        },
+        "word2": {
+          "count": 132814,
+          "totalWeight": 3604044247,
+          "motorUpperMs": 390.67565813913546,
+          "firstAuxRate": 0.12065703060165565,
+          "secondAuxRate": 0.014247024587098528,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0007955318535244387,
+          "meanRejectedCandidates": 0.000867201062418033,
+          "meanPageActions": 0,
+          "meanKeys": 4.134904055188755,
+          "effectiveMs": 431.6675538609973
+        },
+        "word3": {
+          "count": 72923,
+          "totalWeight": 1101481234,
+          "motorUpperMs": 332.6570279805088,
+          "firstAuxRate": 0.2029430625778596,
+          "secondAuxRate": 0.03927777856268044,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.003763637429341806,
+          "meanRejectedCandidates": 0.0044864259575755966,
+          "meanPageActions": 7.871218984380809e-7,
+          "meanKeys": 3.7261650351457556,
+          "effectiveMs": 407.8060202147242
+        },
+        "word4": {
+          "count": 77674,
+          "totalWeight": 828363172,
+          "motorUpperMs": 430.1109669396724,
+          "firstAuxRate": 0.2127280110419974,
+          "secondAuxRate": 0.02732723129801333,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0017714826655765425,
+          "meanRejectedCandidates": 0.002079934331025523,
+          "meanPageActions": 0.000002667911943337819,
+          "meanKeys": 4.240055242340011,
+          "effectiveMs": 503.29522633115573
+        }
+      },
+      "tracksV51": {
+        "character": {
+          "count": 6233,
+          "totalWeight": 34201052,
+          "motorUpperMs": 97.29255097359078,
+          "firstAuxRate": 0.16792384047133987,
+          "secondAuxRate": 0.027524153350604538,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0019679511612683727,
+          "meanRejectedCandidates": 0.0023138469541814093,
+          "meanPageActions": 3.8010526693740296e-7,
+          "meanKeys": 2.1954479938219444,
+          "effectiveMs": 157.22352619622424
+        },
+        "word2": {
+          "count": 132814,
+          "totalWeight": 3604044247,
+          "motorUpperMs": 391.44989281269676,
+          "firstAuxRate": 0.12065703060165565,
+          "secondAuxRate": 0.014247024587098528,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0007955318535244387,
+          "meanRejectedCandidates": 0.000867201062418033,
+          "meanPageActions": 0,
+          "meanKeys": 4.134904055188755,
+          "effectiveMs": 432.4417885345586
+        },
+        "word3": {
+          "count": 72923,
+          "totalWeight": 1101481234,
+          "motorUpperMs": 333.5941350371481,
+          "firstAuxRate": 0.2029430625778596,
+          "secondAuxRate": 0.03927777856268044,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.003763637429341806,
+          "meanRejectedCandidates": 0.0044864259575755966,
+          "meanPageActions": 7.871218984380809e-7,
+          "meanKeys": 3.7261650351457556,
+          "effectiveMs": 408.74312727136345
+        },
+        "word4": {
+          "count": 77674,
+          "totalWeight": 828363172,
+          "motorUpperMs": 431.147605245059,
+          "firstAuxRate": 0.2127280110419974,
+          "secondAuxRate": 0.02732723129801333,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0017714826655765425,
+          "meanRejectedCandidates": 0.002079934331025523,
+          "meanPageActions": 0.000002667911943337819,
+          "meanKeys": 4.240055242340011,
+          "effectiveMs": 504.3318646365424
+        }
+      },
+      "memoryAudit": {
+        "version": "M-T1-derived-v1",
+        "retroflexRules": 3,
+        "zeroCarrierRules": 1,
+        "ordinaryMoves": [
+          {
+            "name": "k",
+            "key": "C"
+          },
+          {
+            "name": "p",
+            "key": "S"
+          }
+        ],
+        "carrierMoves": [],
+        "headDeletionRules": 1,
+        "sourceRhymeColumnMergeRules": 4,
+        "sourceRhymeColumnMergeLinks": 8,
+        "toneRegionMergeLower": 4,
+        "regionMerges": [
+          {
+            "row": 0,
+            "groups": 10,
+            "usedKeys": [
+              "Q",
+              "P",
+              "U",
+              "E",
+              "W",
+              "O",
+              "I",
+              "R",
+              "Y",
+              "T"
+            ],
+            "links": 0
+          },
+          {
+            "row": 1,
+            "groups": 10,
+            "usedKeys": [
+              "A",
+              "H",
+              "J",
+              "D",
+              "S",
+              "K",
+              "L",
+              "F",
+              "G"
+            ],
+            "links": 1
+          },
+          {
+            "row": 2,
+            "groups": 10,
+            "usedKeys": [
+              "Z",
+              "B",
+              "M",
+              "C",
+              "X",
+              "N",
+              "V"
+            ],
+            "links": 3
+          }
+        ],
+        "groups": [
+          {
+            "roots": [
+              "a",
+              "er",
+              "ong"
+            ],
+            "keys": [
+              "Q",
+              "A",
+              "Z"
+            ]
+          },
+          {
+            "roots": [
+              "ai",
+              "eng",
+              "n"
+            ],
+            "keys": [
+              "P",
+              "H",
+              "B"
+            ]
+          },
+          {
+            "roots": [
+              "an"
+            ],
+            "keys": [
+              "U",
+              "J",
+              "M"
+            ]
+          },
+          {
+            "roots": [
+              "ang"
+            ],
+            "keys": [
+              "E",
+              "D",
+              "C"
+            ]
+          },
+          {
+            "roots": [
+              "ao"
+            ],
+            "keys": [
+              "W",
+              "S",
+              "X"
+            ]
+          },
+          {
+            "roots": [
+              "e",
+              "ei"
+            ],
+            "keys": [
+              "O",
+              "K",
+              "M"
+            ]
+          },
+          {
+            "roots": [
+              "en",
+              "ng",
+              "o",
+              "v"
+            ],
+            "keys": [
+              "I",
+              "L",
+              "N"
+            ]
+          },
+          {
+            "roots": [
+              "i"
+            ],
+            "keys": [
+              "R",
+              "F",
+              "V"
+            ]
+          },
+          {
+            "roots": [
+              "u"
+            ],
+            "keys": [
+              "Y",
+              "H",
+              "N"
+            ]
+          },
+          {
+            "roots": [
+              "ou"
+            ],
+            "keys": [
+              "T",
+              "G",
+              "B"
+            ]
+          }
+        ],
+        "scope": "compressed-rule lower / conservative association-link upper within the stated Mars-root model; no independent tone auxiliary; not an empirical learning bound"
+      }
+    },
+    {
+      "id": "s8_vsplit6_m15_rp64",
+      "family": "vsplit6",
+      "role": "vsplit6_m15_rp64",
+      "cktV52": 8.613152507074805,
+      "doubleScoreV52": 8.196578661620062,
+      "cktV51": 8.596779140021676,
+      "memoryLower": 15,
+      "memoryGuard": 19,
+      "D": 2,
+      "wy": 0,
+      "zero": 1,
+      "leftPinkyPeak": 0.12719510217170463,
+      "rightPinkyPeak": 0.06400238544076063,
+      "minHome": 0.3395134748814492,
+      "charSFB": 0.06815250144226141,
+      "word2SFB": 0.09002262784158262,
+      "word3SFB": 0.09446813199799442,
+      "word4SFB": 0.113707374315939,
+      "tracksV52": {
+        "character": {
+          "count": 6233,
+          "totalWeight": 34201052,
+          "motorUpperMs": 97.04005771350744,
+          "firstAuxRate": 0.16472712593752964,
+          "secondAuxRate": 0.027574648873373835,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0018469022531821535,
+          "meanRejectedCandidates": 0.002118385130375522,
+          "meanPageActions": 3.216275335624179e-7,
+          "meanKeys": 2.1923017748109035,
+          "effectiveMs": 155.9447472534666
+        },
+        "word2": {
+          "count": 132814,
+          "totalWeight": 3604044247,
+          "motorUpperMs": 393.23592218201077,
+          "firstAuxRate": 0.1164278955091308,
+          "secondAuxRate": 0.013686224313438624,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0007811186009559555,
+          "meanRejectedCandidates": 0.0008451014447270741,
+          "meanPageActions": 0,
+          "meanKeys": 4.1301141198225695,
+          "effectiveMs": 432.7810843615915
+        },
+        "word3": {
+          "count": 72923,
+          "totalWeight": 1101481234,
+          "motorUpperMs": 332.76300208145534,
+          "firstAuxRate": 0.19853185805614915,
+          "secondAuxRate": 0.03692853200257064,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.003633278422245004,
+          "meanRejectedCandidates": 0.004273776851290414,
+          "meanPageActions": 0.000001663214899583119,
+          "meanKeys": 3.719404584063935,
+          "effectiveMs": 405.79527395945274
+        },
+        "word4": {
+          "count": 77674,
+          "totalWeight": 828363172,
+          "motorUpperMs": 429.7767862131792,
+          "firstAuxRate": 0.21130766059696338,
+          "secondAuxRate": 0.02721471301720304,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0019961691392045614,
+          "meanRejectedCandidates": 0.0023488091525150517,
+          "meanPageActions": 0,
+          "meanKeys": 4.238522373614167,
+          "effectiveMs": 502.6486402385777
+        }
+      },
+      "tracksV51": {
+        "character": {
+          "count": 6233,
+          "totalWeight": 34201052,
+          "motorUpperMs": 97.04005771350744,
+          "firstAuxRate": 0.16472712593752964,
+          "secondAuxRate": 0.027574648873373835,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0018469022531821535,
+          "meanRejectedCandidates": 0.002118385130375522,
+          "meanPageActions": 3.216275335624179e-7,
+          "meanKeys": 2.1923017748109035,
+          "effectiveMs": 155.9447472534666
+        },
+        "word2": {
+          "count": 132814,
+          "totalWeight": 3604044247,
+          "motorUpperMs": 393.67916775045023,
+          "firstAuxRate": 0.1164278955091308,
+          "secondAuxRate": 0.013686224313438624,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0007811186009559555,
+          "meanRejectedCandidates": 0.0008451014447270741,
+          "meanPageActions": 0,
+          "meanKeys": 4.1301141198225695,
+          "effectiveMs": 433.224329930031
+        },
+        "word3": {
+          "count": 72923,
+          "totalWeight": 1101481234,
+          "motorUpperMs": 333.44684256093717,
+          "firstAuxRate": 0.19853185805614915,
+          "secondAuxRate": 0.03692853200257064,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.003633278422245004,
+          "meanRejectedCandidates": 0.004273776851290414,
+          "meanPageActions": 0.000001663214899583119,
+          "meanKeys": 3.719404584063935,
+          "effectiveMs": 406.4791144389346
+        },
+        "word4": {
+          "count": 77674,
+          "totalWeight": 828363172,
+          "motorUpperMs": 430.5866020460771,
+          "firstAuxRate": 0.21130766059696338,
+          "secondAuxRate": 0.02721471301720304,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0019961691392045614,
+          "meanRejectedCandidates": 0.0023488091525150517,
+          "meanPageActions": 0,
+          "meanKeys": 4.238522373614167,
+          "effectiveMs": 503.4584560714755
+        }
+      },
+      "memoryAudit": {
+        "version": "M-T1-derived-v1",
+        "retroflexRules": 3,
+        "zeroCarrierRules": 1,
+        "ordinaryMoves": [
+          {
+            "name": "k",
+            "key": "C"
+          },
+          {
+            "name": "p",
+            "key": "S"
+          }
+        ],
+        "carrierMoves": [],
+        "headDeletionRules": 1,
+        "sourceRhymeColumnMergeRules": 4,
+        "sourceRhymeColumnMergeLinks": 8,
+        "toneRegionMergeLower": 4,
+        "regionMerges": [
+          {
+            "row": 0,
+            "groups": 10,
+            "usedKeys": [
+              "W",
+              "U",
+              "I",
+              "P",
+              "Q",
+              "O",
+              "E",
+              "R",
+              "Y",
+              "T"
+            ],
+            "links": 0
+          },
+          {
+            "row": 1,
+            "groups": 10,
+            "usedKeys": [
+              "S",
+              "J",
+              "L",
+              "H",
+              "K",
+              "A",
+              "D",
+              "F",
+              "G"
+            ],
+            "links": 1
+          },
+          {
+            "row": 2,
+            "groups": 10,
+            "usedKeys": [
+              "Z",
+              "M",
+              "N",
+              "B",
+              "V",
+              "X",
+              "C"
+            ],
+            "links": 3
+          }
+        ],
+        "groups": [
+          {
+            "roots": [
+              "a",
+              "ong"
+            ],
+            "keys": [
+              "W",
+              "S",
+              "Z"
+            ]
+          },
+          {
+            "roots": [
+              "ai",
+              "u",
+              "v"
+            ],
+            "keys": [
+              "U",
+              "J",
+              "M"
+            ]
+          },
+          {
+            "roots": [
+              "an"
+            ],
+            "keys": [
+              "I",
+              "L",
+              "N"
+            ]
+          },
+          {
+            "roots": [
+              "ang"
+            ],
+            "keys": [
+              "P",
+              "H",
+              "M"
+            ]
+          },
+          {
+            "roots": [
+              "ao"
+            ],
+            "keys": [
+              "Q",
+              "K",
+              "B"
+            ]
+          },
+          {
+            "roots": [
+              "e",
+              "ei",
+              "er",
+              "n"
+            ],
+            "keys": [
+              "O",
+              "A",
+              "V"
+            ]
+          },
+          {
+            "roots": [
+              "en",
+              "eng",
+              "ng"
+            ],
+            "keys": [
+              "E",
+              "D",
+              "X"
+            ]
+          },
+          {
+            "roots": [
+              "i"
+            ],
+            "keys": [
+              "R",
+              "F",
+              "C"
+            ]
+          },
+          {
+            "roots": [
+              "o"
+            ],
+            "keys": [
+              "Y",
+              "H",
+              "N"
+            ]
+          },
+          {
+            "roots": [
+              "ou"
+            ],
+            "keys": [
+              "T",
+              "G",
+              "B"
+            ]
+          }
+        ],
+        "scope": "compressed-rule lower / conservative association-link upper within the stated Mars-root model; no independent tone auxiliary; not an empirical learning bound"
+      }
+    },
+    {
+      "id": "s8_qaz7_m15_rp34",
+      "family": "qaz7",
+      "role": "qaz7_m15_rp34",
+      "cktV52": 8.634578531995906,
+      "doubleScoreV52": 8.242923115913994,
+      "cktV51": 8.623458748525056,
+      "memoryLower": 15,
+      "memoryGuard": 19,
+      "D": 2,
+      "wy": 0,
+      "zero": 1,
+      "leftPinkyPeak": 0.10074953316037627,
+      "rightPinkyPeak": 0.03399982838655723,
+      "minHome": 0.35611121012273544,
+      "charSFB": 0.056355032593104704,
+      "word2SFB": 0.09623624640783272,
+      "word3SFB": 0.10618863079986311,
+      "word4SFB": 0.12305517813526405,
+      "tracksV52": {
+        "character": {
+          "count": 6233,
+          "totalWeight": 34201052,
+          "motorUpperMs": 96.62116455701852,
+          "firstAuxRate": 0.16750929181944463,
+          "secondAuxRate": 0.02842944714098268,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0021168062315743974,
+          "meanRejectedCandidates": 0.0024545443806816233,
+          "meanPageActions": 3.8010526693740296e-7,
+          "meanKeys": 2.1959387389604275,
+          "effectiveMs": 156.7957112347055
+        },
+        "word2": {
+          "count": 132814,
+          "totalWeight": 3604044247,
+          "motorUpperMs": 390.9258844823033,
+          "firstAuxRate": 0.12265193840723676,
+          "secondAuxRate": 0.014806266888764975,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0009187084766664909,
+          "meanRejectedCandidates": 0.0010192846558578891,
+          "meanPageActions": 0,
+          "meanKeys": 4.137458205296002,
+          "effectiveMs": 432.76553538989657
+        },
+        "word3": {
+          "count": 72923,
+          "totalWeight": 1101481234,
+          "motorUpperMs": 335.62194378729436,
+          "firstAuxRate": 0.2012750023846525,
+          "secondAuxRate": 0.03907395302932596,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0038805663392718318,
+          "meanRejectedCandidates": 0.004630874174293921,
+          "meanPageActions": 0.000001663214899583119,
+          "meanKeys": 3.7245083251232223,
+          "effectiveMs": 410.28701288823555
+        },
+        "word4": {
+          "count": 77674,
+          "totalWeight": 828363172,
+          "motorUpperMs": 432.20742948167225,
+          "firstAuxRate": 0.21116545847598353,
+          "secondAuxRate": 0.027266859227295537,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0019577463784205993,
+          "meanRejectedCandidates": 0.002314504150843635,
+          "meanPageActions": 0,
+          "meanKeys": 4.238432317703279,
+          "effectiveMs": 505.0274978272505
+        }
+      },
+      "tracksV51": {
+        "character": {
+          "count": 6233,
+          "totalWeight": 34201052,
+          "motorUpperMs": 96.62116455701852,
+          "firstAuxRate": 0.16750929181944463,
+          "secondAuxRate": 0.02842944714098268,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0021168062315743974,
+          "meanRejectedCandidates": 0.0024545443806816233,
+          "meanPageActions": 3.8010526693740296e-7,
+          "meanKeys": 2.1959387389604275,
+          "effectiveMs": 156.7957112347055
+        },
+        "word2": {
+          "count": 132814,
+          "totalWeight": 3604044247,
+          "motorUpperMs": 391.7346634067644,
+          "firstAuxRate": 0.12265193840723676,
+          "secondAuxRate": 0.014806266888764975,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0009187084766664909,
+          "meanRejectedCandidates": 0.0010192846558578891,
+          "meanPageActions": 0,
+          "meanKeys": 4.137458205296002,
+          "effectiveMs": 433.5743143143577
+        },
+        "word3": {
+          "count": 72923,
+          "totalWeight": 1101481234,
+          "motorUpperMs": 336.523042069922,
+          "firstAuxRate": 0.2012750023846525,
+          "secondAuxRate": 0.03907395302932596,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0038805663392718318,
+          "meanRejectedCandidates": 0.004630874174293921,
+          "meanPageActions": 0.000001663214899583119,
+          "meanKeys": 3.7245083251232223,
+          "effectiveMs": 411.1881111708632
+        },
+        "word4": {
+          "count": 77674,
+          "totalWeight": 828363172,
+          "motorUpperMs": 433.1924691446794,
+          "firstAuxRate": 0.21116545847598353,
+          "secondAuxRate": 0.027266859227295537,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0019577463784205993,
+          "meanRejectedCandidates": 0.002314504150843635,
+          "meanPageActions": 0,
+          "meanKeys": 4.238432317703279,
+          "effectiveMs": 506.01253749025767
+        }
+      },
+      "memoryAudit": {
+        "version": "M-T1-derived-v1",
+        "retroflexRules": 3,
+        "zeroCarrierRules": 1,
+        "ordinaryMoves": [
+          {
+            "name": "k",
+            "key": "P"
+          },
+          {
+            "name": "s",
+            "key": "C"
+          }
+        ],
+        "carrierMoves": [],
+        "headDeletionRules": 1,
+        "sourceRhymeColumnMergeRules": 4,
+        "sourceRhymeColumnMergeLinks": 8,
+        "toneRegionMergeLower": 4,
+        "regionMerges": [
+          {
+            "row": 0,
+            "groups": 10,
+            "usedKeys": [
+              "Q",
+              "P",
+              "U",
+              "E",
+              "W",
+              "O",
+              "I",
+              "R",
+              "Y",
+              "T"
+            ],
+            "links": 0
+          },
+          {
+            "row": 1,
+            "groups": 10,
+            "usedKeys": [
+              "A",
+              "H",
+              "J",
+              "D",
+              "S",
+              "L",
+              "K",
+              "F",
+              "G"
+            ],
+            "links": 1
+          },
+          {
+            "row": 2,
+            "groups": 10,
+            "usedKeys": [
+              "Z",
+              "B",
+              "M",
+              "C",
+              "X",
+              "N",
+              "V"
+            ],
+            "links": 3
+          }
+        ],
+        "groups": [
+          {
+            "roots": [
+              "a",
+              "ong"
+            ],
+            "keys": [
+              "Q",
+              "A",
+              "Z"
+            ]
+          },
+          {
+            "roots": [
+              "ai",
+              "er",
+              "n"
+            ],
+            "keys": [
+              "P",
+              "H",
+              "B"
+            ]
+          },
+          {
+            "roots": [
+              "an"
+            ],
+            "keys": [
+              "U",
+              "J",
+              "M"
+            ]
+          },
+          {
+            "roots": [
+              "ang"
+            ],
+            "keys": [
+              "E",
+              "D",
+              "C"
+            ]
+          },
+          {
+            "roots": [
+              "ao"
+            ],
+            "keys": [
+              "W",
+              "S",
+              "X"
+            ]
+          },
+          {
+            "roots": [
+              "e",
+              "ei",
+              "eng"
+            ],
+            "keys": [
+              "O",
+              "L",
+              "M"
+            ]
+          },
+          {
+            "roots": [
+              "en",
+              "ng",
+              "o",
+              "v"
+            ],
+            "keys": [
+              "I",
+              "K",
+              "N"
+            ]
+          },
+          {
+            "roots": [
+              "i"
+            ],
+            "keys": [
+              "R",
+              "F",
+              "V"
+            ]
+          },
+          {
+            "roots": [
+              "u"
+            ],
+            "keys": [
+              "Y",
+              "H",
+              "N"
+            ]
+          },
+          {
+            "roots": [
+              "ou"
+            ],
+            "keys": [
+              "T",
+              "G",
+              "B"
+            ]
+          }
+        ],
+        "scope": "compressed-rule lower / conservative association-link upper within the stated Mars-root model; no independent tone auxiliary; not an empirical learning bound"
+      }
+    },
+    {
+      "id": "s8_vsplit6_m16_rp50",
+      "family": "vsplit6",
+      "role": "vsplit6_m16_rp50",
+      "cktV52": 8.646749528898244,
+      "doubleScoreV52": 8.236194338104063,
+      "cktV51": 8.63355765557845,
+      "memoryLower": 16,
+      "memoryGuard": 19,
+      "D": 2,
+      "wy": 0,
+      "zero": 1,
+      "leftPinkyPeak": 0.10960796707640998,
+      "rightPinkyPeak": 0.03063965105517441,
+      "minHome": 0.35402966800647373,
+      "charSFB": 0.07245813751094715,
+      "word2SFB": 0.09496988111943283,
+      "word3SFB": 0.10435079382658961,
+      "word4SFB": 0.12290173574193053,
+      "tracksV52": {
+        "character": {
+          "count": 6233,
+          "totalWeight": 34201052,
+          "motorUpperMs": 97.66735391912854,
+          "firstAuxRate": 0.16758730111576683,
+          "secondAuxRate": 0.027745725482362354,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.001987073380081993,
+          "meanRejectedCandidates": 0.002290075755564478,
+          "meanPageActions": 3.216275335624179e-7,
+          "meanKeys": 2.1953330265981292,
+          "effectiveMs": 157.57410620265478
+        },
+        "word2": {
+          "count": 132814,
+          "totalWeight": 3604044247,
+          "motorUpperMs": 392.7904744920054,
+          "firstAuxRate": 0.1172258912613733,
+          "secondAuxRate": 0.013791145611315243,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.000717772264353668,
+          "meanRejectedCandidates": 0.0007739558143110666,
+          "meanPageActions": 0,
+          "meanKeys": 4.131017036872689,
+          "effectiveMs": 432.56494670313975
+        },
+        "word3": {
+          "count": 72923,
+          "totalWeight": 1101481234,
+          "motorUpperMs": 336.26480220011706,
+          "firstAuxRate": 0.20126880709072525,
+          "secondAuxRate": 0.03758570978976842,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.003648822944903662,
+          "meanRejectedCandidates": 0.004249989791473833,
+          "meanPageActions": 0.000001663214899583119,
+          "meanKeys": 3.722798710885709,
+          "effectiveMs": 410.32344948525093
+        },
+        "word4": {
+          "count": 77674,
+          "totalWeight": 828363172,
+          "motorUpperMs": 432.7787464278507,
+          "firstAuxRate": 0.21666606998795934,
+          "secondAuxRate": 0.02789762966429898,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0019709966053391855,
+          "meanRejectedCandidates": 0.0023180810843676665,
+          "meanPageActions": 0,
+          "meanKeys": 4.244563699652258,
+          "effectiveMs": 507.44635834095016
+        }
+      },
+      "tracksV51": {
+        "character": {
+          "count": 6233,
+          "totalWeight": 34201052,
+          "motorUpperMs": 97.66735391912854,
+          "firstAuxRate": 0.16758730111576683,
+          "secondAuxRate": 0.027745725482362354,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.001987073380081993,
+          "meanRejectedCandidates": 0.002290075755564478,
+          "meanPageActions": 3.216275335624179e-7,
+          "meanKeys": 2.1953330265981292,
+          "effectiveMs": 157.57410620265478
+        },
+        "word2": {
+          "count": 132814,
+          "totalWeight": 3604044247,
+          "motorUpperMs": 393.423425110339,
+          "firstAuxRate": 0.1172258912613733,
+          "secondAuxRate": 0.013791145611315243,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.000717772264353668,
+          "meanRejectedCandidates": 0.0007739558143110666,
+          "meanPageActions": 0,
+          "meanKeys": 4.131017036872689,
+          "effectiveMs": 433.19789732147336
+        },
+        "word3": {
+          "count": 72923,
+          "totalWeight": 1101481234,
+          "motorUpperMs": 337.16692660309917,
+          "firstAuxRate": 0.20126880709072525,
+          "secondAuxRate": 0.03758570978976842,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.003648822944903662,
+          "meanRejectedCandidates": 0.004249989791473833,
+          "meanPageActions": 0.000001663214899583119,
+          "meanKeys": 3.722798710885709,
+          "effectiveMs": 411.22557388823304
+        },
+        "word4": {
+          "count": 77674,
+          "totalWeight": 828363172,
+          "motorUpperMs": 433.74938931522297,
+          "firstAuxRate": 0.21666606998795934,
+          "secondAuxRate": 0.02789762966429898,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0019709966053391855,
+          "meanRejectedCandidates": 0.0023180810843676665,
+          "meanPageActions": 0,
+          "meanKeys": 4.244563699652258,
+          "effectiveMs": 508.4170012283224
+        }
+      },
+      "memoryAudit": {
+        "version": "M-T1-derived-v1",
+        "retroflexRules": 3,
+        "zeroCarrierRules": 1,
+        "ordinaryMoves": [
+          {
+            "name": "k",
+            "key": "C"
+          },
+          {
+            "name": "s",
+            "key": "P"
+          }
+        ],
+        "carrierMoves": [],
+        "headDeletionRules": 1,
+        "sourceRhymeColumnMergeRules": 5,
+        "sourceRhymeColumnMergeLinks": 8,
+        "toneRegionMergeLower": 4,
+        "regionMerges": [
+          {
+            "row": 0,
+            "groups": 10,
+            "usedKeys": [
+              "W",
+              "U",
+              "I",
+              "P",
+              "Q",
+              "O",
+              "E",
+              "Y",
+              "R",
+              "T"
+            ],
+            "links": 0
+          },
+          {
+            "row": 1,
+            "groups": 10,
+            "usedKeys": [
+              "S",
+              "J",
+              "A",
+              "H",
+              "K",
+              "L",
+              "D",
+              "F",
+              "G"
+            ],
+            "links": 1
+          },
+          {
+            "row": 2,
+            "groups": 10,
+            "usedKeys": [
+              "Z",
+              "M",
+              "N",
+              "B",
+              "V",
+              "X",
+              "C"
+            ],
+            "links": 3
+          }
+        ],
+        "groups": [
+          {
+            "roots": [
+              "a",
+              "ong"
+            ],
+            "keys": [
+              "W",
+              "S",
+              "Z"
+            ]
+          },
+          {
+            "roots": [
+              "ai",
+              "u",
+              "v"
+            ],
+            "keys": [
+              "U",
+              "J",
+              "M"
+            ]
+          },
+          {
+            "roots": [
+              "an"
+            ],
+            "keys": [
+              "I",
+              "A",
+              "N"
+            ]
+          },
+          {
+            "roots": [
+              "ang"
+            ],
+            "keys": [
+              "P",
+              "H",
+              "M"
+            ]
+          },
+          {
+            "roots": [
+              "ao"
+            ],
+            "keys": [
+              "Q",
+              "K",
+              "B"
+            ]
+          },
+          {
+            "roots": [
+              "e",
+              "ei",
+              "er",
+              "n"
+            ],
+            "keys": [
+              "O",
+              "L",
+              "V"
+            ]
+          },
+          {
+            "roots": [
+              "en",
+              "ng"
+            ],
+            "keys": [
+              "E",
+              "D",
+              "X"
+            ]
+          },
+          {
+            "roots": [
+              "eng",
+              "o"
+            ],
+            "keys": [
+              "Y",
+              "H",
+              "N"
+            ]
+          },
+          {
+            "roots": [
+              "i"
+            ],
+            "keys": [
+              "R",
+              "F",
+              "C"
+            ]
+          },
+          {
+            "roots": [
+              "ou"
+            ],
+            "keys": [
+              "T",
+              "G",
+              "B"
+            ]
+          }
+        ],
+        "scope": "compressed-rule lower / conservative association-link upper within the stated Mars-root model; no independent tone auxiliary; not an empirical learning bound"
+      }
+    },
+    {
+      "id": "s8_vsplit6_m15_rp50",
+      "family": "vsplit6",
+      "role": "vsplit6_m15_rp50",
+      "cktV52": 8.649957788297023,
+      "doubleScoreV52": 8.244361009199228,
+      "cktV51": 8.636767225036083,
+      "memoryLower": 15,
+      "memoryGuard": 19,
+      "D": 2,
+      "wy": 0,
+      "zero": 1,
+      "leftPinkyPeak": 0.10987513712668426,
+      "rightPinkyPeak": 0.030633051715443605,
+      "minHome": 0.3540648011693848,
+      "charSFB": 0.06408002951090778,
+      "word2SFB": 0.09379296537893032,
+      "word3SFB": 0.10576516852486798,
+      "word4SFB": 0.12284223690815606,
+      "tracksV52": {
+        "character": {
+          "count": 6233,
+          "totalWeight": 34201052,
+          "motorUpperMs": 96.97437763276572,
+          "firstAuxRate": 0.16931435325439698,
+          "secondAuxRate": 0.028104749526418078,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.002018914505904672,
+          "meanRejectedCandidates": 0.0023019467354396,
+          "meanPageActions": 3.216275335624179e-7,
+          "meanKeys": 2.197419102780815,
+          "effectiveMs": 157.52665099558507
+        },
+        "word2": {
+          "count": 132814,
+          "totalWeight": 3604044247,
+          "motorUpperMs": 393.0131923994967,
+          "firstAuxRate": 0.11788200640257011,
+          "secondAuxRate": 0.014024983750428412,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0007680194277037687,
+          "meanRejectedCandidates": 0.0008338407616669863,
+          "meanPageActions": 0,
+          "meanKeys": 4.131906990152999,
+          "effectiveMs": 433.08779314010184
+        },
+        "word3": {
+          "count": 72923,
+          "totalWeight": 1101481234,
+          "motorUpperMs": 336.24348037950466,
+          "firstAuxRate": 0.1995491727097368,
+          "secondAuxRate": 0.03725321479240017,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.003599067217517389,
+          "meanRejectedCandidates": 0.004200971253224274,
+          "meanPageActions": 0.000001663214899583119,
+          "meanKeys": 3.720746581507352,
+          "effectiveMs": 409.6541844877873
+        },
+        "word4": {
+          "count": 77674,
+          "totalWeight": 828363172,
+          "motorUpperMs": 432.6695612774199,
+          "firstAuxRate": 0.2158783430318894,
+          "secondAuxRate": 0.027729909750261086,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0019782156611858645,
+          "meanRejectedCandidates": 0.002326459052189732,
+          "meanPageActions": 0,
+          "meanKeys": 4.243608252782151,
+          "effectiveMs": 507.055289461386
+        }
+      },
+      "tracksV51": {
+        "character": {
+          "count": 6233,
+          "totalWeight": 34201052,
+          "motorUpperMs": 96.97437763276572,
+          "firstAuxRate": 0.16931435325439698,
+          "secondAuxRate": 0.028104749526418078,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.002018914505904672,
+          "meanRejectedCandidates": 0.0023019467354396,
+          "meanPageActions": 3.216275335624179e-7,
+          "meanKeys": 2.197419102780815,
+          "effectiveMs": 157.52665099558507
+        },
+        "word2": {
+          "count": 132814,
+          "totalWeight": 3604044247,
+          "motorUpperMs": 393.65655049399027,
+          "firstAuxRate": 0.11788200640257011,
+          "secondAuxRate": 0.014024983750428412,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0007680194277037687,
+          "meanRejectedCandidates": 0.0008338407616669863,
+          "meanPageActions": 0,
+          "meanKeys": 4.131906990152999,
+          "effectiveMs": 433.7311512345954
+        },
+        "word3": {
+          "count": 72923,
+          "totalWeight": 1101481234,
+          "motorUpperMs": 337.163459908633,
+          "firstAuxRate": 0.1995491727097368,
+          "secondAuxRate": 0.03725321479240017,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.003599067217517389,
+          "meanRejectedCandidates": 0.004200971253224274,
+          "meanPageActions": 0.000001663214899583119,
+          "meanKeys": 3.720746581507352,
+          "effectiveMs": 410.57416401691563
+        },
+        "word4": {
+          "count": 77674,
+          "totalWeight": 828363172,
+          "motorUpperMs": 433.61032614245767,
+          "firstAuxRate": 0.2158783430318894,
+          "secondAuxRate": 0.027729909750261086,
+          "thirdAuxRate": 0,
+          "selectionRate": 0.0019782156611858645,
+          "meanRejectedCandidates": 0.002326459052189732,
+          "meanPageActions": 0,
+          "meanKeys": 4.243608252782151,
+          "effectiveMs": 507.99605432642375
+        }
+      },
+      "memoryAudit": {
+        "version": "M-T1-derived-v1",
+        "retroflexRules": 3,
+        "zeroCarrierRules": 1,
+        "ordinaryMoves": [
+          {
+            "name": "k",
+            "key": "C"
+          },
+          {
+            "name": "s",
+            "key": "P"
+          }
+        ],
+        "carrierMoves": [],
+        "headDeletionRules": 1,
+        "sourceRhymeColumnMergeRules": 4,
+        "sourceRhymeColumnMergeLinks": 8,
+        "toneRegionMergeLower": 4,
+        "regionMerges": [
+          {
+            "row": 0,
+            "groups": 10,
+            "usedKeys": [
+              "W",
+              "U",
+              "O",
+              "P",
+              "Q",
+              "I",
+              "E",
+              "R",
+              "Y",
+              "T"
+            ],
+            "links": 0
+          },
+          {
+            "row": 1,
+            "groups": 10,
+            "usedKeys": [
+              "S",
+              "J",
+              "A",
+              "H",
+              "K",
+              "L",
+              "D",
+              "F",
+              "G"
+            ],
+            "links": 1
+          },
+          {
+            "row": 2,
+            "groups": 10,
+            "usedKeys": [
+              "Z",
+              "M",
+              "N",
+              "B",
+              "V",
+              "X",
+              "C"
+            ],
+            "links": 3
+          }
+        ],
+        "groups": [
+          {
+            "roots": [
+              "a",
+              "ong"
+            ],
+            "keys": [
+              "W",
+              "S",
+              "Z"
+            ]
+          },
+          {
+            "roots": [
+              "ai",
+              "u",
+              "v"
+            ],
+            "keys": [
+              "U",
+              "J",
+              "M"
+            ]
+          },
+          {
+            "roots": [
+              "an"
+            ],
+            "keys": [
+              "O",
+              "A",
+              "N"
+            ]
+          },
+          {
+            "roots": [
+              "ang"
+            ],
+            "keys": [
+              "P",
+              "H",
+              "M"
+            ]
+          },
+          {
+            "roots": [
+              "ao"
+            ],
+            "keys": [
+              "Q",
+              "K",
+              "B"
+            ]
+          },
+          {
+            "roots": [
+              "e",
+              "ei",
+              "eng",
+              "er",
+              "n"
+            ],
+            "keys": [
+              "I",
+              "L",
+              "V"
+            ]
+          },
+          {
+            "roots": [
+              "en",
+              "ng"
+            ],
+            "keys": [
+              "E",
+              "D",
+              "X"
+            ]
+          },
+          {
+            "roots": [
+              "i"
+            ],
+            "keys": [
+              "R",
+              "F",
+              "C"
+            ]
+          },
+          {
+            "roots": [
+              "o"
+            ],
+            "keys": [
+              "Y",
+              "H",
+              "N"
+            ]
+          },
+          {
+            "roots": [
+              "ou"
+            ],
+            "keys": [
+              "T",
+              "G",
+              "B"
+            ]
+          }
+        ],
+        "scope": "compressed-rule lower / conservative association-link upper within the stated Mars-root model; no independent tone auxiliary; not an empirical learning bound"
+      }
+    }
+  ]
+}

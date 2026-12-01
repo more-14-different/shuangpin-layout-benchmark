@@ -124,6 +124,24 @@ class TestSamecol2126(unittest.TestCase):
         self.assertGreaterEqual(u["minHome"], base["minHome"])
         self.assertLessEqual(u["charSFB"], base["charSFB"])
 
+    def test_stage8_m15_rp_frontier_parity(self):
+        s8_bundle = json.loads(
+            (ROOT / "research/notes/2026-12-01-samecol-2126-stage8-m15-rp-bundle.json").read_text(encoding="utf8")
+        )
+        s8_js = json.loads(
+            (ROOT / "research/notes/2026-12-01-samecol-2126-stage8-m15-rp-js-verification.json").read_text(encoding="utf8")
+        )
+        self.assertEqual(s8_js["verifiedCount"], len(s8_bundle["candidates"]))
+        self.assertLess(s8_js["maxScoreDiff"], 1e-9)
+        self.assertLess(s8_js["maxDoubleDiff"], 1e-9)
+        self.assertLess(s8_js["maxV51Diff"], 1e-9)
+        self.assertLess(s8_js["maxErgoDiff"], 1e-12)
+        for item in s8_bundle["candidates"]:
+            if item["id"] == "baseline_huandao_ec60a3637a99":
+                continue
+            mem = self.space.memory(item["state"], require_full_rows=True)
+            self.assertTrue(is_admissible(mem, max_lower=16, max_guard=19, max_d=2), f"{item['id']}: {mem}")
+
 
 if __name__ == "__main__":
     unittest.main()
