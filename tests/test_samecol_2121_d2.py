@@ -269,6 +269,51 @@ class SameCol2121FrontierTests(unittest.TestCase):
             self.assertLessEqual(ergo["maxFingerPeak"], base_e["maxFingerPeak"] + 1e-12)
             self.assertLessEqual(ergo["s2SameFinger"], base_e["s2SameFinger"] + 1e-12)
 
+    def test_m16_deep_memory_trench_frontier(self):
+        blk = self.data["m16DeepMemoryTrench"]
+        self.assertTrue(blk["m16BothPinkyPeakConfirmed"])
+        self.assertLess(blk["jsMaxScoreDiff"], 1e-12)
+        self.assertLess(blk["jsMaxErgoDiff"], 1e-12)
+        base = self.data["baseline"]
+        base_e = base["ergonomics"]
+        by_id = {r["id"]: r for r in blk["layouts"]}
+
+        for row in blk["layouts"]:
+            self.assertLessEqual(row["memory"]["lower"], 16)
+            self.assertLessEqual(row["memory"]["guard"], 22)
+            self.assertLessEqual(row["memory"]["D"], 2)
+            self.assertEqual(row["memory"]["wy"], 0)
+            self.assertLess(row["scores"]["jsDiff"], 1e-12)
+            self.assertLessEqual(row["ergonomics"]["leftPinkyPeak"], 0.0908)
+            self.assertLessEqual(row["ergonomics"]["rightPinkyPeak"], base_e["rightPinkyPeak"] + 1e-12)
+            gk = row["state"]["groupKeys"]
+            triples = {gk[0][i] + gk[1][i] + gk[2][i] for i in range(len(gk[0]))}
+            self.assertTrue(set(COLUMN_FAMILIES[row["family"]]).issubset(triples))
+
+        # D=1 M=16/21 check
+        d1 = by_id["wsx4_d1_m16_bp_9198"]
+        self.assertEqual(d1["memory"]["D"], 1)
+        self.assertEqual(d1["memory"]["lower"], 16)
+        self.assertEqual(d1["memory"]["guard"], 21)
+
+        # G=8 M=16/20 and M=15/20 checks
+        g8_16 = by_id["wsx4_g8_m16_20_9203"]
+        self.assertEqual(g8_16["memory"]["g"], 8)
+        self.assertEqual(g8_16["memory"]["lower"], 16)
+        self.assertEqual(g8_16["memory"]["guard"], 20)
+
+        g8_15 = by_id["wsx4_g8_m15_20_9208"]
+        self.assertEqual(g8_15["memory"]["g"], 8)
+        self.assertEqual(g8_15["memory"]["lower"], 15)
+        self.assertEqual(g8_15["memory"]["guard"], 20)
+
+        # Strict all-4 ergonomics at M=16/22
+        e4 = by_id["wsz4_m16_ergoAll4_9229"]["ergonomics"]
+        self.assertLessEqual(e4["leftPinkyPeak"], base_e["leftPinkyPeak"] + 1e-12)
+        self.assertLessEqual(e4["rightPinkyPeak"], base_e["rightPinkyPeak"] + 1e-12)
+        self.assertLessEqual(e4["maxFingerPeak"], base_e["maxFingerPeak"] + 1e-12)
+        self.assertLessEqual(e4["s2SameFinger"], base_e["s2SameFinger"] + 1e-12)
+
 
 if __name__ == "__main__":
     unittest.main()
