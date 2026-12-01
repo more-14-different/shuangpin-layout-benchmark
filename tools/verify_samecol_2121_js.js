@@ -112,8 +112,12 @@ function main() {
   const spec = read(path.join(ROOT, 'research/.cache/cr-lan-fixed-20261117/inputs/seeds.json'));
   const decomposition = read(path.join(ROOT, 'research/config/ckt-v51-toned-2121-seeds.json')).decomposition;
   const pub = read(path.join(ROOT, 'research/notes/2026-11-18-ckt-v52-all-schemes.json'));
+  const dictArg = process.argv.indexOf('--dict');
+  const dictPath = dictArg >= 0
+    ? path.resolve(process.argv[dictArg + 1])
+    : path.join(SNOW, 'snow_pinyin.base.dict.yaml');
   const data = corpus.loadPayload(MAIN_HTML);
-  const words = corpus.multiwords(path.join(SNOW, 'snow_pinyin.base.dict.yaml'), data, 0.99);
+  const words = corpus.multiwords(dictPath, data, 0.99);
   const rawRoleTables = read(path.join(ROOT, 'tools/ckt_v4_upstream_role_tables.json'));
   const errorProfile = read(path.join(ROOT, 'research/.cache/ckt-long-code-audit-20261118/error-profile-all-roles.json'));
   const motorV51 = model.projectedMotor(

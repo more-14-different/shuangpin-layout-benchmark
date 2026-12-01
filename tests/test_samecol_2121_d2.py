@@ -356,6 +356,47 @@ class SameCol2121FrontierTests(unittest.TestCase):
         self.assertLessEqual(e4["ergonomics"]["maxFingerPeak"], base_e["maxFingerPeak"] + 1e-12)
         self.assertLessEqual(e4["ergonomics"]["s2SameFinger"], base_e["s2SameFinger"] + 1e-12)
 
+    def test_vsplit5_m15_both_pinky_frontier(self):
+        blk = self.data["vsplit5M15BothPinkyFrontier"]
+        self.assertLess(blk["jsMaxScoreDiff"], 1e-12)
+        self.assertLess(blk["jsMaxErgoDiff"], 1e-12)
+        base_e = self.data["baseline"]["ergonomics"]
+        ref_4col = {r["id"]: r for r in self.data["m16DeepMemoryTrench"]["layouts"]}["wsx4_g8_m15_20_9208"]
+        by_id = {r["id"]: r for r in blk["layouts"]}
+        req_cols = set(COLUMN_FAMILIES["vsplit5"])
+
+        for row in blk["layouts"]:
+            self.assertEqual(row["family"], "vsplit5")
+            self.assertEqual(row["memory"]["g"], 8)
+            self.assertLessEqual(row["memory"]["lower"], 15)
+            self.assertLessEqual(row["memory"]["guard"], 20)
+            self.assertLessEqual(row["memory"]["D"], 2)
+            self.assertEqual(row["memory"]["wy"], 0)
+            self.assertLess(row["scores"]["jsDiff"], 1e-12)
+            self.assertLessEqual(row["ergonomics"]["leftPinkyPeak"], 0.0906)
+            self.assertLessEqual(row["ergonomics"]["rightPinkyPeak"], base_e["rightPinkyPeak"] + 1e-12)
+            gk = row["state"]["groupKeys"]
+            triples = {gk[0][i] + gk[1][i] + gk[2][i] for i in range(len(gk[0]))}
+            self.assertTrue(req_cols.issubset(triples))
+
+        # 5-col M=15/20 beats 4-col wsx4_g8_m15_20_9208 on error-table-free v5.1, doubled v5.2, and right pinky!
+        w15 = by_id["vsplit5_g8_m15_bothPinky_9210"]
+        self.assertLess(w15["scores"]["cktV51"], ref_4col["scores"]["cktV51"])
+        self.assertLess(w15["scores"]["doubledV52"], ref_4col["scores"]["doubledV52"])
+        self.assertLess(w15["ergonomics"]["rightPinkyPeak"], 0.0440)
+
+        # Ultra-low rp & sfb brother achieves rp < 4.26% and sfb < 5.50%
+        lsfb = by_id["vsplit5_g8_m15_lowRpSfb_9224"]
+        self.assertLess(lsfb["ergonomics"]["rightPinkyPeak"], 0.0426)
+        self.assertLess(lsfb["ergonomics"]["s2SameFinger"], 0.0550)
+
+        # M=14/20 and D=1 M=14/19 checks
+        self.assertEqual(by_id["vsplit5_g8_m14_bothPinky_9226"]["memory"]["lower"], 14)
+        self.assertEqual(by_id["vsplit5_g8_m14_bothPinky_9226"]["memory"]["guard"], 20)
+        self.assertEqual(by_id["vsplit5_g8_d1_m14_19_9243"]["memory"]["D"], 1)
+        self.assertEqual(by_id["vsplit5_g8_d1_m14_19_9243"]["memory"]["lower"], 14)
+        self.assertEqual(by_id["vsplit5_g8_d1_m14_19_9243"]["memory"]["guard"], 19)
+
 
 if __name__ == "__main__":
     unittest.main()
