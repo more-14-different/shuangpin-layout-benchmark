@@ -155,6 +155,36 @@ class SameCol2121FrontierTests(unittest.TestCase):
         for cid in ("vsplit5_chP_m20_rp439", "vsplit5_chP_m18_rp439", "vsplit5_chP_m18_bothPinky", "wsx4_chP_m20_rp481"):
             self.assertLessEqual(by_id[cid]["ergonomics"]["rightPinkyPeak"], base["ergonomics"]["rightPinkyPeak"] + 1e-12)
 
+    def test_ultra_low_dm_low_right_pinky_frontier(self):
+        blk = self.data["ultraLowDMLowRightPinkyFrontier"]
+        self.assertLess(blk["jsMaxScoreDiff"], 1e-12)
+        self.assertLess(blk["jsMaxErgoDiff"], 1e-12)
+        base = self.data["baseline"]
+        by_id = {r["id"]: r for r in blk["layouts"]}
+        for row in blk["layouts"]:
+            self.assertLessEqual(row["memory"]["lower"], 20)
+            self.assertLessEqual(row["memory"]["guard"], 23)
+            self.assertLessEqual(row["memory"]["D"], 2)
+            self.assertEqual(row["memory"]["wy"], 0)
+            self.assertLess(row["scores"]["jsDiff"], 1e-12)
+            gk = row["state"]["groupKeys"]
+            triples = {gk[0][i] + gk[1][i] + gk[2][i] for i in range(len(gk[0]))}
+            self.assertTrue(set(COLUMN_FAMILIES[row["family"]]).issubset(triples))
+        # M<=17 checks
+        for cid in ("vsplit5_m17_rp636", "wsx4_m17_rp476", "vsplit5_m17_rp439", "wsx4_d1_m17_rp522", "vsplit5_d1_m17_rp522"):
+            self.assertLessEqual(by_id[cid]["memory"]["lower"], 17)
+        # D<=1 checks
+        for cid in ("vsplit5_d1_m20_rp636", "vsplit5_d1_m20_rp505", "wsx4_d1_m17_rp522", "vsplit5_d1_m17_rp522"):
+            self.assertLessEqual(by_id[cid]["memory"]["D"], 1)
+        # D=0 checks
+        for cid in ("vsplit5_d0_m19_rp509", "wsx4_d0_m16_rp522"):
+            self.assertEqual(by_id[cid]["memory"]["D"], 0)
+        # wsx4_m17_rp476 beats liandao on rp, mf, and sfb simultaneously at M=17/22
+        wm = by_id["wsx4_m17_rp476"]["ergonomics"]
+        self.assertLess(wm["rightPinkyPeak"], base["ergonomics"]["rightPinkyPeak"])
+        self.assertLess(wm["maxFingerPeak"], base["ergonomics"]["maxFingerPeak"])
+        self.assertLess(wm["s2SameFinger"], base["ergonomics"]["s2SameFinger"])
+
 
 if __name__ == "__main__":
     unittest.main()
