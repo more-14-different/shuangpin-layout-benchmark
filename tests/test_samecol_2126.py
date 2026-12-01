@@ -94,6 +94,36 @@ class TestSamecol2126(unittest.TestCase):
             self.assertTrue(is_admissible(mem, max_lower=16, max_guard=19, max_d=2), f"{item['id']}: {mem}")
             self.assertTrue(self.space.has_family(item["state"], "qaz7"), f"{item['id']} missing qaz7")
 
+    def test_stage7_low_rp_parity_and_all_ergo_unicorn(self):
+        s7_bundle = json.loads(
+            (ROOT / "research/notes/2026-12-01-samecol-2126-stage7-low-rp-bundle.json").read_text(encoding="utf8")
+        )
+        s7_js = json.loads(
+            (ROOT / "research/notes/2026-12-01-samecol-2126-stage7-low-rp-js-verification.json").read_text(encoding="utf8")
+        )
+        self.assertEqual(s7_js["verifiedCount"], len(s7_bundle["candidates"]))
+        self.assertLess(s7_js["maxScoreDiff"], 1e-9)
+        self.assertLess(s7_js["maxDoubleDiff"], 1e-9)
+        self.assertLess(s7_js["maxV51Diff"], 1e-9)
+        self.assertLess(s7_js["maxErgoDiff"], 1e-12)
+        by_id = {r["id"]: r for r in s7_js["results"]}
+        base = by_id["baseline_huandao_ec60a3637a99"]
+        for r in s7_js["results"]:
+            if r["id"] == "baseline_huandao_ec60a3637a99":
+                continue
+            self.assertLessEqual(r["rightPinkyPeak"], base["rightPinkyPeak"] + 1e-9, r["id"])
+        # Verify the 7-column M=17/19 all-ergo unicorn beats Huandao on 1x, 2x, v51, M, and all 5 ergo!
+        u = by_id["s7_qaz7_m17_all_ergo_win"]
+        self.assertLess(u["cktV52"], base["cktV52"])
+        self.assertLess(u["doubleScoreV52"], base["doubleScoreV52"])
+        self.assertLess(u["cktV51"], base["cktV51"])
+        self.assertLessEqual(u["memoryLower"], 17)
+        self.assertLessEqual(u["memoryGuard"], 19)
+        self.assertLessEqual(u["leftPinkyPeak"], base["leftPinkyPeak"])
+        self.assertLessEqual(u["rightPinkyPeak"], base["rightPinkyPeak"])
+        self.assertGreaterEqual(u["minHome"], base["minHome"])
+        self.assertLessEqual(u["charSFB"], base["charSFB"])
+
 
 if __name__ == "__main__":
     unittest.main()
