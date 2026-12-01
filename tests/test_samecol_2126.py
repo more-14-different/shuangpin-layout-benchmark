@@ -75,6 +75,25 @@ class TestSamecol2126(unittest.TestCase):
             self.assertLess(by_fam[fam]["cktV52"], base_v52, f"{fam} did not beat huandao v5.2")
             self.assertLess(by_fam[fam]["cktV51"], base_v51, f"{fam} did not beat huandao v5.1")
 
+    def test_stage6_m16_siblings_parity_and_bounds(self):
+        s6_bundle = json.loads(
+            (ROOT / "research/notes/2026-12-01-samecol-2126-stage6-m16-bundle.json").read_text(encoding="utf8")
+        )
+        s6_js = json.loads(
+            (ROOT / "research/notes/2026-12-01-samecol-2126-stage6-m16-js-verification.json").read_text(encoding="utf8")
+        )
+        self.assertEqual(s6_js["verifiedCount"], len(s6_bundle["candidates"]))
+        self.assertLess(s6_js["maxScoreDiff"], 1e-9)
+        self.assertLess(s6_js["maxDoubleDiff"], 1e-9)
+        self.assertLess(s6_js["maxV51Diff"], 1e-9)
+        self.assertLess(s6_js["maxErgoDiff"], 1e-12)
+        for item in s6_bundle["candidates"]:
+            if item["id"] == "baseline_huandao_ec60a3637a99":
+                continue
+            mem = self.space.memory(item["state"], require_full_rows=True)
+            self.assertTrue(is_admissible(mem, max_lower=16, max_guard=19, max_d=2), f"{item['id']}: {mem}")
+            self.assertTrue(self.space.has_family(item["state"], "qaz7"), f"{item['id']} missing qaz7")
+
 
 if __name__ == "__main__":
     unittest.main()
