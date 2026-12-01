@@ -73,6 +73,17 @@ def main():
     s3b = json.loads(
         (ROOT / "research/notes/2026-12-01-samecol-2126-stage3b-ergo.json").read_text(encoding="utf8")
     )
+    s5d_path = ROOT / "research/notes/2026-12-01-samecol-2126-stage5d-qaz7-close.json"
+    s5d = json.loads(s5d_path.read_text(encoding="utf8")) if s5d_path.exists() else None
+    if s5d is not None:
+        s5_best = s5d["best"]
+        for fam in ("qaz7", "wsx6", "wsx5", "wsx4"):
+            if space.has_family(s5_best["state"], fam) and s5_best["metrics"]["cktV52"] < s3a["results"][fam]["best"]["metrics"]["cktV52"] - 1e-10:
+                s3a["results"][fam]["best"] = {
+                    "state": s5_best["state"],
+                    "memory": s5_best["memory"],
+                    "metrics": s5_best["metrics"],
+                }
 
     # Quick surgical AEO-sweep + exact_descent polish on strict-ergo champions
     strict_polished = {}
@@ -141,6 +152,29 @@ def main():
                 "keymapAscii": render_keymap_ascii(space, st),
             }
         )
+
+    # 1b. Stage 5 low-M / best-double qaz7 gems (M=17/20 zero=2 & M=16/19 zero=1)
+    if s5d is not None:
+        for cid, key, role in (
+            ("qaz7_m17_zero2_dbl", "bestDoubleV0", "low_m_double"),
+            ("qaz7_m16_zero1_5single", "bestM16V0", "ultra_low_m"),
+        ):
+            item = s5d.get(key)
+            if item is not None:
+                st = item["state"]
+                candidates.append(
+                    {
+                        "id": cid,
+                        "family": "qaz7",
+                        "role": role,
+                        "satisfiedFamilies": space.all_satisfied_families(st),
+                        "state": st,
+                        "memory": item["memory"],
+                        "metrics": item["metrics"],
+                        "summary": space.format_layout_summary(st),
+                        "keymapAscii": render_keymap_ascii(space, st),
+                    }
+                )
 
     # 2. Strict all-ergonomics champions for all 7 Stage 3B families
     for fam in ("wsz4", "wsx4", "vsplit5", "vsplit6", "wsx6", "wsz7", "qaz7"):

@@ -1,0 +1,580 @@
+{
+  "version": "samecol-2126-stage5b-qaz7-coldstart-v1",
+  "elapsedSeconds": 1166.1560000000027,
+  "totalExactEvals": 144971,
+  "previousQaz7Best": 8.565553483865505,
+  "huandaoBaseline": 8.640932204060546,
+  "improved": false,
+  "best": {
+    "state": {
+      "firstKeys": [
+        "B",
+        "C",
+        "V",
+        "D",
+        "F",
+        "G",
+        "H",
+        "J",
+        "R",
+        "L",
+        "M",
+        "N",
+        "S",
+        "Q",
+        "R",
+        "S",
+        "P",
+        "T",
+        "X",
+        "Z",
+        "C",
+        "C",
+        "C",
+        "W",
+        "Y",
+        "K"
+      ],
+      "groupKeys": [
+        [
+          "Q",
+          "W",
+          "E",
+          "R",
+          "T",
+          "Y",
+          "U",
+          "P",
+          "I",
+          "O"
+        ],
+        [
+          "A",
+          "S",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          "S",
+          "K",
+          "L"
+        ],
+        [
+          "Z",
+          "X",
+          "C",
+          "V",
+          "B",
+          "N",
+          "M",
+          "C",
+          "N",
+          "M"
+        ]
+      ],
+      "partition": [
+        0,
+        6,
+        8,
+        5,
+        2,
+        9,
+        9,
+        1,
+        7,
+        5,
+        3,
+        4,
+        7,
+        4,
+        0,
+        1,
+        6,
+        6
+      ]
+    },
+    "memory": {
+      "valid": true,
+      "reason": "",
+      "G": 10,
+      "D": 2,
+      "wy": 0,
+      "zero": 1,
+      "rules": 7,
+      "links": 8,
+      "usedRows": [
+        10,
+        9,
+        7
+      ],
+      "regionMerges": 4,
+      "lower": 18,
+      "guard": 19
+    },
+    "metrics": {
+      "cktV52": 8.565553483865505,
+      "doubleScoreV52": 8.171204873620061,
+      "cktV51": 8.553251587804045,
+      "leftPinkyPeak": 0.09974976715268502,
+      "rightPinkyPeak": 0.07461799258980978,
+      "minHome": 0.3458916441773953,
+      "maxFingerPeak": 0.27556283834815726,
+      "bothIndexPeak": 0.49588552788532697,
+      "charSFB": 0.05449527129119116,
+      "word2SFB": 0.08836366441194259,
+      "word3SFB": 0.10154841412175387,
+      "word4SFB": 0.11840998083750169,
+      "effectiveMsV52": {
+        "character": 153.846714492036,
+        "word2": 427.8067627104938,
+        "word3": 408.50664966032065,
+        "word4": 507.8990797192599
+      },
+      "motorUpperMsV52": {
+        "character": 95.69231473848455,
+        "word2": 388.0708334085137,
+        "word3": 333.6317175196247,
+        "word4": 430.3475675668099
+      },
+      "leftPinkyByTrack": {
+        "character": 0.09974976715268502,
+        "word2": 0.08454569631973861,
+        "word3": 0.08009527706218705,
+        "word4": 0.07011394145831588
+      }
+    },
+    "summary": "ordMoves=['k->R', 'p->S'] wyMoves=[] retro={'zh': 'K', 'ch': 'V', 'sh': 'P'} aeo={'zero-A': 'C', 'zero-E': 'C', 'zero-O': 'C'} | QAZ:a/ong WSX:en/ou EDC:ao RFV:i TGB:n/o YHN:ang/er UJM:ai/u/v PSC:eng/ng IKN:an OLM:e/ei"
+  },
+  "topColdValleys": [
+    {
+      "valley": 0,
+      "sameAsPreviousBest": false,
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          "V",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          "C",
+          "L",
+          "M",
+          "N",
+          "S",
+          "Q",
+          "R",
+          "S",
+          "P",
+          "T",
+          "X",
+          "Z",
+          "R",
+          "R",
+          "R",
+          "W",
+          "Y",
+          "K"
+        ],
+        "groupKeys": [
+          [
+            "Q",
+            "W",
+            "E",
+            "R",
+            "T",
+            "Y",
+            "U",
+            "I",
+            "O",
+            "P"
+          ],
+          [
+            "A",
+            "S",
+            "D",
+            "F",
+            "G",
+            "H",
+            "J",
+            "K",
+            "L",
+            "H"
+          ],
+          [
+            "Z",
+            "X",
+            "C",
+            "V",
+            "B",
+            "N",
+            "M",
+            "N",
+            "M",
+            "B"
+          ]
+        ],
+        "partition": [
+          0,
+          9,
+          6,
+          2,
+          1,
+          8,
+          8,
+          7,
+          1,
+          8,
+          3,
+          9,
+          7,
+          7,
+          0,
+          4,
+          5,
+          7
+        ]
+      },
+      "memory": {
+        "valid": true,
+        "reason": "",
+        "G": 10,
+        "D": 2,
+        "wy": 0,
+        "zero": 1,
+        "rules": 5,
+        "links": 8,
+        "usedRows": [
+          10,
+          9,
+          7
+        ],
+        "regionMerges": 4,
+        "lower": 16,
+        "guard": 19
+      },
+      "metrics": {
+        "cktV52": 8.566719545926517,
+        "doubleScoreV52": 8.165646930073953,
+        "cktV51": 8.555827391465396,
+        "leftPinkyPeak": 0.09998106419491078,
+        "rightPinkyPeak": 0.0748624471929257,
+        "minHome": 0.3456331504604271,
+        "maxFingerPeak": 0.27599103797604224,
+        "bothIndexPeak": 0.4906780090820403,
+        "charSFB": 0.05477964277855007,
+        "word2SFB": 0.09522235072365982,
+        "word3SFB": 0.0966369206781358,
+        "word4SFB": 0.11383831344287074,
+        "effectiveMsV52": {
+          "character": 156.02243540403953,
+          "word2": 429.2439220295372,
+          "word3": 405.36893802201075,
+          "word4": 501.2957924886211
+        },
+        "motorUpperMsV52": {
+          "character": 96.36032471808751,
+          "word2": 389.2257440007701,
+          "word3": 331.3098103837091,
+          "word4": 428.3236581721525
+        },
+        "leftPinkyByTrack": {
+          "character": 0.09998106419491078,
+          "word2": 0.08451058197442238,
+          "word3": 0.08043089718486106,
+          "word4": 0.06989654553251988
+        }
+      },
+      "summary": "ordMoves=['k->C', 'p->S'] wyMoves=[] retro={'zh': 'K', 'ch': 'V', 'sh': 'P'} aeo={'zero-A': 'R', 'zero-E': 'R', 'zero-O': 'R'} | QAZ:a/ong WSX:ao/eng EDC:ang RFV:i TGB:ou YHN:u UJM:an IKN:en/ng/o/v OLM:e/ei/er PHB:ai/n"
+    },
+    {
+      "valley": 1,
+      "sameAsPreviousBest": false,
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          "V",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          "S",
+          "L",
+          "M",
+          "N",
+          "R",
+          "Q",
+          "R",
+          "S",
+          "P",
+          "T",
+          "X",
+          "Z",
+          "C",
+          "C",
+          "C",
+          "W",
+          "Y",
+          "K"
+        ],
+        "groupKeys": [
+          [
+            "Q",
+            "W",
+            "E",
+            "R",
+            "T",
+            "Y",
+            "U",
+            "P",
+            "I",
+            "O"
+          ],
+          [
+            "A",
+            "S",
+            "D",
+            "F",
+            "G",
+            "H",
+            "J",
+            "H",
+            "K",
+            "L"
+          ],
+          [
+            "Z",
+            "X",
+            "C",
+            "V",
+            "B",
+            "N",
+            "M",
+            "M",
+            "N",
+            "V"
+          ]
+        ],
+        "partition": [
+          0,
+          6,
+          8,
+          6,
+          1,
+          9,
+          9,
+          2,
+          1,
+          5,
+          3,
+          2,
+          2,
+          7,
+          0,
+          4,
+          5,
+          7
+        ]
+      },
+      "memory": {
+        "valid": true,
+        "reason": "",
+        "G": 10,
+        "D": 2,
+        "wy": 0,
+        "zero": 1,
+        "rules": 7,
+        "links": 8,
+        "usedRows": [
+          10,
+          9,
+          7
+        ],
+        "regionMerges": 4,
+        "lower": 18,
+        "guard": 19
+      },
+      "metrics": {
+        "cktV52": 8.574540911339271,
+        "doubleScoreV52": 8.185931305513453,
+        "cktV51": 8.563415974130473,
+        "leftPinkyPeak": 0.09922968187755839,
+        "rightPinkyPeak": 0.07470596113491886,
+        "minHome": 0.35232750863443785,
+        "maxFingerPeak": 0.2800257725518991,
+        "bothIndexPeak": 0.49062584724432584,
+        "charSFB": 0.052934886936767886,
+        "word2SFB": 0.08326965807964373,
+        "word3SFB": 0.09305866120581646,
+        "word4SFB": 0.11680035916351468,
+        "effectiveMsV52": {
+          "character": 154.67050394509192,
+          "word2": 428.9851569948379,
+          "word3": 407.45981959735246,
+          "word4": 505.71624745516743
+        },
+        "motorUpperMsV52": {
+          "character": 95.26436491755557,
+          "word2": 388.5927679249265,
+          "word3": 332.5300732681472,
+          "word4": 429.7861323486016
+        },
+        "leftPinkyByTrack": {
+          "character": 0.09922968187755839,
+          "word2": 0.08449643848951156,
+          "word3": 0.08025521074809666,
+          "word4": 0.07004590480506052
+        }
+      },
+      "summary": "ordMoves=['k->S', 'p->R'] wyMoves=[] retro={'zh': 'K', 'ch': 'V', 'sh': 'P'} aeo={'zero-A': 'C', 'zero-E': 'C', 'zero-O': 'C'} | QAZ:a/ong WSX:ao/eng EDC:en/n/ng RFV:i TGB:ou YHN:er/u UJM:ai/ang PHM:o/v IKN:an OLV:e/ei"
+    },
+    {
+      "valley": 2,
+      "sameAsPreviousBest": false,
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          "V",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          "S",
+          "L",
+          "M",
+          "N",
+          "R",
+          "Q",
+          "R",
+          "S",
+          "P",
+          "T",
+          "X",
+          "Z",
+          "C",
+          "C",
+          "C",
+          "W",
+          "Y",
+          "K"
+        ],
+        "groupKeys": [
+          [
+            "Q",
+            "W",
+            "E",
+            "R",
+            "T",
+            "Y",
+            "U",
+            "P",
+            "I",
+            "O"
+          ],
+          [
+            "A",
+            "S",
+            "D",
+            "F",
+            "G",
+            "H",
+            "J",
+            "H",
+            "K",
+            "L"
+          ],
+          [
+            "Z",
+            "X",
+            "C",
+            "V",
+            "B",
+            "N",
+            "M",
+            "M",
+            "N",
+            "V"
+          ]
+        ],
+        "partition": [
+          0,
+          6,
+          8,
+          6,
+          1,
+          9,
+          9,
+          2,
+          1,
+          5,
+          3,
+          2,
+          2,
+          7,
+          0,
+          4,
+          5,
+          7
+        ]
+      },
+      "memory": {
+        "valid": true,
+        "reason": "",
+        "G": 10,
+        "D": 2,
+        "wy": 0,
+        "zero": 1,
+        "rules": 7,
+        "links": 8,
+        "usedRows": [
+          10,
+          9,
+          7
+        ],
+        "regionMerges": 4,
+        "lower": 18,
+        "guard": 19
+      },
+      "metrics": {
+        "cktV52": 8.574540911339271,
+        "doubleScoreV52": 8.185931305513453,
+        "cktV51": 8.563415974130473,
+        "leftPinkyPeak": 0.09922968187755839,
+        "rightPinkyPeak": 0.07470596113491886,
+        "minHome": 0.35232750863443785,
+        "maxFingerPeak": 0.2800257725518991,
+        "bothIndexPeak": 0.49062584724432584,
+        "charSFB": 0.052934886936767886,
+        "word2SFB": 0.08326965807964373,
+        "word3SFB": 0.09305866120581646,
+        "word4SFB": 0.11680035916351468,
+        "effectiveMsV52": {
+          "character": 154.67050394509192,
+          "word2": 428.9851569948379,
+          "word3": 407.45981959735246,
+          "word4": 505.71624745516743
+        },
+        "motorUpperMsV52": {
+          "character": 95.26436491755557,
+          "word2": 388.5927679249265,
+          "word3": 332.5300732681472,
+          "word4": 429.7861323486016
+        },
+        "leftPinkyByTrack": {
+          "character": 0.09922968187755839,
+          "word2": 0.08449643848951156,
+          "word3": 0.08025521074809666,
+          "word4": 0.07004590480506052
+        }
+      },
+      "summary": "ordMoves=['k->S', 'p->R'] wyMoves=[] retro={'zh': 'K', 'ch': 'V', 'sh': 'P'} aeo={'zero-A': 'C', 'zero-E': 'C', 'zero-O': 'C'} | QAZ:a/ong WSX:ao/eng EDC:en/n/ng RFV:i TGB:ou YHN:er/u UJM:ai/ang PHM:o/v IKN:an OLV:e/ei"
+    }
+  ]
+}
