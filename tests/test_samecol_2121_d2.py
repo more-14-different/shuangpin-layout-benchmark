@@ -185,6 +185,33 @@ class SameCol2121FrontierTests(unittest.TestCase):
         self.assertLess(wm["maxFingerPeak"], base["ergonomics"]["maxFingerPeak"])
         self.assertLess(wm["s2SameFinger"], base["ergonomics"]["s2SameFinger"])
 
+    def test_both_pinky_low_superiors_beat_wsx4_m17_rp476(self):
+        blk = self.data["bothPinkyLowSuperiors"]
+        self.assertLess(blk["jsMaxScoreDiff"], 1e-12)
+        self.assertLess(blk["jsMaxErgoDiff"], 1e-12)
+        base = self.data["baseline"]
+        ref_old = {r["id"]: r for r in self.data["ultraLowDMLowRightPinkyFrontier"]["layouts"]}["wsx4_m17_rp476"]
+        by_id = {r["id"]: r for r in blk["layouts"]}
+        for row in blk["layouts"]:
+            self.assertLessEqual(row["memory"]["lower"], 21)
+            self.assertLessEqual(row["memory"]["guard"], 24)
+            self.assertLessEqual(row["memory"]["D"], 2)
+            self.assertEqual(row["memory"]["wy"], 0)
+            self.assertLess(row["scores"]["jsDiff"], 1e-12)
+            self.assertLessEqual(row["ergonomics"]["leftPinkyPeak"], 0.0910)
+            self.assertLessEqual(row["ergonomics"]["rightPinkyPeak"], base["ergonomics"]["rightPinkyPeak"] + 1e-12)
+            gk = row["state"]["groupKeys"]
+            triples = {gk[0][i] + gk[1][i] + gk[2][i] for i in range(len(gk[0]))}
+            self.assertTrue(set(COLUMN_FAMILIES[row["family"]]).issubset(triples))
+        # Direct M=17 upgrade and M=20/M=21 upgrades all beat wsx4_m17_rp476 on BOTH v5.2 and v5.1
+        for cid in ("wsx4_m17_bothPinky_9159", "wsx4_m20_bothPinky_9152", "center4_m21_bothPinky_9145"):
+            self.assertLess(by_id[cid]["scores"]["cktV52"], ref_old["scores"]["cktV52"])
+            self.assertLess(by_id[cid]["scores"]["cktV51"], ref_old["scores"]["cktV51"])
+        self.assertEqual(by_id["wsx4_m17_bothPinky_9159"]["memory"]["lower"], 17)
+        self.assertLessEqual(by_id["wsx4_m17_bothPinky_9159"]["ergonomics"]["rightPinkyPeak"], ref_old["ergonomics"]["rightPinkyPeak"])
+        self.assertLessEqual(by_id["wsx4_m20_bothPinky_9152"]["memory"]["lower"], 20)
+        self.assertLessEqual(by_id["wsx4_m20_bothPinky_9152"]["ergonomics"]["s2SameFinger"], base["ergonomics"]["s2SameFinger"])
+
 
 if __name__ == "__main__":
     unittest.main()
