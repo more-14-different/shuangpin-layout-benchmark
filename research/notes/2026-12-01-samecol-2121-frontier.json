@@ -9247,5 +9247,1122 @@
         }
       }
     ]
+  },
+  "vsplit5G8UltraLowMemory": {
+    "totalExactEvals": 181850,
+    "jsMaxScoreDiff": 3.552713678800501e-15,
+    "jsMaxErgoDiff": 5.551115123125783e-17,
+    "bothPinkyComparison": {
+      "vsplit5_g8_m16_bp_v52": 9.221892388087056,
+      "vsplit5_g8_m15_bp_v52": 9.226487453693364,
+      "vsplit5_g8_m16_d1_bp_v52": 9.259830709400788,
+      "conclusion": "Under strict both-pinky-low (lp<=9.05%), 4-col (wsz4 9.1825, wsx4 9.1981/9.2034/9.2077) still leads 5-col (9.2219/9.2265); when left pinky ~10.7% is acceptable, 5-col G=8 shatters every M<=16 and M<=15 speed record (9.1382 at M=16/20, 9.1415 at M=15/20, 9.1522 at rp=6.37%, 9.1789/9.1824 at rp=4.39%)."
+    },
+    "layouts": [
+      {
+        "id": "vsplit5_g8_m16_pure_9138",
+        "verifyId": "vsplit5:m16_pure",
+        "family": "vsplit5",
+        "role": "g8_m16_pure",
+        "description": "5-col G=8 M=16/20 D=2 speed breakthrough (9.1382, v5.1 9.1367, destroys old M=17/22 9.1449 while saving 1 M_lower & 2 M_guard!)",
+        "scores": {
+          "cktV52": 9.138204199443786,
+          "cktV51": 9.136738659311817,
+          "doubledV52": 8.902017523930867,
+          "jsDiff": 1.7763568394002505e-15
+        },
+        "memory": {
+          "g": 8,
+          "lower": 16,
+          "guard": 20,
+          "D": 2,
+          "wy": 0,
+          "occupiedBuckets": 422
+        },
+        "ergonomics": {
+          "leftPinkyPeak": 0.10682614012731406,
+          "rightPinkyPeak": 0.0744822795457784,
+          "maxFingerPeak": 0.26343173087567656,
+          "s2SameFinger": 0.06721768299307782,
+          "homeS2": 0.3866187020253235
+        },
+        "summary": {
+          "movedOrdinary": [
+            "k->R",
+            "p->S"
+          ],
+          "specialOnsets": {
+            "zh": "K",
+            "ch": "E",
+            "sh": "P",
+            "zeroAEO": "C",
+            "zeroW": "W",
+            "zeroY": "Y"
+          },
+          "rhymeGroups": [
+            {
+              "keys": "WSZ",
+              "roots": [
+                "a",
+                "ou"
+              ]
+            },
+            {
+              "keys": "EDX",
+              "roots": [
+                "e",
+                "ei"
+              ]
+            },
+            {
+              "keys": "RFC",
+              "roots": [
+                "ao",
+                "eng",
+                "n"
+              ]
+            },
+            {
+              "keys": "TGB",
+              "roots": [
+                "i"
+              ]
+            },
+            {
+              "keys": "YHN",
+              "roots": [
+                "ai",
+                "ang"
+              ]
+            },
+            {
+              "keys": "PLM",
+              "roots": [
+                "en",
+                "ng",
+                "o",
+                "ong",
+                "v"
+              ]
+            },
+            {
+              "keys": "QKN",
+              "roots": [
+                "an"
+              ]
+            },
+            {
+              "keys": "WJN",
+              "roots": [
+                "er",
+                "u"
+              ]
+            }
+          ]
+        },
+        "state": {
+          "firstKeys": [
+            "B",
+            "C",
+            "E",
+            "D",
+            "F",
+            "G",
+            "H",
+            "J",
+            "R",
+            "L",
+            "M",
+            "N",
+            "S",
+            "Q",
+            "R",
+            "S",
+            "P",
+            "T",
+            "X",
+            "Z",
+            "C",
+            "C",
+            "C",
+            "W",
+            "Y",
+            "K"
+          ],
+          "groupKeys": [
+            [
+              "W",
+              "E",
+              "R",
+              "T",
+              "Y",
+              "P",
+              "Q",
+              "W"
+            ],
+            [
+              "S",
+              "D",
+              "F",
+              "G",
+              "H",
+              "L",
+              "K",
+              "J"
+            ],
+            [
+              "Z",
+              "X",
+              "C",
+              "B",
+              "N",
+              "M",
+              "N",
+              "N"
+            ]
+          ],
+          "partition": [
+            0,
+            4,
+            6,
+            4,
+            2,
+            1,
+            1,
+            5,
+            2,
+            7,
+            3,
+            2,
+            5,
+            5,
+            5,
+            0,
+            7,
+            5
+          ]
+        }
+      },
+      {
+        "id": "vsplit5_g8_m15_pure_9142",
+        "verifyId": "vsplit5:m15_pure",
+        "family": "vsplit5",
+        "role": "g8_m15_pure",
+        "description": "5-col G=8 M=15/20 D=2 ultra-low-M breakthrough (9.1415, v5.1 9.1400, 6 points below liandao yet faster than M=17/22 9.1449!)",
+        "scores": {
+          "cktV52": 9.141500342010385,
+          "cktV51": 9.139970686003947,
+          "doubledV52": 8.90478366604997,
+          "jsDiff": 3.552713678800501e-15
+        },
+        "memory": {
+          "g": 8,
+          "lower": 15,
+          "guard": 20,
+          "D": 2,
+          "wy": 0,
+          "occupiedBuckets": 422
+        },
+        "ergonomics": {
+          "leftPinkyPeak": 0.10681051127552446,
+          "rightPinkyPeak": 0.07449256204122595,
+          "maxFingerPeak": 0.2600115685295287,
+          "s2SameFinger": 0.06674366658948791,
+          "homeS2": 0.38656213903066844
+        },
+        "summary": {
+          "movedOrdinary": [
+            "k->R",
+            "p->S"
+          ],
+          "specialOnsets": {
+            "zh": "K",
+            "ch": "E",
+            "sh": "P",
+            "zeroAEO": "C",
+            "zeroW": "W",
+            "zeroY": "Y"
+          },
+          "rhymeGroups": [
+            {
+              "keys": "WSZ",
+              "roots": [
+                "a",
+                "er",
+                "ou"
+              ]
+            },
+            {
+              "keys": "EDX",
+              "roots": [
+                "e",
+                "ei"
+              ]
+            },
+            {
+              "keys": "RFC",
+              "roots": [
+                "ao",
+                "eng",
+                "n"
+              ]
+            },
+            {
+              "keys": "TGB",
+              "roots": [
+                "i"
+              ]
+            },
+            {
+              "keys": "YHN",
+              "roots": [
+                "ai",
+                "ang"
+              ]
+            },
+            {
+              "keys": "PLM",
+              "roots": [
+                "en",
+                "ng",
+                "o",
+                "ong",
+                "v"
+              ]
+            },
+            {
+              "keys": "QKN",
+              "roots": [
+                "an"
+              ]
+            },
+            {
+              "keys": "WJN",
+              "roots": [
+                "u"
+              ]
+            }
+          ]
+        },
+        "state": {
+          "firstKeys": [
+            "B",
+            "C",
+            "E",
+            "D",
+            "F",
+            "G",
+            "H",
+            "J",
+            "R",
+            "L",
+            "M",
+            "N",
+            "S",
+            "Q",
+            "R",
+            "S",
+            "P",
+            "T",
+            "X",
+            "Z",
+            "C",
+            "C",
+            "C",
+            "W",
+            "Y",
+            "K"
+          ],
+          "groupKeys": [
+            [
+              "W",
+              "E",
+              "R",
+              "T",
+              "Y",
+              "P",
+              "Q",
+              "W"
+            ],
+            [
+              "S",
+              "D",
+              "F",
+              "G",
+              "H",
+              "L",
+              "K",
+              "J"
+            ],
+            [
+              "Z",
+              "X",
+              "C",
+              "B",
+              "N",
+              "M",
+              "N",
+              "N"
+            ]
+          ],
+          "partition": [
+            0,
+            4,
+            6,
+            4,
+            2,
+            1,
+            1,
+            5,
+            2,
+            0,
+            3,
+            2,
+            5,
+            5,
+            5,
+            0,
+            7,
+            5
+          ]
+        }
+      },
+      {
+        "id": "vsplit5_g8_m16_rp637_9152",
+        "verifyId": "vsplit5:m16_rp65",
+        "family": "vsplit5",
+        "role": "g8_m16_rp637",
+        "description": "5-col G=8 M=16/20 D=2 zh->P low-right-pinky speed star (9.1522, v5.1 9.1500, rp=6.365%)",
+        "scores": {
+          "cktV52": 9.152155112102516,
+          "cktV51": 9.149973980227951,
+          "doubledV52": 8.914614695068792,
+          "jsDiff": 1.7763568394002505e-15
+        },
+        "memory": {
+          "g": 8,
+          "lower": 16,
+          "guard": 20,
+          "D": 2,
+          "wy": 0,
+          "occupiedBuckets": 422
+        },
+        "ergonomics": {
+          "leftPinkyPeak": 0.10682614012731406,
+          "rightPinkyPeak": 0.0636501000365551,
+          "maxFingerPeak": 0.26343173087567656,
+          "s2SameFinger": 0.06721768299307782,
+          "homeS2": 0.3814561227308964
+        },
+        "summary": {
+          "movedOrdinary": [
+            "k->R",
+            "p->S"
+          ],
+          "specialOnsets": {
+            "zh": "P",
+            "ch": "E",
+            "sh": "K",
+            "zeroAEO": "C",
+            "zeroW": "W",
+            "zeroY": "Y"
+          },
+          "rhymeGroups": [
+            {
+              "keys": "WSZ",
+              "roots": [
+                "a",
+                "ou"
+              ]
+            },
+            {
+              "keys": "EDX",
+              "roots": [
+                "e",
+                "ei"
+              ]
+            },
+            {
+              "keys": "RFC",
+              "roots": [
+                "ao",
+                "eng",
+                "n"
+              ]
+            },
+            {
+              "keys": "TGB",
+              "roots": [
+                "i"
+              ]
+            },
+            {
+              "keys": "YHN",
+              "roots": [
+                "ai",
+                "ang"
+              ]
+            },
+            {
+              "keys": "PLM",
+              "roots": [
+                "en",
+                "ng",
+                "o",
+                "ong",
+                "v"
+              ]
+            },
+            {
+              "keys": "QKN",
+              "roots": [
+                "an"
+              ]
+            },
+            {
+              "keys": "WJN",
+              "roots": [
+                "er",
+                "u"
+              ]
+            }
+          ]
+        },
+        "state": {
+          "firstKeys": [
+            "B",
+            "C",
+            "E",
+            "D",
+            "F",
+            "G",
+            "H",
+            "J",
+            "R",
+            "L",
+            "M",
+            "N",
+            "S",
+            "Q",
+            "R",
+            "S",
+            "K",
+            "T",
+            "X",
+            "Z",
+            "C",
+            "C",
+            "C",
+            "W",
+            "Y",
+            "P"
+          ],
+          "groupKeys": [
+            [
+              "W",
+              "E",
+              "R",
+              "T",
+              "Y",
+              "P",
+              "Q",
+              "W"
+            ],
+            [
+              "S",
+              "D",
+              "F",
+              "G",
+              "H",
+              "L",
+              "K",
+              "J"
+            ],
+            [
+              "Z",
+              "X",
+              "C",
+              "B",
+              "N",
+              "M",
+              "N",
+              "N"
+            ]
+          ],
+          "partition": [
+            0,
+            4,
+            6,
+            4,
+            2,
+            1,
+            1,
+            5,
+            2,
+            7,
+            3,
+            2,
+            5,
+            5,
+            5,
+            0,
+            7,
+            5
+          ]
+        }
+      },
+      {
+        "id": "vsplit5_g8_m16_chP_9179",
+        "verifyId": "vsplit5:m16_chP_rp439",
+        "family": "vsplit5",
+        "role": "g8_m16_chP",
+        "description": "5-col G=8 M=16/20 D=2 ch->P ultra-low right pinky (9.1789, v5.1 9.1765, rp=4.388%, beats wsz4_m16_9183 on speed, guard, and rp)",
+        "scores": {
+          "cktV52": 9.178900345158073,
+          "cktV51": 9.176480555689054,
+          "doubledV52": 8.93380104673932,
+          "jsDiff": 0
+        },
+        "memory": {
+          "g": 8,
+          "lower": 16,
+          "guard": 20,
+          "D": 2,
+          "wy": 0,
+          "occupiedBuckets": 422
+        },
+        "ergonomics": {
+          "leftPinkyPeak": 0.10682614012731406,
+          "rightPinkyPeak": 0.0438849828161763,
+          "maxFingerPeak": 0.26343173087567656,
+          "s2SameFinger": 0.06830732159180382,
+          "homeS2": 0.3866187020253235
+        },
+        "summary": {
+          "movedOrdinary": [
+            "k->R",
+            "p->S"
+          ],
+          "specialOnsets": {
+            "zh": "K",
+            "ch": "P",
+            "sh": "E",
+            "zeroAEO": "C",
+            "zeroW": "W",
+            "zeroY": "Y"
+          },
+          "rhymeGroups": [
+            {
+              "keys": "WSZ",
+              "roots": [
+                "a",
+                "ou"
+              ]
+            },
+            {
+              "keys": "EDX",
+              "roots": [
+                "e",
+                "ei"
+              ]
+            },
+            {
+              "keys": "RFC",
+              "roots": [
+                "ao",
+                "eng",
+                "n"
+              ]
+            },
+            {
+              "keys": "TGB",
+              "roots": [
+                "i"
+              ]
+            },
+            {
+              "keys": "YHN",
+              "roots": [
+                "ai",
+                "ang"
+              ]
+            },
+            {
+              "keys": "PLM",
+              "roots": [
+                "en",
+                "ng",
+                "o",
+                "ong",
+                "v"
+              ]
+            },
+            {
+              "keys": "QKN",
+              "roots": [
+                "an"
+              ]
+            },
+            {
+              "keys": "WJN",
+              "roots": [
+                "er",
+                "u"
+              ]
+            }
+          ]
+        },
+        "state": {
+          "firstKeys": [
+            "B",
+            "C",
+            "P",
+            "D",
+            "F",
+            "G",
+            "H",
+            "J",
+            "R",
+            "L",
+            "M",
+            "N",
+            "S",
+            "Q",
+            "R",
+            "S",
+            "E",
+            "T",
+            "X",
+            "Z",
+            "C",
+            "C",
+            "C",
+            "W",
+            "Y",
+            "K"
+          ],
+          "groupKeys": [
+            [
+              "W",
+              "E",
+              "R",
+              "T",
+              "Y",
+              "P",
+              "Q",
+              "W"
+            ],
+            [
+              "S",
+              "D",
+              "F",
+              "G",
+              "H",
+              "L",
+              "K",
+              "J"
+            ],
+            [
+              "Z",
+              "X",
+              "C",
+              "B",
+              "N",
+              "M",
+              "N",
+              "N"
+            ]
+          ],
+          "partition": [
+            0,
+            4,
+            6,
+            4,
+            2,
+            1,
+            1,
+            5,
+            2,
+            7,
+            3,
+            2,
+            5,
+            5,
+            5,
+            0,
+            7,
+            5
+          ]
+        }
+      },
+      {
+        "id": "vsplit5_g8_m15_chP_9182",
+        "verifyId": "vsplit5:m15_chP_rp439",
+        "family": "vsplit5",
+        "role": "g8_m15_chP",
+        "description": "5-col G=8 M=15/20 D=2 ch->P ultra-low right pinky (9.1824, v5.1 9.1799, rp=4.388%, beats wsz4_m16_9183 even at M=15/20!)",
+        "scores": {
+          "cktV52": 9.182428120306506,
+          "cktV51": 9.179946178880025,
+          "doubledV52": 8.936829927681153,
+          "jsDiff": 1.7763568394002505e-15
+        },
+        "memory": {
+          "g": 8,
+          "lower": 15,
+          "guard": 20,
+          "D": 2,
+          "wy": 0,
+          "occupiedBuckets": 422
+        },
+        "ergonomics": {
+          "leftPinkyPeak": 0.10681051127552446,
+          "rightPinkyPeak": 0.04388452866245451,
+          "maxFingerPeak": 0.2600115685295287,
+          "s2SameFinger": 0.06783301518551751,
+          "homeS2": 0.38656213903066844
+        },
+        "summary": {
+          "movedOrdinary": [
+            "k->R",
+            "p->S"
+          ],
+          "specialOnsets": {
+            "zh": "K",
+            "ch": "P",
+            "sh": "E",
+            "zeroAEO": "C",
+            "zeroW": "W",
+            "zeroY": "Y"
+          },
+          "rhymeGroups": [
+            {
+              "keys": "WSZ",
+              "roots": [
+                "a",
+                "er",
+                "ou"
+              ]
+            },
+            {
+              "keys": "EDX",
+              "roots": [
+                "e",
+                "ei"
+              ]
+            },
+            {
+              "keys": "RFC",
+              "roots": [
+                "ao",
+                "eng",
+                "n"
+              ]
+            },
+            {
+              "keys": "TGB",
+              "roots": [
+                "i"
+              ]
+            },
+            {
+              "keys": "YHN",
+              "roots": [
+                "ai",
+                "ang"
+              ]
+            },
+            {
+              "keys": "PLM",
+              "roots": [
+                "en",
+                "ng",
+                "o",
+                "ong",
+                "v"
+              ]
+            },
+            {
+              "keys": "QKN",
+              "roots": [
+                "an"
+              ]
+            },
+            {
+              "keys": "WJN",
+              "roots": [
+                "u"
+              ]
+            }
+          ]
+        },
+        "state": {
+          "firstKeys": [
+            "B",
+            "C",
+            "P",
+            "D",
+            "F",
+            "G",
+            "H",
+            "J",
+            "R",
+            "L",
+            "M",
+            "N",
+            "S",
+            "Q",
+            "R",
+            "S",
+            "E",
+            "T",
+            "X",
+            "Z",
+            "C",
+            "C",
+            "C",
+            "W",
+            "Y",
+            "K"
+          ],
+          "groupKeys": [
+            [
+              "W",
+              "E",
+              "R",
+              "T",
+              "Y",
+              "P",
+              "Q",
+              "W"
+            ],
+            [
+              "S",
+              "D",
+              "F",
+              "G",
+              "H",
+              "L",
+              "K",
+              "J"
+            ],
+            [
+              "Z",
+              "X",
+              "C",
+              "B",
+              "N",
+              "M",
+              "N",
+              "N"
+            ]
+          ],
+          "partition": [
+            0,
+            4,
+            6,
+            4,
+            2,
+            1,
+            1,
+            5,
+            2,
+            0,
+            3,
+            2,
+            5,
+            5,
+            5,
+            0,
+            7,
+            5
+          ]
+        }
+      },
+      {
+        "id": "vsplit5_g8_m15_ergoAll4_9243",
+        "verifyId": "vsplit5:m16_ergoAll4",
+        "family": "vsplit5",
+        "role": "g8_m15_ergoAll4",
+        "description": "5-col G=8 M=15/20 D=2 strict ALL-4-ergonomics <= liandao (9.2429, lp=9.0324%, rp=5.168%, mf=25.91%, sfb=5.04%)",
+        "scores": {
+          "cktV52": 9.24290557009098,
+          "cktV51": 9.239978402524523,
+          "doubledV52": 8.999319270540116,
+          "jsDiff": 1.7763568394002505e-15
+        },
+        "memory": {
+          "g": 8,
+          "lower": 15,
+          "guard": 20,
+          "D": 2,
+          "wy": 0,
+          "occupiedBuckets": 423
+        },
+        "ergonomics": {
+          "leftPinkyPeak": 0.09032422256372921,
+          "rightPinkyPeak": 0.051682927604769,
+          "maxFingerPeak": 0.2590603939502488,
+          "s2SameFinger": 0.05040731352158944,
+          "homeS2": 0.38083637210351196
+        },
+        "summary": {
+          "movedOrdinary": [
+            "k->P",
+            "s->C"
+          ],
+          "specialOnsets": {
+            "zh": "E",
+            "ch": "S",
+            "sh": "K",
+            "zeroAEO": "R",
+            "zeroW": "W",
+            "zeroY": "Y"
+          },
+          "rhymeGroups": [
+            {
+              "keys": "WSZ",
+              "roots": [
+                "ao",
+                "eng",
+                "er",
+                "v"
+              ]
+            },
+            {
+              "keys": "EDX",
+              "roots": [
+                "a",
+                "ou"
+              ]
+            },
+            {
+              "keys": "RFC",
+              "roots": [
+                "ai",
+                "ang",
+                "n"
+              ]
+            },
+            {
+              "keys": "TGB",
+              "roots": [
+                "i"
+              ]
+            },
+            {
+              "keys": "YHN",
+              "roots": [
+                "en",
+                "ng",
+                "o"
+              ]
+            },
+            {
+              "keys": "QKN",
+              "roots": [
+                "an"
+              ]
+            },
+            {
+              "keys": "YJM",
+              "roots": [
+                "u"
+              ]
+            },
+            {
+              "keys": "PLM",
+              "roots": [
+                "e",
+                "ei",
+                "ong"
+              ]
+            }
+          ]
+        },
+        "state": {
+          "firstKeys": [
+            "B",
+            "C",
+            "S",
+            "D",
+            "F",
+            "G",
+            "H",
+            "J",
+            "P",
+            "L",
+            "M",
+            "N",
+            "P",
+            "Q",
+            "R",
+            "C",
+            "K",
+            "T",
+            "X",
+            "Z",
+            "R",
+            "R",
+            "R",
+            "W",
+            "Y",
+            "E"
+          ],
+          "groupKeys": [
+            [
+              "W",
+              "E",
+              "R",
+              "T",
+              "Y",
+              "Q",
+              "Y",
+              "P"
+            ],
+            [
+              "S",
+              "D",
+              "F",
+              "G",
+              "H",
+              "K",
+              "J",
+              "L"
+            ],
+            [
+              "Z",
+              "X",
+              "C",
+              "B",
+              "N",
+              "N",
+              "M",
+              "M"
+            ]
+          ],
+          "partition": [
+            1,
+            2,
+            5,
+            2,
+            0,
+            7,
+            7,
+            4,
+            0,
+            0,
+            3,
+            2,
+            4,
+            4,
+            7,
+            1,
+            6,
+            0
+          ]
+        }
+      }
+    ]
   }
 }

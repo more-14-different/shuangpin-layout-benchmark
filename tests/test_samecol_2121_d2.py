@@ -314,6 +314,48 @@ class SameCol2121FrontierTests(unittest.TestCase):
         self.assertLessEqual(e4["maxFingerPeak"], base_e["maxFingerPeak"] + 1e-12)
         self.assertLessEqual(e4["s2SameFinger"], base_e["s2SameFinger"] + 1e-12)
 
+    def test_vsplit5_g8_ultra_low_memory_frontier(self):
+        blk = self.data["vsplit5G8UltraLowMemory"]
+        self.assertLess(blk["jsMaxScoreDiff"], 1e-12)
+        self.assertLess(blk["jsMaxErgoDiff"], 1e-12)
+        base_e = self.data["baseline"]["ergonomics"]
+        ref_m17 = {r["id"]: r for r in self.data["vsplit5LowMemorySiblings"]["siblings"]}["vsplit5_g9_m17"]
+        ref_wsz = {r["id"]: r for r in self.data["m17DeepBothPinkyExploration"]["layouts"]}["wsz4_m16_bothPinky_9183"]
+        by_id = {r["id"]: r for r in blk["layouts"]}
+        req_cols = set(COLUMN_FAMILIES["vsplit5"])
+
+        for row in blk["layouts"]:
+            self.assertEqual(row["family"], "vsplit5")
+            self.assertEqual(row["memory"]["g"], 8)
+            self.assertLessEqual(row["memory"]["lower"], 16)
+            self.assertEqual(row["memory"]["guard"], 20)
+            self.assertLessEqual(row["memory"]["D"], 2)
+            self.assertEqual(row["memory"]["wy"], 0)
+            self.assertLess(row["scores"]["jsDiff"], 1e-12)
+            gk = row["state"]["groupKeys"]
+            triples = {gk[0][i] + gk[1][i] + gk[2][i] for i in range(len(gk[0]))}
+            self.assertTrue(req_cols.issubset(triples))
+
+        # Both M=16/20 and M=15/20 5-col pure speed beat old M=17/22 vsplit5_g9_m17!
+        self.assertLess(by_id["vsplit5_g8_m16_pure_9138"]["scores"]["cktV52"], ref_m17["scores"]["cktV52"])
+        self.assertLess(by_id["vsplit5_g8_m15_pure_9142"]["scores"]["cktV52"], ref_m17["scores"]["cktV52"])
+        self.assertEqual(by_id["vsplit5_g8_m15_pure_9142"]["memory"]["lower"], 15)
+
+        # ch->P variants have rp < 4.40% and beat wsz4_m16_bothPinky_9183 on BOTH v5.2 and v5.1!
+        for cid in ("vsplit5_g8_m16_chP_9179", "vsplit5_g8_m15_chP_9182"):
+            row = by_id[cid]
+            self.assertLess(row["ergonomics"]["rightPinkyPeak"], 0.0440)
+            self.assertLess(row["scores"]["cktV52"], ref_wsz["scores"]["cktV52"])
+            self.assertLess(row["scores"]["cktV51"], ref_wsz["scores"]["cktV51"])
+
+        # Strict all-4 ergonomics <= liandao at M=15/20
+        e4 = by_id["vsplit5_g8_m15_ergoAll4_9243"]
+        self.assertEqual(e4["memory"]["lower"], 15)
+        self.assertLessEqual(e4["ergonomics"]["leftPinkyPeak"], base_e["leftPinkyPeak"] + 1e-12)
+        self.assertLessEqual(e4["ergonomics"]["rightPinkyPeak"], base_e["rightPinkyPeak"] + 1e-12)
+        self.assertLessEqual(e4["ergonomics"]["maxFingerPeak"], base_e["maxFingerPeak"] + 1e-12)
+        self.assertLessEqual(e4["ergonomics"]["s2SameFinger"], base_e["s2SameFinger"] + 1e-12)
+
 
 if __name__ == "__main__":
     unittest.main()
