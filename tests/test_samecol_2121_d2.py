@@ -103,6 +103,34 @@ class SameCol2121FrontierTests(unittest.TestCase):
             self.assertLessEqual(ergo["maxFingerPeak"], base_e["maxFingerPeak"] + 1e-12)
             self.assertLessEqual(ergo["s2SameFinger"], base_e["s2SameFinger"] + 1e-12)
 
+    def test_vsplit5_low_memory_siblings_meet_m18_contract(self):
+        sib_block = self.data["vsplit5LowMemorySiblings"]
+        self.assertLess(sib_block["jsMaxScoreDiff"], 1e-12)
+        self.assertLess(sib_block["jsMaxErgoDiff"], 1e-12)
+        sib_by_id = {r["id"]: r for r in sib_block["siblings"]}
+        base = self.data["baseline"]
+        req_cols = set(COLUMN_FAMILIES["vsplit5"])
+
+        for row in sib_block["siblings"]:
+            mem = row["memory"]
+            self.assertLessEqual(mem["lower"], 18, f"{row['id']} M > 18")
+            self.assertLessEqual(mem["guard"], 22, f"{row['id']} guard > 22")
+            self.assertLessEqual(mem["D"], 2, f"{row['id']} D > 2")
+            self.assertEqual(mem["wy"], 0)
+            self.assertLess(row["scores"]["jsDiff"], 1e-12)
+            gk = row["state"]["groupKeys"]
+            triples = {gk[0][i] + gk[1][i] + gk[2][i] for i in range(len(gk[0]))}
+            self.assertTrue(req_cols.issubset(triples))
+
+        # Pure/dbl and lp siblings both beat liandao on v5.2 at M=18/22
+        self.assertLess(sib_by_id["vsplit5_g9_pure_dbl"]["scores"]["cktV52"], base["scores"]["cktV52"])
+        self.assertLess(sib_by_id["vsplit5_g9_pure_dbl"]["scores"]["cktV51"], base["scores"]["cktV51"])
+        self.assertLess(sib_by_id["vsplit5_g9_lp"]["scores"]["cktV52"], base["scores"]["cktV52"])
+        self.assertLessEqual(sib_by_id["vsplit5_g9_lp"]["ergonomics"]["leftPinkyPeak"], 0.0907)
+        self.assertEqual(sib_by_id["vsplit5_g9_m17"]["memory"]["lower"], 17)
+        self.assertEqual(sib_by_id["vsplit5_g9_d1"]["memory"]["D"], 1)
+        self.assertLessEqual(sib_by_id["vsplit5_g9_sfb"]["ergonomics"]["s2SameFinger"], base["ergonomics"]["s2SameFinger"])
+
 
 if __name__ == "__main__":
     unittest.main()
