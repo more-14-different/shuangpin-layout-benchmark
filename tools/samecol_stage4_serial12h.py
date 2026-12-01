@@ -645,6 +645,78 @@ def mutate_d2_sa(
     return None
 
 
+def three_root_cycle_pass(
+    space: Toned2121Space,
+    gpu: GpuQapRelabeler,
+    cpu: FastCpuV52Scorer,
+    start_state: dict,
+    family: str,
+    limits: dict,
+    board: Leaderboard,
+    mode: str = "pure",
+    tag: str = "3cyc",
+    deadline: float | None = None,
+) -> tuple[dict, dict, dict, int]:
+    """Exhaustive 3-root cyclic shift over ALL C(18,3)*2 = 1,632 triples (a->p[b], b->p[c], c->p[a]).
+    Preserves group sizes, rules, M, and guard identically! Runs in ~9s/pass with shared_first_keys=True."""
+    cur = reorder_columns_first(start_state, family) or copy.deepcopy(start_state)
+    cur_mem = valid_samecol_state(space, cur, family)
+    cur_met = cpu.eval_states(space, [cur])[0]
+    total_evals = 1
+    if not is_admissible_d2(cur_mem, allow_wy=False):
+        return cur, cur_mem, cur_met, total_evals
+    cur_obj = track_objective(cur_met, limits, mode, pen_scale=2.5)
+
+    for _pass in range(4):
+        if deadline is not None and time.perf_counter() >= deadline:
+            break
+        p = cur["partition"]
+        cands = []
+        seen = {space.state_key(cur)}
+        for a, b, c in itertools.combinations(range(18), 3):
+            ga, gb, gc = p[a], p[b], p[c]
+            if ga == gb or gb == gc or ga == gc:
+                continue
+            for na, nb, nc in ((gb, gc, ga), (gc, ga, gb)):
+                st_p = list(p)
+                st_p[a], st_p[b], st_p[c] = na, nb, nc
+                st = {
+                    "firstKeys": list(cur["firstKeys"]),
+                    "groupKeys": [list(r) for r in cur["groupKeys"]],
+                    "partition": st_p,
+                }
+                k = space.state_key(st)
+                if k not in seen:
+                    seen.add(k)
+                    cands.append((st, cur_mem))
+        if not cands:
+            break
+        best_o = cur_obj
+        best_hit = None
+        for start in range(0, len(cands), 1024):
+            if deadline is not None and time.perf_counter() >= deadline:
+                break
+            chunk = cands[start : start + 1024]
+            mets = cpu.eval_states(space, [c[0] for c in chunk], shared_first_keys=True)
+            total_evals += len(chunk)
+            record_chunk_elites(board, family, chunk, mets, limits, tag)
+            bi = min(range(len(mets)), key=lambda i: track_objective(mets[i], limits, mode, pen_scale=2.5))
+            bo = track_objective(mets[bi], limits, mode, pen_scale=2.5)
+            if bo < best_o - 1e-9:
+                best_o = bo
+                best_hit = (chunk[bi][0], chunk[bi][1], mets[bi])
+        if best_hit is not None:
+            cur, cur_mem, cur_met, cur_obj = best_hit[0], best_hit[1], best_hit[2], best_o
+            cur, cur_mem, cur_met, n_ev = custom_descent(
+                space, gpu, cpu, cur, family, limits, board, mode=mode, max_rounds=4, include_retro_pairs=False, tag=f"{tag}_d", deadline=deadline
+            )
+            total_evals += n_ev
+            cur_obj = track_objective(cur_met, limits, mode, pen_scale=2.5)
+        else:
+            break
+    return cur, cur_mem, cur_met, total_evals
+
+
 def record_chunk_elites(
     board: Leaderboard,
     family: str,
@@ -1583,38 +1655,83 @@ def main():
                     )
                     total_evals += g_ev
 
-                rd = 0
-                while time.perf_counter() < f_deadline:
-                    mode = "pure" if rd % 3 != 2 else "lp"
-                    base_ent = board.families[fam]["pure_d2_wy0"] if mode == "pure" else (
-                        board.families[fam]["lpStrict_d2_wy0"] or board.families[fam]["pure_d2_wy0"]
+                # Surgical pass 1: Exhaustive 3-root cyclic shift + 2-root + 2-step + GPU Top-512 on EVERY track champion!
+                track_specs = [
+                    ("pure", "pure_d2_wy0", False, 0.0),
+                    ("lp", "lpStrict_d2_wy0", False, 2.5),
+                    ("balanced", "balanced_d2_wy0", False, 2.5),
+                    ("ergo", "ergoStrict_d2_wy0", True, 3.0),
+                ]
+                for mode, tr_key, ban_p, ew in track_specs:
+                    if time.perf_counter() >= f_deadline:
+                        break
+                    ent = board.families[fam].get(tr_key)
+                    if not ent or not ent.get("state"):
+                        continue
+                    src_st = ent["state"]
+                    st_c, m_c, met_c, n_ev_c = three_root_cycle_pass(
+                        space, gpu, cpu, src_st, fam, limits, board, mode=mode, tag=f"p5_3cyc_{mode}", deadline=f_deadline
                     )
+                    total_evals += n_ev_c
+                    if not args.smoke and time.perf_counter() < f_deadline - 20:
+                        st_d, m_d, met_d, n_ev_d = custom_descent(
+                            space, gpu, cpu, st_c, fam, limits, board, mode=mode, ban_retro_p=ban_p, max_rounds=6, include_retro_pairs=True, tag=f"p5_sdesc_{mode}", deadline=f_deadline
+                        )
+                        total_evals += n_ev_d
+                        if mode in ("pure", "ergo"):
+                            st2, m2, met2, n_ev2 = two_root_exact_pass(space, gpu, cpu, st_d, fam, limits, ergo_weight=ew)
+                            total_evals += n_ev2
+                            board.record(fam, st2, m2, met2, f"p5_2r_{mode}")
+                            st3, m3, met3, n_ev3 = two_step_rhyme_polish(space, gpu, cpu, st2, fam, limits, ergo_weight=ew)
+                            total_evals += n_ev3
+                            board.record(fam, st3, m3, met3, f"p5_2s_{mode}")
+                            _, g_ev = gpu_pareto_relabel(
+                                gpu, cpu, space, st3, fam, limits, board, tag=f"p5_gpu512_{mode}", topk_pure=512, topk_aux=128
+                            )
+                            total_evals += g_ev
+                log(f"    P5 [{fam}] surgical pass done evals={total_evals} | {board.summary_line(fam)}")
+                checkpoint(f"phase5_{fam}_surgical")
+
+                # Surgical pass 2: Targeted ILS + 3-root cyclic + 2-root across pure / lp / balanced until deadline
+                rd = 0
+                mode_cycle = ("pure", "balanced", "lp", "pure", "balanced", "ergo")
+                while time.perf_counter() < f_deadline:
+                    mode = mode_cycle[rd % len(mode_cycle)]
+                    tr_map = {
+                        "pure": "pure_d2_wy0",
+                        "lp": "lpStrict_d2_wy0",
+                        "balanced": "balanced_d2_wy0",
+                        "ergo": "ergoStrict_d2_wy0",
+                    }
+                    base_ent = board.families[fam].get(tr_map[mode]) or board.families[fam]["pure_d2_wy0"]
                     src = base_ent["state"]
-                    if rd == 0:
-                        cand = src
-                    else:
-                        cand = ruin_and_recreate_partition(
-                            space, src, fam, rng, n_ruin=rng.randint(2, 5), allow_g_jump=allow_gj, allowed_gs=allowed_gs_345
-                        ) or src
+                    ban_p = mode == "ergo"
+                    cand = ruin_and_recreate_partition(
+                        space, src, fam, rng, n_ruin=rng.randint(2, 4), allow_g_jump=(mode != "pure" and allow_gj), allowed_gs=((10,) if mode == "pure" else allowed_gs_345)
+                    ) or src
                     st_d, m_d, met_d, n_ev = custom_descent(
-                        space, gpu, cpu, cand, fam, limits, board, mode=mode, max_rounds=8, include_retro_pairs=True, tag=f"p5_ils{rd}", deadline=f_deadline
+                        space, gpu, cpu, cand, fam, limits, board, mode=mode, ban_retro_p=ban_p, max_rounds=6, include_retro_pairs=(rd % 2 == 0), tag=f"p5_ils{rd}_{mode}", deadline=f_deadline
                     )
                     total_evals += n_ev
-                    if not args.smoke and time.perf_counter() < f_deadline - 25:
-                        ew = 0.0 if mode == "pure" else 2.5
-                        st2, m2, met2, n_ev2 = two_root_exact_pass(space, gpu, cpu, st_d, fam, limits, ergo_weight=ew)
-                        total_evals += n_ev2
-                        board.record(fam, st2, m2, met2, f"p5_ils{rd}_2r")
-                        st3, m3, met3, n_ev3 = two_step_rhyme_polish(space, gpu, cpu, st2, fam, limits, ergo_weight=ew)
-                        total_evals += n_ev3
-                        board.record(fam, st3, m3, met3, f"p5_ils{rd}_2s")
-                        _, g_ev = gpu_pareto_relabel(
-                            gpu, cpu, space, st3, fam, limits, board, tag=f"p5_ils{rd}_gpu512", topk_pure=512, topk_aux=96
+                    if not args.smoke and time.perf_counter() < f_deadline - 20:
+                        st_c, m_c, met_c, n_ev_c = three_root_cycle_pass(
+                            space, gpu, cpu, st_d, fam, limits, board, mode=mode, tag=f"p5_ils{rd}_3cyc", deadline=f_deadline
                         )
-                        total_evals += g_ev
+                        total_evals += n_ev_c
+                        if mode == "pure" and met_c["cktV52"] <= board.families[fam]["pure_d2_wy0"]["metrics"]["cktV52"] + 0.010:
+                            st2, m2, met2, n_ev2 = two_root_exact_pass(space, gpu, cpu, st_c, fam, limits, ergo_weight=0.0)
+                            total_evals += n_ev2
+                            board.record(fam, st2, m2, met2, f"p5_ils{rd}_2r")
+                            st3, m3, met3, n_ev3 = two_step_rhyme_polish(space, gpu, cpu, st2, fam, limits, ergo_weight=0.0)
+                            total_evals += n_ev3
+                            board.record(fam, st3, m3, met3, f"p5_ils{rd}_2s")
+                            _, g_ev = gpu_pareto_relabel(
+                                gpu, cpu, space, st3, fam, limits, board, tag=f"p5_ils{rd}_gpu512", topk_pure=512, topk_aux=128
+                            )
+                            total_evals += g_ev
                     rd += 1
                     if rd % 2 == 0:
-                        log(f"    P5 [{fam}] rd={rd} evals={total_evals} | {board.summary_line(fam)}")
+                        log(f"    P5 [{fam}] rd={rd} mode={mode} evals={total_evals} | {board.summary_line(fam)}")
                         checkpoint(f"phase5_{fam}_r{rd}")
                     if args.smoke and rd >= 1:
                         break
