@@ -98,10 +98,10 @@ function main() {
   const outIdx = args.indexOf('--output');
   const inputPath = inIdx >= 0
     ? path.resolve(args[inIdx + 1])
-    : path.join(ROOT, 'research/notes/2026-12-01-samecol-2126-finalists-bundle.json');
+    : path.join(ROOT, 'research/notes/2026-12-01-samecol-2126-curated-portfolio.json');
   const outputPath = outIdx >= 0
     ? path.resolve(args[outIdx + 1])
-    : path.join(ROOT, 'research/notes/2026-12-01-samecol-2126-js-verification.json');
+    : path.join(ROOT, 'research/notes/2026-12-01-samecol-2126-curated-js-verification.json');
 
   const bundle = read(inputPath);
   const onsetSpec = read(path.join(ROOT, 'research/config/toned-2126-v52-onset-atoms.json'));

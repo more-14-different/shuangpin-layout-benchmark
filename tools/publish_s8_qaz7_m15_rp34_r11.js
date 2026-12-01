@@ -223,8 +223,8 @@ function runScore(baseHtmlPath, destDir) {
   }
   console.log('Verified bit-exact 0-diff macroxue engine parity against Huandao!');
 
-  const bundlePath = path.join(ROOT, 'research/notes/2026-12-01-samecol-2126-stage8-m15-rp-bundle.json');
-  const jsVerPath = path.join(ROOT, 'research/notes/2026-12-01-samecol-2126-stage8-m15-rp-js-verification.json');
+  const bundlePath = path.join(ROOT, 'research/notes/2026-12-01-samecol-2126-curated-portfolio.json');
+  const jsVerPath = path.join(ROOT, 'research/notes/2026-12-01-samecol-2126-curated-js-verification.json');
   const bundle = readJson(bundlePath);
   const jsVer = readJson(jsVerPath);
   const cand = bundle.candidates.find(c => c.id === LAYOUT_ID);
@@ -297,7 +297,7 @@ function runScore(baseHtmlPath, destDir) {
     layoutId: LAYOUT_ID,
     publication: {
       research: true,
-      source: 'research/notes/2026-12-01-samecol-2126-stage8-m15-rp-bundle.json',
+      source: 'research/notes/2026-12-01-samecol-2126-curated-portfolio.json',
       sourceSha256: fileHash(bundlePath),
       rhymeGroups,
       toneRowsByTone: TONE_ROWS,
@@ -543,8 +543,8 @@ function main() {
   const stIdx = args.indexOf('--stage');
   const stage = stIdx >= 0 ? args[stIdx + 1] : 'score';
   const htmlPath = path.join(MAIN, 'a7_CKT_R11.html');
-  const backupPath = path.join(MAIN, 'a7_CKT_R11_integrated_materials/samecol2126-qaz7-m15-low-rp/before-d0d15d9969b5.html');
   const destDir = path.join(MAIN, 'a7_CKT_R11_integrated_materials/samecol2126-s8-qaz7-m15-rp34');
+  const backupPath = path.join(destDir, 'before-d0d15d9969b5.html');
   if (stage === 'score') {
     runScore(backupPath, destDir);
   } else if (stage === 'integrate') {
