@@ -43,3 +43,25 @@ test('scoring loader restores legacy and shared-row payloads with auxiliary sema
   }
  }
 });
+
+test('version 2 compact filterRowsPacked round-trips losslessly across Node and Python',()=>{
+ const rows=[
+  ['你好','ni3 hao3','ABCD','ABCDE',17,'word2'],
+  ['甲','jia0','BA','BA',4,'character'],
+  ['乙','yi3','CD','EFGH',9,'character'],
+ ];
+ const pool={version:1,rows:[]},index=new Map();
+ const v2Seq=payload.encodeTonedFilterPackedV2(rows,pool,index);
+ assert.equal(v2Seq.version,2);
+ assert.equal(v2Seq.sequential,true);
+ const v2NonSeq=payload.encodeTonedFilterPackedV2([rows[2],rows[0]],pool,index);
+ assert.equal(v2NonSeq.version,2);
+ assert.equal(v2NonSeq.sequential,false);
+ const wire={tonedFilterRowPool:pool,tonedContractBenchmark:{schemes:{snowJiandao:{filterRowsPacked:v2Seq},research:{b:{filterRowsPacked:v2NonSeq}}}}};
+ const expected={tonedContractBenchmark:{schemes:{snowJiandao:{filterRows:rows},research:{b:{filterRows:[rows[2],rows[0]]}}}}};
+ assert.deepEqual(payload.restoreTonedFilterPayload(structuredClone(wire)),expected);
+ const pyOut=execFileSync('python',['-X','utf8','-c',"import sys,json;sys.path.insert(0,'tools');from toned_filter_payload import restore;d=json.load(sys.stdin);print(json.dumps(restore(d),ensure_ascii=False))"],{input:JSON.stringify(wire),encoding:'utf8'});
+ assert.deepEqual(JSON.parse(pyOut),expected);
+ const bad={tonedFilterRowPool:{version:1,rows:[]},tonedContractBenchmark:{schemes:{snowJiandao:{filterRowsPacked:{version:2,sequential:true,codes:'AB'}}}}};
+ assert.throws(()=>payload.restoreTonedFilterPayload(bad),/reference/);
+});

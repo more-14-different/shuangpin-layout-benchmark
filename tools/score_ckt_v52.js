@@ -93,8 +93,13 @@ function evaluateUntoned(entry,policies,lengthBalance,ctx){
 function* nativeRows(native,data){
   if(native.filterRows){yield* native.filterRows;return}
   const packed=native.filterRowsPacked,pool=data.tonedFilterRowPool;
-  if(packed?.version!==1||pool?.version!==1)throw Error('unknown native terminal encoding '+native.id);
-  for(const row of packed.rows){const [text,reading,weight,kind]=pool.rows[row[0]];yield [text,reading,row[1],row[2],weight,kind]}
+  if(pool?.version!==1||![1,2].includes(packed?.version))throw Error('unknown native terminal encoding '+native.id);
+  if(packed.version===1){
+    for(const row of packed.rows){const [text,reading,weight,kind]=pool.rows[row[0]];yield [text,reading,row[1],row[2],weight,kind]}
+    return;
+  }
+  const {decodeTonedFilterPackedRows}=require('./toned_filter_payload');
+  yield* decodeTonedFilterPackedRows(packed,pool);
 }
 function evaluateToned(native,ctx){
   const old=native.ckt.v51.tracks,sums=Object.fromEntries(KINDS.map(k=>[k,{old:0,next:0,weight:0,count:0,main:new Set(),terminal:new Set()}]));
