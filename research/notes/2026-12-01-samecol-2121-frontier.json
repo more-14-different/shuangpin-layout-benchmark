@@ -11107,5 +11107,871 @@
         }
       }
     ]
+  },
+  "m15D2ExhaustiveFrontier": {
+    "summary": "Exhaustive 7-family (free0, wsx5_plm, center5_plm, vsplit5, wsx4, wsz4, center4) GPU+OpenMP hunt at strict M<=15/20, D<=2, wy=0, carriers=1. Discovered Z-free 5-col wsx5_plm (WSX/EDC/TGB/YHN/PLM) and 436-bucket free0 9.1599 lower bound.",
+    "jsVerification": {
+      "verifiedCount": 8,
+      "maxScoreDiff": 3.552713678800501e-15,
+      "maxErgoDiff": 5.551115123125783e-17
+    },
+    "layouts": [
+      {
+        "id": "free0_m15_rp64_9155",
+        "family": "free0",
+        "memory": {
+          "g": 8,
+          "lower": 15,
+          "guard": 20,
+          "D": 2,
+          "wy": 0,
+          "occupiedBuckets": 427
+        },
+        "scores": {
+          "cktV52": 9.155283828366336,
+          "cktV51": 9.152142,
+          "doubledV52": 8.913324772679065,
+          "jsDiff": 0.0
+        },
+        "ergonomics": {
+          "leftPinkyPeak": 0.09050733939099737,
+          "rightPinkyPeak": 0.06365334419552396,
+          "maxFingerPeak": 0.2800935421372968,
+          "s2SameFinger": 0.06451152871413474,
+          "homeS2": 0.3801815063512598
+        },
+        "state": {
+          "firstKeys": [
+            "B",
+            "C",
+            "E",
+            "D",
+            "F",
+            "G",
+            "H",
+            "J",
+            "R",
+            "L",
+            "M",
+            "N",
+            "S",
+            "Q",
+            "R",
+            "S",
+            "K",
+            "T",
+            "X",
+            "Z",
+            "C",
+            "C",
+            "C",
+            "W",
+            "Y",
+            "P"
+          ],
+          "groupKeys": [
+            [
+              "T",
+              "E",
+              "Y",
+              "P",
+              "R",
+              "Q",
+              "P",
+              "W"
+            ],
+            [
+              "G",
+              "D",
+              "S",
+              "H",
+              "F",
+              "K",
+              "J",
+              "L"
+            ],
+            [
+              "C",
+              "M",
+              "M",
+              "X",
+              "B",
+              "N",
+              "Z",
+              "N"
+            ]
+          ],
+          "partition": [
+            3,
+            2,
+            5,
+            6,
+            0,
+            1,
+            1,
+            7,
+            0,
+            7,
+            4,
+            0,
+            7,
+            3,
+            3,
+            7,
+            2,
+            2
+          ]
+        }
+      },
+      {
+        "id": "free0_m15_bp_9160",
+        "family": "free0",
+        "memory": {
+          "g": 8,
+          "lower": 15,
+          "guard": 20,
+          "D": 2,
+          "wy": 0,
+          "occupiedBuckets": 436
+        },
+        "scores": {
+          "cktV52": 9.159883282044433,
+          "cktV51": 9.157285,
+          "doubledV52": 8.900763094833692,
+          "jsDiff": 0.0
+        },
+        "ergonomics": {
+          "leftPinkyPeak": 0.09034885123499163,
+          "rightPinkyPeak": 0.044056371336535644,
+          "maxFingerPeak": 0.2673690978293598,
+          "s2SameFinger": 0.06081069330737897,
+          "homeS2": 0.3885852308298878
+        },
+        "state": {
+          "firstKeys": [
+            "B",
+            "C",
+            "P",
+            "D",
+            "F",
+            "G",
+            "H",
+            "J",
+            "C",
+            "L",
+            "M",
+            "N",
+            "S",
+            "Q",
+            "R",
+            "S",
+            "E",
+            "T",
+            "X",
+            "Z",
+            "R",
+            "R",
+            "R",
+            "W",
+            "Y",
+            "K"
+          ],
+          "groupKeys": [
+            [
+              "T",
+              "Y",
+              "E",
+              "P",
+              "Q",
+              "R",
+              "R",
+              "W"
+            ],
+            [
+              "S",
+              "H",
+              "J",
+              "L",
+              "G",
+              "F",
+              "D",
+              "K"
+            ],
+            [
+              "C",
+              "B",
+              "M",
+              "N",
+              "N",
+              "B",
+              "X",
+              "Z"
+            ]
+          ],
+          "partition": [
+            6,
+            1,
+            4,
+            2,
+            0,
+            3,
+            3,
+            7,
+            0,
+            3,
+            5,
+            1,
+            7,
+            2,
+            2,
+            7,
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "id": "wsx5_plm_m15_rp75_9145",
+        "family": "wsx5_plm",
+        "memory": {
+          "g": 8,
+          "lower": 15,
+          "guard": 20,
+          "D": 2,
+          "wy": 0,
+          "occupiedBuckets": 422
+        },
+        "scores": {
+          "cktV52": 9.144576342282807,
+          "cktV51": 9.14202,
+          "doubledV52": 8.894092301892453,
+          "jsDiff": 0.0
+        },
+        "ergonomics": {
+          "leftPinkyPeak": 0.09050733939099737,
+          "rightPinkyPeak": 0.07455861222530108,
+          "maxFingerPeak": 0.260150225956523,
+          "s2SameFinger": 0.07095407056850105,
+          "homeS2": 0.3866972478212396
+        },
+        "state": {
+          "firstKeys": [
+            "B",
+            "C",
+            "E",
+            "D",
+            "F",
+            "G",
+            "H",
+            "J",
+            "R",
+            "L",
+            "M",
+            "N",
+            "S",
+            "Q",
+            "R",
+            "S",
+            "P",
+            "T",
+            "X",
+            "Z",
+            "C",
+            "C",
+            "C",
+            "W",
+            "Y",
+            "K"
+          ],
+          "groupKeys": [
+            [
+              "W",
+              "E",
+              "T",
+              "Y",
+              "P",
+              "R",
+              "W",
+              "Q"
+            ],
+            [
+              "S",
+              "D",
+              "G",
+              "H",
+              "L",
+              "F",
+              "J",
+              "K"
+            ],
+            [
+              "X",
+              "C",
+              "B",
+              "N",
+              "M",
+              "Z",
+              "N",
+              "N"
+            ]
+          ],
+          "partition": [
+            0,
+            3,
+            7,
+            3,
+            5,
+            1,
+            1,
+            4,
+            5,
+            0,
+            2,
+            1,
+            4,
+            4,
+            4,
+            0,
+            6,
+            5
+          ]
+        }
+      },
+      {
+        "id": "wsx5_plm_m15_rp64_9163",
+        "family": "wsx5_plm",
+        "memory": {
+          "g": 8,
+          "lower": 15,
+          "guard": 20,
+          "D": 2,
+          "wy": 0,
+          "occupiedBuckets": 422
+        },
+        "scores": {
+          "cktV52": 9.162526687077463,
+          "cktV51": 9.159317,
+          "doubledV52": 8.912683952124814,
+          "jsDiff": 0.0
+        },
+        "ergonomics": {
+          "leftPinkyPeak": 0.09050733939099737,
+          "rightPinkyPeak": 0.06369227395380556,
+          "maxFingerPeak": 0.260150225956523,
+          "s2SameFinger": 0.07095407056850105,
+          "homeS2": 0.38153240308584896
+        },
+        "state": {
+          "firstKeys": [
+            "B",
+            "C",
+            "E",
+            "D",
+            "F",
+            "G",
+            "H",
+            "J",
+            "R",
+            "L",
+            "M",
+            "N",
+            "S",
+            "Q",
+            "R",
+            "S",
+            "K",
+            "T",
+            "X",
+            "Z",
+            "C",
+            "C",
+            "C",
+            "W",
+            "Y",
+            "P"
+          ],
+          "groupKeys": [
+            [
+              "W",
+              "E",
+              "T",
+              "Y",
+              "P",
+              "R",
+              "W",
+              "Q"
+            ],
+            [
+              "S",
+              "D",
+              "G",
+              "H",
+              "L",
+              "F",
+              "J",
+              "K"
+            ],
+            [
+              "X",
+              "C",
+              "B",
+              "N",
+              "M",
+              "Z",
+              "N",
+              "N"
+            ]
+          ],
+          "partition": [
+            0,
+            3,
+            7,
+            3,
+            5,
+            1,
+            1,
+            4,
+            5,
+            0,
+            2,
+            1,
+            4,
+            4,
+            4,
+            0,
+            6,
+            5
+          ]
+        }
+      },
+      {
+        "id": "wsx5_plm_m15_bp_9188",
+        "family": "wsx5_plm",
+        "memory": {
+          "g": 8,
+          "lower": 15,
+          "guard": 20,
+          "D": 2,
+          "wy": 0,
+          "occupiedBuckets": 426
+        },
+        "scores": {
+          "cktV52": 9.187989141904897,
+          "cktV51": 9.185043,
+          "doubledV52": 8.936218003618322,
+          "jsDiff": 0.0
+        },
+        "ergonomics": {
+          "leftPinkyPeak": 0.09039731123228018,
+          "rightPinkyPeak": 0.0438957361240056,
+          "maxFingerPeak": 0.2623983042257147,
+          "s2SameFinger": 0.05465180317787994,
+          "homeS2": 0.3877005628772583
+        },
+        "state": {
+          "firstKeys": [
+            "B",
+            "C",
+            "P",
+            "D",
+            "F",
+            "G",
+            "H",
+            "J",
+            "C",
+            "L",
+            "M",
+            "N",
+            "S",
+            "Q",
+            "R",
+            "S",
+            "E",
+            "T",
+            "X",
+            "Z",
+            "R",
+            "R",
+            "R",
+            "W",
+            "Y",
+            "K"
+          ],
+          "groupKeys": [
+            [
+              "W",
+              "E",
+              "T",
+              "Y",
+              "P",
+              "Q",
+              "W",
+              "R"
+            ],
+            [
+              "S",
+              "D",
+              "G",
+              "H",
+              "L",
+              "K",
+              "J",
+              "F"
+            ],
+            [
+              "X",
+              "C",
+              "B",
+              "N",
+              "M",
+              "Z",
+              "B",
+              "N"
+            ]
+          ],
+          "partition": [
+            0,
+            3,
+            7,
+            3,
+            1,
+            5,
+            5,
+            4,
+            1,
+            3,
+            2,
+            1,
+            4,
+            4,
+            4,
+            0,
+            6,
+            4
+          ]
+        }
+      },
+      {
+        "id": "wsx4_m15_bp_9187",
+        "family": "wsx4",
+        "memory": {
+          "g": 8,
+          "lower": 15,
+          "guard": 20,
+          "D": 2,
+          "wy": 0,
+          "occupiedBuckets": 426
+        },
+        "scores": {
+          "cktV52": 9.18732706644885,
+          "cktV51": 9.184031,
+          "doubledV52": 8.936580006600686,
+          "jsDiff": 0.0
+        },
+        "ergonomics": {
+          "leftPinkyPeak": 0.09050733939099737,
+          "rightPinkyPeak": 0.05193807889573051,
+          "maxFingerPeak": 0.2620086548351118,
+          "s2SameFinger": 0.057879254489442096,
+          "homeS2": 0.3865170357363585
+        },
+        "state": {
+          "firstKeys": [
+            "B",
+            "C",
+            "P",
+            "D",
+            "F",
+            "G",
+            "H",
+            "J",
+            "R",
+            "L",
+            "M",
+            "N",
+            "S",
+            "Q",
+            "R",
+            "S",
+            "E",
+            "T",
+            "X",
+            "Z",
+            "C",
+            "C",
+            "C",
+            "W",
+            "Y",
+            "K"
+          ],
+          "groupKeys": [
+            [
+              "W",
+              "E",
+              "T",
+              "Y",
+              "Y",
+              "R",
+              "Q",
+              "P"
+            ],
+            [
+              "S",
+              "D",
+              "G",
+              "H",
+              "J",
+              "L",
+              "F",
+              "K"
+            ],
+            [
+              "X",
+              "C",
+              "B",
+              "N",
+              "M",
+              "Z",
+              "M",
+              "N"
+            ]
+          ],
+          "partition": [
+            0,
+            7,
+            6,
+            4,
+            1,
+            5,
+            5,
+            3,
+            1,
+            5,
+            2,
+            1,
+            3,
+            3,
+            0,
+            0,
+            7,
+            7
+          ]
+        }
+      },
+      {
+        "id": "wsz4_m15_rp62_9183",
+        "family": "wsz4",
+        "memory": {
+          "g": 8,
+          "lower": 15,
+          "guard": 20,
+          "D": 2,
+          "wy": 0,
+          "occupiedBuckets": 423
+        },
+        "scores": {
+          "cktV52": 9.183441881551357,
+          "cktV51": 9.179714,
+          "doubledV52": 8.93091309799681,
+          "jsDiff": 0.0
+        },
+        "ergonomics": {
+          "leftPinkyPeak": 0.09049055611253948,
+          "rightPinkyPeak": 0.06200819668885612,
+          "maxFingerPeak": 0.29804348666904357,
+          "s2SameFinger": 0.06534155459309306,
+          "homeS2": 0.3932566954583075
+        },
+        "state": {
+          "firstKeys": [
+            "B",
+            "C",
+            "P",
+            "D",
+            "F",
+            "G",
+            "H",
+            "J",
+            "S",
+            "L",
+            "M",
+            "N",
+            "C",
+            "Q",
+            "R",
+            "S",
+            "E",
+            "T",
+            "X",
+            "Z",
+            "R",
+            "R",
+            "R",
+            "W",
+            "Y",
+            "K"
+          ],
+          "groupKeys": [
+            [
+              "W",
+              "E",
+              "R",
+              "Y",
+              "P",
+              "T",
+              "P",
+              "Q"
+            ],
+            [
+              "S",
+              "D",
+              "F",
+              "H",
+              "J",
+              "G",
+              "K",
+              "L"
+            ],
+            [
+              "Z",
+              "X",
+              "C",
+              "B",
+              "B",
+              "N",
+              "M",
+              "N"
+            ]
+          ],
+          "partition": [
+            6,
+            3,
+            5,
+            3,
+            0,
+            1,
+            1,
+            7,
+            0,
+            0,
+            2,
+            0,
+            7,
+            6,
+            6,
+            7,
+            4,
+            6
+          ]
+        }
+      },
+      {
+        "id": "wsz4_m15_bp_9188",
+        "family": "wsz4",
+        "memory": {
+          "g": 8,
+          "lower": 15,
+          "guard": 20,
+          "D": 2,
+          "wy": 0,
+          "occupiedBuckets": 425
+        },
+        "scores": {
+          "cktV52": 9.188097893215248,
+          "cktV51": 9.184443,
+          "doubledV52": 8.936801057705498,
+          "jsDiff": 0.0
+        },
+        "ergonomics": {
+          "leftPinkyPeak": 0.09049055611253948,
+          "rightPinkyPeak": 0.0528579969321845,
+          "maxFingerPeak": 0.29396755718040163,
+          "s2SameFinger": 0.06334164969354741,
+          "homeS2": 0.3932085050104895
+        },
+        "state": {
+          "firstKeys": [
+            "B",
+            "C",
+            "P",
+            "D",
+            "F",
+            "G",
+            "H",
+            "J",
+            "S",
+            "L",
+            "M",
+            "N",
+            "C",
+            "Q",
+            "R",
+            "S",
+            "E",
+            "T",
+            "X",
+            "Z",
+            "R",
+            "R",
+            "R",
+            "W",
+            "Y",
+            "K"
+          ],
+          "groupKeys": [
+            [
+              "W",
+              "E",
+              "R",
+              "Y",
+              "P",
+              "T",
+              "P",
+              "Q"
+            ],
+            [
+              "S",
+              "D",
+              "F",
+              "H",
+              "J",
+              "G",
+              "K",
+              "L"
+            ],
+            [
+              "Z",
+              "X",
+              "C",
+              "B",
+              "Z",
+              "N",
+              "M",
+              "N"
+            ]
+          ],
+          "partition": [
+            6,
+            3,
+            5,
+            4,
+            0,
+            1,
+            1,
+            7,
+            0,
+            0,
+            2,
+            3,
+            7,
+            6,
+            6,
+            7,
+            3,
+            6
+          ]
+        }
+      }
+    ]
   }
 }

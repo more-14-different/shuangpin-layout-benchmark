@@ -397,6 +397,36 @@ class SameCol2121FrontierTests(unittest.TestCase):
         self.assertEqual(by_id["vsplit5_g8_d1_m14_19_9243"]["memory"]["lower"], 14)
         self.assertEqual(by_id["vsplit5_g8_d1_m14_19_9243"]["memory"]["guard"], 19)
 
+    def test_m15_d2_exhaustive_frontier(self):
+        blk = self.data["m15D2ExhaustiveFrontier"]
+        self.assertLess(blk["jsVerification"]["maxScoreDiff"], 1e-12)
+        self.assertLess(blk["jsVerification"]["maxErgoDiff"], 1e-12)
+        by_id = {r["id"]: r for r in blk["layouts"]}
+        wsx5_plm_cols = {"WSX", "EDC", "TGB", "YHN", "PLM"}
+        for row in blk["layouts"]:
+            self.assertEqual(row["memory"]["g"], 8)
+            self.assertEqual(row["memory"]["lower"], 15)
+            self.assertEqual(row["memory"]["guard"], 20)
+            self.assertEqual(row["memory"]["D"], 2)
+            self.assertEqual(row["memory"]["wy"], 0)
+            if row["family"] == "wsx5_plm":
+                gk = row["state"]["groupKeys"]
+                triples = {gk[0][i] + gk[1][i] + gk[2][i] for i in range(len(gk[0]))}
+                self.assertTrue(wsx5_plm_cols.issubset(triples))
+        # Key verified milestones
+        f9160 = by_id["free0_m15_bp_9160"]
+        self.assertLess(f9160["scores"]["cktV52"], 9.160)
+        self.assertGreaterEqual(f9160["memory"]["occupiedBuckets"], 436)
+        self.assertLess(f9160["ergonomics"]["leftPinkyPeak"], 0.0905)
+        self.assertLess(f9160["ergonomics"]["rightPinkyPeak"], 0.0445)
+        w9188 = by_id["wsx5_plm_m15_bp_9188"]
+        self.assertLess(w9188["scores"]["cktV52"], 9.1885)
+        self.assertLess(w9188["ergonomics"]["rightPinkyPeak"], 0.0440)
+        self.assertLess(w9188["ergonomics"]["s2SameFinger"], 0.0550)
+        w9163 = by_id["wsx5_plm_m15_rp64_9163"]
+        self.assertLess(w9163["scores"]["cktV52"], 9.163)
+        self.assertLess(w9163["ergonomics"]["leftPinkyPeak"], 0.0906)
+
 
 if __name__ == "__main__":
     unittest.main()
