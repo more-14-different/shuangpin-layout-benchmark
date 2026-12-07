@@ -477,7 +477,7 @@ function v5() {
 	);
 }
 function detailUI() {
-	return `<script id="qaz7-er-v61-detail">\n(function(){const base=snowJiandaoPolicyPanel;snowJiandaoPolicyPanel=function(native){const old=base(native),c=native.ckt?.v61;if(!c?.scenarios)return old;return old+'<section class="card" data-ckt61-v7="'+esc(native.id)+'"><h3>CKT 6.1 v7 · 五轨复评</h3><p>经典键道／三拼的同参数主分均值为10；五轨四次幂。下表倍数统一放大加辅、选重、扫描、翻页费用；与本页四轨CKT5.2分开归一，不能跨版本直接比较数值。</p>'+uxTable(['费用倍数','本候选 CKT 6.1 v7','原 RP34 的 v7'],[1,2,3,5].map(f=>[String(f)+'×',num(c.scenarios[f],9),num(c.parentScenarios[f],9)]),[],'qaz7-er-v61')+'<p>保留原声母 k→P、s→C，只将 er 从 PHB 移入 QAZ。标准形辅序：'+esc(Object.values(native.contract.wordAuxiliaryPolicy).join('/'))+'。144 种辅序、4096 点费用网格；按最大相对遗憾值选择，平均排名也最低。该布局尚未证明全局最优。</p></section>'}})();\n</script>`;
+	return `<script id="qaz7-er-v61-detail">\n(function(){const base=snowJiandaoPolicyPanel;snowJiandaoPolicyPanel=function(native){const old=base(native),c=native.ckt?.v61;if(native.id!=='T2126-QAZ7-M15-RP34-ER'||!c?.scenarios)return old;return old+'<section class="card" data-ckt61-v7="'+esc(native.id)+'"><h3>CKT 6.1 v7 · 五轨复评</h3><p>经典键道／三拼的同参数主分均值为10；五轨四次幂。下表倍数统一放大加辅、选重、扫描、翻页费用；与本页四轨CKT5.2分开归一，不能跨版本直接比较数值。</p>'+uxTable(['费用倍数','本候选 CKT 6.1 v7','原 RP34 的 v7'],[1,2,3,5].map(f=>[String(f)+'×',num(c.scenarios[f],9),num(c.parentScenarios[f],9)]),[],'qaz7-er-v61')+'<p>保留原声母 k→P、s→C，只将 er 从 PHB 移入 QAZ。标准形辅序：'+esc(Object.values(native.contract.wordAuxiliaryPolicy).join('/'))+'。144 种辅序、4096 点费用网格；按最大相对遗憾值选择，平均排名也最低。该布局尚未证明全局最优。</p></section>'}})();\n</script>`;
 }
 async function stage() {
 	const manifest = read(path.join(WORK, "manifest.json"));
