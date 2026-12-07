@@ -1,0 +1,1937 @@
+{
+  "version": "untoned-2126-ckt61-v7-pareto-20261208-v1",
+  "date": "2026-12-08",
+  "model": {
+    "version": "ckt61-progressive-annealing-v7",
+    "correction": "pair-reading-merge",
+    "profile": "21x26-untoned",
+    "exeHash": "7e7fc872bafa9a7efa92459acd617e002016e47c9776260c6573f69f6dcd3695",
+    "q": [
+      0.24313867940517567,
+      0.4113088372778272,
+      0.1774926497485989,
+      0.11664280707900465,
+      0.051417026489393586
+    ],
+    "policyGrid": "{1,2,3,5}^6 (4096 scenarios, 144 standard word auxiliary policies)",
+    "selectionCriterion": "minimax-relative-regret"
+  },
+  "hardConstraints": {
+    "capacity": [
+      21,
+      26
+    ],
+    "M": "<= 40",
+    "D": "<= 3",
+    "common399Unique": 399,
+    "qzEmpty": true,
+    "zqEmpty": true,
+    "lockedFinalPairs": [
+      [
+        "ing",
+        "uai"
+      ],
+      [
+        "uan",
+        "van"
+      ],
+      [
+        "o",
+        "uo"
+      ],
+      [
+        "iang",
+        "uang"
+      ],
+      [
+        "iong",
+        "ong"
+      ],
+      [
+        "un",
+        "vn"
+      ]
+    ],
+    "auxiliarySemantics": {
+      "toneKeysByTone": "IEUAO",
+      "shapeKeysByMeaning": "AEUIO",
+      "toneDigitsByShapeMeaning": "42310",
+      "auxiliaryClass": "AEUIO"
+    }
+  },
+  "schemes": [
+    {
+      "id": "FINAL_M2_D2_CGX",
+      "role": "D<=2 & 3x/5x high-cognition champion (published in a7_CKT_R11.html)",
+      "capacity": [
+        21,
+        26
+      ],
+      "auxiliarySemantics": {
+        "toneKeysByTone": "IEUAO",
+        "shapeKeysByMeaning": "AEUIO",
+        "toneDigitsByShapeMeaning": "42310",
+        "auxiliaryClass": "AEUIO",
+        "reservedKeys": "AEUIO",
+        "topgongReserve": "AEUIO"
+      },
+      "initialMap": {
+        "b": "B",
+        "p": "P",
+        "m": "M",
+        "f": "F",
+        "d": "D",
+        "t": "T",
+        "n": "N",
+        "l": "L",
+        "g": "G",
+        "k": "K",
+        "h": "H",
+        "j": "J",
+        "q": "F",
+        "x": "Y",
+        "zh": "Q",
+        "ch": "X",
+        "sh": "V",
+        "r": "R",
+        "z": "Z",
+        "c": "C",
+        "s": "S",
+        "A": "J",
+        "E": "J",
+        "O": "J",
+        "W": "Y",
+        "Y": "W",
+        "YU": "W"
+      },
+      "finalMap": {
+        "a": "A",
+        "ai": "X",
+        "an": "O",
+        "ang": "N",
+        "ao": "L",
+        "e": "H",
+        "ei": "C",
+        "en": "D",
+        "eng": "J",
+        "er": "C",
+        "i": "I",
+        "ia": "B",
+        "ian": "S",
+        "iang": "G",
+        "iao": "Z",
+        "ie": "W",
+        "in": "F",
+        "ing": "E",
+        "iong": "M",
+        "iu": "Q",
+        "o": "K",
+        "ong": "M",
+        "ou": "Y",
+        "u": "U",
+        "ua": "S",
+        "uai": "E",
+        "uan": "R",
+        "uang": "G",
+        "ui": "P",
+        "un": "T",
+        "uo": "K",
+        "v": "P",
+        "van": "R",
+        "ve": "V",
+        "vn": "T"
+      },
+      "structureAudit": {
+        "M": 40,
+        "firstLinks": 8,
+        "finalLinks": 32,
+        "D": 2,
+        "ordinaryDisplaced": [
+          "q",
+          "x"
+        ],
+        "V": 2,
+        "displacedVowels": [
+          "e",
+          "o"
+        ],
+        "vFreeOnV": false,
+        "unique399": 399,
+        "qzEmpty": true,
+        "zqEmpty": true,
+        "lockedSixPairsIntact": true,
+        "allNineRc26PairsIntact": true,
+        "common399Ergonomics": {
+          "pinkyP": 0.026153485576957396,
+          "QAZ": 0.08426540758493913,
+          "home": 0.4034185598349402
+        }
+      },
+      "ckt61V7": {
+        "version": "ckt61-progressive-annealing-v7",
+        "correction": "pair-reading-merge",
+        "profile": "21x26-untoned",
+        "exeHash": "7e7fc872bafa9a7efa92459acd617e002016e47c9776260c6573f69f6dcd3695",
+        "score": 8.81458596404546,
+        "scenarios": {
+          "1": 8.81458596404546,
+          "2": 8.659377277384234,
+          "3": 8.58523055178747,
+          "5": 8.518129634569352
+        },
+        "members": {
+          "keytao": {
+            "policyKey": "12/12/24",
+            "policy": {
+              "word2": "12",
+              "word3": "12",
+              "word4": "24"
+            },
+            "score1x": 8.765968592125857,
+            "scenarios": {
+              "1": 8.765968592125857,
+              "2": 8.5932374116351,
+              "3": 8.507958128457602,
+              "5": 8.426700561449758
+            },
+            "maxRelativeRegretPercent": 0.16990085386642326,
+            "meanRelativeRegretPercent": 0.020949055976441245,
+            "meanRank": 6.7158203125,
+            "tracks": [
+              {
+                "aux": 8809139,
+                "cognitive": 2642828450,
+                "keys": 95814008,
+                "length": 29001603,
+                "mass": 29001603,
+                "motor": 3102642087.8089905,
+                "oneMass": 0,
+                "selections": 68,
+                "tasks": 6244
+              },
+              {
+                "aux": 647856338.2664886,
+                "cognitive": 208009632441.36298,
+                "keys": 18075127174.704357,
+                "length": 7145834310,
+                "mass": 3572917155,
+                "motor": 1283876916463.251,
+                "oneMass": 0,
+                "selections": 10805053.186466156,
+                "tasks": 132695
+              },
+              {
+                "aux": 439796096.6792531,
+                "cognitive": 151928886783.77594,
+                "keys": 5392540536.179253,
+                "length": 3303519705,
+                "mass": 1101173235.0000002,
+                "motor": 392757116499.74426,
+                "oneMass": 0,
+                "selections": 18786746.4,
+                "tasks": 72926
+              },
+              {
+                "aux": 345612253.5,
+                "cognitive": 110682577000,
+                "keys": 4488746650.5,
+                "length": 3313203896,
+                "mass": 828300974,
+                "motor": 383019345364.7699,
+                "oneMass": 0,
+                "selections": 7987772,
+                "tasks": 77672
+              },
+              {
+                "aux": 0,
+                "cognitive": 1562118750,
+                "keys": 765696117,
+                "length": 565907378,
+                "mass": 99889932,
+                "motor": 66398344216.14397,
+                "oneMass": 0,
+                "selections": 2352560,
+                "tasks": 77263
+              }
+            ],
+            "feeComponents": [
+              [
+                7212800,
+                1435111,
+                161228,
+                68,
+                559,
+                60
+              ],
+              [
+                556292533.4420822,
+                91563804.8244064,
+                0,
+                10805053.186466156,
+                83380006.33531749,
+                10002329.109235797
+              ],
+              [
+                343291850.07925314,
+                96504246.6,
+                0,
+                18786746.4,
+                112079107.4,
+                10380181.9
+              ],
+              [
+                280690504.5,
+                64921749,
+                0,
+                7987772,
+                34347593,
+                1629527
+              ],
+              [
+                0,
+                0,
+                0,
+                2352560,
+                2958405,
+                8875
+              ]
+            ]
+          },
+          "sanpin": {
+            "policyKey": "21/12/21",
+            "policy": {
+              "word2": "21",
+              "word3": "12",
+              "word4": "21"
+            },
+            "score1x": 8.863203335965064,
+            "scenarios": {
+              "1": 8.863203335965064,
+              "2": 8.725517143133368,
+              "3": 8.662502975117338,
+              "5": 8.609558707688947
+            },
+            "maxRelativeRegretPercent": 0.18573387029478802,
+            "meanRelativeRegretPercent": 0.02120992981896858,
+            "meanRank": 6.635009765625,
+            "tracks": [
+              {
+                "aux": 9064919,
+                "cognitive": 2724042950,
+                "keys": 96073306,
+                "length": 29001603,
+                "mass": 29001603,
+                "motor": 3121917718.737251,
+                "oneMass": 0,
+                "selections": 3280,
+                "tasks": 6244
+              },
+              {
+                "aux": 649207420.2039804,
+                "cognitive": 215331366683.21887,
+                "keys": 18080280773.478992,
+                "length": 7145834310,
+                "mass": 3572917155,
+                "motor": 1286378816941.9177,
+                "oneMass": 0,
+                "selections": 16321092.946384838,
+                "tasks": 132695
+              },
+              {
+                "aux": 436336353.7912603,
+                "cognitive": 159673232967.37808,
+                "keys": 5383762545.79126,
+                "length": 3303519705,
+                "mass": 1101173235.0000002,
+                "motor": 392010490444.56555,
+                "oneMass": 0,
+                "selections": 26632188.4,
+                "tasks": 72926
+              },
+              {
+                "aux": 344173570.5,
+                "cognitive": 116014601950,
+                "keys": 4488499473.5,
+                "length": 3313203896,
+                "mass": 828300974,
+                "motor": 385873791570.4229,
+                "oneMass": 0,
+                "selections": 14714993,
+                "tasks": 77672
+              },
+              {
+                "aux": 0,
+                "cognitive": 1562118750,
+                "keys": 765696117,
+                "length": 565907378,
+                "mass": 99889932,
+                "motor": 66398344216.14397,
+                "oneMass": 0,
+                "selections": 2352560,
+                "tasks": 77263
+              }
+            ],
+            "feeComponents": [
+              [
+                7211373,
+                1582162,
+                271384,
+                3280,
+                30517,
+                3578
+              ],
+              [
+                551590086.6272602,
+                97617333.57672042,
+                0,
+                16321092.946384838,
+                125084809.40556389,
+                15074147.946384838
+              ],
+              [
+                336890243.07925314,
+                99446110.71200716,
+                0,
+                26632188.4,
+                162972899.4,
+                15481229.4
+              ],
+              [
+                274002764.5,
+                70170806,
+                0,
+                14714993,
+                61744502,
+                2821033
+              ],
+              [
+                0,
+                0,
+                0,
+                2352560,
+                2958405,
+                8875
+              ]
+            ]
+          }
+        }
+      },
+      "headToHead4096": {
+        "cohort": [
+          "FINAL_M2_D2_CGX",
+          "SH_R_V_SOLO_WJ",
+          "SH_R_V_SOLO",
+          "SH_R_ALL9PAIRS",
+          "RC26_BASELINE"
+        ],
+        "firstPlaceWins": 2702,
+        "firstPlaceShare": 0.65966796875,
+        "meanRank": 1.591796875,
+        "maxRelativeRegretPercent": 0.1732630683839851,
+        "meanRelativeRegretPercent": 0.015537499586914532,
+        "beatsFinalM2D2CgxMean": 0,
+        "beatsFinalM2D2CgxShape": 0,
+        "beatsFinalM2D2CgxTone": 0
+      }
+    },
+    {
+      "id": "SH_R_V_SOLO_WJ",
+      "role": "1x speed + ergonomics champion (M40/D3, v solo on V, retains RC26 W->J & AEO->Y)",
+      "capacity": [
+        21,
+        26
+      ],
+      "auxiliarySemantics": {
+        "toneKeysByTone": "IEUAO",
+        "shapeKeysByMeaning": "AEUIO",
+        "toneDigitsByShapeMeaning": "42310",
+        "auxiliaryClass": "AEUIO",
+        "reservedKeys": "AEUIO",
+        "topgongReserve": "AEUIO"
+      },
+      "initialMap": {
+        "b": "B",
+        "p": "P",
+        "m": "M",
+        "f": "F",
+        "d": "D",
+        "t": "T",
+        "n": "N",
+        "l": "L",
+        "g": "G",
+        "k": "K",
+        "h": "H",
+        "j": "J",
+        "q": "F",
+        "x": "Y",
+        "zh": "Q",
+        "ch": "X",
+        "sh": "R",
+        "r": "V",
+        "z": "Z",
+        "c": "C",
+        "s": "S",
+        "A": "Y",
+        "E": "Y",
+        "O": "Y",
+        "W": "J",
+        "Y": "W",
+        "YU": "W"
+      },
+      "finalMap": {
+        "a": "A",
+        "ai": "X",
+        "an": "O",
+        "ang": "N",
+        "ao": "P",
+        "e": "H",
+        "ei": "C",
+        "en": "D",
+        "eng": "R",
+        "er": "C",
+        "i": "I",
+        "ia": "B",
+        "ian": "S",
+        "iang": "G",
+        "iao": "Z",
+        "ie": "W",
+        "in": "F",
+        "ing": "E",
+        "iong": "J",
+        "iu": "Q",
+        "o": "K",
+        "ong": "J",
+        "ou": "Y",
+        "u": "U",
+        "ua": "S",
+        "uai": "E",
+        "uan": "M",
+        "uang": "G",
+        "ui": "L",
+        "un": "T",
+        "uo": "K",
+        "v": "V",
+        "van": "M",
+        "ve": "L",
+        "vn": "T"
+      },
+      "structureAudit": {
+        "M": 40,
+        "firstLinks": 9,
+        "finalLinks": 31,
+        "D": 3,
+        "ordinaryDisplaced": [
+          "q",
+          "x",
+          "r"
+        ],
+        "V": 2,
+        "displacedVowels": [
+          "e",
+          "o"
+        ],
+        "vFreeOnV": true,
+        "unique399": 399,
+        "qzEmpty": true,
+        "zqEmpty": true,
+        "lockedSixPairsIntact": true,
+        "allNineRc26PairsIntact": false,
+        "common399Ergonomics": {
+          "pinkyP": 0.02267450844657153,
+          "QAZ": 0.08426540758493913,
+          "home": 0.4186189076101314
+        }
+      },
+      "ckt61V7": {
+        "version": "ckt61-progressive-annealing-v7",
+        "correction": "pair-reading-merge",
+        "profile": "21x26-untoned",
+        "exeHash": "7e7fc872bafa9a7efa92459acd617e002016e47c9776260c6573f69f6dcd3695",
+        "score": 8.801605723165535,
+        "scenarios": {
+          "1": 8.801605723165535,
+          "2": 8.6599742480754,
+          "3": 8.59299466127485,
+          "5": 8.533167482598714
+        },
+        "members": {
+          "keytao": {
+            "policyKey": "12/12/21",
+            "policy": {
+              "word2": "12",
+              "word3": "12",
+              "word4": "21"
+            },
+            "score1x": 8.748997977943835,
+            "scenarios": {
+              "1": 8.748997977943835,
+              "2": 8.589197984360581,
+              "3": 8.510771628554075,
+              "5": 8.436474547150794
+            },
+            "maxRelativeRegretPercent": 0.17273608326230272,
+            "meanRelativeRegretPercent": 0.02526304220560699,
+            "meanRank": 7.149658203125,
+            "tracks": [
+              {
+                "aux": 8809139,
+                "cognitive": 2642828450,
+                "keys": 95814008,
+                "length": 29001603,
+                "mass": 29001603,
+                "motor": 3050006589.840981,
+                "oneMass": 0,
+                "selections": 68,
+                "tasks": 6244
+              },
+              {
+                "aux": 648401152.2664886,
+                "cognitive": 208203104303.87247,
+                "keys": 18075445677.98563,
+                "length": 7145834310,
+                "mass": 3572917155,
+                "motor": 1283746342117.1333,
+                "oneMass": 0,
+                "selections": 10807884.186466156,
+                "tasks": 132695
+              },
+              {
+                "aux": 450243150.1792531,
+                "cognitive": 155375536083.77594,
+                "keys": 5402892798.579252,
+                "length": 3303519705,
+                "mass": 1101173235.0000002,
+                "motor": 391989888220.48706,
+                "oneMass": 0,
+                "selections": 19417078.4,
+                "tasks": 72926
+              },
+              {
+                "aux": 356143440.5,
+                "cognitive": 114547403750,
+                "keys": 4499374591.5,
+                "length": 3313203896,
+                "mass": 828300974,
+                "motor": 380747019724.1594,
+                "oneMass": 0,
+                "selections": 8778409,
+                "tasks": 77672
+              },
+              {
+                "aux": 0,
+                "cognitive": 1646676150,
+                "keys": 765695422,
+                "length": 565907378,
+                "mass": 99889932,
+                "motor": 65716365525.39379,
+                "oneMass": 0,
+                "selections": 2484256,
+                "tasks": 77263
+              }
+            ],
+            "feeComponents": [
+              [
+                7212800,
+                1435111,
+                161228,
+                68,
+                559,
+                60
+              ],
+              [
+                556807184.4420823,
+                91593967.8244064,
+                0,
+                10807884.186466156,
+                83695443.89786488,
+                10044186.39050949
+              ],
+              [
+                349975669.57925314,
+                100267480.6,
+                0,
+                19417078.4,
+                111549419,
+                10249576.8
+              ],
+              [
+                289132117.5,
+                67011323,
+                0,
+                8778409,
+                38388838,
+                1726281
+              ],
+              [
+                0,
+                0,
+                0,
+                2484256,
+                3073371,
+                8180
+              ]
+            ]
+          },
+          "sanpin": {
+            "policyKey": "21/12/12",
+            "policy": {
+              "word2": "21",
+              "word3": "12",
+              "word4": "12"
+            },
+            "score1x": 8.854213468387234,
+            "scenarios": {
+              "1": 8.854213468387234,
+              "2": 8.730750511790218,
+              "3": 8.675217693995624,
+              "5": 8.629860418046633
+            },
+            "maxRelativeRegretPercent": 0.197080614472776,
+            "meanRelativeRegretPercent": 0.048096898805532064,
+            "meanRank": 9.4755859375,
+            "tracks": [
+              {
+                "aux": 9064919,
+                "cognitive": 2724042950,
+                "keys": 96073306,
+                "length": 29001603,
+                "mass": 29001603,
+                "motor": 3081664795.3084517,
+                "oneMass": 0,
+                "selections": 3280,
+                "tasks": 6244
+              },
+              {
+                "aux": 649453450.2039804,
+                "cognitive": 215833470058.21887,
+                "keys": 18081167685.478992,
+                "length": 7145834310,
+                "mass": 3572917155,
+                "motor": 1286820419454.1963,
+                "oneMass": 0,
+                "selections": 16324771.946384838,
+                "tasks": 132695
+              },
+              {
+                "aux": 444861145.2912603,
+                "cognitive": 163535899292.37808,
+                "keys": 5394083989.691259,
+                "length": 3303519705,
+                "mass": 1101173235.0000002,
+                "motor": 391151214977.07434,
+                "oneMass": 0,
+                "selections": 27664862.9,
+                "tasks": 72926
+              },
+              {
+                "aux": 354716730,
+                "cognitive": 121085147300,
+                "keys": 4498801795,
+                "length": 3313203896,
+                "mass": 828300974,
+                "motor": 382451488932.2102,
+                "oneMass": 0,
+                "selections": 17423783,
+                "tasks": 77672
+              },
+              {
+                "aux": 0,
+                "cognitive": 1646676150,
+                "keys": 765695422,
+                "length": 565907378,
+                "mass": 99889932,
+                "motor": 65716365525.39379,
+                "oneMass": 0,
+                "selections": 2484256,
+                "tasks": 77263
+              }
+            ],
+            "feeComponents": [
+              [
+                7211373,
+                1582162,
+                271384,
+                3280,
+                30517,
+                3578
+              ],
+              [
+                551892626.6272602,
+                97560823.57672042,
+                0,
+                16324771.946384838,
+                128564850.90556389,
+                15914430.946384838
+              ],
+              [
+                343536796.07925314,
+                101324349.21200716,
+                0,
+                27664862.9,
+                170636933.5,
+                16489304.3
+              ],
+              [
+                280492712.5,
+                74224017.5,
+                0,
+                17423783,
+                68836000,
+                2580195
+              ],
+              [
+                0,
+                0,
+                0,
+                2484256,
+                3073371,
+                8180
+              ]
+            ]
+          }
+        }
+      },
+      "headToHead4096": {
+        "cohort": [
+          "FINAL_M2_D2_CGX",
+          "SH_R_V_SOLO_WJ",
+          "SH_R_V_SOLO",
+          "SH_R_ALL9PAIRS",
+          "RC26_BASELINE"
+        ],
+        "firstPlaceWins": 416,
+        "firstPlaceShare": 0.1015625,
+        "meanRank": 3.239990234375,
+        "maxRelativeRegretPercent": 0.19205000313550125,
+        "meanRelativeRegretPercent": 0.07012925124327966,
+        "beatsFinalM2D2CgxMean": 897,
+        "beatsFinalM2D2CgxShape": 2076,
+        "beatsFinalM2D2CgxTone": 276
+      }
+    },
+    {
+      "id": "SH_R_V_SOLO",
+      "role": "1x-2x & global 4096-point minimax-regret champion (M40/D3, v solo on V)",
+      "capacity": [
+        21,
+        26
+      ],
+      "auxiliarySemantics": {
+        "toneKeysByTone": "IEUAO",
+        "shapeKeysByMeaning": "AEUIO",
+        "toneDigitsByShapeMeaning": "42310",
+        "auxiliaryClass": "AEUIO",
+        "reservedKeys": "AEUIO",
+        "topgongReserve": "AEUIO"
+      },
+      "initialMap": {
+        "b": "B",
+        "p": "P",
+        "m": "M",
+        "f": "F",
+        "d": "D",
+        "t": "T",
+        "n": "N",
+        "l": "L",
+        "g": "G",
+        "k": "K",
+        "h": "H",
+        "j": "J",
+        "q": "F",
+        "x": "Y",
+        "zh": "Q",
+        "ch": "X",
+        "sh": "R",
+        "r": "V",
+        "z": "Z",
+        "c": "C",
+        "s": "S",
+        "A": "J",
+        "E": "J",
+        "O": "J",
+        "W": "Y",
+        "Y": "W",
+        "YU": "W"
+      },
+      "finalMap": {
+        "a": "A",
+        "ai": "X",
+        "an": "O",
+        "ang": "N",
+        "ao": "P",
+        "e": "H",
+        "ei": "C",
+        "en": "D",
+        "eng": "R",
+        "er": "C",
+        "i": "I",
+        "ia": "B",
+        "ian": "S",
+        "iang": "G",
+        "iao": "Z",
+        "ie": "W",
+        "in": "F",
+        "ing": "E",
+        "iong": "J",
+        "iu": "Q",
+        "o": "K",
+        "ong": "J",
+        "ou": "Y",
+        "u": "U",
+        "ua": "S",
+        "uai": "E",
+        "uan": "M",
+        "uang": "G",
+        "ui": "L",
+        "un": "T",
+        "uo": "K",
+        "v": "V",
+        "van": "M",
+        "ve": "L",
+        "vn": "T"
+      },
+      "structureAudit": {
+        "M": 40,
+        "firstLinks": 9,
+        "finalLinks": 31,
+        "D": 3,
+        "ordinaryDisplaced": [
+          "q",
+          "x",
+          "r"
+        ],
+        "V": 2,
+        "displacedVowels": [
+          "e",
+          "o"
+        ],
+        "vFreeOnV": true,
+        "unique399": 399,
+        "qzEmpty": true,
+        "zqEmpty": true,
+        "lockedSixPairsIntact": true,
+        "allNineRc26PairsIntact": false,
+        "common399Ergonomics": {
+          "pinkyP": 0.02267450844657153,
+          "QAZ": 0.08426540758493913,
+          "home": 0.4060493456281253
+        }
+      },
+      "ckt61V7": {
+        "version": "ckt61-progressive-annealing-v7",
+        "correction": "pair-reading-merge",
+        "profile": "21x26-untoned",
+        "exeHash": "7e7fc872bafa9a7efa92459acd617e002016e47c9776260c6573f69f6dcd3695",
+        "score": 8.803745860941046,
+        "scenarios": {
+          "1": 8.803745860941046,
+          "2": 8.658361476897213,
+          "3": 8.589387085188486,
+          "5": 8.527367085871838
+        },
+        "members": {
+          "keytao": {
+            "policyKey": "12/21/12",
+            "policy": {
+              "word2": "12",
+              "word3": "21",
+              "word4": "12"
+            },
+            "score1x": 8.751189041176152,
+            "scenarios": {
+              "1": 8.751189041176152,
+              "2": 8.588834288023484,
+              "3": 8.509041102799273,
+              "5": 8.433244075423032
+            },
+            "maxRelativeRegretPercent": 0.17104483347354027,
+            "meanRelativeRegretPercent": 0.039641700830427284,
+            "meanRank": 12.3974609375,
+            "tracks": [
+              {
+                "aux": 8809139,
+                "cognitive": 2642828450,
+                "keys": 95814008,
+                "length": 29001603,
+                "mass": 29001603,
+                "motor": 3052618045.595334,
+                "oneMass": 0,
+                "selections": 68,
+                "tasks": 6244
+              },
+              {
+                "aux": 647832841.9193883,
+                "cognitive": 208067901931.55264,
+                "keys": 18075200252.332733,
+                "length": 7145834310,
+                "mass": 3572917155,
+                "motor": 1285859827719.0593,
+                "oneMass": 0,
+                "selections": 10805053.186466156,
+                "tasks": 132695
+              },
+              {
+                "aux": 451229313.3105521,
+                "cognitive": 154109830323.16565,
+                "keys": 5402646177.310552,
+                "length": 3303519705,
+                "mass": 1101173235.0000002,
+                "motor": 392401441977.3601,
+                "oneMass": 0,
+                "selections": 17045043.9,
+                "tasks": 72926
+              },
+              {
+                "aux": 349571018.5,
+                "cognitive": 113709531900,
+                "keys": 4493079118.5,
+                "length": 3313203896,
+                "mass": 828300974,
+                "motor": 380526534330.1093,
+                "oneMass": 0,
+                "selections": 10091836,
+                "tasks": 77672
+              },
+              {
+                "aux": 0,
+                "cognitive": 1562118750,
+                "keys": 765696117,
+                "length": 565907378,
+                "mass": 99889932,
+                "motor": 65812443615.40561,
+                "oneMass": 0,
+                "selections": 2352560,
+                "tasks": 77263
+              }
+            ],
+            "feeComponents": [
+              [
+                7212800,
+                1435111,
+                161228,
+                68,
+                559,
+                60
+              ],
+              [
+                556290099.0949819,
+                91542742.8244064,
+                0,
+                10805053.186466156,
+                84031372.36886704,
+                10111496.08470992
+              ],
+              [
+                350715983.07925314,
+                100513330.23129894,
+                0,
+                17045043.9,
+                108052760.4,
+                10371239.9
+              ],
+              [
+                284272459.5,
+                65298559,
+                0,
+                10091836,
+                43643115,
+                2003230
+              ],
+              [
+                0,
+                0,
+                0,
+                2352560,
+                2958405,
+                8875
+              ]
+            ]
+          },
+          "sanpin": {
+            "policyKey": "21/12/12",
+            "policy": {
+              "word2": "21",
+              "word3": "12",
+              "word4": "12"
+            },
+            "score1x": 8.856302680705937,
+            "scenarios": {
+              "1": 8.856302680705937,
+              "2": 8.727888665770939,
+              "3": 8.669733067577699,
+              "5": 8.621490096320642
+            },
+            "maxRelativeRegretPercent": 0.2297008875063084,
+            "meanRelativeRegretPercent": 0.06064848752541336,
+            "meanRank": 16.420654296875,
+            "tracks": [
+              {
+                "aux": 9064919,
+                "cognitive": 2724042950,
+                "keys": 96073306,
+                "length": 29001603,
+                "mass": 29001603,
+                "motor": 3084234122.681429,
+                "oneMass": 0,
+                "selections": 3280,
+                "tasks": 6244
+              },
+              {
+                "aux": 649221790.2039804,
+                "cognitive": 215411117308.21887,
+                "keys": 18080531515.478992,
+                "length": 7145834310,
+                "mass": 3572917155,
+                "motor": 1288927838625.441,
+                "oneMass": 0,
+                "selections": 16321092.946384838,
+                "tasks": 132695
+              },
+              {
+                "aux": 445009421.7912603,
+                "cognitive": 161591686742.37808,
+                "keys": 5392330849.29126,
+                "length": 3303519705,
+                "mass": 1101173235.0000002,
+                "motor": 392305240463.86273,
+                "oneMass": 0,
+                "selections": 25531540.9,
+                "tasks": 72926
+              },
+              {
+                "aux": 351924019.5,
+                "cognitive": 119769284750,
+                "keys": 4495981879.5,
+                "length": 3313203896,
+                "mass": 828300974,
+                "motor": 383023354735.2925,
+                "oneMass": 0,
+                "selections": 16795701,
+                "tasks": 77672
+              },
+              {
+                "aux": 0,
+                "cognitive": 1562118750,
+                "keys": 765696117,
+                "length": 565907378,
+                "mass": 99889932,
+                "motor": 65812443615.40561,
+                "oneMass": 0,
+                "selections": 2352560,
+                "tasks": 77263
+              }
+            ],
+            "feeComponents": [
+              [
+                7211373,
+                1582162,
+                271384,
+                3280,
+                30517,
+                3578
+              ],
+              [
+                551610963.6272602,
+                97610826.57672042,
+                0,
+                16321092.946384838,
+                125531019.90556389,
+                15251244.946384838
+              ],
+              [
+                342652643.07925314,
+                102356778.71200716,
+                0,
+                25531540.9,
+                162178336.9,
+                15536729.4
+              ],
+              [
+                277609226.5,
+                74314793,
+                0,
+                16795701,
+                66975226,
+                2552990
+              ],
+              [
+                0,
+                0,
+                0,
+                2352560,
+                2958405,
+                8875
+              ]
+            ]
+          }
+        }
+      },
+      "headToHead4096": {
+        "cohort": [
+          "FINAL_M2_D2_CGX",
+          "SH_R_V_SOLO_WJ",
+          "SH_R_V_SOLO",
+          "SH_R_ALL9PAIRS",
+          "RC26_BASELINE"
+        ],
+        "firstPlaceWins": 978,
+        "firstPlaceShare": 0.23876953125,
+        "meanRank": 2.025146484375,
+        "maxRelativeRegretPercent": 0.11646763410794851,
+        "meanRelativeRegretPercent": 0.032426519822056965,
+        "beatsFinalM2D2CgxMean": 1374,
+        "beatsFinalM2D2CgxShape": 2453,
+        "beatsFinalM2D2CgxTone": 548
+      }
+    },
+    {
+      "id": "SH_R_ALL9PAIRS",
+      "role": "All-9-RC26-pairs-intact D3 sh<->r + ui/v->V frontier (M40/D3)",
+      "capacity": [
+        21,
+        26
+      ],
+      "auxiliarySemantics": {
+        "toneKeysByTone": "IEUAO",
+        "shapeKeysByMeaning": "AEUIO",
+        "toneDigitsByShapeMeaning": "42310",
+        "auxiliaryClass": "AEUIO",
+        "reservedKeys": "AEUIO",
+        "topgongReserve": "AEUIO"
+      },
+      "initialMap": {
+        "b": "B",
+        "p": "P",
+        "m": "M",
+        "f": "F",
+        "d": "D",
+        "t": "T",
+        "n": "N",
+        "l": "L",
+        "g": "G",
+        "k": "K",
+        "h": "H",
+        "j": "J",
+        "q": "F",
+        "x": "Y",
+        "zh": "Q",
+        "ch": "X",
+        "sh": "R",
+        "r": "V",
+        "z": "Z",
+        "c": "C",
+        "s": "S",
+        "A": "J",
+        "E": "J",
+        "O": "J",
+        "W": "Y",
+        "Y": "W",
+        "YU": "W"
+      },
+      "finalMap": {
+        "a": "A",
+        "ai": "X",
+        "an": "O",
+        "ang": "N",
+        "ao": "P",
+        "e": "L",
+        "ei": "C",
+        "en": "D",
+        "eng": "J",
+        "er": "C",
+        "i": "I",
+        "ia": "B",
+        "ian": "S",
+        "iang": "G",
+        "iao": "Z",
+        "ie": "W",
+        "in": "F",
+        "ing": "E",
+        "iong": "M",
+        "iu": "Q",
+        "o": "K",
+        "ong": "M",
+        "ou": "Y",
+        "u": "U",
+        "ua": "S",
+        "uai": "E",
+        "uan": "H",
+        "uang": "G",
+        "ui": "V",
+        "un": "T",
+        "uo": "K",
+        "v": "V",
+        "van": "H",
+        "ve": "R",
+        "vn": "T"
+      },
+      "structureAudit": {
+        "M": 40,
+        "firstLinks": 9,
+        "finalLinks": 31,
+        "D": 3,
+        "ordinaryDisplaced": [
+          "q",
+          "x",
+          "r"
+        ],
+        "V": 2,
+        "displacedVowels": [
+          "e",
+          "o"
+        ],
+        "vFreeOnV": true,
+        "unique399": 399,
+        "qzEmpty": true,
+        "zqEmpty": true,
+        "lockedSixPairsIntact": true,
+        "allNineRc26PairsIntact": true,
+        "common399Ergonomics": {
+          "pinkyP": 0.02267450844657153,
+          "QAZ": 0.08426540758493913,
+          "home": 0.39660258297371304
+        }
+      },
+      "ckt61V7": {
+        "version": "ckt61-progressive-annealing-v7",
+        "correction": "pair-reading-merge",
+        "profile": "21x26-untoned",
+        "exeHash": "7e7fc872bafa9a7efa92459acd617e002016e47c9776260c6573f69f6dcd3695",
+        "score": 8.811295360707712,
+        "scenarios": {
+          "1": 8.811295360707712,
+          "2": 8.661993568195793,
+          "3": 8.59072021087394,
+          "5": 8.526055166138857
+        },
+        "members": {
+          "keytao": {
+            "policyKey": "12/21/12",
+            "policy": {
+              "word2": "12",
+              "word3": "21",
+              "word4": "12"
+            },
+            "score1x": 8.760063391806955,
+            "scenarios": {
+              "1": 8.760063391806955,
+              "2": 8.593892469262054,
+              "3": 8.51194254581269,
+              "5": 8.433684105593303
+            },
+            "maxRelativeRegretPercent": 0.16880440559637466,
+            "meanRelativeRegretPercent": 0.0331593080356634,
+            "meanRank": 11.924072265625,
+            "tracks": [
+              {
+                "aux": 8809139,
+                "cognitive": 2642828450,
+                "keys": 95814008,
+                "length": 29001603,
+                "mass": 29001603,
+                "motor": 3086901644.1317735,
+                "oneMass": 0,
+                "selections": 68,
+                "tasks": 6244
+              },
+              {
+                "aux": 647926008.4193883,
+                "cognitive": 207947977331.55264,
+                "keys": 18075010801.832733,
+                "length": 7145834310,
+                "mass": 3572917155,
+                "motor": 1286260231383.1748,
+                "oneMass": 0,
+                "selections": 10805053.186466156,
+                "tasks": 132695
+              },
+              {
+                "aux": 444577799.3105521,
+                "cognitive": 151748700573.16565,
+                "keys": 5397134341.810552,
+                "length": 3303519705,
+                "mass": 1101173235.0000002,
+                "motor": 392246874889.85864,
+                "oneMass": 0,
+                "selections": 16439825.9,
+                "tasks": 72926
+              },
+              {
+                "aux": 347757172.5,
+                "cognitive": 113946534600,
+                "keys": 4491616543.5,
+                "length": 3313203896,
+                "mass": 828300974,
+                "motor": 380285258558.0163,
+                "oneMass": 0,
+                "selections": 10844570,
+                "tasks": 77672
+              },
+              {
+                "aux": 0,
+                "cognitive": 1562118750,
+                "keys": 765696117,
+                "length": 565907378,
+                "mass": 99889932,
+                "motor": 65812443615.40561,
+                "oneMass": 0,
+                "selections": 2352560,
+                "tasks": 77263
+              }
+            ],
+            "feeComponents": [
+              [
+                7212800,
+                1435111,
+                161228,
+                68,
+                559,
+                60
+              ],
+              [
+                556383377.5949819,
+                91542630.8244064,
+                0,
+                10805053.186466156,
+                82776765.36886704,
+                9827682.08470992
+              ],
+              [
+                346425820.57925314,
+                98151978.73129894,
+                0,
+                16439825.9,
+                107160731.4,
+                10511428.9
+              ],
+              [
+                281103000.5,
+                66654172,
+                0,
+                10844570,
+                48125811,
+                2354501
+              ],
+              [
+                0,
+                0,
+                0,
+                2352560,
+                2958405,
+                8875
+              ]
+            ]
+          },
+          "sanpin": {
+            "policyKey": "21/12/21",
+            "policy": {
+              "word2": "21",
+              "word3": "12",
+              "word4": "21"
+            },
+            "score1x": 8.862527329608469,
+            "scenarios": {
+              "1": 8.862527329608469,
+              "2": 8.730094667129533,
+              "3": 8.669497875935189,
+              "5": 8.618426226684413
+            },
+            "maxRelativeRegretPercent": 0.21571166196623592,
+            "meanRelativeRegretPercent": 0.03462131232289894,
+            "meanRank": 14.266357421875,
+            "tracks": [
+              {
+                "aux": 9064919,
+                "cognitive": 2724042950,
+                "keys": 96073306,
+                "length": 29001603,
+                "mass": 29001603,
+                "motor": 3116956098.8724933,
+                "oneMass": 0,
+                "selections": 3280,
+                "tasks": 6244
+              },
+              {
+                "aux": 649246552.2039804,
+                "cognitive": 215307079483.21887,
+                "keys": 18080348393.478992,
+                "length": 7145834310,
+                "mass": 3572917155,
+                "motor": 1289898834631.9626,
+                "oneMass": 0,
+                "selections": 16321092.946384838,
+                "tasks": 132695
+              },
+              {
+                "aux": 436768315.2912603,
+                "cognitive": 159646788942.37808,
+                "keys": 5384165686.79126,
+                "length": 3303519705,
+                "mass": 1101173235.0000002,
+                "motor": 390830684235.26,
+                "oneMass": 0,
+                "selections": 26491770.4,
+                "tasks": 72926
+              },
+              {
+                "aux": 347354210.5,
+                "cognitive": 118313087200,
+                "keys": 4491882835.5,
+                "length": 3313203896,
+                "mass": 828300974,
+                "motor": 383572649638.30096,
+                "oneMass": 0,
+                "selections": 16337515,
+                "tasks": 77672
+              },
+              {
+                "aux": 0,
+                "cognitive": 1562118750,
+                "keys": 765696117,
+                "length": 565907378,
+                "mass": 99889932,
+                "motor": 65812443615.40561,
+                "oneMass": 0,
+                "selections": 2352560,
+                "tasks": 77263
+              }
+            ],
+            "feeComponents": [
+              [
+                7211373,
+                1582162,
+                271384,
+                3280,
+                30517,
+                3578
+              ],
+              [
+                551632188.6272602,
+                97614363.57672042,
+                0,
+                16321092.946384838,
+                124474505.40556389,
+                15055775.946384838
+              ],
+              [
+                337144258.07925314,
+                99624057.21200716,
+                0,
+                26491770.4,
+                161903067.9,
+                15420262.4
+              ],
+              [
+                275650821.5,
+                71703389,
+                0,
+                16337515,
+                67943771,
+                3023755
+              ],
+              [
+                0,
+                0,
+                0,
+                2352560,
+                2958405,
+                8875
+              ]
+            ]
+          }
+        }
+      },
+      "headToHead4096": {
+        "cohort": [
+          "FINAL_M2_D2_CGX",
+          "SH_R_V_SOLO_WJ",
+          "SH_R_V_SOLO",
+          "SH_R_ALL9PAIRS",
+          "RC26_BASELINE"
+        ],
+        "firstPlaceWins": 0,
+        "firstPlaceShare": 0.0,
+        "meanRank": 3.14306640625,
+        "maxRelativeRegretPercent": 0.14517887021117126,
+        "meanRelativeRegretPercent": 0.06410526202564411,
+        "beatsFinalM2D2CgxMean": 153,
+        "beatsFinalM2D2CgxShape": 701,
+        "beatsFinalM2D2CgxTone": 12
+      }
+    },
+    {
+      "id": "RC26_BASELINE",
+      "role": "Production RC26-39a5bfdc045342cd reference baseline",
+      "capacity": [
+        21,
+        26
+      ],
+      "auxiliarySemantics": {
+        "toneKeysByTone": "IEUAO",
+        "shapeKeysByMeaning": "AEUIO",
+        "toneDigitsByShapeMeaning": "42310",
+        "auxiliaryClass": "AEUIO",
+        "reservedKeys": "AEUIO",
+        "topgongReserve": "AEUIO"
+      },
+      "initialMap": {
+        "b": "B",
+        "p": "P",
+        "m": "M",
+        "f": "F",
+        "d": "D",
+        "t": "T",
+        "n": "N",
+        "l": "L",
+        "g": "G",
+        "k": "K",
+        "h": "H",
+        "j": "J",
+        "q": "F",
+        "x": "Y",
+        "zh": "S",
+        "ch": "X",
+        "sh": "V",
+        "r": "R",
+        "z": "Z",
+        "c": "C",
+        "s": "Q",
+        "A": "Y",
+        "E": "Y",
+        "O": "Y",
+        "W": "J",
+        "Y": "W",
+        "YU": "W"
+      },
+      "finalMap": {
+        "a": "A",
+        "ai": "F",
+        "an": "L",
+        "ang": "N",
+        "ao": "K",
+        "e": "H",
+        "ei": "E",
+        "en": "D",
+        "eng": "J",
+        "er": "E",
+        "i": "I",
+        "ia": "B",
+        "ian": "S",
+        "iang": "C",
+        "iao": "X",
+        "ie": "Z",
+        "in": "R",
+        "ing": "Q",
+        "iong": "M",
+        "iu": "W",
+        "o": "O",
+        "ong": "M",
+        "ou": "Y",
+        "u": "U",
+        "ua": "S",
+        "uai": "Q",
+        "uan": "T",
+        "uang": "C",
+        "ui": "P",
+        "un": "G",
+        "uo": "O",
+        "v": "P",
+        "van": "T",
+        "ve": "V",
+        "vn": "G"
+      },
+      "structureAudit": {
+        "M": 40,
+        "firstLinks": 9,
+        "finalLinks": 31,
+        "D": 3,
+        "ordinaryDisplaced": [
+          "q",
+          "x",
+          "s"
+        ],
+        "V": 1,
+        "displacedVowels": [
+          "e"
+        ],
+        "vFreeOnV": false,
+        "unique399": 399,
+        "qzEmpty": true,
+        "zqEmpty": true,
+        "lockedSixPairsIntact": true,
+        "allNineRc26PairsIntact": true,
+        "common399Ergonomics": {
+          "pinkyP": 0.026153485576957396,
+          "QAZ": 0.07358355706768531,
+          "home": 0.44118351758034274
+        }
+      },
+      "ckt61V7": {
+        "version": "ckt61-progressive-annealing-v7",
+        "correction": "pair-reading-merge",
+        "profile": "21x26-untoned",
+        "exeHash": "7e7fc872bafa9a7efa92459acd617e002016e47c9776260c6573f69f6dcd3695",
+        "score": 8.85455781655763,
+        "scenarios": {
+          "1": 8.85455781655763,
+          "2": 8.716164320340328,
+          "3": 8.650650359171179,
+          "5": 8.592623391074616
+        },
+        "members": {
+          "keytao": {
+            "policyKey": "21/12/21",
+            "policy": {
+              "word2": "21",
+              "word3": "12",
+              "word4": "21"
+            },
+            "score1x": 8.803159846753019,
+            "scenarios": {
+              "1": 8.803159846753019,
+              "2": 8.647269325219927,
+              "3": 8.570836550832432,
+              "5": 8.499062967920693
+            },
+            "maxRelativeRegretPercent": 0.1786228846327898,
+            "meanRelativeRegretPercent": 0.034126417184425564,
+            "meanRank": 7.948974609375,
+            "tracks": [
+              {
+                "aux": 8809139,
+                "cognitive": 2642828450,
+                "keys": 95814008,
+                "length": 29001603,
+                "mass": 29001603,
+                "motor": 3084744643.268641,
+                "oneMass": 0,
+                "selections": 68,
+                "tasks": 6244
+              },
+              {
+                "aux": 653724368.9489796,
+                "cognitive": 210350210563.2864,
+                "keys": 18134252552.03853,
+                "length": 7145834310,
+                "mass": 3572917155,
+                "motor": 1286307615086.9739,
+                "oneMass": 0,
+                "selections": 11258636.167690123,
+                "tasks": 132695
+              },
+              {
+                "aux": 462341177.0672459,
+                "cognitive": 158191750800.1738,
+                "keys": 5404655400.855238,
+                "length": 3303519705,
+                "mass": 1101173235.0000002,
+                "motor": 391840602306.55914,
+                "oneMass": 0,
+                "selections": 18014617.4,
+                "tasks": 72926
+              },
+              {
+                "aux": 373799081,
+                "cognitive": 121544829250,
+                "keys": 4517403672,
+                "length": 3313203896,
+                "mass": 828300974,
+                "motor": 384266775796.33105,
+                "oneMass": 0,
+                "selections": 10776899,
+                "tasks": 77672
+              },
+              {
+                "aux": 0,
+                "cognitive": 1646676150,
+                "keys": 765695422,
+                "length": 565907378,
+                "mass": 99889932,
+                "motor": 66048513393.26363,
+                "oneMass": 0,
+                "selections": 2484256,
+                "tasks": 77263
+              }
+            ],
+            "feeComponents": [
+              [
+                7212800,
+                1435111,
+                161228,
+                68,
+                559,
+                60
+              ],
+              [
+                560842987.7827595,
+                92881381.16622044,
+                0,
+                11258636.167690123,
+                87362205.76558283,
+                10365359.632330205
+              ],
+              [
+                360764185.07925314,
+                101576991.98799282,
+                0,
+                18014617.4,
+                110932430,
+                10446685.8
+              ],
+              [
+                300460549.5,
+                73338531.5,
+                0,
+                10776899,
+                46180985,
+                2099721
+              ],
+              [
+                0,
+                0,
+                0,
+                2484256,
+                3073371,
+                8180
+              ]
+            ]
+          },
+          "sanpin": {
+            "policyKey": "21/12/21",
+            "policy": {
+              "word2": "21",
+              "word3": "12",
+              "word4": "21"
+            },
+            "score1x": 8.90595578636224,
+            "scenarios": {
+              "1": 8.90595578636224,
+              "2": 8.785059315460728,
+              "3": 8.730464167509925,
+              "5": 8.686183814228539
+            },
+            "maxRelativeRegretPercent": 0.20835959323312567,
+            "meanRelativeRegretPercent": 0.023145003831398933,
+            "meanRank": 4.8115234375,
+            "tracks": [
+              {
+                "aux": 9064919,
+                "cognitive": 2724042950,
+                "keys": 96073306,
+                "length": 29001603,
+                "mass": 29001603,
+                "motor": 3105288838.112747,
+                "oneMass": 0,
+                "selections": 3280,
+                "tasks": 6244
+              },
+              {
+                "aux": 654295938.1097032,
+                "cognitive": 217316699984.16248,
+                "keys": 18139612476.563015,
+                "length": 7145834310,
+                "mass": 3572917155,
+                "motor": 1287827862648.6062,
+                "oneMass": 0,
+                "selections": 16317645.855475746,
+                "tasks": 132695
+              },
+              {
+                "aux": 459294692.1792531,
+                "cognitive": 168760472383.77597,
+                "keys": 5400247831.467245,
+                "length": 3303519705,
+                "mass": 1101173235.0000002,
+                "motor": 391663389812.4782,
+                "oneMass": 0,
+                "selections": 28562769.4,
+                "tasks": 72926
+              },
+              {
+                "aux": 375285859,
+                "cognitive": 126962825700,
+                "keys": 4519915569,
+                "length": 3313203896,
+                "mass": 828300974,
+                "motor": 387069610214.83844,
+                "oneMass": 0,
+                "selections": 16601059,
+                "tasks": 77672
+              },
+              {
+                "aux": 0,
+                "cognitive": 1646676150,
+                "keys": 765695422,
+                "length": 565907378,
+                "mass": 99889932,
+                "motor": 66048513393.26363,
+                "oneMass": 0,
+                "selections": 2484256,
+                "tasks": 77263
+              }
+            ],
+            "feeComponents": [
+              [
+                7211373,
+                1582162,
+                271384,
+                3280,
+                30517,
+                3578
+              ],
+              [
+                556378085.4420742,
+                97917852.6676295,
+                0,
+                16317645.855475746,
+                128285646.78270684,
+                16076828.99610164
+              ],
+              [
+                352307711.07925314,
+                106986981.1,
+                0,
+                28562769.4,
+                175149742,
+                16923053.3
+              ],
+              [
+                294618309.5,
+                80667549.5,
+                0,
+                16601059,
+                69579612,
+                3124840
+              ],
+              [
+                0,
+                0,
+                0,
+                2484256,
+                3073371,
+                8180
+              ]
+            ]
+          }
+        }
+      },
+      "headToHead4096": {
+        "cohort": [
+          "FINAL_M2_D2_CGX",
+          "SH_R_V_SOLO_WJ",
+          "SH_R_V_SOLO",
+          "SH_R_ALL9PAIRS",
+          "RC26_BASELINE"
+        ],
+        "firstPlaceWins": 0,
+        "firstPlaceShare": 0.0,
+        "meanRank": 5.0,
+        "maxRelativeRegretPercent": 0.9039879823005794,
+        "meanRelativeRegretPercent": 0.7345885829358173,
+        "beatsFinalM2D2CgxMean": 0,
+        "beatsFinalM2D2CgxShape": 0,
+        "beatsFinalM2D2CgxTone": 0
+      }
+    }
+  ]
+}
