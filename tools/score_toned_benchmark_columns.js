@@ -166,7 +166,7 @@ function v2Motor(data) {
   };
 }
 
-function completeColumns({data, native, snow, engines, words, motor}) {
+function completeColumns({data, native, snow, engines, words, motor, baseDictPath = path.join(snow, 'snow_pinyin.base.dict.yaml')}) {
   const expanded = expandToneInventory(data, native);
   const strokes = scorer.strokeOptions(path.join(snow, 'rime-stroke/stroke.dict.yaml'));
   const stroke = {alternatives: strokes, primary: new Map([...strokes].map(([char, choices]) => [char, [...choices][0]]))};
@@ -191,7 +191,7 @@ function completeColumns({data, native, snow, engines, words, motor}) {
     for (const version of ['v1','v2']) independent[version==='v1'?'fixedV1':'fixedV2'][mode][kind] =
       independentCompletion(rows,cachedCost(version),kind==='character'?2:4,engines.Engine7.lex);
   }
-  const multi = legacy3.extractMultiwords(path.join(snow, 'snow_pinyin.base.dict.yaml'), new Map(data.pinyin.map((py, index) => [py, index])), data.shapes.snowshape);
+  const multi = legacy3.extractMultiwords(baseDictPath, new Map(data.pinyin.map((py, index) => [py, index])), data.shapes.snowshape);
   const convert = item => ({...item, py: item.py.map((py, at) => expanded.index.get(py + ':' + item.tones[at]) ?? -1)});
   const multiExpanded = {w3: multi.w3.map(convert), w4: multi.w4.map(convert)};
   const fourRows = legacy3.makeRowsForScheme(expanded.entry, expanded.data, stroke, multiExpanded);
@@ -256,10 +256,10 @@ function soundCompletion(data, native, cost, lex) {
     formula: 'collision buckets: fixed-width base5 suffix for every member; own ordered five-key enumeration alphabet (not tone evidence)'};
 }
 
-function buildTonedColumns({html, data, native, snow, words, motor}) {
+function buildTonedColumns({html, data, native, snow, words, motor, baseDictPath}) {
   const engines = loadEngines(html, data);
   const twenty = summarize20(data, native, engines);
-  const completion = completeColumns({data, native, snow, engines, words, motor});
+  const completion = completeColumns({data, native, snow, engines, words, motor, baseDictPath});
   const sound = soundCompletion(data, native, engines.CKTEngine.codeCost, engines.Engine7.lex);
   const rules = require('./toned_rule_metrics.js').toneRuleMetrics(data, tonedSoundRows(data, native));
   return {version: 'tone-in-main-column-contracts-v3', nativeId: native.id,

@@ -11,6 +11,29 @@ research-history-check:
 
 research-history-test: research-history-node-test research-history-python-test
 
+# 单候选分进程串行核算；每个 Node 阶段限制堆为 2 GiB，不并行堆叠大字词池。
+# 只新增／更新这个候选；已安装时可直接执行 qaz7-er-verify。
+qaz7-er-prepare:
+    node --expose-gc --max-old-space-size=2048 tools/publish_qaz7_er_r11.js prepare
+    node --expose-gc --max-old-space-size=2048 tools/publish_qaz7_er_r11.js v52
+    node --expose-gc --max-old-space-size=2048 tools/publish_qaz7_er_r11.js v51
+    node --expose-gc --max-old-space-size=2048 tools/publish_qaz7_er_r11.js v5
+    node --max-old-space-size=512 tools/publish_qaz7_er_r11.js finish
+    node --expose-gc --max-old-space-size=2048 tools/publish_qaz7_er_r11.js columns
+    python -X utf8 tools/qaz7_er_extras.py
+    node --max-old-space-size=512 tools/publish_qaz7_er_r11.js finish
+    node --expose-gc --max-old-space-size=2048 tools/publish_qaz7_er_r11.js stage
+
+qaz7-er-install:
+    node --max-old-space-size=512 tests/qaz7-er-r11.browser.mjs
+    node --max-old-space-size=512 tools/publish_qaz7_er_r11.js install
+
+qaz7-er-verify:
+    $env:R11_HTML=(Resolve-Path -LiteralPath 'a7_CKT_R11.html').Path; try { node --max-old-space-size=512 tests/qaz7-er-r11.browser.mjs; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } } finally { Remove-Item Env:R11_HTML }
+
+qaz7-v61-review:
+    python -X utf8 tools/report_qaz7_v61_review.py
+
 research-history-node-test:
     node --max-old-space-size=2048 --test --test-concurrency=1 tests/toned-filter-payload.test.mjs tests/auxiliary-semantics.test.mjs tests/keymap-link-colors.test.mjs tests/toned-keymap-palette.test.mjs tests/toned-2126-publication-catalog.test.mjs tests/toned-contract-audit.test.mjs tests/untoned-2121-anneal-2k.test.mjs tests/untoned-2126-anneal.test.mjs tests/untoned-2126-coupled-search.test.mjs tests/untoned-r2-v52.test.mjs tests/untoned-r2-empty-finals-v52.test.mjs tests/untoned-r2-restored399-v52.test.mjs tests/untoned-cr7e-v52.test.mjs tests/untoned-cr7e-coupled.test.mjs tests/untoned-cr7e-joint.test.mjs tests/u7e-pinky-descent.test.mjs tests/u7e-pinky-r11.test.mjs tests/polish-2126.test.mjs tests/ckt-v52.test.mjs
 
