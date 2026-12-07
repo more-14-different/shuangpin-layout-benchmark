@@ -74,6 +74,24 @@ const SPECS = {
     description: '不绑左小指Z的新5列同列同韵（WSX/EDC/TGB/YHN/PLM）+中排零合并；G=8、M=15/20（3单根 i/an/u + 5多根规则，422桶）、D=2、wy=0；声母 k→R, p→S｜zh→P, ch→E, sh→K｜AEO→C；CKT v5.2=9.1625、左小指9.05%、右小指6.37%、单指峰值26.02%，固定冰雪莲道辅序21/231/14。',
     contractNote: '21x21 tone-in-main 5-col wsx5_plm G=8 M=15/20 D=2 low-lp zh=P (fixed 21/231/14)',
   },
+  'T2121-WSX4-G8-M15-BP': {
+    layoutId: 'wsx4_m15_bp_9175',
+    name: '21×21 带调 · 4列同列同韵 M15/20 双低小指极速（wsx4_m15_bp_9175）',
+    description: '经典4列指法对齐（WSX/EDC/TGB/YHN）+中排零合并；G=8、M=15/20（3单根 i/u/an + 5多根规则，426桶）、D=2、wy=0；声母 k→C, p→S｜zh→K, ch→P, sh→E｜AEO→R；CKT v5.2=9.1751、2x=8.9208、左小指9.035%、右小指4.716%、单指峰值26.26%、同指5.98%、中排38.78%，固定冰雪莲道辅序21/231/14。',
+    contractNote: '21x21 tone-in-main 4-col wsx4 G=8 M=15/20 D=2 both-pinky-low speed champion (fixed 21/231/14)',
+  },
+  'T2121-WEP4-G8-M15-BP': {
+    layoutId: 'wsx_edc_yhn_plm4_m15_bp_9180',
+    name: '21×21 带调 · 4列PLM同韵 M15/20 双低小指（wsx_edc_yhn_plm4_m15_bp_9180）',
+    description: '4列同列同韵（WSX/EDC/YHN/PLM，释放TGB）+中排零合并；G=8、M=15/20（3单根 i/u/an + 5多根规则，426桶）、D=2、wy=0；声母 k→C, p→S｜zh→K, ch→P, sh→E｜AEO→R；CKT v5.2=9.1798、2x=8.9294、左小指9.040%、右小指4.389%、单指峰值26.24%、同指5.51%、中排38.77%，固定冰雪莲道辅序21/231/14。',
+    contractNote: '21x21 tone-in-main 4-col wsx_edc_yhn_plm4 G=8 M=15/20 D=2 both-pinky-low (fixed 21/231/14)',
+  },
+  'T2121-WSX4-G8-M15-SFB': {
+    layoutId: 'wsx4_m15_sfb_9182',
+    name: '21×21 带调 · 4列同列同韵 M15/20 低小指低同指（wsx4_m15_sfb_9182）',
+    description: '经典4列指法对齐（WSX/EDC/TGB/YHN）+中排零合并；G=8、M=15/20（3单根 i/u/an + 5多根规则，426桶）、D=2、wy=0；声母 k→C, p→S｜zh→K, ch→P, sh→E｜AEO→R；CKT v5.2=9.1822、2x=8.9294、左小指9.040%、右小指4.390%、单指峰值26.24%、同指5.39%、中排38.77%，固定冰雪莲道辅序21/231/14。',
+    contractNote: '21x21 tone-in-main 4-col wsx4 G=8 M=15/20 D=2 both-pinky-low low-sfb (fixed 21/231/14)',
+  },
 };
 
 const readJson = p => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -662,19 +680,22 @@ function runIntegrate(ids, targetHtmlPath, destDir) {
 
   let ui = source.slice(0, start) + '__SAMECOL_2121_BATCH_PAYLOAD__' + source.slice(end);
   // Sync inline restoreTonedFilterPayload in HTML so browser decodes both v1 and v2 seamlessly!
-  const fnStart = ui.indexOf('function restoreTonedFilterPayload(data)');
-  assert.ok(fnStart >= 0, 'Missing inline restoreTonedFilterPayload in HTML');
-  const fnEndMarker = 'delete data.tonedFilterRowPool;return data;\n}';
-  const fnEndIdx = ui.indexOf(fnEndMarker, fnStart);
-  assert.ok(fnEndIdx > fnStart, 'Missing end of inline restoreTonedFilterPayload in HTML');
   const payloadSrc = fs.readFileSync(path.join(MAIN, 'tools/toned_filter_payload.js'), 'utf8');
   const inlineHelper = payloadSrc
     .replace(/^'use strict';\r?\n/, '')
     .replace(/\r?\nif\(typeof module!=='undefined'\)module\.exports=.*$/s, '')
     .trim();
-  const prevHelperStart = ui.indexOf('function decodeTonedFilterPackedRows', Math.max(0, fnStart - 2000));
-  const replaceFrom = prevHelperStart >= 0 && prevHelperStart < fnStart ? prevHelperStart : fnStart;
-  ui = ui.slice(0, replaceFrom) + inlineHelper + ui.slice(fnEndIdx + fnEndMarker.length);
+  if (!ui.includes(inlineHelper)) {
+    const fnStart = ui.indexOf('function restoreTonedFilterPayload(data)');
+    assert.ok(fnStart >= 0, 'Missing inline restoreTonedFilterPayload in HTML');
+    const endRe = /delete data\.tonedFilterRowPool;return data;\r?\n\}/g;
+    endRe.lastIndex = fnStart;
+    const mEnd = endRe.exec(ui);
+    assert.ok(mEnd, 'Missing end of inline restoreTonedFilterPayload in HTML');
+    const prevHelperStart = ui.indexOf('function decodeTonedFilterPackedRows', Math.max(0, fnStart - 2000));
+    const replaceFrom = prevHelperStart >= 0 && prevHelperStart < fnStart ? prevHelperStart : fnStart;
+    ui = ui.slice(0, replaceFrom) + inlineHelper + ui.slice(mEnd.index + mEnd[0].length);
+  }
   ui = syncPublicationHtml(ui);
 
   const json = JSON.stringify(data);
