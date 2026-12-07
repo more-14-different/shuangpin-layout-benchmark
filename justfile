@@ -11,6 +11,17 @@ research-history-check:
 
 research-history-test: research-history-node-test research-history-python-test
 
+# 只重算已发布的 v7 值，保持旧 5.x 与码表不变；串行、2 GiB 堆上限。
+ckt61-pair-merge-r11-stage:
+    node --expose-gc --max-old-space-size=2048 tools/refresh_ckt61_pair_merge.js stage
+
+ckt61-pair-merge-r11-install:
+    $env:R11_WORK='research/.cache/ckt61-pair-merge-v7'; try { node --max-old-space-size=512 tests/wsx4-m15-r11.browser.mjs; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } } finally { Remove-Item Env:R11_WORK }
+    node --max-old-space-size=512 tools/refresh_ckt61_pair_merge.js install
+
+ckt61-pair-merge-r11-verify:
+    $env:R11_WORK='research/.cache/ckt61-pair-merge-v7'; $env:R11_HTML=(Resolve-Path -LiteralPath 'a7_CKT_R11.html').Path; try { node --max-old-space-size=512 tests/wsx4-m15-r11.browser.mjs; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } } finally { Remove-Item Env:R11_WORK; Remove-Item Env:R11_HTML }
+
 # 固定 wsx4_m15_bp_9175，更新为已核验的 v7 稳健辅序，并补统一 v7 列。
 wsx4-m15-r11-prepare:
     node --expose-gc --max-old-space-size=2048 tools/publish_wsx4_m15_r11.js prepare

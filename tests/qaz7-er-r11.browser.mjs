@@ -12,6 +12,7 @@ const spec = JSON.parse(
 	readFileSync("research/config/toned-2126-qaz7-m15-er.json", "utf8"),
 );
 const expected = JSON.parse(readFileSync(work + "/native.json", "utf8"));
+expected.ckt.v61 = spec.ckt61;
 const browser = await chromium.launch({
 	executablePath:
 		process.env.EDGE_PATH ||

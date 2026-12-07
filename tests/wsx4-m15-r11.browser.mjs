@@ -9,10 +9,16 @@ const require = createRequire(import.meta.url),
 		process.env.PLAYWRIGHT_MODULE ||
 			"D:/C2D/Documents/rime-snow-pinyin/scripts/node_modules/playwright-core",
 	);
-const work = resolve("research/.cache/wsx4-m15-policy-r11"),
+const work = resolve(
+		process.env.R11_WORK || "research/.cache/wsx4-m15-policy-r11",
+	),
 	html = resolve(process.env.R11_HTML || work + "/candidate.html"),
 	expected = JSON.parse(readFileSync(work + "/native.json", "utf8")),
 	id = expected.id;
+// Published v7 values can be repriced independently of the frozen v5.x cache.
+expected.ckt.v61 = JSON.parse(
+	readFileSync("research/config/toned-2121-wsx4-m15-policy.json", "utf8"),
+).ckt61;
 const browser = await chromium.launch({
 	executablePath:
 		process.env.EDGE_PATH ||
