@@ -11,6 +11,25 @@ research-history-check:
 
 research-history-test: research-history-node-test research-history-python-test
 
+# 新增 WSX 四列 n/v 联动 QR 型；各阶段串行，2 GiB 堆上限。
+wsx4-nv-qr-r11-prepare:
+    node --expose-gc --max-old-space-size=2048 tools/publish_wsx4_nv_qr_r11.js prepare
+    node --expose-gc --max-old-space-size=2048 tools/publish_wsx4_nv_qr_r11.js v51
+    node --expose-gc --max-old-space-size=2048 tools/publish_wsx4_nv_qr_r11.js v52
+    node --expose-gc --max-old-space-size=2048 tools/publish_wsx4_nv_qr_r11.js v5
+    python -X utf8 tools/wsx4_nv_qr_extras.py
+    node --max-old-space-size=512 tools/publish_wsx4_nv_qr_r11.js finish
+    node --expose-gc --max-old-space-size=2048 tools/publish_wsx4_nv_qr_r11.js columns
+    node --max-old-space-size=512 tools/publish_wsx4_nv_qr_r11.js finish
+    node --expose-gc --max-old-space-size=2048 tools/publish_wsx4_nv_qr_r11.js stage
+
+wsx4-nv-qr-r11-install:
+    node --max-old-space-size=512 tests/wsx4-nv-qr-r11.browser.mjs
+    node --max-old-space-size=512 tools/publish_wsx4_nv_qr_r11.js install
+
+wsx4-nv-qr-r11-verify:
+    $env:R11_HTML=(Resolve-Path -LiteralPath 'a7_CKT_R11.html').Path; try { node --max-old-space-size=512 tests/wsx4-nv-qr-r11.browser.mjs; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } } finally { Remove-Item Env:R11_HTML }
+
 # 只重算已发布的 v7 值，保持旧 5.x 与码表不变；串行、2 GiB 堆上限。
 ckt61-pair-merge-r11-stage:
     node --expose-gc --max-old-space-size=2048 tools/refresh_ckt61_pair_merge.js stage
