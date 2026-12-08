@@ -1,6 +1,6 @@
 {
-  "version": "samecol-2126-curated-portfolio-v1",
-  "description": "Curated non-dominated 21x26 same-column-same-rhyme (4-7 columns) portfolio across Stages 0-8, plus production baseline 冰雪鹮道.",
+  "version": "samecol-2126-curated-portfolio-v2",
+  "description": "Ultra-lean non-dominated 21x26 same-column-same-rhyme Pareto core (7 irreplaceable champions across Stages 0-9 + production baseline).",
   "contract": {
     "capacity": [
       21,
@@ -41,7 +41,7 @@
       "cols3Row": 0,
       "extra2Row": 0,
       "restTriples": [],
-      "description": "生产基准：冰雪鹮道（T2126-V52-M4-ec60a3637a99，0 列，M=18/21）",
+      "description": "生产基准：旧冰雪鹮道（T2126-V52-M4-ec60a3637a99，0 列，M=18/21）",
       "r11PublishedId": "T2126-V52-M4-ec60a3637a99",
       "state": {
         "firstKeys": [
@@ -194,7 +194,7 @@
         "IKN",
         "OLV"
       ],
-      "description": "全场绝对 1x 冠军（7 列 qaz7，M=18/19，1x=8.5608，领先鹮道 -0.0801）",
+      "description": "全场绝对 1x 速度冠军（7 列+2 上中，M=18/19，1x=8.5608，729/729 全胜，lp=9.89%）",
       "r11PublishedId": null,
       "state": {
         "firstKeys": [
@@ -348,7 +348,7 @@
         "ILN",
         "OAV"
       ],
-      "description": "全场绝对 2x/3x 抗扰动冠军（6 列 vsplit6，M=18/19，2x=8.1601，3x=7.8801）",
+      "description": "全场绝对 2x/3x/5x 抗扰动冠军（6 列，M=18/19，2x=8.1601，3x=7.8801，5x=7.5078，729/729 全胜）",
       "r11PublishedId": null,
       "state": {
         "firstKeys": [
@@ -491,470 +491,8 @@
       "summary": "ordMoves=['k->R', 'p->S'] wyMoves=[] retro={'zh': 'K', 'ch': 'V', 'sh': 'P'} aeo={'zero-A': 'C', 'zero-E': 'C', 'zero-O': 'C'} | WSZ:a/ong EDX:en/ou RFC:i TGB:n/o YHN:ang/er UJM:ai/u/v QKC:ao PHM:eng/ng ILN:an OAV:e/ei"
     },
     {
-      "id": "wsz7_best_v52",
-      "tier": "speed_champion",
-      "family": "wsz7",
-      "cols3Row": 7,
-      "extra2Row": 1,
-      "restTriples": [
-        "QFC",
-        "PAN",
-        "OLM"
-      ],
-      "description": "wsz7 7 列冠军（7 列 wsz7，M=18/19，1x=8.5852，sfb=4.88%，mf=26.84%）",
-      "r11PublishedId": null,
-      "state": {
-        "firstKeys": [
-          "B",
-          "C",
-          "V",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "R",
-          "L",
-          "M",
-          "N",
-          "S",
-          "Q",
-          "R",
-          "S",
-          "P",
-          "T",
-          "X",
-          "Z",
-          "C",
-          "C",
-          "C",
-          "W",
-          "Y",
-          "K"
-        ],
-        "groupKeys": [
-          [
-            "W",
-            "E",
-            "R",
-            "T",
-            "Y",
-            "U",
-            "I",
-            "Q",
-            "P",
-            "O"
-          ],
-          [
-            "S",
-            "D",
-            "F",
-            "G",
-            "H",
-            "J",
-            "K",
-            "F",
-            "A",
-            "L"
-          ],
-          [
-            "Z",
-            "X",
-            "C",
-            "V",
-            "B",
-            "N",
-            "M",
-            "C",
-            "N",
-            "M"
-          ]
-        ],
-        "partition": [
-          0,
-          6,
-          8,
-          5,
-          7,
-          9,
-          9,
-          1,
-          7,
-          5,
-          3,
-          2,
-          4,
-          4,
-          0,
-          1,
-          6,
-          6
-        ]
-      },
-      "memory": {
-        "valid": true,
-        "reason": "",
-        "G": 10,
-        "D": 2,
-        "wy": 0,
-        "zero": 1,
-        "rules": 7,
-        "links": 8,
-        "usedRows": [
-          10,
-          9,
-          7
-        ],
-        "regionMerges": 4,
-        "lower": 18,
-        "guard": 19
-      },
-      "metrics": {
-        "cktV52": 8.585153292706512,
-        "doubleScoreV52": 8.192084933524782,
-        "cktV51": 8.574362622501788,
-        "leftPinkyPeak": 0.11909703867933794,
-        "rightPinkyPeak": 0.07470783051813698,
-        "minHome": 0.3455479097447635,
-        "maxFingerPeak": 0.26839911006839895,
-        "bothIndexPeak": 0.49595840136525726,
-        "charSFB": 0.04883045405526705,
-        "word2SFB": 0.07738303531581577,
-        "word3SFB": 0.09608288941645574,
-        "word4SFB": 0.11812969148290296,
-        "effectiveMsV52": {
-          "character": 155.7412393065257,
-          "word2": 429.46667205568843,
-          "word3": 406.3940629090956,
-          "word4": 505.57837202858735
-        },
-        "motorUpperMsV52": {
-          "character": 96.45764036927662,
-          "word2": 389.20816451356393,
-          "word3": 332.7016329843203,
-          "word4": 429.6168452768886
-        },
-        "leftPinkyByTrack": {
-          "character": 0.11909703867933794,
-          "word2": 0.09619184072789815,
-          "word3": 0.08340792890624527,
-          "word4": 0.07005111484723055
-        }
-      },
-      "summary": "ordMoves=['k->R', 'p->S'] wyMoves=[] retro={'zh': 'K', 'ch': 'V', 'sh': 'P'} aeo={'zero-A': 'C', 'zero-E': 'C', 'zero-O': 'C'} | WSZ:a/ong EDX:en/ou RFC:n TGV:i YHB:ng/o UJN:ang/er IKM:ai/u/v QFC:ao/eng PAN:an OLM:e/ei"
-    },
-    {
-      "id": "wsz4_best_v52",
-      "tier": "speed_champion",
-      "family": "wsz4",
-      "cols3Row": 4,
-      "extra2Row": 2,
-      "restTriples": [
-        "TFV",
-        "UJN",
-        "PKM",
-        "QGC",
-        "IAN",
-        "OLM"
-      ],
-      "description": "4 列极速冠军（4 列 wsz4，M=18/19，1x=8.5736，sfb=4.55%，mf=26.83%）",
-      "r11PublishedId": null,
-      "state": {
-        "firstKeys": [
-          "B",
-          "C",
-          "V",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "R",
-          "L",
-          "M",
-          "N",
-          "S",
-          "Q",
-          "R",
-          "S",
-          "P",
-          "T",
-          "X",
-          "Z",
-          "C",
-          "C",
-          "C",
-          "W",
-          "Y",
-          "K"
-        ],
-        "groupKeys": [
-          [
-            "W",
-            "E",
-            "R",
-            "Y",
-            "T",
-            "U",
-            "P",
-            "Q",
-            "I",
-            "O"
-          ],
-          [
-            "S",
-            "D",
-            "F",
-            "H",
-            "F",
-            "J",
-            "K",
-            "G",
-            "A",
-            "L"
-          ],
-          [
-            "Z",
-            "X",
-            "C",
-            "B",
-            "V",
-            "N",
-            "M",
-            "C",
-            "N",
-            "M"
-          ]
-        ],
-        "partition": [
-          0,
-          6,
-          8,
-          5,
-          7,
-          9,
-          9,
-          1,
-          7,
-          5,
-          4,
-          2,
-          3,
-          3,
-          0,
-          1,
-          6,
-          6
-        ]
-      },
-      "memory": {
-        "valid": true,
-        "reason": "",
-        "G": 10,
-        "D": 2,
-        "wy": 0,
-        "zero": 1,
-        "rules": 7,
-        "links": 8,
-        "usedRows": [
-          10,
-          9,
-          7
-        ],
-        "regionMerges": 4,
-        "lower": 18,
-        "guard": 19
-      },
-      "metrics": {
-        "cktV52": 8.573612524863966,
-        "doubleScoreV52": 8.180788578438463,
-        "cktV51": 8.562610086135802,
-        "leftPinkyPeak": 0.11916878949934985,
-        "rightPinkyPeak": 0.07471689044358251,
-        "minHome": 0.34565958158968146,
-        "maxFingerPeak": 0.26830053298434464,
-        "bothIndexPeak": 0.49611259878631747,
-        "charSFB": 0.045509001523475555,
-        "word2SFB": 0.07585675592577583,
-        "word3SFB": 0.09606086020767991,
-        "word4SFB": 0.11827668400320505,
-        "effectiveMsV52": {
-          "character": 155.4823754647672,
-          "word2": 428.62218615617445,
-          "word3": 407.0472681331354,
-          "word4": 505.3057658520324
-        },
-        "motorUpperMsV52": {
-          "character": 96.27426835741856,
-          "word2": 388.3499389936107,
-          "word3": 333.06834789853065,
-          "word4": 429.6265932149369
-        },
-        "leftPinkyByTrack": {
-          "character": 0.11916878949934985,
-          "word2": 0.09629148855348381,
-          "word3": 0.08351925341565974,
-          "word4": 0.06993713111084526
-        }
-      },
-      "summary": "ordMoves=['k->R', 'p->S'] wyMoves=[] retro={'zh': 'K', 'ch': 'V', 'sh': 'P'} aeo={'zero-A': 'C', 'zero-E': 'C', 'zero-O': 'C'} | WSZ:a/ong EDX:en/ou RFC:n YHB:ng/o TFV:i UJN:ang/er PKM:ai/u/v QGC:ao/eng IAN:an OLM:e/ei"
-    },
-    {
-      "id": "qaz7_m17_zero2_dbl",
-      "tier": "speed_champion",
-      "family": "qaz7",
-      "cols3Row": 7,
-      "extra2Row": 2,
-      "restTriples": [
-        "IKN",
-        "OLM",
-        "PHB"
-      ],
-      "description": "7 列 M=17/20 双倍成本精修代表（7 列 qaz7，2x=8.1626，3x=7.8909）",
-      "r11PublishedId": null,
-      "state": {
-        "firstKeys": [
-          "B",
-          "C",
-          "V",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "C",
-          "L",
-          "M",
-          "N",
-          "S",
-          "Q",
-          "R",
-          "S",
-          "P",
-          "T",
-          "X",
-          "Z",
-          "R",
-          "R",
-          "N",
-          "W",
-          "Y",
-          "K"
-        ],
-        "groupKeys": [
-          [
-            "Q",
-            "W",
-            "E",
-            "R",
-            "T",
-            "Y",
-            "U",
-            "I",
-            "O",
-            "P"
-          ],
-          [
-            "A",
-            "S",
-            "D",
-            "F",
-            "G",
-            "H",
-            "J",
-            "K",
-            "L",
-            "H"
-          ],
-          [
-            "Z",
-            "X",
-            "C",
-            "V",
-            "B",
-            "N",
-            "M",
-            "N",
-            "M",
-            "B"
-          ]
-        ],
-        "partition": [
-          0,
-          9,
-          6,
-          2,
-          1,
-          8,
-          8,
-          7,
-          1,
-          8,
-          3,
-          9,
-          7,
-          7,
-          0,
-          4,
-          5,
-          7
-        ]
-      },
-      "memory": {
-        "valid": true,
-        "reason": "",
-        "G": 10,
-        "D": 2,
-        "wy": 0,
-        "zero": 2,
-        "rules": 5,
-        "links": 8,
-        "usedRows": [
-          10,
-          9,
-          7
-        ],
-        "regionMerges": 4,
-        "lower": 17,
-        "guard": 20
-      },
-      "metrics": {
-        "cktV52": 8.564056074323648,
-        "doubleScoreV52": 8.16262537683702,
-        "cktV51": 8.553164026430753,
-        "leftPinkyPeak": 0.1000047828321672,
-        "rightPinkyPeak": 0.07486318623582623,
-        "minHome": 0.3457038819739347,
-        "maxFingerPeak": 0.27729013871292724,
-        "bothIndexPeak": 0.4906727625716518,
-        "charSFB": 0.05446133003661354,
-        "word2SFB": 0.09489421252035622,
-        "word3SFB": 0.09671486690169422,
-        "word4SFB": 0.11387537831698141,
-        "effectiveMsV52": {
-          "character": 155.8847900472573,
-          "word2": 429.10665939090705,
-          "word3": 405.31341108864,
-          "word4": 501.28649740288813
-        },
-        "motorUpperMsV52": {
-          "character": 96.34864917065501,
-          "word2": 389.1018619553555,
-          "word3": 331.28490394477706,
-          "word4": 428.32753514713977
-        },
-        "leftPinkyByTrack": {
-          "character": 0.1000047828321672,
-          "word2": 0.08450984064538976,
-          "word3": 0.08045247355280107,
-          "word4": 0.06988935531247463
-        }
-      },
-      "summary": "ordMoves=['k->C', 'p->S'] wyMoves=[] retro={'zh': 'K', 'ch': 'V', 'sh': 'P'} aeo={'zero-A': 'R', 'zero-E': 'R', 'zero-O': 'N'} | QAZ:a/ong WSX:ao/eng EDC:ang RFV:i TGB:ou YHN:u UJM:an IKN:en/ng/o/v OLM:e/ei/er PHB:ai/n"
-    },
-    {
       "id": "qaz7_m16_zero1_5single",
-      "tier": "m16_family",
+      "tier": "m16_champion",
       "family": "qaz7",
       "cols3Row": 7,
       "extra2Row": 2,
@@ -963,7 +501,7 @@
         "OLM",
         "PHB"
       ],
-      "description": "M=16/19（5 单根）1x 极速王（7 列+2 上中，1x=8.5667）",
+      "description": "M=16/19（5 单根）全能极速王（7 列+2 上中，1x=8.5667，2x=8.1656，3x=7.8942，729/729 全胜）",
       "r11PublishedId": null,
       "state": {
         "firstKeys": [
@@ -1106,471 +644,6 @@
       "summary": "ordMoves=['k->C', 'p->S'] wyMoves=[] retro={'zh': 'K', 'ch': 'V', 'sh': 'P'} aeo={'zero-A': 'R', 'zero-E': 'R', 'zero-O': 'R'} | QAZ:a/ong WSX:ao/eng EDC:ang RFV:i TGB:ou YHN:u UJM:an IKN:en/ng/o/v OLM:e/ei/er PHB:ai/n"
     },
     {
-      "id": "qaz7_s6_m16_2x3x_robust",
-      "tier": "m16_family",
-      "family": "qaz7",
-      "cols3Row": 7,
-      "extra2Row": 2,
-      "restTriples": [
-        "IKN",
-        "OLM",
-        "PHB"
-      ],
-      "description": "M=16/19（5 单根）2x/3x/5x 抗扰动兄弟（er 移入 QAZ，2x=8.1644，3x=7.8918）",
-      "r11PublishedId": null,
-      "state": {
-        "firstKeys": [
-          "B",
-          "C",
-          "V",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "C",
-          "L",
-          "M",
-          "N",
-          "S",
-          "Q",
-          "R",
-          "S",
-          "P",
-          "T",
-          "X",
-          "Z",
-          "R",
-          "R",
-          "R",
-          "W",
-          "Y",
-          "K"
-        ],
-        "groupKeys": [
-          [
-            "Q",
-            "W",
-            "E",
-            "R",
-            "T",
-            "Y",
-            "U",
-            "I",
-            "O",
-            "P"
-          ],
-          [
-            "A",
-            "S",
-            "D",
-            "F",
-            "G",
-            "H",
-            "J",
-            "K",
-            "L",
-            "H"
-          ],
-          [
-            "Z",
-            "X",
-            "C",
-            "V",
-            "B",
-            "N",
-            "M",
-            "N",
-            "M",
-            "B"
-          ]
-        ],
-        "partition": [
-          0,
-          9,
-          6,
-          2,
-          1,
-          8,
-          8,
-          7,
-          1,
-          0,
-          3,
-          9,
-          7,
-          7,
-          0,
-          4,
-          5,
-          7
-        ]
-      },
-      "memory": {
-        "valid": true,
-        "reason": "",
-        "G": 10,
-        "D": 2,
-        "wy": 0,
-        "zero": 1,
-        "rules": 5,
-        "links": 8,
-        "usedRows": [
-          10,
-          9,
-          7
-        ],
-        "regionMerges": 4,
-        "lower": 16,
-        "guard": 19
-      },
-      "metrics": {
-        "cktV52": 8.567203360696556,
-        "doubleScoreV52": 8.164435586197895,
-        "cktV51": 8.556293954823907,
-        "leftPinkyPeak": 0.10386562803011994,
-        "rightPinkyPeak": 0.07485266212294672,
-        "minHome": 0.3458824182596126,
-        "maxFingerPeak": 0.2761917497296701,
-        "bothIndexPeak": 0.4906918167161341,
-        "charSFB": 0.05485282847642541,
-        "word2SFB": 0.09532382852656936,
-        "word3SFB": 0.09676286125887326,
-        "word4SFB": 0.11382210438712186,
-        "effectiveMsV52": {
-          "character": 155.36283822513673,
-          "word2": 429.51928105471154,
-          "word3": 405.9609790344679,
-          "word4": 501.53133244168566
-        },
-        "motorUpperMsV52": {
-          "character": 96.18189110105412,
-          "word2": 389.5149004009465,
-          "word3": 331.76410306662916,
-          "word4": 428.39246207915824
-        },
-        "leftPinkyByTrack": {
-          "character": 0.10386562803011994,
-          "word2": 0.08635816212640013,
-          "word3": 0.0818262152705457,
-          "word4": 0.06988811332593733
-        },
-        "tripleScoreV52": 7.8918416189334835,
-        "quintScoreV52": 7.529553041729521
-      },
-      "summary": "ordMoves=['k->C', 'p->S'] wyMoves=[] retro={'zh': 'K', 'ch': 'V', 'sh': 'P'} aeo={'zero-A': 'R', 'zero-E': 'R', 'zero-O': 'R'} | QAZ:a/er/ong WSX:ao/eng EDC:ang RFV:i TGB:ou YHN:u UJM:an IKN:en/ng/o/v OLM:e/ei PHB:ai/n"
-    },
-    {
-      "id": "qaz7_s6_m16_home_fast",
-      "tier": "m16_family",
-      "family": "qaz7",
-      "cols3Row": 7,
-      "extra2Row": 2,
-      "restTriples": [
-        "IKN",
-        "OLM",
-        "PHB"
-      ],
-      "description": "M=16/19（5 单根）高中排速打孪生（k->S, p->C，home=35.30% 胜鹮道，lp=9.99%）",
-      "r11PublishedId": null,
-      "state": {
-        "firstKeys": [
-          "B",
-          "C",
-          "V",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "S",
-          "L",
-          "M",
-          "N",
-          "C",
-          "Q",
-          "R",
-          "S",
-          "P",
-          "T",
-          "X",
-          "Z",
-          "R",
-          "R",
-          "R",
-          "W",
-          "Y",
-          "K"
-        ],
-        "groupKeys": [
-          [
-            "Q",
-            "W",
-            "E",
-            "R",
-            "T",
-            "Y",
-            "U",
-            "I",
-            "O",
-            "P"
-          ],
-          [
-            "A",
-            "S",
-            "D",
-            "F",
-            "G",
-            "H",
-            "J",
-            "K",
-            "L",
-            "H"
-          ],
-          [
-            "Z",
-            "X",
-            "C",
-            "V",
-            "B",
-            "N",
-            "M",
-            "N",
-            "M",
-            "B"
-          ]
-        ],
-        "partition": [
-          0,
-          9,
-          6,
-          2,
-          1,
-          8,
-          8,
-          7,
-          1,
-          8,
-          3,
-          9,
-          7,
-          7,
-          0,
-          4,
-          5,
-          7
-        ]
-      },
-      "memory": {
-        "valid": true,
-        "reason": "",
-        "G": 10,
-        "D": 2,
-        "wy": 0,
-        "zero": 1,
-        "rules": 5,
-        "links": 8,
-        "usedRows": [
-          10,
-          9,
-          7
-        ],
-        "regionMerges": 4,
-        "lower": 16,
-        "guard": 19
-      },
-      "metrics": {
-        "cktV52": 8.568950902840706,
-        "doubleScoreV52": 8.171502934401255,
-        "cktV51": 8.557994139372108,
-        "leftPinkyPeak": 0.09990292044399285,
-        "rightPinkyPeak": 0.07486753818774199,
-        "minHome": 0.3530130551119917,
-        "maxFingerPeak": 0.27635382908790074,
-        "bothIndexPeak": 0.49062449183691353,
-        "charSFB": 0.05561539327659209,
-        "word2SFB": 0.09489174267605781,
-        "word3SFB": 0.09673165952690244,
-        "word4SFB": 0.11325894836068977,
-        "effectiveMsV52": {
-          "character": 155.9681516930974,
-          "word2": 429.55175216273307,
-          "word3": 405.44389454941876,
-          "word4": 501.00462654141825
-        },
-        "motorUpperMsV52": {
-          "character": 96.48267300080457,
-          "word2": 389.0589338735352,
-          "word3": 331.2581191338387,
-          "word4": 428.0794406544725
-        },
-        "leftPinkyByTrack": {
-          "character": 0.09990292044399285,
-          "word2": 0.08449819011052843,
-          "word3": 0.08046027212181611,
-          "word4": 0.06988019506933736
-        },
-        "tripleScoreV52": 7.902812467973289,
-        "quintScoreV52": 7.545816380419432
-      },
-      "summary": "ordMoves=['k->S', 'p->C'] wyMoves=[] retro={'zh': 'K', 'ch': 'V', 'sh': 'P'} aeo={'zero-A': 'R', 'zero-E': 'R', 'zero-O': 'R'} | QAZ:a/ong WSX:ao/eng EDC:ang RFV:i TGB:ou YHN:u UJM:an IKN:en/ng/o/v OLM:e/ei/er PHB:ai/n"
-    },
-    {
-      "id": "qaz7_s6_m16_mid_rp",
-      "tier": "m16_family",
-      "family": "qaz7",
-      "cols3Row": 7,
-      "extra2Row": 0,
-      "restTriples": [
-        "ILN",
-        "OKM",
-        "PHB"
-      ],
-      "description": "M=16/19（5 单根）降右小指平衡王（zh->P, sh->K，rp=6.40%，1x=8.5886，2x=8.1854）",
-      "r11PublishedId": null,
-      "state": {
-        "firstKeys": [
-          "B",
-          "C",
-          "V",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "C",
-          "L",
-          "M",
-          "N",
-          "S",
-          "Q",
-          "R",
-          "S",
-          "K",
-          "T",
-          "X",
-          "Z",
-          "R",
-          "R",
-          "R",
-          "W",
-          "Y",
-          "P"
-        ],
-        "groupKeys": [
-          [
-            "Q",
-            "W",
-            "E",
-            "R",
-            "T",
-            "Y",
-            "U",
-            "I",
-            "O",
-            "P"
-          ],
-          [
-            "A",
-            "S",
-            "D",
-            "F",
-            "G",
-            "H",
-            "J",
-            "L",
-            "K",
-            "H"
-          ],
-          [
-            "Z",
-            "X",
-            "C",
-            "V",
-            "B",
-            "N",
-            "M",
-            "N",
-            "M",
-            "B"
-          ]
-        ],
-        "partition": [
-          0,
-          9,
-          6,
-          2,
-          1,
-          8,
-          8,
-          7,
-          1,
-          9,
-          3,
-          9,
-          7,
-          7,
-          0,
-          4,
-          5,
-          7
-        ]
-      },
-      "memory": {
-        "valid": true,
-        "reason": "",
-        "G": 10,
-        "D": 2,
-        "wy": 0,
-        "zero": 1,
-        "rules": 5,
-        "links": 8,
-        "usedRows": [
-          10,
-          9,
-          7
-        ],
-        "regionMerges": 4,
-        "lower": 16,
-        "guard": 19
-      },
-      "metrics": {
-        "cktV52": 8.588582372492763,
-        "doubleScoreV52": 8.185445105066364,
-        "cktV51": 8.577139157398717,
-        "leftPinkyPeak": 0.10000266940147715,
-        "rightPinkyPeak": 0.06396885418784305,
-        "minHome": 0.3404888885530481,
-        "maxFingerPeak": 0.27650877256881995,
-        "bothIndexPeak": 0.4911565089563137,
-        "charSFB": 0.053805612142381096,
-        "word2SFB": 0.09695393197533543,
-        "word3SFB": 0.09700221200807517,
-        "word4SFB": 0.11380053940537993,
-        "effectiveMsV52": {
-          "character": 156.1673101643997,
-          "word2": 430.1262779847021,
-          "word3": 406.7663794894299,
-          "word4": 503.5478561803779
-        },
-        "motorUpperMsV52": {
-          "character": 96.6672120387631,
-          "word2": 390.0534863367587,
-          "word3": 332.1507869463435,
-          "word4": 430.1784213668273
-        },
-        "leftPinkyByTrack": {
-          "character": 0.10000266940147715,
-          "word2": 0.08451261183010433,
-          "word3": 0.08030791677150685,
-          "word4": 0.06999602123189619
-        },
-        "tripleScoreV52": 7.912591796092743,
-        "quintScoreV52": 7.550023415872906
-      },
-      "summary": "ordMoves=['k->C', 'p->S'] wyMoves=[] retro={'zh': 'P', 'ch': 'V', 'sh': 'K'} aeo={'zero-A': 'R', 'zero-E': 'R', 'zero-O': 'R'} | QAZ:a/ong WSX:ao/eng EDC:ang RFV:i TGB:ou YHN:u UJM:an ILN:en/ng/o/v OKM:e/ei PHB:ai/er/n"
-    },
-    {
       "id": "qaz7_s6_m15_6single_fast",
       "tier": "m15_ultra_low",
       "family": "qaz7",
@@ -1581,7 +654,7 @@
         "OLM",
         "PHB"
       ],
-      "description": "M=15/19（6 单根）极限速度王（7 列+2 上中，1x=8.5889，home=35.31%，729/729 全胜）",
+      "description": "M=15/19（6 单根）极限速度王（7 列+2 上中，1x=8.5889，2x=8.2008，home=35.31%，729/729 全胜）",
       "r11PublishedId": null,
       "state": {
         "firstKeys": [
@@ -1726,317 +799,6 @@
       "summary": "ordMoves=['k->S', 'p->C'] wyMoves=[] retro={'zh': 'K', 'ch': 'V', 'sh': 'P'} aeo={'zero-A': 'R', 'zero-E': 'R', 'zero-O': 'R'} | QAZ:a/er/ong WSX:ao EDC:ang RFV:i TGB:ou YHN:u UJM:an IKN:en/ng/o/v OLM:e/ei/eng PHB:ai/n"
     },
     {
-      "id": "s8_qaz7_m15_rp64",
-      "tier": "m15_ultra_low",
-      "family": "qaz7",
-      "cols3Row": 7,
-      "extra2Row": 0,
-      "restTriples": [
-        "ILN",
-        "OKM",
-        "PHB"
-      ],
-      "description": "M=15/19（6 单根）7 列降右小指版（rp=6.40%，1x=8.6144，2x=8.2179，729/729 全胜）",
-      "r11PublishedId": null,
-      "state": {
-        "firstKeys": [
-          "B",
-          "C",
-          "V",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "C",
-          "L",
-          "M",
-          "N",
-          "S",
-          "Q",
-          "R",
-          "S",
-          "K",
-          "T",
-          "X",
-          "Z",
-          "R",
-          "R",
-          "R",
-          "W",
-          "Y",
-          "P"
-        ],
-        "groupKeys": [
-          [
-            "Q",
-            "W",
-            "E",
-            "R",
-            "T",
-            "Y",
-            "U",
-            "I",
-            "O",
-            "P"
-          ],
-          [
-            "A",
-            "S",
-            "D",
-            "F",
-            "G",
-            "H",
-            "J",
-            "L",
-            "K",
-            "H"
-          ],
-          [
-            "Z",
-            "X",
-            "C",
-            "V",
-            "B",
-            "N",
-            "M",
-            "N",
-            "M",
-            "B"
-          ]
-        ],
-        "partition": [
-          0,
-          9,
-          6,
-          2,
-          1,
-          8,
-          8,
-          7,
-          9,
-          0,
-          3,
-          9,
-          7,
-          7,
-          0,
-          4,
-          5,
-          7
-        ]
-      },
-      "memory": {
-        "valid": true,
-        "reason": "",
-        "G": 10,
-        "D": 2,
-        "wy": 0,
-        "zero": 1,
-        "rules": 4,
-        "links": 8,
-        "usedRows": [
-          10,
-          9,
-          7
-        ],
-        "regionMerges": 4,
-        "lower": 15,
-        "guard": 19
-      },
-      "metrics": {
-        "cktV52": 8.614428856375651,
-        "doubleScoreV52": 8.217881624774359,
-        "cktV51": 8.60324397699635,
-        "leftPinkyPeak": 0.10377615690335075,
-        "rightPinkyPeak": 0.06397924723868205,
-        "minHome": 0.34028944513438086,
-        "maxFingerPeak": 0.2781769100813699,
-        "bothIndexPeak": 0.4988587853599657,
-        "charSFB": 0.05577876248248802,
-        "word2SFB": 0.09933557848314158,
-        "word3SFB": 0.09724852814144737,
-        "word4SFB": 0.11390111489417866,
-        "effectiveMsV52": {
-          "character": 157.22352619622427,
-          "word2": 431.6675538609922,
-          "word3": 407.80602021472,
-          "word4": 503.2952263311531
-        },
-        "motorUpperMsV52": {
-          "character": 97.29255097359076,
-          "word2": 390.6756581391304,
-          "word3": 332.6570279805046,
-          "word4": 430.1109669396697
-        },
-        "leftPinkyByTrack": {
-          "character": 0.10377615690335075,
-          "word2": 0.0864018124852759,
-          "word3": 0.08173090457074073,
-          "word4": 0.07002984116749453
-        },
-        "tripleScoreV52": 7.950007723894195,
-        "quintScoreV52": 7.594222564906813
-      },
-      "summary": "ordMoves=['k->C', 'p->S'] wyMoves=[] retro={'zh': 'P', 'ch': 'V', 'sh': 'K'} aeo={'zero-A': 'R', 'zero-E': 'R', 'zero-O': 'R'} | QAZ:a/er/ong WSX:ao EDC:ang RFV:i TGB:ou YHN:u UJM:an ILN:en/ng/o/v OKM:e/ei PHB:ai/eng/n"
-    },
-    {
-      "id": "s8_vsplit6_m15_rp64",
-      "tier": "m15_ultra_low",
-      "family": "vsplit6",
-      "cols3Row": 6,
-      "extra2Row": 0,
-      "restTriples": [
-        "QKB",
-        "PHM",
-        "ILN",
-        "OAV"
-      ],
-      "description": "M=15/19（6 单根）6 列强抗扰动降右小指版（rp=6.40%，2x=8.1966，3x=7.9137）",
-      "r11PublishedId": null,
-      "state": {
-        "firstKeys": [
-          "B",
-          "C",
-          "V",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "C",
-          "L",
-          "M",
-          "N",
-          "S",
-          "Q",
-          "R",
-          "S",
-          "K",
-          "T",
-          "X",
-          "Z",
-          "R",
-          "R",
-          "R",
-          "W",
-          "Y",
-          "P"
-        ],
-        "groupKeys": [
-          [
-            "W",
-            "E",
-            "R",
-            "T",
-            "Y",
-            "U",
-            "Q",
-            "P",
-            "I",
-            "O"
-          ],
-          [
-            "S",
-            "D",
-            "F",
-            "G",
-            "H",
-            "J",
-            "K",
-            "H",
-            "L",
-            "A"
-          ],
-          [
-            "Z",
-            "X",
-            "C",
-            "B",
-            "N",
-            "M",
-            "B",
-            "M",
-            "N",
-            "V"
-          ]
-        ],
-        "partition": [
-          0,
-          5,
-          8,
-          7,
-          6,
-          9,
-          9,
-          1,
-          1,
-          9,
-          2,
-          9,
-          1,
-          4,
-          0,
-          3,
-          5,
-          5
-        ]
-      },
-      "memory": {
-        "valid": true,
-        "reason": "",
-        "G": 10,
-        "D": 2,
-        "wy": 0,
-        "zero": 1,
-        "rules": 4,
-        "links": 8,
-        "usedRows": [
-          10,
-          9,
-          7
-        ],
-        "regionMerges": 4,
-        "lower": 15,
-        "guard": 19
-      },
-      "metrics": {
-        "cktV52": 8.61315250707482,
-        "doubleScoreV52": 8.196578661620075,
-        "cktV51": 8.59677914002174,
-        "leftPinkyPeak": 0.12719510217170463,
-        "rightPinkyPeak": 0.06400238544076063,
-        "minHome": 0.3395134748814492,
-        "maxFingerPeak": 0.2706673560861226,
-        "bothIndexPeak": 0.4960342310123603,
-        "charSFB": 0.06815250144226141,
-        "word2SFB": 0.09002262784158262,
-        "word3SFB": 0.09446813199799442,
-        "word4SFB": 0.113707374315939,
-        "effectiveMsV52": {
-          "character": 155.94474725346663,
-          "word2": 432.78108436159334,
-          "word3": 405.79527395945564,
-          "word4": 502.64864023857524
-        },
-        "motorUpperMsV52": {
-          "character": 97.04005771350744,
-          "word2": 393.2359221820126,
-          "word3": 332.7630020814583,
-          "word4": 429.7767862131768
-        },
-        "leftPinkyByTrack": {
-          "character": 0.12719510217170463,
-          "word2": 0.09808598467994015,
-          "word3": 0.08449203055400492,
-          "word4": 0.06984607856913592
-        },
-        "tripleScoreV52": 7.913712155939399,
-        "quintScoreV52": 7.537132074341245
-      },
-      "summary": "ordMoves=['k->C', 'p->S'] wyMoves=[] retro={'zh': 'P', 'ch': 'V', 'sh': 'K'} aeo={'zero-A': 'R', 'zero-E': 'R', 'zero-O': 'R'} | WSZ:a/ong EDX:en/eng/ng RFC:i TGB:ou YHN:o UJM:ai/u/v QKB:ao PHM:ang ILN:an OAV:e/ei/er/n"
-    },
-    {
       "id": "s8_qaz7_m15_rp34",
       "tier": "m15_ultra_low",
       "family": "qaz7",
@@ -2047,7 +809,7 @@
         "OLM",
         "PHB"
       ],
-      "description": "M=15/19（6 单根）低右小指旗舰，已写入主仓库 a7_CKT_R11.html（T2126-QAZ7-M15-RP34，rp=3.40%，1x=8.6346）",
+      "description": "M=15/19（6 单根）低右小指旗舰 & Stage 9 闭环锚点（7 列+2 上中，rp=3.40%，1x=8.6346，home=35.61%）",
       "r11PublishedId": "T2126-QAZ7-M15-RP34",
       "state": {
         "firstKeys": [
@@ -2192,316 +954,6 @@
       "summary": "ordMoves=['k->P', 's->C'] wyMoves=[] retro={'zh': 'K', 'ch': 'V', 'sh': 'S'} aeo={'zero-A': 'R', 'zero-E': 'R', 'zero-O': 'R'} | QAZ:a/ong WSX:ao EDC:ang RFV:i TGB:ou YHN:u UJM:an IKN:en/ng/o/v OLM:e/ei/eng PHB:ai/er/n"
     },
     {
-      "id": "qaz7_s6_d1_m15_g18",
-      "tier": "m15_ultra_low",
-      "family": "qaz7",
-      "cols3Row": 7,
-      "extra2Row": 2,
-      "restTriples": [
-        "IKN",
-        "OLM",
-        "PHB"
-      ],
-      "description": "单声母移位 D=1 + M=15/18 轻记奇兵（仅移 k->S，1x=8.6334 压过鹮道，sfb=5.37%）",
-      "r11PublishedId": null,
-      "state": {
-        "firstKeys": [
-          "B",
-          "C",
-          "V",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "S",
-          "L",
-          "M",
-          "N",
-          "P",
-          "Q",
-          "R",
-          "S",
-          "P",
-          "T",
-          "X",
-          "Z",
-          "R",
-          "R",
-          "R",
-          "W",
-          "Y",
-          "K"
-        ],
-        "groupKeys": [
-          [
-            "Q",
-            "W",
-            "E",
-            "R",
-            "T",
-            "Y",
-            "U",
-            "I",
-            "O",
-            "P"
-          ],
-          [
-            "A",
-            "S",
-            "D",
-            "F",
-            "G",
-            "H",
-            "J",
-            "K",
-            "L",
-            "H"
-          ],
-          [
-            "Z",
-            "X",
-            "C",
-            "V",
-            "B",
-            "N",
-            "M",
-            "N",
-            "M",
-            "B"
-          ]
-        ],
-        "partition": [
-          0,
-          9,
-          6,
-          2,
-          1,
-          8,
-          8,
-          7,
-          1,
-          8,
-          3,
-          2,
-          7,
-          7,
-          0,
-          4,
-          5,
-          7
-        ]
-      },
-      "memory": {
-        "valid": true,
-        "reason": "",
-        "G": 10,
-        "D": 1,
-        "wy": 0,
-        "zero": 1,
-        "rules": 5,
-        "links": 8,
-        "usedRows": [
-          10,
-          9,
-          7
-        ],
-        "regionMerges": 4,
-        "lower": 15,
-        "guard": 18
-      },
-      "metrics": {
-        "cktV52": 8.63339789083806,
-        "doubleScoreV52": 8.267997705846378,
-        "cktV51": 8.622705076513618,
-        "leftPinkyPeak": 0.1004748987071553,
-        "rightPinkyPeak": 0.08871950888071788,
-        "minHome": 0.3531098720994356,
-        "maxFingerPeak": 0.27529578314071945,
-        "bothIndexPeak": 0.4864866655197084,
-        "charSFB": 0.053740386249958694,
-        "word2SFB": 0.09042951412936127,
-        "word3SFB": 0.09526716625018641,
-        "word4SFB": 0.11195078452817958,
-        "effectiveMsV52": {
-          "character": 157.78850442945503,
-          "word2": 431.7715905864315,
-          "word3": 410.6293735058397,
-          "word4": 505.81416457718973
-        },
-        "motorUpperMsV52": {
-          "character": 96.91539736830383,
-          "word2": 389.2508403687941,
-          "word3": 333.4181062823801,
-          "word4": 428.5288328362465
-        },
-        "leftPinkyByTrack": {
-          "character": 0.1004748987071553,
-          "word2": 0.08467681375119647,
-          "word3": 0.08052018010788475,
-          "word4": 0.07002183660747938
-        },
-        "tripleScoreV52": 8.023664697242069,
-        "quintScoreV52": 7.7009944945435125
-      },
-      "summary": "ordMoves=['k->S'] wyMoves=[] retro={'zh': 'K', 'ch': 'V', 'sh': 'P'} aeo={'zero-A': 'R', 'zero-E': 'R', 'zero-O': 'R'} | QAZ:a/ong WSX:ao/eng EDC:ang/n RFV:i TGB:ou YHN:u UJM:an IKN:en/ng/o/v OLM:e/ei/er PHB:ai"
-    },
-    {
-      "id": "s7_qaz7_m17_all_ergo_win",
-      "tier": "low_rp_grandslam",
-      "family": "qaz7",
-      "cols3Row": 7,
-      "extra2Row": 2,
-      "restTriples": [
-        "PHB",
-        "IKN",
-        "OLV"
-      ],
-      "description": "7 列全维大满贯独角兽（7 列+2 上中，M=17/19，1x/2x/3x/5x/729点及全五项人体工学严苛碾压鹮道，rp=3.16%，sfb=4.70%）",
-      "r11PublishedId": null,
-      "state": {
-        "firstKeys": [
-          "B",
-          "C",
-          "V",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "C",
-          "L",
-          "M",
-          "N",
-          "P",
-          "Q",
-          "R",
-          "P",
-          "S",
-          "T",
-          "X",
-          "Z",
-          "R",
-          "R",
-          "R",
-          "W",
-          "Y",
-          "K"
-        ],
-        "groupKeys": [
-          [
-            "Q",
-            "W",
-            "E",
-            "R",
-            "T",
-            "Y",
-            "U",
-            "P",
-            "I",
-            "O"
-          ],
-          [
-            "A",
-            "S",
-            "D",
-            "F",
-            "G",
-            "H",
-            "J",
-            "H",
-            "K",
-            "L"
-          ],
-          [
-            "Z",
-            "X",
-            "C",
-            "V",
-            "B",
-            "N",
-            "M",
-            "B",
-            "N",
-            "V"
-          ]
-        ],
-        "partition": [
-          0,
-          7,
-          8,
-          6,
-          1,
-          9,
-          9,
-          2,
-          1,
-          7,
-          3,
-          2,
-          2,
-          6,
-          0,
-          4,
-          5,
-          7
-        ]
-      },
-      "memory": {
-        "valid": true,
-        "reason": "",
-        "G": 10,
-        "D": 2,
-        "wy": 0,
-        "zero": 1,
-        "rules": 6,
-        "links": 8,
-        "usedRows": [
-          10,
-          9,
-          7
-        ],
-        "regionMerges": 4,
-        "lower": 17,
-        "guard": 19
-      },
-      "metrics": {
-        "cktV52": 8.635311146603637,
-        "doubleScoreV52": 8.231151510504336,
-        "cktV51": 8.624113861445245,
-        "leftPinkyPeak": 0.09905011352020082,
-        "rightPinkyPeak": 0.03163696789776378,
-        "minHome": 0.35487552875405337,
-        "maxFingerPeak": 0.2683860160101326,
-        "bothIndexPeak": 0.4946610837150087,
-        "charSFB": 0.04701990780504507,
-        "word2SFB": 0.08740321283076061,
-        "word3SFB": 0.10182879314865646,
-        "word4SFB": 0.12264113000262114,
-        "effectiveMsV52": {
-          "character": 152.91946691909263,
-          "word2": 433.14175372456015,
-          "word3": 412.7847985996776,
-          "word4": 509.75442854171246
-        },
-        "motorUpperMsV52": {
-          "character": 94.10940312339417,
-          "word2": 393.28734502256845,
-          "word3": 337.3608852041635,
-          "word4": 433.4306129291082
-        },
-        "leftPinkyByTrack": {
-          "character": 0.09905011352020082,
-          "word2": 0.08444185879919368,
-          "word3": 0.08027570054359276,
-          "word4": 0.0699876406115863
-        },
-        "tripleScoreV52": 7.957964495709869,
-        "quintScoreV52": 7.595310792747377
-      },
-      "summary": "ordMoves=['k->C', 's->P'] wyMoves=[] retro={'zh': 'K', 'ch': 'V', 'sh': 'S'} aeo={'zero-A': 'R', 'zero-E': 'R', 'zero-O': 'R'} | QAZ:a/ong WSX:ao/eng EDC:en/n/ng RFV:i TGB:ou YHN:u UJM:ang/o PHB:ai/er/v IKN:an OLV:e/ei"
-    },
-    {
       "id": "s7_qaz7_m17_lowrp_fast",
       "tier": "low_rp_grandslam",
       "family": "qaz7",
@@ -2512,7 +964,7 @@
         "IKN",
         "OLV"
       ],
-      "description": "7 列低右小指全乘子极速版（7 列+2 上中，M=17/19，rp=3.44%，1x=8.6252，729/729 全胜）",
+      "description": "低右小指（rp<=5.09%）全场极速王（7 列+2 上中，M=17/19，rp=3.44%，1x=8.6252，2x=8.2242，729/729 全胜）",
       "r11PublishedId": null,
       "state": {
         "firstKeys": [
@@ -2657,18 +1109,17 @@
       "summary": "ordMoves=['k->C', 's->P'] wyMoves=[] retro={'zh': 'K', 'ch': 'V', 'sh': 'S'} aeo={'zero-A': 'R', 'zero-E': 'R', 'zero-O': 'R'} | QAZ:a/ong WSX:ao EDC:en/eng/n RFV:i TGB:ng/ou YHN:o UJM:ai/ang/er PHM:u/v IKN:an OLV:e/ei"
     },
     {
-      "id": "s7_vsplit6_m17_lowrp_2x3x",
+      "id": "s7_qaz7_m17_all_ergo_win",
       "tier": "low_rp_grandslam",
-      "family": "vsplit6",
-      "cols3Row": 6,
-      "extra2Row": 1,
+      "family": "qaz7",
+      "cols3Row": 7,
+      "extra2Row": 2,
       "restTriples": [
-        "QKC",
-        "PHM",
-        "IAN",
+        "PHB",
+        "IKN",
         "OLV"
       ],
-      "description": "6 列低右小指强抗扰动王（6 列+1 上中，M=17/19，rp=3.55%，2x=8.2183，3x=7.9359，729/729 全胜）",
+      "description": "7 列全维大满贯独角兽（7 列+2 上中，M=17/19，1x/2x/3x/5x/729点及全五项人体工学严苛碾压，rp=3.16%，sfb=4.70%）",
       "r11PublishedId": null,
       "state": {
         "firstKeys": [
@@ -2701,61 +1152,61 @@
         ],
         "groupKeys": [
           [
+            "Q",
             "W",
             "E",
             "R",
             "T",
             "Y",
             "U",
-            "Q",
             "P",
             "I",
             "O"
           ],
           [
+            "A",
             "S",
             "D",
             "F",
             "G",
             "H",
             "J",
-            "K",
             "H",
-            "A",
+            "K",
             "L"
           ],
           [
             "Z",
             "X",
             "C",
+            "V",
             "B",
             "N",
             "M",
-            "C",
-            "M",
+            "B",
             "N",
             "V"
           ]
         ],
         "partition": [
           0,
-          5,
+          7,
           8,
-          4,
           6,
-          9,
-          9,
           1,
-          7,
-          7,
+          9,
+          9,
           2,
-          3,
+          1,
           7,
           3,
+          2,
+          2,
+          6,
           0,
-          1,
+          4,
           5,
-          5
+          7
         ]
       },
       "memory": {
@@ -2777,196 +1228,40 @@
         "guard": 19
       },
       "metrics": {
-        "cktV52": 8.6359309013851,
-        "doubleScoreV52": 8.218298644883756,
-        "cktV51": 8.622119024958234,
-        "leftPinkyPeak": 0.11045487116109216,
-        "rightPinkyPeak": 0.035479583304756014,
-        "minHome": 0.35564146275323283,
-        "maxFingerPeak": 0.26522362034185726,
-        "bothIndexPeak": 0.48500202417789673,
-        "charSFB": 0.0605446835650098,
-        "word2SFB": 0.09860090110603922,
-        "word3SFB": 0.10555433494509028,
-        "word4SFB": 0.12302940133192687,
+        "cktV52": 8.635311146603637,
+        "doubleScoreV52": 8.231151510504336,
+        "cktV51": 8.624113861445245,
+        "leftPinkyPeak": 0.09905011352020082,
+        "rightPinkyPeak": 0.03163696789776378,
+        "minHome": 0.35487552875405337,
+        "maxFingerPeak": 0.2683860160101326,
+        "bothIndexPeak": 0.4946610837150087,
+        "charSFB": 0.04701990780504507,
+        "word2SFB": 0.08740321283076061,
+        "word3SFB": 0.10182879314865646,
+        "word4SFB": 0.12264113000262114,
         "effectiveMsV52": {
-          "character": 154.6866371428002,
-          "word2": 433.0231943949548,
-          "word3": 409.68970607156433,
-          "word4": 508.5769304375741
+          "character": 152.91946691909263,
+          "word2": 433.14175372456015,
+          "word3": 412.7847985996776,
+          "word4": 509.75442854171246
         },
         "motorUpperMsV52": {
-          "character": 96.9199140607149,
-          "word2": 393.6126865555376,
-          "word3": 335.8020414089088,
-          "word4": 433.10883182683574
+          "character": 94.10940312339417,
+          "word2": 393.28734502256845,
+          "word3": 337.3608852041635,
+          "word4": 433.4306129291082
         },
         "leftPinkyByTrack": {
-          "character": 0.11045487116109216,
-          "word2": 0.08919113218232762,
-          "word3": 0.08201085050225272,
-          "word4": 0.07001436788359466
+          "character": 0.09905011352020082,
+          "word2": 0.08444185879919368,
+          "word3": 0.08027570054359276,
+          "word4": 0.0699876406115863
         },
-        "tripleScoreV52": 7.935853201656875,
-        "quintScoreV52": 7.5608132701985244
+        "tripleScoreV52": 7.957964495709869,
+        "quintScoreV52": 7.595310792747377
       },
-      "summary": "ordMoves=['k->C', 's->P'] wyMoves=[] retro={'zh': 'K', 'ch': 'V', 'sh': 'S'} aeo={'zero-A': 'R', 'zero-E': 'R', 'zero-O': 'R'} | WSZ:a/ong EDX:en/ou RFC:i TGB:n/o YHN:ang UJM:ai/u/v QKC:ao PHM:eng/er/ng IAN:an OLV:e/ei"
-    },
-    {
-      "id": "wsz4_strict_ergo",
-      "tier": "low_rp_grandslam",
-      "family": "wsz4",
-      "cols3Row": 4,
-      "extra2Row": 1,
-      "restTriples": [
-        "TFV",
-        "UJN",
-        "PKM",
-        "QGC",
-        "OAN",
-        "ILM"
-      ],
-      "description": "4 列极致人体工学全达标代表（4 列 wsz4，M=17/19，1x=8.6393，lp=8.49%，rp=3.89%，home=36.00%，sfb=3.96%）",
-      "r11PublishedId": null,
-      "state": {
-        "firstKeys": [
-          "B",
-          "C",
-          "V",
-          "D",
-          "F",
-          "G",
-          "H",
-          "J",
-          "R",
-          "S",
-          "M",
-          "N",
-          "P",
-          "Q",
-          "R",
-          "S",
-          "L",
-          "T",
-          "X",
-          "Z",
-          "P",
-          "P",
-          "P",
-          "W",
-          "Y",
-          "K"
-        ],
-        "groupKeys": [
-          [
-            "W",
-            "E",
-            "R",
-            "Y",
-            "T",
-            "U",
-            "P",
-            "Q",
-            "O",
-            "I"
-          ],
-          [
-            "S",
-            "D",
-            "F",
-            "H",
-            "F",
-            "J",
-            "K",
-            "G",
-            "A",
-            "L"
-          ],
-          [
-            "Z",
-            "X",
-            "C",
-            "B",
-            "V",
-            "N",
-            "M",
-            "C",
-            "N",
-            "M"
-          ]
-        ],
-        "partition": [
-          7,
-          6,
-          8,
-          5,
-          0,
-          9,
-          9,
-          1,
-          0,
-          1,
-          4,
-          2,
-          3,
-          3,
-          7,
-          1,
-          6,
-          6
-        ]
-      },
-      "memory": {
-        "valid": true,
-        "reason": "",
-        "G": 10,
-        "D": 2,
-        "wy": 0,
-        "zero": 1,
-        "rules": 6,
-        "links": 8,
-        "usedRows": [
-          10,
-          9,
-          7
-        ],
-        "regionMerges": 4,
-        "lower": 17,
-        "guard": 19
-      },
-      "metrics": {
-        "cktV52": 8.63933192696815,
-        "doubleScoreV52": 8.263274892792467,
-        "cktV51": 8.62669868396662,
-        "leftPinkyPeak": 0.08487855589502154,
-        "rightPinkyPeak": 0.03894788741309156,
-        "minHome": 0.3600270289562476,
-        "maxFingerPeak": 0.2669148157689948,
-        "bothIndexPeak": 0.49567023832820845,
-        "charSFB": 0.03963555975295722,
-        "word2SFB": 0.07834716628288678,
-        "word3SFB": 0.10191175449326245,
-        "word4SFB": 0.1255972271692326,
-        "effectiveMsV52": {
-          "character": 156.31662559876202,
-          "word2": 429.92048752605,
-          "word3": 412.9622993049843,
-          "word4": 514.5257052834266
-        },
-        "motorUpperMsV52": {
-          "character": 96.33582003757635,
-          "word2": 388.653957578811,
-          "word3": 335.57106805319523,
-          "word4": 435.3739104351641
-        },
-        "leftPinkyByTrack": {
-          "character": 0.08126517515552037,
-          "word2": 0.08487855589502154,
-          "word3": 0.08023380501102917,
-          "word4": 0.07019490400178782
-        }
-      },
-      "summary": "ordMoves=['k->R', 'l->S'] wyMoves=[] retro={'zh': 'K', 'ch': 'V', 'sh': 'L'} aeo={'zero-A': 'P', 'zero-E': 'P', 'zero-O': 'P'} | WSZ:ao/eng EDX:en/er/ou RFC:n YHB:ng/o TFV:i UJN:ang PKM:ai/u/v QGC:a/ong OAN:an ILM:e/ei"
+      "summary": "ordMoves=['k->C', 's->P'] wyMoves=[] retro={'zh': 'K', 'ch': 'V', 'sh': 'S'} aeo={'zero-A': 'R', 'zero-E': 'R', 'zero-O': 'R'} | QAZ:a/ong WSX:ao/eng EDC:en/n/ng RFV:i TGB:ou YHN:u UJM:ang/o PHB:ai/er/v IKN:an OLV:e/ei"
     }
   ]
 }

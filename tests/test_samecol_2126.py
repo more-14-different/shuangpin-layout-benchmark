@@ -39,7 +39,7 @@ class TestSamecol2126(unittest.TestCase):
 
     def test_curated_portfolio_structure_uniqueness_and_memory_bounds(self):
         cands = self.portfolio["candidates"]
-        self.assertEqual(len(cands), 19)
+        self.assertEqual(len(cands), 8)
         seen_keys = set()
         for item in cands:
             st = item["state"]
@@ -67,7 +67,7 @@ class TestSamecol2126(unittest.TestCase):
         pert_by_id = {r["id"]: r for r in self.pert["rows"]}
         base = by_id["baseline_huandao_ec60a3637a99"]
 
-        # 1. All 18 curated keepers beat Huandao on CKT v5.2 and CKT v5.1
+        # 1. All 7 curated keepers beat Huandao on CKT v5.2 and CKT v5.1
         for cid, row in by_id.items():
             if cid == "baseline_huandao_ec60a3637a99":
                 continue
