@@ -7,8 +7,8 @@
   "entries": [
     {
       "archiveId": "2026-11-28-main-fe5e46a",
-      "archiveRelative": "2026-11-28-main-fe5e46a",
-      "metadataRelative": "2026-11-28-main-fe5e46a",
+      "archiveRelative": "archives/2026-11-28-main-fe5e46a",
+      "metadataRelative": "batches/2026-11-28-main-fe5e46a",
       "captureBranch": "main",
       "captureCommit": "fe5e46ac6f9fd367129b783d2209712929618c4d",
       "mode": "move",
@@ -23,7 +23,13 @@
         "completion.json": "c0a35a21136b4fd110202ceba1f80cff5891d9eba7e9c26d9d347dc9d3fc4501"
       },
       "provenance": "Related historical commits and containing branch tips are in manifest.groups; exact generation commits are not proven.",
-      "legacyFormat": true
+      "legacyFormat": true,
+      "relocatedFrom": {
+        "archiveRelative": "2026-11-28-main-fe5e46a",
+        "metadataRelative": "2026-11-28-main-fe5e46a",
+        "relocatedAt": "2026-12-09T09:57:18.814466+00:00",
+        "reason": "Unified all batches under cold archives/ and repo batches/ without modifying any frozen batch bytes or hashes."
+      }
     },
     {
       "archiveId": "20261209T093848Z-main-4741e73-78bd3a27",
@@ -52,7 +58,7 @@
     "newMetadataParent": "batches",
     "newArchiveParent": "archives",
     "coldOperationsParent": "operations",
-    "legacyBatchPathsPreserved": true,
+    "allBatchesUnified": true,
     "createDirectoriesOnUse": true
   }
 }

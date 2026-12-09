@@ -41,8 +41,11 @@ Both `.cache/` and `checkpoints/` are ignored. The first 21×21/21×26 CPU
 annealer now calls the Rust core here; old v3 scripts in Snow Pinyin are
 historical evidence, not the place for new v4 algorithm changes.
 
-Eleven historical cache groups were moved to the N: cold archive on 2026-11-28.
-See [the cold-storage inventory and restore instructions](../docs/cold-storage/2026-11-28-main-fe5e46a/README.md)
+Eleven historical cache groups were moved to the N: cold archive on 2026-11-28,
+and a second slim archive batch (historical publications, `toned-2126-samecol`
+worktree cache, and Dec 7–8 R11 verification receipts) was added on 2026-12-09.
+See [the cold-storage index and restore guide](../docs/cold-storage/README.md)
+(and [batch 1](../docs/cold-storage/batches/2026-11-28-main-fe5e46a/README.md))
 for original paths, SHA-256 hashes, related branches and commits. Restore the
 required groups before running historical replay-dependent tools or tests;
 Git checkout alone does not restore ignored caches such as `R11_integrated_replay`.

@@ -6,6 +6,18 @@ cold-storage-check:
 cold-storage-check-mounted cold_root="N:/shuangpin_layout_benchmark":
     python -X utf8 tools/verify_cold_storage.py --cold-root "{{cold_root}}"
 
+cold-storage-locate query="" batch="":
+    python -X utf8 tools/cold_storage.py locate "{{query}}" {{ if batch != "" { "--batch " + batch } else { "" } }}
+
+cold-storage-verify-payload batch="" cold_root="N:/shuangpin_layout_benchmark":
+    python -X utf8 tools/cold_storage.py --cold-root "{{cold_root}}" verify-payload {{ if batch != "" { "--batch " + batch } else { "--all" } }}
+
+cold-storage-restore batch prefix="" cold_root="N:/shuangpin_layout_benchmark":
+    python -X utf8 tools/cold_storage.py --cold-root "{{cold_root}}" restore --batch "{{batch}}" {{ if prefix != "" { "--prefix " + prefix } else { "" } }}
+
+cold-storage-test:
+    python -X utf8 -m unittest discover -s tests -p test_cold_storage.py
+
 research-history-check:
     python -X utf8 tools/verify_research_history.py
 
