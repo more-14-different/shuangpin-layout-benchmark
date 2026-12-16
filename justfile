@@ -21,6 +21,12 @@ cold-storage-test:
 research-history-check:
     python -X utf8 tools/verify_research_history.py
 
+# 只校验已保留的同列研究结果与辅键语义，不启动搜索或改写 R11。
+samecol-research-test:
+    python -X utf8 -m unittest discover -s tests -p test_samecol_2121_d2.py -v
+    python -X utf8 -m unittest discover -s tests -p test_samecol_2126.py -v
+    node --test tests/auxiliary-semantics.test.mjs
+
 research-history-test: research-history-node-test research-history-python-test
 
 # 新增 WSX 四列 n/v 联动 QR 型；各阶段串行，2 GiB 堆上限。

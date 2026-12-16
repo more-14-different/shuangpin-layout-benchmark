@@ -10,6 +10,12 @@ The chronological map of post-R11 method development and production searches is
 mathematical lower bounds, empirically saturated frontiers and finite-search
 negative results, and points to the evidence retained on each pushed branch.
 
+The final 21×21 and 21×26 same-column research snapshots are retained in `main`:
+see [the integration and reproduction guide](../docs/research-history/samecol-2026-12-integration.md)
+for source commits, reports, compact result fixtures, historical dependencies,
+and the boundary with newer v7 publications. Run `just samecol-research-test`
+for the retained-result regression checks without starting a search.
+
 The migration boundary is API-based:
 
 - `ckt-v4-core/` owns compact competition, motor-cost and incremental-update code;
