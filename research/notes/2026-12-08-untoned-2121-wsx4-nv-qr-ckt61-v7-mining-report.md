@@ -58,4 +58,4 @@
 1. **严格 1-hop 精确局部最优验证**：`cbb4ed9745cb`（`1,218` 邻域）、`1a63647d0984`（`1,184` 邻域）、`721d95b60d70`（`1,184` 邻域）、`1a6126d221bf`（`1,202` 邻域）、`0d6c3b1bad25`（`1,202` 邻域）、`c53577372bc0`、`20715b603b48`、`e004b6a4dbcd` 均已完成全量精确 1-hop 穷举验证且达 `0` 可改进邻域。
 2. **2-hop 神经网络壁垒检验**：使用 4 万+实测样本训练的 747 维残差 MLP（测试集 `R²=0.9980, RMSE=0.00304`），对 `1a63647d0984` 周边 397,456 个结构化 2-hop 邻域、`b1b44cde492e` 周边 371,553 个、`721d95b60d70` 周边 397,457 个 2-hop 邻域分别实测 Top 350，均为 `0` 改进；仅在 `1a6126d221bf` 上借 2-hop 跃迁发现突破性的 **`cbb4ed9745cb`**（将 `iao` 置于 `Q`，`iu/o/uang` 同归 `G`，从而以全 12 项人体工学胜出兰系的同时将 `1x` 推进至 `9.482954`），并在其 1-hop 中衍生出 `M=40` 新冠军 **`d1f3e1e53c47`** 与强 `5x` 冠军 **`e20b4cfd7bb1`**。
 3. **结构与独立进程核验**：全前列候选在 `Common399` 上唯一音节数为 **353–355 / 399**（重码对 `45–47`），全部优于原兰道/拼（`351 / 399`，`48` 对）；`QZ/ZQ` 均严格为 `0`；独立 `ckt61-stream.exe` 复核 8 个核心胜出方案的 minimax 政策 `1x` 与 `5x` 分值误差均为 `0.00e+0`。
-4. **配置存档**：完整机器可读配置见 [untoned-2121-wsx4-nv-qr-frontier.json](file:///d:/CtoD/Default/桌面/Code/Lua/inputMethod/shuangpin-layout-benchmark/research/config/untoned-2121-wsx4-nv-qr-frontier.json)。
+4. **配置存档**：完整机器可读配置见 [untoned-2121-wsx4-nv-qr-frontier.json](../config/untoned-2121-wsx4-nv-qr-frontier.json)。

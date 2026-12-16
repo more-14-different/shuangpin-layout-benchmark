@@ -28,18 +28,25 @@ test('generated README sections name and link the current production schemes', (
     assert.match(markdown, /README_REPRESENTATIVES:START/);
     assert.match(markdown, /README_ADOPTION:START/);
     assert.match(markdown, /\| CKT v4 ↓ \|/);
-    assert.match(markdown, /SNOW-SHENYUN-21X26-D3V1-BALANCED/);
-    assert.match(markdown, /QZ-e8f37a0998f9/);
-    assert.match(markdown, /U357-21X21-M40-D0/);
-    assert.match(markdown, /SNOW-SHENYUN-21X26-PRODUCTION/);
+    assert.match(markdown, /4 份布局、6 套生产双拼方案/);
+    for (const id of ['10aaf1dda23f', 'FINAL_M2_D2_CGX', 'T2121-WSX4-G8-M15-NV-QR', 'T2126-QAZ7-M15-RP34-ER']) {
+      assert.ok(markdown.includes(id), `${name}: missing current layout ${id}`);
+    }
     assert.match(markdown, /snow_jiandao\.schema\.yaml/);
     assert.match(markdown, /snow_sanpin\.schema\.yaml/);
-    assert.match(markdown, /snow_shenyun_shape\.schema\.yaml/);
-    assert.match(markdown, /snow_shenyun_tone\.schema\.yaml/);
-    assert.match(markdown, /snow_jiandao_first\.schema\.yaml/);
-    assert.match(markdown, /snow_sanpin_first\.schema\.yaml/);
-    assert.match(markdown, /snow_shenyun_shape_first\.schema\.yaml/);
-    assert.match(markdown, /snow_shenyun_tone_first\.schema\.yaml/);
+    for (const schema of ['landao', 'lanpin', 'hedao', 'hepin', 'liandao', 'huandao']) {
+      assert.ok(markdown.includes(`snow_${schema}.schema.yaml`), `${name}: missing ${schema}`);
+    }
+    assert.doesNotMatch(markdown, /snow_(?:shenyun_shape|shenyun_tone|\w+_first)\.schema\.yaml/);
+    for (const anchor of ['current-research', 'common399', 'production-layouts']) {
+      assert.ok(markdown.includes(`<a id="${anchor}"></a>`), `${name}: missing ${anchor}`);
+    }
+    const rime = name === 'README_CN.md'
+      ? 'https://gitee.com/xie-chenzhu/rime-snow-pinyin/blob/main/README_CN.md'
+      : 'https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/README.md';
+    for (const anchor of ['current-layouts', 'current-benchmark', 'research-evidence']) {
+      assert.ok(markdown.includes(`${rime}#${anchor}`), `${name}: incorrect cross-repository link`);
+    }
     assert.match(markdown, /^下载：/m);
     assert.match(markdown, /^\[\^common399\]:/m);
     assert.doesNotMatch(markdown, /`R9-21X21-M40-02` 已投入生产/);

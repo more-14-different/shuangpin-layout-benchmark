@@ -85,13 +85,13 @@ const postR11 = [
   },
   {
     label: 'D3/V1 旗舰',
-    stage: '次世代 · 21×26 现行旗舰',
+    stage: '2026-11 · 21×26 历史旗舰',
     domain: '21×26', mdv: '40/3/1', unique: '399', cktV4: 9.083575,
     evidence: ['ea30b89', 'research/notes/2026-11-09-d3v1-ckt-v51-soft-balance-aux-order-robustness.md'],
   },
   {
     label: 'QZ-e8f37a',
-    stage: '次世代 · 21×21 现行旗舰',
+    stage: '2026-11 · 21×21 历史旗舰',
     domain: '21×21', mdv: '42/2/5', unique: '345', cktV4: 9.560735,
     evidence: ['ee5d9ba', 'research/notes/2026-11-09-e8f37a-ckt-v51-aux-order-robustness.md'],
   },
@@ -138,7 +138,7 @@ function representativeSection(forge) {
   return [
     generated.representatives.start,
     '',
-    `现行主指标是 ${markdownLink('CKT v4', repoUrl(forge, 'benchmark', 'main', 'docs/CKT_v4_SPEC.md'))}（越低越好，S005＝10）；本表用项目评分代码从冻结结果重算 NF4—R11，并把 R11 后各层的速度极值、生产门禁方案和实战均衡点放在同一脉络中。CKT v4 与历史“补全 CKT ms”不是同一数值轴；“—”表示该探索点没有按旧指标补算。`,
+    `本表保留历史 ${markdownLink('CKT v4', repoUrl(forge, 'benchmark', 'main', 'docs/CKT_v4_SPEC.md'))} 成绩（越低越好，S005＝10），从冻结结果重算 NF4—R11，并列出早期速度极值、生产门禁方案和当时的实战均衡点。当前采用状态见下方「实战采用」；不以历史分数替代当前 CKT v5.2／CKT 6.1 v7。CKT v4 与历史「补全 CKT ms」不是同一数值轴；「—」表示未按旧指标补算。`,
     '',
     '| 方案 | 阶段／定位 | 键域 | M/D/V | U | CKT v4 ↓ | A7E-v5 / v4 / v6 ↓ | 补全 CKT ms ↓ |',
     '|---|---|---:|---:|---:|---:|---:|---:|',
@@ -153,27 +153,33 @@ function representativeSection(forge) {
 function adoptionSection(forge) {
   const rimeReadme = (anchor = '') =>
     repoUrl(forge, 'rime', 'main', (forge === 'gitee' ? 'README_CN.md' : 'README.md') + (anchor ? `#${anchor}` : ''));
-  const link = (label, file) => markdownLink(label, repoUrl(forge, 'rime', 'main', file));
-  const linkSection = (label, anchor) => markdownLink(label, rimeReadme(anchor));
-  const evidence = (label, ref, file) => markdownLink(label, repoUrl(forge, 'benchmark', ref, file));
+  const link = (label, repo, file) => markdownLink(label, repoUrl(forge, repo, 'main', file));
+  const layouts = [
+    ['10aaf1dda23f', '无调 21×21', [['冰雪兰道', 'snow_landao'], ['冰雪兰拼', 'snow_lanpin']], 'research/config/untoned-2121-wsx4-nv-qr-frontier.json', 'docs/landao.md'],
+    ['FINAL_M2_D2_CGX', '无调 21×26', [['冰雪鹤道', 'snow_hedao'], ['冰雪鹤拼', 'snow_hepin']], 'research/config/untoned-2126-final-m2-d2-cgx.json', 'docs/hedao.md'],
+    ['T2121-WSX4-G8-M15-NV-QR', '带调 21×21', [['冰雪莲道', 'snow_liandao']], 'research/config/toned-2121-wsx4-nv-qr.json', 'docs/liandao.md'],
+    ['T2126-QAZ7-M15-RP34-ER', '带调 21×26', [['冰雪鹮道', 'snow_huandao']], 'research/config/toned-2126-qaz7-m15-er.json', 'docs/huandao.md'],
+  ];
+  const rows = layouts.map(([id, domain, schemes, source, implementation]) => {
+    const names = schemes.map(([name, schema]) => link(name, 'rime', `${schema}.schema.yaml`)).join('／');
+    return `| \`${id}\` | ${domain} | ${names} | ${link('研究配置', 'benchmark', source)} | ${link('生产实现与辅序', 'rime', implementation)} |`;
+  });
   return [
     generated.adoption.start,
     '',
-    `截至目前，${markdownLink('rime-snow-pinyin', rimeReadme())} 共实装采用了本项目的 **4 个双拼方案**（2 个现行旗舰方案 + 2 个冻结初代方案，详细对比见 ${linkSection('现行双拼与原键道 S005、首道 B04 benchmark', '现行双拼与原键道-s005首道-b04-benchmark')}）：`,
+    '<a id="production-layouts"></a>',
     '',
-    '### 现行旗舰方案',
+    `截至 2026-12-16，${markdownLink('rime-snow-pinyin 的当前布局说明', rimeReadme('current-layouts'))} 采用本项目的 **4 份布局、6 套生产双拼方案**：两份无调布局各用于形辅／调辅方案，两份带调布局各用于一套形辅方案。`,
     '',
-    `- **D3/V1 21×26 双拼**（\`SNOW-SHENYUN-21X26-D3V1-BALANCED\`）：由 ${link('冰雪简道', 'snow_shenyun_shape.schema.yaml')}（形码辅助）与 ${link('冰雪散拼', 'snow_shenyun_tone.schema.yaml')}（音调辅助）采用。运行仓库以 ${link('21×26 映射配置', 'config/shenyun-21x26-mapping.json')} 和 ${link('公共拼写代数', 'snow_shenyun_common.yaml')} 固化；对应本项目的 ${evidence('D3/V1 辅序稳健性报告', 'ea30b89', 'research/notes/2026-11-09-d3v1-ckt-v51-soft-balance-aux-order-robustness.md')} 与 ${evidence('21×26 生产结题报告', '7ab6982', 'research/milestones/m40-d3-v2/2026-11-08-m40-d3-v2-production-final-report.md')}。运行仓库说明详见 ${linkSection('D3/V1 21×26 双拼', 'd3v1-2126-双拼')}。`,
+    '| 布局标识 | 编码范围 | 当前采用方案 | 研究来源 | 运行仓库 |',
+    '|---|---|---|---|---|',
+    ...rows,
     '',
-    `- **QZ-e8f37a 21×21 双拼**（\`QZ-e8f37a0998f9\`）：由 ${link('冰雪键道', 'snow_jiandao.schema.yaml')} 与 ${link('冰雪三拼', 'snow_sanpin.schema.yaml')} 采用。运行仓库以 ${link('QZ 映射夹具', 'docs/shenyun-u357-mapping.json')} 和 ${link('键道公共拼写代数', 'snow_jiandao_common.yaml')} 固化；对应本项目的 ${evidence('QZ-e8f37a 辅序稳健性报告', 'ee5d9ba', 'research/notes/2026-11-09-e8f37a-ckt-v51-aux-order-robustness.md')}。运行仓库说明详见 ${linkSection('QZ-e8f37a 21×21 双拼', 'qz-e8f37a-2121-双拼')}。`,
+    `当前模型比较见 ${markdownLink('运行仓库 README 的完整 benchmark', rimeReadme('current-benchmark'))}；实际编码、简码、选词与按键回放见 ${markdownLink('研究报告与审计资料', rimeReadme('research-evidence'))}。本仓库保存搜索方法、前沿与冻结配置；运行仓库保存生产路由、辅序及实际输入评测，两边的合同和指标版本需分别核对。`,
     '',
-    '### 冻结初代方案（历史兼容）',
+    `经典${link('冰雪键道', 'rime', 'snow_jiandao.schema.yaml')}与${link('冰雪三拼', 'rime', 'snow_sanpin.schema.yaml')}仍随运行仓库发布，但不计入上表六套衍生方案。D3/V1、QZ-e8f37a、Overall-17 与 U357 是历史采用阶段，来源和成绩保留在上表之前的历史性能节，不再指向已经移除的初代 schema 或旧 README 锚点。`,
     '',
-    `- **神韵(Overall-17) 21×26 双拼**（\`SNOW-SHENYUN-21X26-PRODUCTION\`）：由 ${link('冰雪简道·初代', 'snow_shenyun_shape_first.schema.yaml')} 与 ${link('冰雪散拼·初代', 'snow_shenyun_tone_first.schema.yaml')} 固化保留；方案源自 ${evidence('2026-10-30-strict-d0-production-closure-report.md', '7a7e154f3f7d0c86653ee15e755ccd72e866e5e2', 'research/milestones/strict-d0/2026-10-30-strict-d0-production-closure-report.md')}。运行仓库说明详见 ${linkSection('初代兼容方案与完整报告', '初代兼容方案与完整报告')}。`,
-    '',
-    `- **无飞键道(U357) 21×21 双拼**（\`U357-21X21-M40-D0\`）：由 ${link('冰雪键道·初代', 'snow_jiandao_first.schema.yaml')} 与 ${link('冰雪三拼·初代', 'snow_sanpin_first.schema.yaml')} 固化保留；方案源自 ${evidence('2026-10-29-prodgate-directed-repair-final-report.md', '11713b652cd6a2350d8bf6d0a16d3383d8f0038f', 'research/notes/2026-10-29-prodgate-directed-repair-final-report.md')}。运行仓库说明详见 ${linkSection('初代兼容方案与完整报告', '初代兼容方案与完整报告')}。`,
-    '',
-    '以上实装文件链接跟随运行仓库的 `main`，用于查看当前采用状态；方案来源链接固定到定稿提交，便于长期复核其搜索合同和映射。',
+    '布局来源与实装链接跟随两仓库的 `main`；精确复现版本应查看配置中的来源提交、数据哈希及对应报告。',
     '',
     generated.adoption.end,
   ].join('\n');

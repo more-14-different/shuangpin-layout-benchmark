@@ -1,10 +1,29 @@
 # 交互式、可复现 の 双拼方案 选型探索
 
-当前离线页为 `a7_CKT_R11.html`：在 [Common399](https://wwwhomes.uni-bielefeld.de/gibbon/Syllables/Mandarin)[^common399]、统一语料和冻结模型下，汇集 **467 个完整方案**，可筛选比较、查看键图与逐音节码表，并回看各轮探索结果。
+本仓库保存双拼布局的搜索方法、冻结配置、前沿数据与研究报告。本地离线页 `a7_CKT_R11.html` 提供方案筛选、键图和逐音节码表；它是被忽略的生成产物，当前生产采用情况见[实战采用](#production-layouts)，安装与实际使用见 [rime-snow-pinyin](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/README.md#current-layouts)。
+
+## 指标速读与口径
+
+<a id="common399"></a>
+
+[Common399](https://wwwhomes.uni-bielefeld.de/gibbon/Syllables/Mandarin)[^common399] 是共同的 399 个无调音节集合；带调研究另用 1,407 个合法带调音节，不能混用其记忆账本和重码统计。
 
 指标速读：[M-R2](https://github.com/more-14-different/shuangpin-layout-benchmark)[^memory] 的 `M` 为记忆项，`D`/`V` 为传统声母/基础韵母原键偏移数[^dv]，均越低越易记；诊断量 `I` 在 `D` 外计入 W/Y，`A` 再计入 A/E/O，合写为 `A/I/D/V`，但不改写 M、D 或历史 D+V 排名；`U` 为 Common399 中的不同二键码数[^u]，越高越好；[A7E-v5/v4](https://github.com/more-14-different/shuangpin-layout-benchmark)[^ensemble]、[v6-CW150](https://github.com/more-14-different/shuangpin-layout-benchmark)[^v6] 与 [CKT](https://github.com/zhanghaozhecn/conditional-keystroke-timing)[^ckt] 均越低越好。所有结果都是冻结合同[^contracts]下的模型值，不代表全局最优或真人实验结论。
 
 拼音拓扑以 `ve` 作为 `üe` 的唯一规范韵母，来源中写成 `ue` 的形式在进入布局映射前统一规范化为 `ve`。冻结语料里的 `jue/que/xue/yue` 原已按同一语义处理，且当前评测集不含 `gue`，因此这一别名规则不改变 Common399、CKT、人因或搜索排名；未来扩展集若加入 `gue`，它会复用各方案的 `ve` 键，只影响 Common399 之外的扩展重码与空码统计。
+
+<a id="current-research"></a>
+
+## 当前研究与生产采用
+
+截至 2026-12-16，主线已保留 21×21／21×26 同列同韵研究的最终报告、CPU／CUDA 搜索源码、独立核验与小型结果数据，见[精简同步与复现说明](docs/research-history/samecol-2026-12-integration.md)。旧阶段的完整中间输出按来源提交或[冷存索引](docs/cold-storage/README.md)取回；`just samecol-research-test` 只做保留结果的回归检查。
+
+当前生产采用四份布局、六套双拼方案，见[实战采用与来源对照](#production-layouts)。模型结果分别使用 CKT v5.2 与修正后的五轨 CKT 6.1 v7，二者不可直接相减；对应实际配置与评测见[运行仓库的 benchmark](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/README.md#current-benchmark)。
+
+- 带调同列研究：[21×21 总报告](research/notes/2026-12-01-samecol-2121-report.md)、[21×26 总报告](research/notes/2026-12-01-samecol-2126-report.md)；后续 [QAZ7 v7 复评](research/notes/2026-12-07-qaz7-v61-review.md)与 [WSX4 词辅审计](research/notes/2026-12-07-wsx4-m15-robust-aux.md)需按各自合同阅读。
+- 无调 v7 前沿：[21×21 WSX4 n/v QR 搜索报告](research/notes/2026-12-08-untoned-2121-wsx4-nv-qr-ckt61-v7-mining-report.md)、[21×26 FINAL_M2_D2_CGX 等前沿总结](research/notes/2026-12-08-untoned-2126-ckt61-v7-mining-summary.md)。研究前沿中只有部分候选实际投产，当前布局以运行仓库为准。
+
+以下 11 月报告保留各自当时的布局、辅序和评分口径，不代表当前部署状态。
 
 [现行四套双拼布局的无辅四码CKT评估](research/notes/2026-11-22-main-code-ckt-expanded-memory.md)固定四个主码后直接选重，比较兰道／兰拼、鹤道／鹤拼、莲道、鹮道在扩大M预算后距同口径第一名的耗时差，并列出对手数量及候选成本×1／×2／×3／×5的结果。690套原始评分和分组数据均已提交；`just main-code-ckt-report`可直接从已提交结果重建报告。
 
@@ -12,9 +31,9 @@
 
 新的[连续双拼移手分（5500 字实验口径）](docs/continuous-shuangpin.md)按每字两个声韵键计算连续间隔耗时，替换原 daily/default 测试文本；提供毫秒/字、f19=100 的相对分及词内/跨词拆分。历史几何移手分保留原定义，两者数值不能直接比较。运行 `just continuous-shuangpin-5500` 可复现。
 
-当前性能选型以 CKT v5.2 为主。[f19 的辅序与生产候选复核](research/notes/2026-11-19-f19-v52-production-audit.md)比较 63 个带调 21×21 布局各自的全部 144 辅序，并列出 M、D 和人体工学指标：f19 仍是默认参数下的冠军，但未满足宽参数范围稳居第一的生产替换前提。
+2026 年 11 月的性能选型以 CKT v5.2 为主。[f19 的辅序与生产候选复核](research/notes/2026-11-19-f19-v52-production-audit.md)比较 63 个带调 21×21 布局各自的全部 144 辅序，并列出 M、D 和人体工学指标：f19 仍是默认参数下的冠军，但未满足宽参数范围稳居第一的生产替换前提。
 
-[RTX 3070 长跑代表方案的 v5.2 续核](research/notes/2026-11-19-lan213-v52-followup.md)恢复并核验 `91e3605` 报告中的十个代表布局，将比较扩至 72 个布局：默认第二名变为 `391c0afa96`，与 f19 仅差约 0.0049%；成本扰动下存在反转。当前生产莲道已经采用 f19，本轮只更新研究结果。
+[RTX 3070 长跑代表方案的 v5.2 续核](research/notes/2026-11-19-lan213-v52-followup.md)恢复并核验 `91e3605` 报告中的十个代表布局，将比较扩至 72 个布局：默认第二名变为 `391c0afa96`，与 f19 仅差约 0.0049%；成本扰动下存在反转。当时生产莲道采用 f19；此报告记录历史研究结果，当前布局见[实战采用](#production-layouts)。
 
 [1f9 移走 P 上翘舌声母的定向搜索](research/notes/2026-11-19-1f9-remove-p.md)保持 M≤22/24、D≤2，对比默认与认知成本加倍的 CKT v5.2，并独立复核小指、主行与单指负荷；提供默认性能优先和加倍成本性能优先两类低右小指候选。
 
@@ -34,7 +53,7 @@ PR1–NF3 建立了历史方案、五类键域和单首键前沿；R11 页面保
 | R4 | 将全 20 合同[^contracts]右小指负担纳入约束，探明 21×21 的 D≤1 / D≤2 取舍 | +17 / 401 | `R4-21X21-M41-07` |
 | R5 | 把含[形辅](https://input.tansongchen.com/snow-jiandao/)[^aux]主行率、角色键频与空格敏感性纳入复核，推进低偏移 21×26 前沿 | +11 / 412 | `R5-21X26-M39-09` |
 | R6 | 固定五辅映射，围绕 D=1 与含辅主行率做 21×26 有界搜索 | +19 / 431 | `R6-21X26-M42-16` |
-| R7 | 转向固定 [AVUIO](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/README.md#qz-e8f37a-2121-双拼)[^aux] 的 21×21 补全约束邻域，分别核验系综、主行与记忆 | +14 / 445 | `R7-21X21-M40-01` |
+| R7 | 转向固定 [AVUIO](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/docs/landao.md)[^aux] 的 21×21 补全约束邻域，分别核验系综、主行与记忆 | +14 / 445 | `R7-21X21-M40-01` |
 | R8 | 补全例外键口径并加入 v6 情景指标；闭合固定五辅的 21×21 / 21×26 局部邻域 | +10 / 455 | `R8-21X21-M40-01` |
 | R9 | 新增完整 [moving-hand](https://github.com/macroxue/shuangpin)[^mx34] 文稿评测与 34 键扩展；21×26 放宽 D/HF[^hf] 寻找低记忆取舍 | +21 / 476 | `R9-21X26-M37-05` |
 | R10 | 修正跨键域比较资格，将日常纯汉字 [MX34](https://macroxue.github.io/shuangpin/eval.html)[^mx34] 纳入目标；限定 21×26、D≤5、V≤1、Common399 无重无飞、固定五辅 | +8 / 484 | `R10-21X26-M39-08` |
@@ -42,13 +61,13 @@ PR1–NF3 建立了历史方案、五类键域和单首键前沿；R11 页面保
 
 ### R11 之后：CKT v4 多级探索与次世代前沿
 
-R11 冻结后没有直接顺延为 R12，而是先重建 CKT v4 精确评分、代际避重与 CUDA 后端，再深入多条生产与前沿探索路线。21×21 无调路线经 ProdGate 产出 U357 并证明 M40 下界，随后定向退火收敛至次世代现行旗舰 QZ-e8f37a；21×26 路线探明 D≥1 结构下界，从 D≤1（初代 Overall-17）放宽至 D≤3/V≤2 获得 9.040617 极速饱和，并由 D3/V1 确立为次世代现行旗舰；同时拓展了 21×21 带调拼读与火星声韵因子化探索。
+R11 冻结后没有直接顺延为 R12，而是先重建 CKT v4 精确评分、代际避重与 CUDA 后端，再深入多条生产与前沿探索路线。21×21 无调路线经 ProdGate 产出 U357 并证明 M40 下界，随后定向退火收敛至当时的次世代旗舰 QZ-e8f37a；21×26 路线探明 D≥1 结构下界，从 D≤1（初代 Overall-17）放宽至 D≤3/V≤2 获得 9.040617 极速饱和，并由 D3/V1 确立为当时的次世代旗舰；同时拓展了 21×21 带调拼读与火星声韵因子化探索。
 
-| 路线 | 已探索区域 | 当前结论 |
+| 路线 | 已探索区域 | 当时结论 |
 |---|---|---|
 | 方法层 | CKT v4 CPU/JS 精确回归、SQLite 避重、CUDA finalists；次世代 CKT v5.1 联合候选池与柔性词长平衡（`soft-page-fill-v2`）、`11⁶` 辅序稳健扰动审计 | 探索轮次共享同一评分真值；CUDA 与 CPU 浮点严格等价；辅序选择在宽扰动网格中达到 80%–99% Top-1 稳健领先 |
-| 21×21 无调 | 分级下降 → 严格 IVUAO → ProdGate（产出 U357）→ 定向退火收敛至 QZ-e8f37a（M42/D2/V5） | U357 确认严格不退化 M40 下界；QZ-e8f37a（CKT v4 9.560735，CKT v5.1 9.567898）在三字词第三辅与四字两辅下确立为现行旗舰 |
-| 21×26 生产 | 宽域低 V → M≤40/D≤1/V≤1（Overall-17 初代）→ M≤40/D≤3/V≤1（P8 前沿 9.050693）→ M≤40/D≤3/V≤2 极速饱和（P8-v2 前沿 9.040617）→ 综合旗舰 D3/V1（M40/D3/V1） | D=0 结构不可行；P8-v2 在 400 代 12.8 万状态下确认 9.040617 坚固经验上限；D3/V1 经柔性词长平衡与稳健辅序评测（CKT v4 9.083575，CKT v5.1 9.1029998）确立为现行旗舰 |
+| 21×21 无调 | 分级下降 → 严格 IVUAO → ProdGate（产出 U357）→ 定向退火收敛至 QZ-e8f37a（M42/D2/V5） | U357 确认严格不退化 M40 下界；QZ-e8f37a（CKT v4 9.560735，CKT v5.1 9.567898）在三字词第三辅与四字两辅下确立为当时的旗舰 |
+| 21×26 生产 | 宽域低 V → M≤40/D≤1/V≤1（Overall-17 初代）→ M≤40/D≤3/V≤1（P8 前沿 9.050693）→ M≤40/D≤3/V≤2 极速饱和（P8-v2 前沿 9.040617）→ 综合旗舰 D3/V1（M40/D3/V1） | D=0 结构不可行；P8-v2 在 400 代 12.8 万状态下确认 9.040617 坚固经验上限；D3/V1 经柔性词长平衡与稳健辅序评测（CKT v4 9.083575，CKT v5.1 9.1029998）确立为当时的旗舰 |
 | 21×21 带调研究 | 上游拼读声介规则约束下 11 韵（D11/F9，M24–26）与火星 10 韵（D1/F1，M20–22）× 7:8:6 / 3×7 调区探索 | 探明 21 键带调双拼在上游声介规则与调区分割下的结构下界；拼读 11 韵全量 CKT v5.1 达 9.559142，火星 10 韵初筛达 9.589470 |
 
 完整的时间线、状态规模、负结果、证据分支和可复用方法见 [`docs/POST_R11_EXPLORATION.md`](docs/POST_R11_EXPLORATION.md)。后续 CKT v4 约 9.x 的归一化分数与本页 R11“补全 CKT ms”不是同一数值轴，不能直接横向比较。
@@ -63,7 +82,7 @@ R11 冻结后没有直接顺延为 R12，而是先重建 CKT v4 精确评分、�
 
 <!-- README_REPRESENTATIVES:START（由 tools/update_readme_representatives.mjs 生成，请勿手改） -->
 
-现行主指标是 [CKT v4](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md)（越低越好，S005＝10）；本表用项目评分代码从冻结结果重算 NF4—R11，并把 R11 后各层的速度极值、生产门禁方案和实战均衡点放在同一脉络中。CKT v4 与历史“补全 CKT ms”不是同一数值轴；“—”表示该探索点没有按旧指标补算。
+本表保留历史 [CKT v4](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/docs/CKT_v4_SPEC.md) 成绩（越低越好，S005＝10），从冻结结果重算 NF4—R11，并列出早期速度极值、生产门禁方案和当时的实战均衡点。当前采用状态见下方「实战采用」；不以历史分数替代当前 CKT v5.2／CKT 6.1 v7。CKT v4 与历史「补全 CKT ms」不是同一数值轴；「—」表示未按旧指标补算。
 
 | 方案 | 阶段／定位 | 键域 | M/D/V | U | CKT v4 ↓ | A7E-v5 / v4 / v6 ↓ | 补全 CKT ms ↓ |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -86,8 +105,8 @@ R11 冻结后没有直接顺延为 R12，而是先重建 CKT v4 精确评分、�
 | [`P8-D3-Speed`](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/70545d9f182a97700f7b404e18487fb12738ce01/research/milestones/m40-d3/2026-10-31-m40-d3-production-final-report.md) | P8 · D≤3 速度极值 | 21×26 | 38/3/1 | — | 9.050693 | — | — |
 | [`P8-D3-V0`](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/70545d9f182a97700f7b404e18487fb12738ce01/research/milestones/m40-d3/2026-10-31-m40-d3-production-final-report.md) | P8 · 基础元音原位极值 | 21×26 | 38/3/0 | — | 9.073755 | — | — |
 | [`P8-v2-D3-Speed`](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/7ab6982/research/milestones/m40-d3-v2/2026-11-08-m40-d3-v2-production-final-report.md) | P8-v2 · 21×26 极速饱和 | 21×26 | 39/3/1 | 399 | 9.040617 | — | — |
-| [`D3/V1 旗舰`](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/ea30b89/research/notes/2026-11-09-d3v1-ckt-v51-soft-balance-aux-order-robustness.md) | 次世代 · 21×26 现行旗舰 | 21×26 | 40/3/1 | 399 | 9.083575 | — | — |
-| [`QZ-e8f37a`](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/ee5d9ba/research/notes/2026-11-09-e8f37a-ckt-v51-aux-order-robustness.md) | 次世代 · 21×21 现行旗舰 | 21×21 | 42/2/5 | 345 | 9.560735 | — | — |
+| [`D3/V1 旗舰`](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/ea30b89/research/notes/2026-11-09-d3v1-ckt-v51-soft-balance-aux-order-robustness.md) | 2026-11 · 21×26 历史旗舰 | 21×26 | 40/3/1 | 399 | 9.083575 | — | — |
+| [`QZ-e8f37a`](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/ee5d9ba/research/notes/2026-11-09-e8f37a-ckt-v51-aux-order-robustness.md) | 2026-11 · 21×21 历史旗舰 | 21×21 | 42/2/5 | 345 | 9.560735 | — | — |
 | [`Pindu11-D11`](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/ec47304/research/notes/2026-11-09-ckt-v51-toned-2121-pindu11-lowmd.md) | 探索 · 21×21 拼读声介前沿 | 21×21 | 24/11/— | 437 | 9.559142 | — | — |
 
 P3/P5/P6/P8/P8-v2 的“速度极值”用于标记已探索地形，不等于可直接采用的生产方案；可投产性还需看人体工学门禁、重码和记忆成本。完整层级、状态规模与负结果见 [R11 后探索总览](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/docs/POST_R11_EXPLORATION.md)。
@@ -98,21 +117,22 @@ P3/P5/P6/P8/P8-v2 的“速度极值”用于标记已探索地形，不等于�
 
 <!-- README_ADOPTION:START（由 tools/update_readme_representatives.mjs 生成，请勿手改） -->
 
-截至目前，[rime-snow-pinyin](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/README.md) 共实装采用了本项目的 **4 个双拼方案**（2 个现行旗舰方案 + 2 个冻结初代方案，详细对比见 [现行双拼与原键道 S005、首道 B04 benchmark](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/README.md#现行双拼与原键道-s005首道-b04-benchmark)）：
+<a id="production-layouts"></a>
 
-### 现行旗舰方案
+截至 2026-12-16，[rime-snow-pinyin 的当前布局说明](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/README.md#current-layouts) 采用本项目的 **4 份布局、6 套生产双拼方案**：两份无调布局各用于形辅／调辅方案，两份带调布局各用于一套形辅方案。
 
-- **D3/V1 21×26 双拼**（`SNOW-SHENYUN-21X26-D3V1-BALANCED`）：由 [冰雪简道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_shenyun_shape.schema.yaml)（形码辅助）与 [冰雪散拼](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_shenyun_tone.schema.yaml)（音调辅助）采用。运行仓库以 [21×26 映射配置](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/config/shenyun-21x26-mapping.json) 和 [公共拼写代数](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_shenyun_common.yaml) 固化；对应本项目的 [D3/V1 辅序稳健性报告](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/ea30b89/research/notes/2026-11-09-d3v1-ckt-v51-soft-balance-aux-order-robustness.md) 与 [21×26 生产结题报告](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/7ab6982/research/milestones/m40-d3-v2/2026-11-08-m40-d3-v2-production-final-report.md)。运行仓库说明详见 [D3/V1 21×26 双拼](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/README.md#d3v1-2126-双拼)。
+| 布局标识 | 编码范围 | 当前采用方案 | 研究来源 | 运行仓库 |
+|---|---|---|---|---|
+| `10aaf1dda23f` | 无调 21×21 | [冰雪兰道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_landao.schema.yaml)／[冰雪兰拼](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_lanpin.schema.yaml) | [研究配置](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/research/config/untoned-2121-wsx4-nv-qr-frontier.json) | [生产实现与辅序](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/docs/landao.md) |
+| `FINAL_M2_D2_CGX` | 无调 21×26 | [冰雪鹤道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_hedao.schema.yaml)／[冰雪鹤拼](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_hepin.schema.yaml) | [研究配置](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/research/config/untoned-2126-final-m2-d2-cgx.json) | [生产实现与辅序](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/docs/hedao.md) |
+| `T2121-WSX4-G8-M15-NV-QR` | 带调 21×21 | [冰雪莲道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_liandao.schema.yaml) | [研究配置](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/research/config/toned-2121-wsx4-nv-qr.json) | [生产实现与辅序](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/docs/liandao.md) |
+| `T2126-QAZ7-M15-RP34-ER` | 带调 21×26 | [冰雪鹮道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_huandao.schema.yaml) | [研究配置](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/research/config/toned-2126-qaz7-m15-er.json) | [生产实现与辅序](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/docs/huandao.md) |
 
-- **QZ-e8f37a 21×21 双拼**（`QZ-e8f37a0998f9`）：由 [冰雪键道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_jiandao.schema.yaml) 与 [冰雪三拼](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_sanpin.schema.yaml) 采用。运行仓库以 [QZ 映射夹具](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/docs/shenyun-u357-mapping.json) 和 [键道公共拼写代数](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_jiandao_common.yaml) 固化；对应本项目的 [QZ-e8f37a 辅序稳健性报告](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/ee5d9ba/research/notes/2026-11-09-e8f37a-ckt-v51-aux-order-robustness.md)。运行仓库说明详见 [QZ-e8f37a 21×21 双拼](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/README.md#qz-e8f37a-2121-双拼)。
+当前模型比较见 [运行仓库 README 的完整 benchmark](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/README.md#current-benchmark)；实际编码、简码、选词与按键回放见 [研究报告与审计资料](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/README.md#research-evidence)。本仓库保存搜索方法、前沿与冻结配置；运行仓库保存生产路由、辅序及实际输入评测，两边的合同和指标版本需分别核对。
 
-### 冻结初代方案（历史兼容）
+经典[冰雪键道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_jiandao.schema.yaml)与[冰雪三拼](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_sanpin.schema.yaml)仍随运行仓库发布，但不计入上表六套衍生方案。D3/V1、QZ-e8f37a、Overall-17 与 U357 是历史采用阶段，来源和成绩保留在上表之前的历史性能节，不再指向已经移除的初代 schema 或旧 README 锚点。
 
-- **神韵(Overall-17) 21×26 双拼**（`SNOW-SHENYUN-21X26-PRODUCTION`）：由 [冰雪简道·初代](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_shenyun_shape_first.schema.yaml) 与 [冰雪散拼·初代](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_shenyun_tone_first.schema.yaml) 固化保留；方案源自 [2026-10-30-strict-d0-production-closure-report.md](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/7a7e154f3f7d0c86653ee15e755ccd72e866e5e2/research/milestones/strict-d0/2026-10-30-strict-d0-production-closure-report.md)。运行仓库说明详见 [初代兼容方案与完整报告](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/README.md#初代兼容方案与完整报告)。
-
-- **无飞键道(U357) 21×21 双拼**（`U357-21X21-M40-D0`）：由 [冰雪键道·初代](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_jiandao_first.schema.yaml) 与 [冰雪三拼·初代](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_sanpin_first.schema.yaml) 固化保留；方案源自 [2026-10-29-prodgate-directed-repair-final-report.md](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/11713b652cd6a2350d8bf6d0a16d3383d8f0038f/research/notes/2026-10-29-prodgate-directed-repair-final-report.md)。运行仓库说明详见 [初代兼容方案与完整报告](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/README.md#初代兼容方案与完整报告)。
-
-以上实装文件链接跟随运行仓库的 `main`，用于查看当前采用状态；方案来源链接固定到定稿提交，便于长期复核其搜索合同和映射。
+布局来源与实装链接跟随两仓库的 `main`；精确复现版本应查看配置中的来源提交、数据哈希及对应报告。
 
 <!-- README_ADOPTION:END -->
 

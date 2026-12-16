@@ -1,5 +1,8 @@
 # 发布审计资料
 
+- [当前研究与生产采用](../README.md#current-research)：已保留的研究路线与当前四布局／六套生产方案，链接到运行仓库的实装和 benchmark。
+- [同列研究精简同步与复现](research-history/samecol-2026-12-integration.md)：21×21／21×26 最终报告、源码、小型夹具及与后续 v7 发布的边界。
+
 - [冷存索引与持续归档规则](cold-storage/README.md)：历史研究材料的冷热路径、版本清单、恢复与校验入口。
 
 - `snapshot.json`、`review.md`、`release-audit.json`、`sources.md`：已发布 NF3 的冻结证据，保留原文件名与内容，避免破坏历史引用。
