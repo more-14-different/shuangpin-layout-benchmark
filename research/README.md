@@ -1,6 +1,9 @@
 # CKT research workspace
 
-New CKT v4 algorithm development lives in this repository. The historical
+CKT layout research, including historical v4/v5.1/v5.2 searches and later v7
+reviews, lives in this repository. These versions retain different scoring
+contracts; the [current README](../README.md#current-research) identifies the
+latest research and production evidence. The historical
 `rime-snow-pinyin/scripts/research` files remain where their frozen R11 imports,
 Snow Pinyin dictionaries and replay reports live; they are not copied wholesale
 because such a copy cannot run independently and would immediately diverge.

@@ -1,7 +1,7 @@
 # 21×21 WSX4 NV QR 无调韵母 CKT 6.1 v7 帕累托前沿定版报告（vs 兰道/拼）
 
 - **总计真实 CKT 6.1 v7 评估次数**：`50843` 次（RTX 3070 GPU 代理 + 14 并发 `ckt61-stream.exe` 精确引擎 + 747 维残差 MLP 2-hop 突围 + `144×4096` minimax 政策审计）
-- **声母基座**：沿用 `T2121-WSX4-G8-M15-NV-QR`（[toned-2121-wsx4-nv-qr.json](file:///d:/CtoD/Default/桌面/Code/Lua/inputMethod/shuangpin-layout-benchmark/research/config/toned-2121-wsx4-nv-qr.json)），`D=2`（`k→S, p→C`），`firstLinks=6`，`QZ/ZQ` 双空桶，35 韵母无分叉。
+- **声母基座**：沿用 `T2121-WSX4-G8-M15-NV-QR`（[toned-2121-wsx4-nv-qr.json](../config/toned-2121-wsx4-nv-qr.json)），`D=2`（`k→S, p→C`），`firstLinks=6`，`QZ/ZQ` 双空桶，35 韵母无分叉。
 - **辅码映射规范**：`auxiliaryKeySet = AIOUV`（`toneKeyClass = AVUIO`），`shapeKeysByMeaning = AVUIO`（折横撇竖点），`toneKeysByTone = IVUAO`（一二三四轻声），不变量 `toneDigitsByShapeMeaning = 42310`。
 - **对照基准**：`G:\rime-snow-pinyin\output\ckt61-pair-merge-v7\scores.json` 中兰系基准（`UED-3158ce08b5bc`：`M=41, D=2, Common399=351/399, 重码对=48`）：
   - `oc21-shape`（冰雪兰道）：`1x=9.508014 | 2x=9.475072 | 3x=9.460528 | 5x=9.449865`；工效 `homeQ=42.70%, leftPinkyQ=8.25%(P4=9.68%), rightPinkyQ=3.51%(P4=4.64%), dksfQ=9.00%`

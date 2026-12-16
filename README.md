@@ -8,7 +8,7 @@
 
 [Common399](https://wwwhomes.uni-bielefeld.de/gibbon/Syllables/Mandarin)[^common399] 是共同的 399 个无调音节集合；带调研究另用 1,407 个合法带调音节，不能混用其记忆账本和重码统计。
 
-指标速读：[M-R2](https://github.com/more-14-different/shuangpin-layout-benchmark)[^memory] 的 `M` 为记忆项，`D`/`V` 为传统声母/基础韵母原键偏移数[^dv]，均越低越易记；诊断量 `I` 在 `D` 外计入 W/Y，`A` 再计入 A/E/O，合写为 `A/I/D/V`，但不改写 M、D 或历史 D+V 排名；`U` 为 Common399 中的不同二键码数[^u]，越高越好；[A7E-v5/v4](https://github.com/more-14-different/shuangpin-layout-benchmark)[^ensemble]、[v6-CW150](https://github.com/more-14-different/shuangpin-layout-benchmark)[^v6] 与 [CKT](https://github.com/zhanghaozhecn/conditional-keystroke-timing)[^ckt] 均越低越好。所有结果都是冻结合同[^contracts]下的模型值，不代表全局最优或真人实验结论。
+指标速读：[M-R2](https://github.com/more-14-different/shuangpin-layout-benchmark)[^memory] 的 `M` 为记忆项，`D`/`V` 为传统声母/基础韵母原键偏移数[^dv]，这些是规则与偏移计数，不能直接解释为实测学习难度；诊断量 `I` 在 `D` 外计入 W/Y，`A` 再计入 A/E/O，合写为 `A/I/D/V`，但不改写 M、D 或历史 D+V 排名；`U` 为 Common399 中的不同二键码数[^u]，越高越好；[A7E-v5/v4](https://github.com/more-14-different/shuangpin-layout-benchmark)[^ensemble]、[v6-CW150](https://github.com/more-14-different/shuangpin-layout-benchmark)[^v6] 与 [CKT](https://github.com/zhanghaozhecn/conditional-keystroke-timing)[^ckt] 均越低越好。所有结果都是冻结合同[^contracts]下的模型值，不代表全局最优或真人实验结论。
 
 拼音拓扑以 `ve` 作为 `üe` 的唯一规范韵母，来源中写成 `ue` 的形式在进入布局映射前统一规范化为 `ve`。冻结语料里的 `jue/que/xue/yue` 原已按同一语义处理，且当前评测集不含 `gue`，因此这一别名规则不改变 Common399、CKT、人因或搜索排名；未来扩展集若加入 `gue`，它会复用各方案的 `ve` 键，只影响 Common399 之外的扩展重码与空码统计。
 
@@ -25,9 +25,9 @@
 
 以下 11 月报告保留各自当时的布局、辅序和评分口径，不代表当前部署状态。
 
-[现行四套双拼布局的无辅四码CKT评估](research/notes/2026-11-22-main-code-ckt-expanded-memory.md)固定四个主码后直接选重，比较兰道／兰拼、鹤道／鹤拼、莲道、鹮道在扩大M预算后距同口径第一名的耗时差，并列出对手数量及候选成本×1／×2／×3／×5的结果。690套原始评分和分组数据均已提交；`just main-code-ckt-report`可直接从已提交结果重建报告。
+[11 月四份历史布局的无辅四码 CKT 评估](research/notes/2026-11-22-main-code-ckt-expanded-memory.md)固定四个主码后直接选重，比较兰道／兰拼、鹤道／鹤拼、莲道、鹮道在扩大M预算后距同口径第一名的耗时差，并列出对手数量及候选成本×1／×2／×3／×5的结果。690套原始评分和分组数据均已提交；`just main-code-ckt-report`可直接从已提交结果重建报告。
 
-[首道、小鹤、原键道与现行布局的四码CKT比较](research/notes/2026-11-22-main-code-ckt-legacy-comparison.md)补算标准小鹤S004，并将七种布局放在相同二／四字词池及二／三／四字词池下比较；`just main-code-ckt-legacy`可复算三套传统基线及其候选成本分解。
+[首道、小鹤、原键道与 11 月布局的四码 CKT 比较](research/notes/2026-11-22-main-code-ckt-legacy-comparison.md)补算标准小鹤S004，并将七种布局放在相同二／四字词池及二／三／四字词池下比较；`just main-code-ckt-legacy`可复算三套传统基线及其候选成本分解。
 
 新的[连续双拼移手分（5500 字实验口径）](docs/continuous-shuangpin.md)按每字两个声韵键计算连续间隔耗时，替换原 daily/default 测试文本；提供毫秒/字、f19=100 的相对分及词内/跨词拆分。历史几何移手分保留原定义，两者数值不能直接比较。运行 `just continuous-shuangpin-5500` 可复现。
 
@@ -61,14 +61,15 @@ PR1–NF3 建立了历史方案、五类键域和单首键前沿；R11 页面保
 
 ### R11 之后：CKT v4 多级探索与次世代前沿
 
-R11 冻结后没有直接顺延为 R12，而是先重建 CKT v4 精确评分、代际避重与 CUDA 后端，再深入多条生产与前沿探索路线。21×21 无调路线经 ProdGate 产出 U357 并证明 M40 下界，随后定向退火收敛至当时的次世代旗舰 QZ-e8f37a；21×26 路线探明 D≥1 结构下界，从 D≤1（初代 Overall-17）放宽至 D≤3/V≤2 获得 9.040617 极速饱和，并由 D3/V1 确立为当时的次世代旗舰；同时拓展了 21×21 带调拼读与火星声韵因子化探索，随后扩展到 21×26 带调、双域同列低记忆搜索与 v7 复评。下表续列这些后续阶段及对应证据。
+R11 冻结后没有直接顺延为 R12，而是先重建 CKT v4 精确评分、代际避重与 CUDA 后端，再深入多条生产与前沿探索路线。21×21 无调路线经 ProdGate 产出 U357 并证明固定五辅、D=0 且性能／工效均不退化时的 M40 下界，随后定向退火收敛至当时的次世代旗舰 QZ-e8f37a；21×26 路线在当时固定声韵拓扑下探明 D≥1 结构下界，从 D≤1（初代 Overall-17）放宽至 D≤3/V≤2 获得 9.040617 极速饱和，并由 D3/V1 确立为当时的次世代旗舰；同时拓展了 21×21 带调拼读与火星声韵因子化探索，随后扩展到 21×26 带调、双域同列低记忆搜索与 v7 复评。下表续列这些后续阶段及对应证据。
 
 | 路线 | 已探索区域 | 当时结论 |
 |---|---|---|
 | 方法层 | CKT v4 CPU/JS 精确回归、SQLite 避重、CUDA finalists；次世代 CKT v5.1 联合候选池与柔性词长平衡（`soft-page-fill-v2`）、`11⁶` 辅序稳健扰动审计 | 探索轮次共享同一评分真值；CUDA 与 CPU 浮点严格等价；辅序选择在宽扰动网格中达到 80%–99% Top-1 稳健领先 |
-| 21×21 无调 | 分级下降 → 严格 IVUAO → ProdGate（产出 U357）→ 定向退火收敛至 QZ-e8f37a（M42/D2/V5） | U357 确认严格不退化 M40 下界；QZ-e8f37a（CKT v4 9.560735，CKT v5.1 9.567898）在三字词第三辅与四字两辅下确立为当时的旗舰 |
-| 21×26 生产 | 宽域低 V → M≤40/D≤1/V≤1（Overall-17 初代）→ M≤40/D≤3/V≤1（P8 前沿 9.050693）→ M≤40/D≤3/V≤2 极速饱和（P8-v2 前沿 9.040617）→ 综合旗舰 D3/V1（M40/D3/V1） | D=0 结构不可行；P8-v2 在 400 代 12.8 万状态下确认 9.040617 坚固经验上限；D3/V1 经柔性词长平衡与稳健辅序评测（CKT v4 9.083575，CKT v5.1 9.1029998）确立为当时的旗舰 |
-| 21×21 带调研究 | 上游拼读声介规则约束下 11 韵（D11/F9，M24–26）与火星 10 韵（D1/F1，M20–22）× 7:8:6 / 3×7 调区探索 | 探明 21 键带调双拼在上游声介规则与调区分割下的结构下界；拼读 11 韵全量 CKT v5.1 达 9.559142，火星 10 韵初筛达 9.589470 |
+| 21×21 无调 | 分级下降 → 严格 IVUAO → ProdGate（产出 U357）→ 定向退火收敛至 QZ-e8f37a（M42/D2/V5） | U357 的 M40 下界仅在固定五辅、D=0、CKT 与全部工效不退化时成立；QZ-e8f37a（CKT v4 9.560735，CKT v5.1 9.567898）在三字词第三辅与四字两辅下确立为当时的旗舰 |
+| 21×26 无调早期生产 | 宽域低 V → M≤40/D≤1/V≤1（Overall-17 初代）→ M≤40/D≤3/V≤1（P8 前沿 9.050693）→ M≤40/D≤3/V≤2 极速饱和（P8-v2 前沿 9.040617）→ 综合旗舰 D3/V1（M40/D3/V1） | 固定当时声韵拓扑时 D=0 不可行；P8-v2 在 400 代、12.8 万状态内得到 9.040617，后续平台仅说明该次搜索饱和；D3/V1 经柔性词长平衡与稳健辅序评测（CKT v4 9.083575，CKT v5.1 9.1029998）确立为当时的旗舰 |
+| 21×21 带调研究 | 上游拼读声介规则约束下 11 韵（D11/F9，M24–26）与火星 10 韵（D1/F1，M20–22）× 7:8:6 / 3×7 调区探索 | 在指定上游声介投影、保留键集与调区条件下推导规则下界；拼读 11 韵全量 CKT v5.1 达 9.559142，火星 10 韵初筛达 9.589470 |
+| 21×21 带调根韵与工效续探（11 月 12—19 日） | [QZ/ZQ 双空重分组](research/notes/2026-11-12-toned-dual-regroup.md)、[小指／移手联合探索](research/notes/2026-11-13-toned-comfort.md)，随后用 v5.2 对 GPU 长跑代表及全部 144 辅序复核 | [f19 审计](research/notes/2026-11-19-f19-v52-production-audit.md)与[长跑续核](research/notes/2026-11-19-lan213-v52-followup.md)说明默认领先与宽参数稳健性是两回事；不把小样本入围集第一名当作全空间最优 |
 | 21×26 带调起步（11 月 12—14 日） | 从 21×21 火星根韵路线扩展到 26 韵键；固定 D3/V1 首键，独立搜索声调行分配、根韵重组和 144 辅序 | 确立上二三／中四／下一轻分区；[全次键与 Q 韵空键代表](research/notes/2026-11-14-toned-2126-r11.md)接入 R11，CKT v5.1 分别为 8.871530、8.890382；Q 空仅指韵次键 |
 | 21×26 带调长跑与精修（11 月 16—17 日） | 全次键 10/9/7 GPU 退火后，按完整语料穷举根韵、行键位及辅序邻域；另保留 Q 空路线 | [精修代表](research/notes/2026-11-17-toned-2126-full26-polish.md)达到 CKT v5.1 8.832091；[六个发布代表](research/notes/2026-11-17-toned-2126-r11-representatives.md)分别做辅序稳健审计，保留性能、记忆与负荷取舍 |
 | 21×26 带调 v5.2 联合优化（11 月 19 日） | 从固定首键转向[声母与韵组联合搜索](research/notes/2026-11-19-toned-2126-v52-onsets.md)，继续收紧 M20/22 → M19/22、M19/21，精修默认／加倍成本两条路线 | [R1／R2／C1](research/notes/2026-11-19-toned-2126-r1-r2-c1-r11.md)均达 M-T1 18/21、D=2；CKT v5.2 分别为 8.632425／8.640932／8.627569，R2 是后续同列研究的历史鹮道基线 |
@@ -76,12 +77,13 @@ R11 冻结后没有直接顺延为 R12，而是先重建 CKT v4 精确评分、�
 | 21×21 带调同列与低记忆（12 月） | 从莲道历史基线转向至少四列同列同韵；GPU 重标、声母筛查与根韵联动，兼顾 D≤2、低 M 和双小指 | [四／五列前沿及低记忆专题](research/notes/2026-12-01-samecol-2121-report.md)形成 WSX4、WSZ4、vsplit5 等多目标家族；WSX4 M15/20 代表成为后续 v7 辅序审计与 n/v QR 局部改进的起点 |
 | 21×26 带调同列与低记忆（12 月） | 在历史 R2 基线合同下探索四至七列八个列族，继续挖掘 M16/19、M15/19 与低右小指组合，并独立核验 | [最终保留基线加七个研究代表](research/notes/2026-12-01-samecol-2126-report.md)；CKT v5.2 下七列 `qaz7_best_v52` 达 8.560795，低右小指 `s8_qaz7_m15_rp34` 为 8.634579、M15/19，二者定位不同 |
 | 带调双域 v7 复评与发布（12 月 7—8 日） | [QAZ7 有限局部复评](research/notes/2026-12-07-qaz7-v61-review.md)、[WSX4 辅序审计](research/notes/2026-12-07-wsx4-m15-robust-aux.md)，按 144 辅序与 4096 费用点检查，并应用[二字词合流修正](research/notes/2026-12-08-ckt61-pair-merge-r11.md) | 形成 `T2126-QAZ7-M15-RP34-ER`，并发布 [WSX4 n/v QR 代表](research/notes/2026-12-08-wsx4-nv-qr-r11-publication.json) `T2121-WSX4-G8-M15-NV-QR`；布局、辅序与运行适配以[实战采用](#production-layouts)为准，v5.2 与五轨 v7 不跨版本比较分差 |
+| 无调双域 v7 前沿（12 月 8 日） | 带调研究提供声母种子，再按无调 Common399、记忆及各自路由重新搜索韵母和稳健辅序；[21×21](research/notes/2026-12-08-untoned-2121-wsx4-nv-qr-ckt61-v7-mining-report.md)与[21×26](research/notes/2026-12-08-untoned-2126-ckt61-v7-mining-summary.md)分别保留多目标前沿 | `FINAL_M2_D2_CGX` 为 21×26 当前采用布局；21×21 的当前 `10aaf1dda23f` 属于 WSX4 同族后续采用，精确生产快照见[实战采用](#production-layouts)，不等同于前沿报告中的推荐项 |
 
 早期 CKT v3/v4 的时间线、状态规模与负结果见 [`docs/POST_R11_EXPLORATION.md`](docs/POST_R11_EXPLORATION.md)，11 月至 12 月带调研究见各行报告。M-T1 的下界／保守值不与无调 M-R2 混排；表中分数属于各自模型版本、词辅合同与错误率快照，不能跨版本直接比较，也不代表全空间最优或真人输入速度。
 
-2026-11-14 的[无调21×26局部下潜](research/notes/2026-11-14-untoned-production-v51-descent.md)在现行生产辅序、M40/D3/V1、Common399无重码及QZ/ZQ双空下找到研究候选：CKT v5.1由9.103000降至9.087580，移手、主行及传统当量改善，W峰值增加0.2313个百分点。该候选尚未替换生产布局；报告同时列出已计算后停止的21×21结果。
+2026-11-14 的[无调21×26局部下潜](research/notes/2026-11-14-untoned-production-v51-descent.md)在当时生产辅序、M40/D3/V1、Common399无重码及QZ/ZQ双空下找到研究候选：CKT v5.1由9.103000降至9.087580，移手、主行及传统当量改善，W峰值增加0.2313个百分点。该次研究未替换当时生产布局；报告同时列出已计算后停止的21×21结果。
 
-随后完成[双空候选的完整邻域接力](research/notes/2026-11-14-untoned-2126-double-empty-closure.md)：840个不同状态全量评分、三个中心各283/283合法邻居覆盖，CKT v5.1进一步降至9.083773并达到当前交换/迁移算子的一跳局部停滞。移手142.742905、S2主行44.1184%，记忆和双空约束保持；当量较上一候选略回退，仍优于原生产基线。该结论不代表全空间最优，未改生产部署。
+随后完成[双空候选的完整邻域接力](research/notes/2026-11-14-untoned-2126-double-empty-closure.md)：840个不同状态全量评分、三个中心各283/283合法邻居覆盖，CKT v5.1进一步降至9.083773并达到该轮交换／迁移算子的一跳局部停滞。移手142.742905、S2主行44.1184%，记忆和双空约束保持；当量较上一候选略回退，仍优于原生产基线。该结论不代表全空间最优，未改生产部署。
 
 [两步联动与较远布局续探](research/notes/2026-11-14-untoned-2126-coupled-basin.md)又新增320个完整CKT评分：112个预选两步终态、80个较远终态及128个较远点下降邻居，未突破9.083773。较远最优点从9.103572下降至9.087126；两步空间采用预选，尚未穷举其CKT。
 
@@ -114,7 +116,8 @@ R11 冻结后没有直接顺延为 R12，而是先重建 CKT v4 精确评分、�
 | [`P8-v2-D3-Speed`](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/7ab6982/research/milestones/m40-d3-v2/2026-11-08-m40-d3-v2-production-final-report.md) | P8-v2 · 21×26 极速饱和 | 21×26 | 39/3/1 | 399 | 9.040617 | — | — |
 | [`D3/V1 旗舰`](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/ea30b89/research/notes/2026-11-09-d3v1-ckt-v51-soft-balance-aux-order-robustness.md) | 2026-11 · 21×26 历史旗舰 | 21×26 | 40/3/1 | 399 | 9.083575 | — | — |
 | [`QZ-e8f37a`](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/ee5d9ba/research/notes/2026-11-09-e8f37a-ckt-v51-aux-order-robustness.md) | 2026-11 · 21×21 历史旗舰 | 21×21 | 42/2/5 | 345 | 9.560735 | — | — |
-| [`Pindu11-D11`](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/ec47304/research/notes/2026-11-09-ckt-v51-toned-2121-pindu11-lowmd.md) | 探索 · 21×21 拼读声介前沿 | 21×21 | 24/11/— | 437 | 9.559142 | — | — |
+
+另一个带调研究代表 [Pindu11-D11](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/ec47304/research/notes/2026-11-09-ckt-v51-toned-2121-pindu11-lowmd.md) 的 9.559142 是 **shape-only CKT v5.1**，记忆为该研究口径下的规则下界／守门值 24/26，437 是固定 11→7 韵列投影空间的带调占桶上界。这三项均不并入上表的 CKT v4、无调 M-R2 或 Common399 U 列。
 
 P3/P5/P6/P8/P8-v2 的“速度极值”用于标记已探索地形，不等于可直接采用的生产方案；可投产性还需看人体工学门禁、重码和记忆成本。完整层级、状态规模与负结果见 [R11 后探索总览](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/docs/POST_R11_EXPLORATION.md)。
 
@@ -130,7 +133,7 @@ P3/P5/P6/P8/P8-v2 的“速度极值”用于标记已探索地形，不等于�
 
 | 布局标识 | 编码范围 | 当前采用方案 | 研究来源 | 运行仓库 |
 |---|---|---|---|---|
-| `10aaf1dda23f` | 无调 21×21 | [冰雪兰道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_landao.schema.yaml)／[冰雪兰拼](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_lanpin.schema.yaml) | [研究配置](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/research/config/untoned-2121-wsx4-nv-qr-frontier.json) | [生产实现与辅序](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/docs/landao.md) |
+| `10aaf1dda23f` | 无调 21×21 | [冰雪兰道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_landao.schema.yaml)／[冰雪兰拼](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_lanpin.schema.yaml) | [同族研究前沿](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/research/config/untoned-2121-wsx4-nv-qr-frontier.json) | [精确生产快照](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/docs/shenyun-10aaf1dda23f-source.json) · [生产实现与辅序](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/docs/landao.md) |
 | `FINAL_M2_D2_CGX` | 无调 21×26 | [冰雪鹤道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_hedao.schema.yaml)／[冰雪鹤拼](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_hepin.schema.yaml) | [研究配置](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/research/config/untoned-2126-final-m2-d2-cgx.json) | [生产实现与辅序](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/docs/hedao.md) |
 | `T2121-WSX4-G8-M15-NV-QR` | 带调 21×21 | [冰雪莲道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_liandao.schema.yaml) | [研究配置](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/research/config/toned-2121-wsx4-nv-qr.json) | [生产实现与辅序](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/docs/liandao.md) |
 | `T2126-QAZ7-M15-RP34-ER` | 带调 21×26 | [冰雪鹮道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_huandao.schema.yaml) | [研究配置](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/research/config/toned-2126-qaz7-m15-er.json) | [生产实现与辅序](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/docs/huandao.md) |
@@ -138,6 +141,8 @@ P3/P5/P6/P8/P8-v2 的“速度极值”用于标记已探索地形，不等于�
 当前模型比较见 [运行仓库 README 的完整 benchmark](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/README.md#current-benchmark)；实际编码、简码、选词与按键回放见 [研究报告与审计资料](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/README.md#research-evidence)。本仓库保存搜索方法、前沿与冻结配置；运行仓库保存生产路由、辅序及实际输入评测，两边的合同和指标版本需分别核对。
 
 经典[冰雪键道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_jiandao.schema.yaml)与[冰雪三拼](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_sanpin.schema.yaml)仍随运行仓库发布，但不计入上表六套衍生方案。D3/V1、QZ-e8f37a、Overall-17 与 U357 是历史采用阶段，来源和成绩保留在上表之前的历史性能节，不再指向已经移除的初代 schema 或旧 README 锚点。
+
+`10aaf1dda23f` 不在上述同族前沿 JSON 的候选集合中；其精确码表、辅序和来源哈希以运行仓库的生产快照为准。
 
 布局来源与实装链接跟随两仓库的 `main`；精确复现版本应查看配置中的来源提交、数据哈希及对应报告。
 
@@ -156,6 +161,6 @@ P3/P5/P6/P8/P8-v2 的“速度极值”用于标记已探索地形，不等于�
 [^s005]: S005 是星空键道的同键域历史基线；本项目保留其原作条件首键和同口径冻结成绩。
 [^nonfirst]: 按冻结字词频率统计音节或词条未落在首选候选的加权比例，用于区分高频重码与低频重码的实际影响。
 [^aux]: 五辅是五个互斥的声调或形码辅助键。正文谈具体映射时，`AVUIO` 表示键道形辅“折、横、撇、竖、点”的有序键位，配对声调“一、二、三、四、轻”为 `IVUAO`，按形辅键序观察声调恒为 `42310`；数据字段 `auxiliaryClass` 及历史方案 ID 中的 `AEUIO` / `AVUIO` 仅是保留键／顶功键集合类别，不表示有序映射，也不一定等于 `tone` 使用的键集，实际声调与形辅映射以 `tone` 字段及语义转换为准。
-[^contracts]: “合同”是固定数据集、编码规则与评测环境的组合；20 合同覆盖裸声韵、单字含辅和多种二字词含辅场景，保证方案在相同输入条件下比较。
+[^contracts]: 「合同」是数据集、编码规则、路由、候选池、费用和参考归一方式的固定组合。历史 20 合同覆盖裸声韵、单字含辅和多种二字词场景；原生 CKT v5.2 使用四轨，CKT 6.1 v7 使用含五字及以上词的五轨，不能把它们都称作 20 合同或跨版本混排。
 [^hf]: HF 是指定单字与词组合同中含辅码主行占比的较小值，用于约束较差场景而非只看平均值。
 [^mx34]: [macroxue/shuangpin](https://github.com/macroxue/shuangpin) 的 moving-hand 模型逐键跟踪双手位置；MX34 在原生 30 键模型上扩展 `[ ] \\ '` 四键，分数越高越好，不含形辅、空格或选重。

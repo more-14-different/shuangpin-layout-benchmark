@@ -95,12 +95,6 @@ const postR11 = [
     domain: '21×21', mdv: '42/2/5', unique: '345', cktV4: 9.560735,
     evidence: ['ee5d9ba', 'research/notes/2026-11-09-e8f37a-ckt-v51-aux-order-robustness.md'],
   },
-  {
-    label: 'Pindu11-D11',
-    stage: '探索 · 21×21 拼读声介前沿',
-    domain: '21×21', mdv: '24/11/—', unique: '437', cktV4: 9.559142,
-    evidence: ['ec47304', 'research/notes/2026-11-09-ckt-v51-toned-2121-pindu11-lowmd.md'],
-  },
 ];
 
 const targets = [
@@ -144,6 +138,8 @@ function representativeSection(forge) {
     '|---|---|---:|---:|---:|---:|---:|---:|',
     ...rows,
     '',
+    `另一个带调研究代表 ${markdownLink('Pindu11-D11', repoUrl(forge, 'benchmark', 'ec47304', 'research/notes/2026-11-09-ckt-v51-toned-2121-pindu11-lowmd.md'))} 的 9.559142 是 **shape-only CKT v5.1**，记忆为该研究口径下的规则下界／守门值 24/26，437 是固定 11→7 韵列投影空间的带调占桶上界。这三项均不并入上表的 CKT v4、无调 M-R2 或 Common399 U 列。`,
+    '',
     `P3/P5/P6/P8/P8-v2 的“速度极值”用于标记已探索地形，不等于可直接采用的生产方案；可投产性还需看人体工学门禁、重码和记忆成本。完整层级、状态规模与负结果见 ${markdownLink('R11 后探索总览', repoUrl(forge, 'benchmark', 'main', 'docs/POST_R11_EXPLORATION.md'))}。`,
     '',
     generated.representatives.end,
@@ -162,7 +158,11 @@ function adoptionSection(forge) {
   ];
   const rows = layouts.map(([id, domain, schemes, source, implementation]) => {
     const names = schemes.map(([name, schema]) => link(name, 'rime', `${schema}.schema.yaml`)).join('／');
-    return `| \`${id}\` | ${domain} | ${names} | ${link('研究配置', 'benchmark', source)} | ${link('生产实现与辅序', 'rime', implementation)} |`;
+    const research = link(id === '10aaf1dda23f' ? '同族研究前沿' : '研究配置', 'benchmark', source);
+    const snapshot = id === '10aaf1dda23f'
+      ? `${link('精确生产快照', 'rime', 'docs/shenyun-10aaf1dda23f-source.json')} · `
+      : '';
+    return `| \`${id}\` | ${domain} | ${names} | ${research} | ${snapshot}${link('生产实现与辅序', 'rime', implementation)} |`;
   });
   return [
     generated.adoption.start,
@@ -178,6 +178,8 @@ function adoptionSection(forge) {
     `当前模型比较见 ${markdownLink('运行仓库 README 的完整 benchmark', rimeReadme('current-benchmark'))}；实际编码、简码、选词与按键回放见 ${markdownLink('研究报告与审计资料', rimeReadme('research-evidence'))}。本仓库保存搜索方法、前沿与冻结配置；运行仓库保存生产路由、辅序及实际输入评测，两边的合同和指标版本需分别核对。`,
     '',
     `经典${link('冰雪键道', 'rime', 'snow_jiandao.schema.yaml')}与${link('冰雪三拼', 'rime', 'snow_sanpin.schema.yaml')}仍随运行仓库发布，但不计入上表六套衍生方案。D3/V1、QZ-e8f37a、Overall-17 与 U357 是历史采用阶段，来源和成绩保留在上表之前的历史性能节，不再指向已经移除的初代 schema 或旧 README 锚点。`,
+    '',
+    '`10aaf1dda23f` 不在上述同族前沿 JSON 的候选集合中；其精确码表、辅序和来源哈希以运行仓库的生产快照为准。',
     '',
     '布局来源与实装链接跟随两仓库的 `main`；精确复现版本应查看配置中的来源提交、数据哈希及对应报告。',
     '',

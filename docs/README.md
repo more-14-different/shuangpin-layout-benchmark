@@ -6,7 +6,7 @@
 - [冷存索引与持续归档规则](cold-storage/README.md)：历史研究材料的冷热路径、版本清单、恢复与校验入口。
 
 - `snapshot.json`、`review.md`、`release-audit.json`、`sources.md`：已发布 NF3 的冻结证据，保留原文件名与内容，避免破坏历史引用。
-- `R11_release-audit.json`：当前 R11 离线页的文件、方案保留和浏览器验证记录。
+- `R11_release-audit.json`：R11 初版的冻结文件与浏览器验证记录；后续研究和发布另有独立回执，不能据此判断当前本地 HTML 的内容或哈希。
 - `CKT_v4_SPEC.md`：CKT v4 的联合候选池、21×21/四码顶编码合约、随排名/视觉扫描/翻页递增的认知公式与发布门槛。
 - `CKT_v4_CORPUS_AUDIT.json`：冰雪 base/ext/Tencent 的冻结哈希、词长规模与累计频率质量审计。
 - `CKT_v4_PROTOTYPE_RESULTS.json`：S005、21×26、21×28 与 25×30 代表方案的 99% 频率质量原型验证结果；不是最终全方案排名。
@@ -19,4 +19,4 @@
 - `CKT_v4_AUTONOMOUS_EXPLORER.md`：代际短链、精确状态档案、代表种子选择、已探索区域避让和新盆地复核队列。
 - `POST_R11_EXPLORATION.md`：按时间重组 R11 之后的 CKT v3/v4、21×21、21×26 与 U357 探索路线，标明已搜索区域、结论强度、负结果和证据分支。
 
-可重复生成的截图、浏览器输出和完整研究环境不进入 Git；R11 完整复现材料保留在本地忽略目录 `a7_CKT_R11_integrated_materials/`。
+可重复生成的截图、浏览器输出和完整研究环境不进入 Git。R11 复现材料按[冷存索引](cold-storage/README.md)定位或恢复；历史脚本引用的 `a7_CKT_R11_integrated_materials/` 等忽略目录不保证已经挂载或保留完整数据。
