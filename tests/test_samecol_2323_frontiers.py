@@ -1,0 +1,77 @@
+"""Regression and semantic-invariant tests across 23x23 D=0 / D=1 / D=2 frontiers."""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+from samecol_2323_common import COLUMN_FAMILIES_23, memory_2323, state_hash
+
+
+def _validate_frontier_file(path: Path, expected_d: int):
+    data = json.loads(path.read_text(encoding="utf8"))
+    c = data["contract"]
+    assert c["capacity"] == [23, 23]
+    assert c["auxiliaryKeySet"] == "AVUIO"
+    assert c["shapeKeysByMeaning"] == "AVUIO"
+    assert c["toneKeysByTone"] == "IVUAO"
+    assert c["toneDigitsByShapeMeaning"] == "42310"
+    assert c["D"] == expected_d
+    assert c["wy"] == 0
+    assert c["carriers"] == 1
+    assert len(data["finalists"]) >= 10
+
+    for entry in data["finalists"]:
+        st = entry["state"]
+        assert state_hash(st) == entry["hash"]
+        m = memory_2323(st)
+        assert m["valid"]
+        assert m["D"] == expected_d
+        assert m["wy"] == 0
+        assert m["carriers"] == 1
+        assert m["lower"] == entry["memory"]["lower"]
+        assert m["guard"] == entry["memory"]["guard"]
+        assert entry["frozen"]["score1x"] < 9.30
+        assert entry["latestUpstreamV5"]["score1x"] < 9.50
+        # Verify column-family membership matches declared track names
+        triples = {(st["groupKeys"][0][i], st["groupKeys"][1][i], st["groupKeys"][2][i]) for i in range(m["g"])}
+        for tr in entry["tracks"]:
+            if "vsplit5_pcol" in tr:
+                assert all(col in triples for col in COLUMN_FAMILIES_23["vsplit5_pcol"])
+            elif "vsplit5" in tr:
+                assert all(col in triples for col in COLUMN_FAMILIES_23["vsplit5"])
+            elif "wsx4_pcol" in tr:
+                assert all(col in triples for col in COLUMN_FAMILIES_23["wsx4_pcol"])
+            elif "wsx4" in tr:
+                assert all(col in triples for col in COLUMN_FAMILIES_23["wsx4"])
+
+
+def test_d1_frontier_integrity_and_gains():
+    p_d0 = ROOT / "research/config/toned-2323-d0-samecol-ckt61-v7-frontier.json"
+    p_d1 = ROOT / "research/config/toned-2323-d1-samecol-ckt61-v7-frontier.json"
+    _validate_frontier_file(p_d0, expected_d=0)
+    _validate_frontier_file(p_d1, expected_d=1)
+
+    d1 = json.loads(p_d1.read_text(encoding="utf8"))
+    by_tr = {}
+    for e in d1["finalists"]:
+        for tr in e["tracks"]:
+            if tr not in by_tr or e["frozen"]["score1x"] < by_tr[tr]["frozen"]["score1x"]:
+                by_tr[tr] = e
+
+    # Key D=1 milestones verified
+    assert by_tr["rp45_wsx4"]["frozen"]["score1x"] < 9.01
+    assert by_tr["rp45_wsx4"]["ergonomics"]["rpPeak4"] <= 0.045
+    assert by_tr["rp55_wsx4"]["frozen"]["score1x"] < 8.95
+    assert by_tr["rp55_wsx4"]["ergonomics"]["rpPeak4"] <= 0.055
+    assert by_tr["rp75_wsx4"]["frozen"]["score1x"] < 8.86
+    assert by_tr["unr_vsplit5_pcol"]["frozen"]["score1x"] < 8.82
+
+
+def test_d2_frontier_if_present():
+    p_d2 = ROOT / "research/config/toned-2323-d2-samecol-ckt61-v7-frontier.json"
+    if p_d2.exists():
+        _validate_frontier_file(p_d2, expected_d=2)
