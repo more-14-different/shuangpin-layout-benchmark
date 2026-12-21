@@ -338,18 +338,28 @@ def main():
             routes.extend((main[:k], 0, 0) for k in range(4, len(main)))
         return routes
 
+    policy_ready = "--policy-ready" in sys.argv
     signatures: dict[bytes, int] = {}
     offsets = array.array("I", [0])
     tokens_arr = array.array("B")
+    word_auxiliary_positions: list[list[int]] = []
 
-    def intern(code: tuple[int, ...]) -> int:
+    def intern(code: tuple[int, ...], text: str = "", main: int = 0) -> int:
         key = bytes(code)
+        metadata = None
+        if policy_ready and main:
+            shape_tokens = [auxiliary(c)[0] if auxiliary(c) else 255 for c in text]
+            shape_tokens += [255] * (4 - len(shape_tokens))
+            metadata = [main, len(text), *shape_tokens]
+            key += bytes([255, *metadata])
         s = signatures.get(key)
         if s is None:
             s = len(signatures)
             signatures[key] = s
             tokens_arr.extend(code)
             offsets.append(len(tokens_arr))
+            if metadata is not None:
+                word_auxiliary_positions.append([s, *metadata])
         return s
 
     raw_s = array.array("I")
@@ -376,8 +386,8 @@ def main():
     for text, p, w, line_order in rows:
         target = name_ids[text]
         rid = reading_ids[" ".join(p.split(" ")[:3])]
-        for code, _aux, _main in word_routes(text, p, True):
-            s = intern(code)
+        for code, _aux, main in word_routes(text, p, True):
+            s = intern(code, text, main)
             raw_s.append(s)
             raw_id.append(target)
             raw_w.append(w)
@@ -400,8 +410,8 @@ def main():
             readings = wt["readings"]
         seen = set()
         for p in readings:
-            for code, aux, _main in word_routes(text, p, False):
-                s = intern(code)
+            for code, aux, main in word_routes(text, p, False):
+                s = intern(code, text, main)
                 k = (s, aux)
                 if k in seen:
                     continue
@@ -460,12 +470,15 @@ def main():
         "singleLexicon": lex,
     }
 
+    if policy_ready:
+        result["wordAuxiliaryPositions"] = word_auxiliary_positions
+
     def encode(v):
         if isinstance(v, (array.array, np.ndarray)):
             return v.tolist()
         raise TypeError(type(v))
 
-    out_path = OUT / "atomic-input.json"
+    out_path = OUT / ("policy-input.json" if policy_ready else "atomic-input.json")
     with out_path.open("w", encoding="utf8") as f:
         json.dump(result, f, ensure_ascii=False, separators=(",", ":"), default=encode)
 

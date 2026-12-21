@@ -281,6 +281,7 @@ class WorkerPool:
         motor_path: Path = MOTOR_FROZEN,
         error_path: Path = ERROR_FROZEN,
         meta_path: Path = META_PATH,
+        atomic_input: Path = ATOMIC_INPUT,
     ):
         self.meta = json.loads(Path(meta_path).read_text(encoding="utf8"))
         self.references = self.meta["references"]
@@ -288,7 +289,7 @@ class WorkerPool:
         self.q: queue.Queue[RustWorker] = queue.Queue()
         with concurrent.futures.ThreadPoolExecutor(max_workers=n_workers) as ex:
             futs = [
-                ex.submit(RustWorker, EXE_PATH, ATOMIC_INPUT, motor_path, error_path, DEFAULTS_PATH)
+                ex.submit(RustWorker, EXE_PATH, atomic_input, motor_path, error_path, DEFAULTS_PATH)
                 for _ in range(n_workers)
             ]
             for f in futs:

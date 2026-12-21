@@ -86,9 +86,40 @@ def test_d2_frontier_if_present():
     # Key D=2 milestones verified
     assert by_tr["rp45_wsx4"]["frozen"]["score1x"] < 8.99
     assert by_tr["rp45_wsx4"]["ergonomics"]["rpPeak4"] <= 0.045
+    assert by_tr["ergo_all4_rp45"]["frozen"]["score1x"] < 9.00
+    assert by_tr["ergo_all4_rp45"]["ergonomics"]["lpPeak4"] <= 0.0905
+    assert by_tr["ergo_all4_rp45"]["ergonomics"]["rpPeak4"] <= 0.045
     assert by_tr["rp55_wsx4"]["frozen"]["score1x"] < 8.91
     assert by_tr["rp55_wsx4"]["ergonomics"]["rpPeak4"] <= 0.055
+    assert by_tr["ergo_dual_pinky"]["frozen"]["score1x"] < 8.99
     assert by_tr["ergo_dual_pinky"]["ergonomics"]["lpPeak4"] <= 0.082
     assert by_tr["ergo_dual_pinky"]["ergonomics"]["rpPeak4"] <= 0.050
     assert by_tr["ergo_all4_strict"]["frozen"]["score1x"] < 8.98
     assert by_tr["unr_wsx4"]["frozen"]["score1x"] < 8.78
+    assert by_tr["unr_vsplit5_pcol"]["frozen"]["score1x"] < 8.79
+
+
+def test_master_frontier_saturation_and_144_policy_audit():
+    p_master = ROOT / "research/config/toned-2323-d0-d1-d2-samecol-ckt61-v7-frontier.json"
+    assert p_master.exists()
+    m = json.loads(p_master.read_text(encoding="utf8"))
+    c = m["contract"]
+    assert c["shapeKeysByMeaning"] == "AVUIO"
+    assert c["toneKeysByTone"] == "IVUAO"
+    assert c["toneDigitsByShapeMeaning"] == "42310"
+
+    sat = m["saturationD0ToD3"]
+    # Monotonic improvement D0 > D1 > D2 > D3 on core tracks
+    for tr in ("rp45_wsx4", "rp55_wsx4", "rp75_wsx4", "unr_wsx4"):
+        row = sat[tr]
+        assert row["D0"]["score1x"] > row["D1"]["score1x"] > row["D2"]["score1x"] > row["D3"]["score1x"]
+
+    # 144-policy x 4096-scenario audit invariants
+    aud = m["policyAudit144x4096"]
+    assert len(aud) >= 16
+    li = next(x for x in aud if x["label"] == "Liandao_21x21_D2")
+    assert li["robustPolicy"] == "21/231/14"
+    # Every 23x23 flagship has < 0.15% worst-case relative regret under Liandao's 21/231/14 policy across all 4,096 fee points
+    for rec in aud:
+        assert rec["defaultMaxRelRegret"] < 0.0015
+        assert rec["robustMaxRelRegret"] <= rec["defaultMaxRelRegret"] + 1e-12
