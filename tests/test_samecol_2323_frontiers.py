@@ -173,3 +173,15 @@ def test_ultralow_m_and_reversed_tone_ablation():
     assert by_sat["d0_g9_m13_unr"]["memory"]["lower"] == 13
     assert by_sat["d0_g9_m13_unr"]["occupiedBuckets"] >= 499
     assert by_sat["d0_g9_m13_unr"]["frozen"]["score1x"] < 8.85
+
+    # Deep push on D=0 M=12/18 and M=13/18
+    p_push = ROOT / "research/config/toned-2323-g9-m12-m13-push-ckt61-v7-frontier.json"
+    assert p_push.exists()
+    push = json.loads(p_push.read_text(encoding="utf8"))
+    by_p = {tr: e for e in push["finalists"] for tr in e["tracks"]}
+    assert by_p["d0_g9_m12_unr"]["memory"]["lower"] == 12
+    assert by_p["d0_g9_m12_unr"]["occupiedBuckets"] >= 503
+    assert by_p["d0_g9_m12_unr"]["frozen"]["score1x"] < 8.91
+    assert by_p["d0_g9_m13_unr"]["closed"] is True
+    assert by_p["d0_g9_m13_b500"]["occupiedBuckets"] >= 503
+    assert by_p["d0_g9_m13_b500"]["ergonomics"]["lpPeak4"] <= 0.0905
