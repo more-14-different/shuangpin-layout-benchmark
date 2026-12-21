@@ -100,10 +100,7 @@ def test_frontier_beats_liandao_in_both_tables():
     for f in data["finalists"]:
         for t in f["tracks"]:
             by_track[t] = f
-    # Key breakthroughs verified in both frozen and latest upstream v5 tables
-    for t in ("rp55_wsx4", "rp55_wsx4_pcol", "rp55_g8_lowM", "rp75_wsx4", "unr_wsx4", "unr_vsplit5_pcol", "unr_g8_lowM"):
+    # Key breakthroughs verified in both frozen and latest upstream v5 tables (now including rp45_wsx4!)
+    for t in ("rp45_wsx4", "rp55_wsx4", "rp55_wsx4_pcol", "rp55_g8_lowM", "rp75_wsx4", "unr_wsx4", "unr_vsplit5_pcol", "unr_g8_lowM"):
         assert by_track[t]["frozen"]["deltaVsLiandao"] < 0
         assert by_track[t]["latestUpstreamV5"]["deltaVsLiandao"] < 0
-    # Strict rp45_wsx4 beats Liandao on 5x and on latest upstream v5 1x
-    assert by_track["rp45_wsx4"]["frozen"]["scenarios"]["5"] < data["baselineLiandao"]["frozen"]["scenarios"]["5"]
-    assert by_track["rp45_wsx4"]["latestUpstreamV5"]["deltaVsLiandao"] < 0

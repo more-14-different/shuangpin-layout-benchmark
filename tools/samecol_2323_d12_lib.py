@@ -112,6 +112,8 @@ def satisfies_track(rec: dict, spec: dict, target_d: int | None = None) -> bool:
         return False
     if m["g"] != spec["g"] or m["merges"] > spec["max_merges"]:
         return False
+    if "max_lower" in spec and m["lower"] > spec["max_lower"]:
+        return False
     if not satisfies_family(rec["state"], spec["family"]):
         return False
     if e["rpPeak4"] > spec["rp_cap"]:
@@ -126,9 +128,12 @@ def satisfies_track(rec: dict, spec: dict, target_d: int | None = None) -> bool:
 
 
 def penalized_objective(rec: dict, spec: dict) -> float:
-    """Smooth feasibility-guiding objective when searching toward ergonomic caps."""
+    """Smooth feasibility-guiding objective when searching toward ergonomic & M caps."""
     e = rec["ergonomics"]
+    m = rec["memory"]
     pen = 0.0
+    if "max_lower" in spec and m["lower"] > spec["max_lower"]:
+        pen += 0.04 * (m["lower"] - spec["max_lower"]) + 0.02
     if e["rpPeak4"] > spec["rp_cap"]:
         pen += 35.0 * (e["rpPeak4"] - spec["rp_cap"]) + 0.02
     if "lp_cap" in spec and e["lpPeak4"] > spec["lp_cap"]:
