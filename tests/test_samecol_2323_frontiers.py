@@ -73,5 +73,22 @@ def test_d1_frontier_integrity_and_gains():
 
 def test_d2_frontier_if_present():
     p_d2 = ROOT / "research/config/toned-2323-d2-samecol-ckt61-v7-frontier.json"
-    if p_d2.exists():
-        _validate_frontier_file(p_d2, expected_d=2)
+    assert p_d2.exists()
+    _validate_frontier_file(p_d2, expected_d=2)
+
+    d2 = json.loads(p_d2.read_text(encoding="utf8"))
+    by_tr = {}
+    for e in d2["finalists"]:
+        for tr in e["tracks"]:
+            if tr not in by_tr or e["frozen"]["score1x"] < by_tr[tr]["frozen"]["score1x"]:
+                by_tr[tr] = e
+
+    # Key D=2 milestones verified
+    assert by_tr["rp45_wsx4"]["frozen"]["score1x"] < 8.99
+    assert by_tr["rp45_wsx4"]["ergonomics"]["rpPeak4"] <= 0.045
+    assert by_tr["rp55_wsx4"]["frozen"]["score1x"] < 8.91
+    assert by_tr["rp55_wsx4"]["ergonomics"]["rpPeak4"] <= 0.055
+    assert by_tr["ergo_dual_pinky"]["ergonomics"]["lpPeak4"] <= 0.082
+    assert by_tr["ergo_dual_pinky"]["ergonomics"]["rpPeak4"] <= 0.050
+    assert by_tr["ergo_all4_strict"]["frozen"]["score1x"] < 8.98
+    assert by_tr["unr_wsx4"]["frozen"]["score1x"] < 8.78

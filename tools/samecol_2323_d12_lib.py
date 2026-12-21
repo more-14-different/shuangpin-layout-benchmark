@@ -67,8 +67,9 @@ TRACK_SPECS: list[dict[str, Any]] = [
     {"name": "rp55_vsplit5", "family": "vsplit5", "g": 9, "max_merges": 4, "rp_cap": 0.055},
     {"name": "rp55_vsplit5_pcol", "family": "vsplit5_pcol", "g": 9, "max_merges": 4, "rp_cap": 0.055},
     {"name": "rp55_g8_lowM", "family": "wsx4", "g": 8, "max_merges": 2, "rp_cap": 0.055},
-    # Dual-pinky & All-4-finger ergonomic tracks
-    {"name": "ergo_dual_pinky", "family": "wsx4", "g": 9, "max_merges": 4, "rp_cap": 0.050, "lp_cap": 0.080},
+    # Dual-pinky & All-4-finger ergonomic tracks (adapted from Inspection #1)
+    {"name": "ergo_dual_pinky", "family": "wsx4", "g": 9, "max_merges": 4, "rp_cap": 0.050, "lp_cap": 0.082},
+    {"name": "ergo_all4_rp45", "family": "wsx4", "g": 9, "max_merges": 4, "rp_cap": 0.045, "lp_cap": 0.0905, "li_cap": 0.228, "ri_cap": 0.258},
     {"name": "ergo_all4_strict", "family": "wsx4", "g": 9, "max_merges": 4, "rp_cap": 0.050, "lp_cap": 0.0905, "li_cap": 0.228, "ri_cap": 0.258},
     # Relaxed right pinky (<= 7.5%)
     {"name": "rp75_wsx4", "family": "wsx4", "g": 9, "max_merges": 4, "rp_cap": 0.075},
