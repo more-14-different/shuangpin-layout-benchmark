@@ -357,11 +357,24 @@ def format_layout_diagram(state: dict) -> str:
             init_by_key[k].append(name)
 
     rows_str = []
-    row_labels = ["上排(4声) ", "中排(2/3) ", "下排(1/5) "]
-    for r, (label, reg) in enumerate(zip(row_labels, TONE_REGIONS_23)):
+    # Auto-detect standard (Tone4=Upper, Tone15=Lower) vs reversed (Tone4=Lower, Tone15=Upper)
+    is_reversed = bool(gk[0]) and set(gk[0]) <= set(TONE_REGIONS_23[2]) and set(gk[2]) <= set(TONE_REGIONS_23[0])
+    if is_reversed:
+        row_plan = [
+            ("上排(1/5) ", TONE_REGIONS_23[0], 2),
+            ("中排(2/3) ", TONE_REGIONS_23[1], 1),
+            ("下排(4声) ", TONE_REGIONS_23[2], 0),
+        ]
+    else:
+        row_plan = [
+            ("上排(4声) ", TONE_REGIONS_23[0], 0),
+            ("中排(2/3) ", TONE_REGIONS_23[1], 1),
+            ("下排(1/5) ", TONE_REGIONS_23[2], 2),
+        ]
+    for label, reg, tone_idx in row_plan:
         rhyme_by_key: dict[str, list[str]] = {k: [] for k in reg}
         for root_i, grp in enumerate(p):
-            rhyme_by_key[gk[r][grp]].append(ROOTS_18[root_i])
+            rhyme_by_key[gk[tone_idx][grp]].append(ROOTS_18[root_i])
         cells = []
         for k in reg:
             ins = "/".join(init_by_key.get(k, [])) or "-"

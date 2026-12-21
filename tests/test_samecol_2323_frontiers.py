@@ -123,3 +123,28 @@ def test_master_frontier_saturation_and_144_policy_audit():
     for rec in aud:
         assert rec["defaultMaxRelRegret"] < 0.0015
         assert rec["robustMaxRelRegret"] <= rec["defaultMaxRelRegret"] + 1e-12
+
+
+def test_ultralow_m_and_reversed_tone_ablation():
+    p_u = ROOT / "research/config/toned-2323-ultralow-m-g7-g8-ckt61-v7-frontier.json"
+    p_r = ROOT / "research/config/toned-2323-reversed-tones-ckt61-v7-frontier.json"
+    assert p_u.exists() and p_r.exists()
+    u = json.loads(p_u.read_text(encoding="utf8"))
+    r = json.loads(p_r.read_text(encoding="utf8"))
+    assert u["contract"]["shapeKeysByMeaning"] == "AVUIO"
+    assert r["contract"]["toneKeysByTone"] == "IVUAO"
+
+    by_u = {tr: e for e in u["finalists"] for tr in e["tracks"]}
+    by_r = {tr: e for e in r["finalists"] for tr in e["tracks"]}
+
+    # Zero-merge G=7 M=10/16 beats 8.96, D=0 G=8 M=12/17 beats 5216eec2 (8.9112), D=1 G=8 rp75 beats 8.90
+    assert by_u["d0_g7_m10_unr"]["memory"]["merges"] == 0
+    assert by_u["d0_g7_m10_unr"]["memory"]["lower"] == 10
+    assert by_u["d0_g7_m10_unr"]["frozen"]["score1x"] < 8.96
+    assert by_u["d0_g8_m12_unr"]["frozen"]["score1x"] < 8.905
+    assert by_u["d1_g8_m13_rp75"]["frozen"]["score1x"] < 8.90
+    assert by_u["d1_g8_m13_rp75"]["ergonomics"]["rpPeak4"] <= 0.075
+
+    # Standard (Line A) strictly beats reversed (Line B) on matched head-to-head tracks
+    for tr in ("d0_g7_m10_unr", "d0_g8_m12_unr", "d1_g8_m13_rp75"):
+        assert by_u[tr]["frozen"]["score1x"] < by_r[tr]["frozen"]["score1x"] - 0.08
