@@ -185,3 +185,44 @@ def test_ultralow_m_and_reversed_tone_ablation():
     assert by_p["d0_g9_m13_unr"]["closed"] is True
     assert by_p["d0_g9_m13_b500"]["occupiedBuckets"] >= 503
     assert by_p["d0_g9_m13_b500"]["ergonomics"]["lpPeak4"] <= 0.0905
+
+
+def test_g9_lowrule_batchA_d0_frontier():
+    p_a = ROOT / "research/config/toned-2323-g9-lowrule-d0-frontier.json"
+    assert p_a.exists()
+    data = json.loads(p_a.read_text(encoding="utf8"))
+    c = data["contract"]
+    assert c["shapeKeysByMeaning"] == "AVUIO"
+    assert c["toneKeysByTone"] == "IVUAO"
+    assert c["toneDigitsByShapeMeaning"] == "42310"
+    assert c["usedRows"] == [7, 9, 7]
+
+    by_tr = {tr: e for e in data["finalists"] for tr in e["tracks"]}
+    for e in data["finalists"]:
+        st = e["state"]
+        assert state_hash(st) == e["hash"]
+        m = memory_2323(st)
+        assert m["valid"] and m["D"] == 0 and m["g"] == 9 and m["usedRows"] == [7, 9, 7] and m["merges"] <= 4
+
+    # Batch A broke BOTH D=0 M=12/18 (< 8.90, closed!) and D=0 M=13/18 (< 8.835!) records
+    assert by_tr["d0_m12_unr"]["memory"]["lower"] == 12
+    assert by_tr["d0_m12_unr"]["frozen"]["score1x"] < 8.895
+    assert by_tr["d0_m12_unr"]["closed"] is True
+    assert by_tr["d0_m12_b505"]["occupiedBuckets"] >= 505
+    assert by_tr["d0_m12_b505"]["frozen"]["score1x"] < 8.90
+    assert by_tr["d0_m12_b509"]["occupiedBuckets"] >= 509
+    assert by_tr["d0_m12_b509"]["frozen"]["score1x"] < 8.915
+    assert by_tr["d0_m12_lp905"]["ergonomics"]["lpPeak4"] <= 0.0905
+    assert by_tr["d0_m12_lp905"]["frozen"]["score1x"] < 8.905
+    assert by_tr["d0_m12_rp75"]["ergonomics"]["rpPeak4"] <= 0.075
+    assert by_tr["d0_m12_rp75"]["frozen"]["score1x"] < 8.99
+    assert by_tr["d0_m13_unr"]["memory"]["lower"] == 13
+    assert by_tr["d0_m13_unr"]["frozen"]["score1x"] < 8.835
+    assert by_tr["d0_m13_b500"]["occupiedBuckets"] >= 500
+    assert by_tr["d0_m13_b500"]["frozen"]["score1x"] < 8.84
+    assert by_tr["d0_m13_lp905"]["ergonomics"]["lpPeak4"] <= 0.0905
+    assert by_tr["d0_m13_lp905"]["frozen"]["score1x"] < 8.845
+    assert by_tr["d0_m13_rp75"]["ergonomics"]["rpPeak4"] <= 0.075
+    assert by_tr["d0_m13_rp75"]["frozen"]["score1x"] < 8.955
+    assert by_tr["d0_m13_6col"]["occupiedBuckets"] >= 500
+    assert by_tr["d0_m13_6col"]["frozen"]["score1x"] < 8.87
