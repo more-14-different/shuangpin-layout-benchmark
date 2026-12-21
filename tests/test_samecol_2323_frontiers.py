@@ -148,3 +148,13 @@ def test_ultralow_m_and_reversed_tone_ablation():
     # Standard (Line A) strictly beats reversed (Line B) on matched head-to-head tracks
     for tr in ("d0_g7_m10_unr", "d0_g8_m12_unr", "d1_g8_m13_rp75"):
         assert by_u[tr]["frozen"]["score1x"] < by_r[tr]["frozen"]["score1x"] - 0.08
+
+    # High-bucket M=10/16 & M=11/17 frontier verification
+    p_hb = ROOT / "research/config/toned-2323-m10-m11-highbucket-ckt61-v7-frontier.json"
+    assert p_hb.exists()
+    hb = json.loads(p_hb.read_text(encoding="utf8"))
+    by_hb = {tr: e for e in hb["finalists"] for tr in e["tracks"]}
+    assert by_hb["d1_g7_m11_fast"]["frozen"]["score1x"] < 8.93
+    assert by_hb["d1_g7_m11_fast"]["memory"]["merges"] == 0
+    assert by_hb["d0_g8_m11_fast"]["occupiedBuckets"] >= 484
+    assert by_hb["d0_g8_m11_fast"]["frozen"]["score1x"] < 8.96
