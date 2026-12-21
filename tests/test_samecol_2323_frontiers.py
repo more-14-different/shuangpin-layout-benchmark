@@ -226,3 +226,44 @@ def test_g9_lowrule_batchA_d0_frontier():
     assert by_tr["d0_m13_rp75"]["frozen"]["score1x"] < 8.955
     assert by_tr["d0_m13_6col"]["occupiedBuckets"] >= 500
     assert by_tr["d0_m13_6col"]["frozen"]["score1x"] < 8.87
+
+
+def test_g9_lowrule_batchB_d1_frontier():
+    p_b = ROOT / "research/config/toned-2323-g9-lowrule-d1-frontier.json"
+    assert p_b.exists()
+    data = json.loads(p_b.read_text(encoding="utf8"))
+    c = data["contract"]
+    assert c["shapeKeysByMeaning"] == "AVUIO"
+    assert c["toneKeysByTone"] == "IVUAO"
+    assert c["toneDigitsByShapeMeaning"] == "42310"
+    assert c["usedRows"] == [7, 9, 7]
+
+    by_tr = {tr: e for e in data["finalists"] for tr in e["tracks"]}
+    for e in data["finalists"]:
+        st = e["state"]
+        assert state_hash(st) == e["hash"]
+        m = memory_2323(st)
+        assert m["valid"] and m["D"] == 1 and m["g"] == 9 and m["usedRows"] == [7, 9, 7] and m["merges"] <= 4
+
+    # Batch B D=1 ergonomics-first breakthroughs (zh/ch evacuated off right pinky!)
+    assert by_tr["d1_m13_rp75"]["ergonomics"]["rpPeak4"] <= 0.075
+    assert by_tr["d1_m13_rp75"]["frozen"]["score1x"] < 8.915
+    assert by_tr["d1_m13_rp55"]["ergonomics"]["rpPeak4"] <= 0.055
+    assert by_tr["d1_m13_rp55"]["frozen"]["score1x"] < 8.995
+    assert by_tr["d1_m13_all4_rp55"]["ergonomics"]["lpPeak4"] <= 0.0905
+    assert by_tr["d1_m13_all4_rp55"]["ergonomics"]["rpPeak4"] <= 0.055
+    assert by_tr["d1_m14_rp75"]["ergonomics"]["rpPeak4"] <= 0.075
+    assert by_tr["d1_m14_rp75"]["frozen"]["score1x"] < 8.855
+    assert by_tr["d1_m14_rp75"]["closed"] is True
+    assert by_tr["d1_m14_b500_rp75"]["occupiedBuckets"] >= 500
+    assert by_tr["d1_m14_b500_rp75"]["frozen"]["score1x"] < 8.865
+    assert by_tr["d1_m14_rp55"]["ergonomics"]["rpPeak4"] <= 0.055
+    assert by_tr["d1_m14_rp55"]["frozen"]["score1x"] < 8.94
+    assert by_tr["d1_m14_all4_rp55"]["ergonomics"]["lpPeak4"] <= 0.0905
+    assert by_tr["d1_m14_all4_rp55"]["ergonomics"]["rpPeak4"] <= 0.055
+    assert by_tr["d1_m14_all4_rp55"]["ergonomics"]["liPeak4"] <= 0.2295
+    assert by_tr["d1_m14_all4_rp55"]["ergonomics"]["riPeak4"] <= 0.2625
+    assert by_tr["d1_m14_all4_rp55"]["frozen"]["score1x"] < 8.955
+    assert by_tr["d1_m14_rp45"]["ergonomics"]["rpPeak4"] <= 0.045
+    assert by_tr["d1_m14_rp45"]["frozen"]["score1x"] < 9.02
+    assert by_tr["d1_m14_unr"]["frozen"]["score1x"] < 8.805
