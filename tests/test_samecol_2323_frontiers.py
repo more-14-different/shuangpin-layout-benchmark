@@ -158,3 +158,18 @@ def test_ultralow_m_and_reversed_tone_ablation():
     assert by_hb["d1_g7_m11_fast"]["memory"]["merges"] == 0
     assert by_hb["d0_g8_m11_fast"]["occupiedBuckets"] >= 484
     assert by_hb["d0_g8_m11_fast"]["frozen"]["score1x"] < 8.96
+
+    # G=9 full-saturation (usedRows=[7,9,7], 0 empty final keys!) low-rule frontier
+    p_sat = ROOT / "research/config/toned-2323-g9-saturated-lowm-ckt61-v7-frontier.json"
+    assert p_sat.exists()
+    sat = json.loads(p_sat.read_text(encoding="utf8"))
+    by_sat = {tr: e for e in sat["finalists"] for tr in e["tracks"]}
+    for e in sat["finalists"]:
+        assert e["memory"]["g"] == 9
+        assert e["memory"]["usedRows"] == [7, 9, 7]
+    assert by_sat["d0_g9_m12_unr"]["memory"]["lower"] == 12
+    assert by_sat["d0_g9_m12_unr"]["occupiedBuckets"] >= 505
+    assert by_sat["d0_g9_m12_unr"]["frozen"]["score1x"] < 8.94
+    assert by_sat["d0_g9_m13_unr"]["memory"]["lower"] == 13
+    assert by_sat["d0_g9_m13_unr"]["occupiedBuckets"] >= 499
+    assert by_sat["d0_g9_m13_unr"]["frozen"]["score1x"] < 8.85
