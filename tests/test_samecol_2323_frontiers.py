@@ -365,3 +365,23 @@ def test_g9_lowrule_batchD_unified_frontier():
     d_rp75 = roi["dProgressionG9_r4"]["rp75"]
     assert (d_rp75["D0_M13"] - d_rp75["D1_M14"]) > 0.095
     assert (d_rp75["D1_M14"] - d_rp75["D2_M15"]) < 0.025
+
+
+def test_d1_m14_rp75_proof_or_falsify():
+    p_pf = ROOT / "research/config/toned-2323-d1-m14-rp75-proof-or-falsify.json"
+    assert p_pf.exists()
+    data = json.loads(p_pf.read_text(encoding="utf8"))
+    assert data["verdictStrictContract"] == "SURVIVED_STRICT_CERTIFIED"
+    assert data["totalEvaluated"] > 10000
+    by_tr = {tr: e for e in data["finalists"] for tr in e["tracks"]}
+    # 95602158 survived strict wsx4 AND column-free (family="none") relaxation!
+    assert by_tr["strict_d1_m14_rp75"]["hash"].startswith("95602158")
+    assert by_tr["free_col_rp75"]["hash"].startswith("95602158")
+    assert by_tr["strict_d1_m14_rp75"]["closed"] is True
+    # Surgical Pareto companions
+    assert by_tr["dominate_lp905"]["ergonomics"]["lpPeak4"] <= 0.0905
+    assert by_tr["dominate_lp905"]["frozen"]["score1x"] < 8.875
+    assert by_tr["dominate_rp68"]["ergonomics"]["rpPeak4"] <= 0.068
+    assert by_tr["dominate_rp68"]["frozen"]["score1x"] < 8.875
+    assert by_tr["dominate_b500"]["occupiedBuckets"] >= 500
+    assert by_tr["dominate_b500"]["frozen"]["score1x"] < 8.865

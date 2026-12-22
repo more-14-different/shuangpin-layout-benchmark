@@ -47,11 +47,12 @@ from samecol_2323_phase4_2hop_tunnel import apply_delta_pair
 
 RHYME_STATS_CACHE = CACHE / "rhyme_pair_coll_v7.json"
 
-# Extended column families including wsz4 (alternative 4-col!)
+# Extended column families including wsz4 (alternative 4-col!) and none (column-free ablation!)
 EXT_FAMILIES: dict[str, tuple[tuple[str, str, str], ...]] = {
     **COLUMN_FAMILIES_23,
     "wsz4": (("W", "S", "Z"), ("E", "D", "X"), ("T", "G", "B"), ("Y", "H", "N")),
     "wsz4_pcol": (("W", "S", "Z"), ("E", "D", "X"), ("T", "G", "B"), ("Y", "H", "N"), ("P", ";", "/")),
+    "none": (),
 }
 
 
@@ -635,7 +636,7 @@ def two_hop_lowrule(
         if not cand2 or time.monotonic() >= deadline:
             return cur, True, imp
 
-        r2s = ledger.eval_batch([(st, f"lr2h2:{sp['name']}") for st in list(cand2.values())[:380]])
+        r2s = ledger.eval_batch([(st, f"lr2h2:{sp['name']}") for st in list(cand2.values())[: max(380, top_k_near * 24)]])
         better2 = [r for r in r2s if sat_lowrule_spec(r, sp, triples) and r["score1x"] < cur["score1x"] - 1e-7]
         if not better2:
             return cur, True, imp
