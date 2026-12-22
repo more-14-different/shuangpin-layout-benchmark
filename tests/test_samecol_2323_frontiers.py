@@ -308,3 +308,37 @@ def test_g9_lowrule_batchC_d2_frontier():
     assert by_tr["d2_m14_rp75"]["frozen"]["score1x"] < 8.895
     assert by_tr["d2_m14_5col_rp45"]["ergonomics"]["rpPeak4"] <= 0.045
     assert by_tr["d2_m14_5col_rp45"]["frozen"]["score1x"] < 9.05
+
+
+def test_g9_lowrule_batchD_unified_frontier():
+    p_d = ROOT / "research/config/toned-2323-g9-lowrule-d0-d1-d2-unified-frontier.json"
+    assert p_d.exists()
+    data = json.loads(p_d.read_text(encoding="utf8"))
+    c = data["contract"]
+    assert c["shapeKeysByMeaning"] == "AVUIO"
+    assert c["toneKeysByTone"] == "IVUAO"
+    assert c["toneDigitsByShapeMeaning"] == "42310"
+    assert c["usedRows"] == [7, 9, 7]
+
+    by_tr = {tr: e for e in data["finalists"] for tr in e["tracks"]}
+    for e in data["finalists"]:
+        st = e["state"]
+        assert state_hash(st) == e["hash"]
+        m = memory_2323(st)
+        assert m["valid"] and m["g"] == 9 and m["usedRows"] == [7, 9, 7] and m["merges"] <= 4
+
+    # Batch D breakthroughs & unified closure across D=0, D=1, D=2 + r=5 saturation probes
+    assert by_tr["d0_m12_unr"]["frozen"]["score1x"] < 8.89
+    assert by_tr["d0_m12_b505"]["occupiedBuckets"] >= 505
+    assert by_tr["d0_m12_b505"]["frozen"]["score1x"] < 8.898
+    assert by_tr["d0_m13_unr"]["frozen"]["score1x"] < 8.831
+    assert by_tr["d0_m13_unr"]["occupiedBuckets"] >= 502
+    assert by_tr["d0_m13_unr"]["closed"] is True
+    assert by_tr["d1_m14_rp75"]["closed"] is True
+    assert by_tr["d1_m14_all4_rp55"]["closed"] is True
+    assert by_tr["d2_m15_dual_pinky"]["closed"] is True
+    assert by_tr["d2_m15_b500_rp55"]["closed"] is True
+    assert by_tr["d2_m15_all4_rp45"]["closed"] is True
+    assert by_tr["probe_d1_r5_rp55"]["closed"] is True
+    assert by_tr["probe_d2_r5_all4"]["frozen"]["score1x"] < 9.00
+    assert by_tr["probe_d2_r5_all4"]["closed"] is True
