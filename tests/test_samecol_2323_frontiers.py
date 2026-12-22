@@ -342,3 +342,26 @@ def test_g9_lowrule_batchD_unified_frontier():
     assert by_tr["probe_d1_r5_rp55"]["closed"] is True
     assert by_tr["probe_d2_r5_all4"]["frozen"]["score1x"] < 9.00
     assert by_tr["probe_d2_r5_all4"]["closed"] is True
+
+    # Batch E final certification: ALL 21/21 unique champions 100% closed + 144x4096 minimax policy audit!
+    cs = data["campaignSummary"]
+    assert cs["allClosedCount"] == cs["uniqueFinalistsCount"] == len(data["finalists"])
+    assert cs["totalExactEvaluations"] > 130000
+    for e in data["finalists"]:
+        assert e["closed"] is True
+
+    pol = data["policyAudit144x4096"]
+    assert len(pol) == len(data["finalists"]) + 1
+    for rec in pol:
+        assert rec["defaultPolicy"] == "21/231/14"
+        assert rec["defaultMaxRelRegret"] < 0.0015
+        assert rec["robustMaxRelRegret"] <= rec["defaultMaxRelRegret"] + 1e-12
+
+    # Verify r=3 -> r=4 -> r=5 saturation knee & D=0 -> D=1 -> D=2 ergonomic ROI
+    roi = data["roiCurves"]
+    r_d1 = roi["ruleSaturationG9"]["d1_rp55"]
+    assert (r_d1["r3_M13"] - r_d1["r4_M14"]) > 0.045
+    assert (r_d1["r4_M14"] - r_d1["r5_M15"]) < 0.015
+    d_rp75 = roi["dProgressionG9_r4"]["rp75"]
+    assert (d_rp75["D0_M13"] - d_rp75["D1_M14"]) > 0.095
+    assert (d_rp75["D1_M14"] - d_rp75["D2_M15"]) < 0.025
