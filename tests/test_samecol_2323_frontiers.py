@@ -465,3 +465,33 @@ def test_5col_rp66_rp75_frontier():
     assert by_tr["d1_wsx_rfc5_rp66"]["frozen"]["score1x"] < 8.895
     assert by_tr["d1_wsx_rfc5_rp66"]["closed"] is True
     assert by_tr["d1_wsx4pcol_rp66"]["frozen"]["score1x"] < 8.920
+
+
+def test_5col_6col_push_frontier():
+    p_56 = ROOT / "research/config/toned-2323-5col-6col-push-frontier.json"
+    assert p_56.exists()
+    data = json.loads(p_56.read_text(encoding="utf8"))
+    by_tr = {tr: e for e in data["finalists"] for tr in e["tracks"]}
+    for e in data["finalists"]:
+        st = e["state"]
+        assert state_hash(st) == e["hash"]
+        m = memory_2323(st)
+        assert m["valid"] and m["g"] == 9 and m["usedRows"] == [7, 9, 7] and m["merges"] <= 4
+
+    # Part 1: Strict improvements over e2dd4b97 (8.870549) & 0c95e6a6 (8.917874) + wsx4_pcol rp75 smash!
+    assert by_tr["d1_wsx_rfc5_rp75"]["frozen"]["score1x"] < 8.870549
+    assert by_tr["d1_wsx_rfc5_rp75"]["occupiedBuckets"] >= 503
+    assert by_tr["d2_wsx_rfc5_rp66"]["closed"] is True
+    assert by_tr["d1_wsx4pcol_rp66"]["frozen"]["score1x"] < 8.910
+    assert by_tr["d1_wsx4pcol_rp75"]["frozen"]["score1x"] < 8.866
+    assert by_tr["d1_wsx4pcol_rp75"]["frozen"]["scenarios"]["5"] < 8.140
+    assert by_tr["d2_wsx4pcol_rp66"]["frozen"]["score1x"] < 8.900
+    # Part 2: Low-LP4 6-col (wsx_rfc_pcol6) crushes vsplit5_pcol on BOTH speed & LP4 (< 9.5% vs 12.3%!)
+    assert by_tr["d1_rfc_pcol6_rp75"]["frozen"]["score1x"] < 8.890
+    assert by_tr["d1_rfc_pcol6_rp75"]["ergonomics"]["lpPeak4"] < 0.095
+    assert by_tr["d2_rfc_pcol6_rp66"]["frozen"]["score1x"] < 8.912
+    assert by_tr["d2_rfc_pcol6_rp66"]["occupiedBuckets"] >= 505
+    assert by_tr["d2_rfc_pcol6_rp66"]["ergonomics"]["lpPeak4"] < 0.095
+    assert by_tr["d1_rfc_pcol6_rp66"]["frozen"]["score1x"] < 8.922
+    assert by_tr["d1_rfc_pcol6_rp66"]["occupiedBuckets"] >= 501
+    assert by_tr["d1_rfc_pcol6_rp66"]["ergonomics"]["lpPeak4"] < 0.095
