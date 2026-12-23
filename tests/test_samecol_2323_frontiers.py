@@ -600,3 +600,40 @@ def test_2121_ba4a_deep_frontier():
     assert s3["frozen"]["score1x"] < 9.075
     assert s3["ergonomics"]["rpPeak4"] <= 0.045
     assert s3["ergonomics"]["sfbChar"] < 0.063
+
+
+def test_2121_7582_samecol_frontier():
+    p_75 = ROOT / "research/config/toned-2121-7582-samecol-frontier.json"
+    assert p_75.exists()
+    data = json.loads(p_75.read_text(encoding="utf8"))
+    c = data["contract"]
+    assert c["capacity"] == [21, 21]
+    assert c["shapeKeysByMeaning"] == "AVUIO"
+    assert c["toneKeysByTone"] == "IVUAO"
+    assert c["toneDigitsByShapeMeaning"] == "42310"
+
+    by_tr = {tr: e for e in data["finalists"] for tr in e["tracks"]}
+    for e in data["finalists"]:
+        assert state_hash(e["state"]) == e["hash"]
+        assert e["m21"]["valid"] and e["m21"]["wsx4"] == 4
+
+    # 2d6f97c8 improves 75827805 on BOTH 1x (9.0720) & 5x (8.4709) with B=429!
+    assert by_tr["p7582_wsx4_rp50"]["frozen"]["score1x"] < 9.0721
+    assert by_tr["p7582_wsx4_rp50"]["frozen"]["scenarios"]["5"] < 8.472
+    assert by_tr["p7582_wsx4_rp50"]["occupiedBuckets"] >= 429
+    # 6/8 same-col (RF+QZ) with LP4<=9.40%: 472c3258 (9.0824, 21/231/41=9.0801, RP4=4.02%!)
+    c6_lp = by_tr["p7582_6col_qzrf_lp94"]
+    assert c6_lp["m21"]["sameColTotal"] == 6 and c6_lp["m21"]["hasRF"] and c6_lp["m21"]["hasQZ"]
+    assert c6_lp["frozen"]["score1x"] < 9.083
+    assert c6_lp["ergonomics"]["rpPeak4"] < 0.041
+    # 6/8 same-col (RF+JM) with strict LP4<=9.05%: 66af1354 (9.0860, LI4=22.65%)
+    c6_any = by_tr["p7582_6col_any_rp50"]
+    assert c6_any["m21"]["sameColTotal"] == 6 and c6_any["m21"]["hasRF"] and c6_any["m21"]["hasJM"]
+    assert c6_any["frozen"]["score1x"] < 9.087
+    assert c6_any["ergonomics"]["lpPeak4"] <= 0.0905
+    # Strict 6/8 (RF+QZ) & LP4<=9.05% certified [C] at 2d0c7948 (9.0922)
+    assert by_tr["p7582_6col_qzrf_rp50"]["hash"].startswith("2d0c7948")
+    assert by_tr["p7582_6col_qzrf_rp50"]["closed"] is True
+    # 7/8 same-col (WSX4 + RF + QZ + JM): f652031e
+    assert by_tr["p7582_7col_rp50"]["m21"]["sameColTotal"] == 7
+    assert by_tr["p7582_7col_rp50"]["frozen"]["score1x"] < 9.110
