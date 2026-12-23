@@ -15,21 +15,20 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from samecol_2323_common import (
+    ERROR_V5,
     EXE_PATH,
     META_PATH,
-    WorkerPool,
-    compute_multiplier_scores,
-)
-from samecol_2323_d12_lib import ERROR_V5, MOTOR_V5
-from samecol_2323_phase5_final_audit import (
+    MOTOR_V5,
     POLICY_INPUT,
+    WorkerPool,
     all_144_policies,
     compute_4096_scores_matrix,
+    compute_multiplier_scores,
     policy_label,
 )
 
 WORK = ROOT / "research/.cache/wsx5p-2323-r11"
-CLOSURE_JSON = ROOT / "research/config/toned-2323-5col-closure-frontier.json"
+CURATED_JSON = ROOT / "research/config/toned-2121-2323-curated-frontiers.json"
 SELECTED_KEY = "21/231/41"
 BASELINE_KEY = "21/231/14"
 
@@ -40,8 +39,8 @@ def sha256_file(p: Path) -> str:
 
 def main():
     WORK.mkdir(parents=True, exist_ok=True)
-    cl = json.loads(CLOSURE_JSON.read_text(encoding="utf8"))
-    ec = next(e for e in cl["finalists"] if e["hash"].startswith("ec5d877c"))
+    cl = json.loads(CURATED_JSON.read_text(encoding="utf8"))
+    ec = next(e for e in cl["schemes23x23"] if e["hash"].startswith("ec5d877c"))
     state = ec["state"]
     meta = json.loads(META_PATH.read_text(encoding="utf8"))
     policies = all_144_policies()

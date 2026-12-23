@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
@@ -10,8 +10,15 @@ const { chromium } = require(
 		"G:/rime-snow-pinyin/scripts/node_modules/playwright-core",
 );
 const work = resolve("research/.cache/wsx4-nv-qr-2deb-r11");
-const html = resolve(process.env.R11_HTML || work + "/candidate.html");
-const expected = JSON.parse(readFileSync(work + "/native.json", "utf8"));
+const html = resolve(
+	process.env.R11_HTML ||
+		(existsSync(work + "/candidate.html")
+			? work + "/candidate.html"
+			: "a7_CKT_R11.html"),
+);
+const expected = existsSync(work + "/native.json")
+	? JSON.parse(readFileSync(work + "/native.json", "utf8"))
+	: null;
 const spec = JSON.parse(
 	readFileSync("research/config/toned-2121-wsx4-nv-qr.json", "utf8"),
 );
@@ -142,8 +149,10 @@ try {
 	assert.deepEqual(result.scenarios, spec.ckt61.scenarios);
 	assert(Math.abs(result.scores.v61 - spec.ckt61.score) < 1e-12);
 	assert(result.scores.v61 < 9.085);
-	for (const k of ["v5", "v51", "v52", "v61"])
-		assert(Math.abs(result.scores[k] - expected.ckt[k].score) < 1e-10, k);
+	if (expected) {
+		for (const k of ["v5", "v51", "v52", "v61"])
+			assert(Math.abs(result.scores[k] - expected.ckt[k].score) < 1e-10, k);
+	}
 	assert(Math.abs(result.top52 - result.scores.v52) < 1e-9);
 	assert.equal(result.top61, result.scores.v61);
 	assert(result.panel.includes("21/231/41"));
@@ -185,7 +194,9 @@ try {
 		page.locator("#snowJiandaoExportRows").click(),
 	]);
 	assert.match(download.suggestedFilename(), /\.tsv$/);
-	await page.locator("#svgbox").screenshot({ path: work + "/keymap.png" });
+	if (existsSync(work)) {
+		await page.locator("#svgbox").screenshot({ path: work + "/keymap.png" });
+	}
 	assert.deepEqual(errors, []);
 	const output = {
 		...result,
@@ -194,7 +205,9 @@ try {
 		errors,
 		htmlSha256: createHash("sha256").update(readFileSync(html)).digest("hex"),
 	};
-	writeFileSync(work + "/browser.json", JSON.stringify(output, null, 2) + "\n");
+	if (existsSync(work)) {
+		writeFileSync(work + "/browser.json", JSON.stringify(output, null, 2) + "\n");
+	}
 	console.log(
 		JSON.stringify({
 			id: spec.id,

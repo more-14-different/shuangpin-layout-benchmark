@@ -17,23 +17,22 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from samecol_2323_common import (
+    ERROR_V5,
     EXE_PATH,
     META_PATH,
-    WorkerPool,
-    compute_multiplier_scores,
-    state_hash,
-)
-from samecol_2323_d12_lib import ERROR_V5, MOTOR_V5
-from samecol_2323_phase5_final_audit import (
+    MOTOR_V5,
     POLICY_INPUT,
+    WorkerPool,
     all_144_policies,
     compute_4096_scores_matrix,
+    compute_multiplier_scores,
     policy_label,
+    state_hash,
 )
 
 WORK = ROOT / "research/.cache/wsx4-nv-qr-2deb-r11"
 OLD_CONFIG = ROOT / "research/config/toned-2121-wsx4-nv-qr.json"
-FRONTIER = ROOT / "research/config/toned-2121-472c-closure-frontier.json"
+CURATED_JSON = ROOT / "research/config/toned-2121-2323-curated-frontiers.json"
 TARGET_HASH = "2debfa9400679525"
 SELECTED_KEY = "21/231/41"
 
@@ -45,8 +44,8 @@ def sha256_file(p: Path) -> str:
 def main():
     WORK.mkdir(parents=True, exist_ok=True)
     old = json.loads(OLD_CONFIG.read_text(encoding="utf8"))
-    frontier = json.loads(FRONTIER.read_text(encoding="utf8"))
-    rec = next(f for f in frontier["finalists"] if f["hash"] == TARGET_HASH)
+    curated = json.loads(CURATED_JSON.read_text(encoding="utf8"))
+    rec = next(f for f in curated["schemes21x21"] if f["hash"] == TARGET_HASH)
     state = copy.deepcopy(rec["state"])
     lh = state_hash(state)
     assert lh == TARGET_HASH, f"unexpected state hash {lh} != {TARGET_HASH}"

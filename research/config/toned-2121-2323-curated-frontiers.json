@@ -1,0 +1,2795 @@
+{
+  "version": "toned-2121-2323-curated-frontiers-v1",
+  "generatedAt": "2026-12-24",
+  "description": "Curated non-dominated Pareto database distilled from the 2026-12-21..24 21x21 and 23x23 toned same-column CKT 6.1 v7 exploration campaigns (>200,000 exact Rust evaluations). Superseded intermediate exploration dumps were compacted; published R11 configs remain in toned-2121-wsx4-nv-qr.json and toned-2323-wsx5p-g9-m14-d1.json.",
+  "contract": {
+    "auxiliaryKeySet": "AVUIO",
+    "shapeKeysByMeaning": "AVUIO",
+    "toneKeysByTone": "IVUAO",
+    "toneDigitsByShapeMeaning": "42310",
+    "toneRowsByTone": {
+      "1": 2,
+      "2": 1,
+      "3": 1,
+      "4": 0,
+      "5": 2
+    },
+    "defaultEvalPolicy": {
+      "word2": "21",
+      "word3": "231",
+      "word4": "14"
+    },
+    "flagshipPublishedPolicy": {
+      "word2": "21",
+      "word3": "231",
+      "word4": "41"
+    }
+  },
+  "publishedFlagships": {
+    "21x21": {
+      "id": "T2121-WSX4-G8-M15-NV-QR",
+      "layoutId": "WSX4-LOCAL-2debfa940067",
+      "hash": "2debfa9400679525",
+      "config": "research/config/toned-2121-wsx4-nv-qr.json",
+      "policy": "21/231/41",
+      "ckt61_1x": 9.080426086358633,
+      "ckt61_5x": 8.483301438134822,
+      "latestUpstreamV5_1x": 9.218840717555144
+    },
+    "23x23": {
+      "id": "T2323-WSX5P-G9-M14-D1",
+      "layoutId": "WSX5P-2323-ec5d877c3915",
+      "hash": "ec5d877c3915b4b7",
+      "config": "research/config/toned-2323-wsx5p-g9-m14-d1.json",
+      "policy": "21/231/41",
+      "ckt61_1x": 8.858649132258664,
+      "ckt61_5x": 8.132017064886009,
+      "latestUpstreamV5_1x": 8.994644852502523
+    }
+  },
+  "saturationD0ToD3": {
+    "rp45_wsx4": {
+      "D0": {
+        "hash": "285147736338b1d0",
+        "score1x": 9.085867696475423,
+        "score5x": 8.517025534706018,
+        "v5Delta": -0.031178269783938006,
+        "memory": "G9 M=15/18",
+        "onset": "D0|zh=K ch=S sh=E AEO=;",
+        "LP4": 0.09383988037612413,
+        "RP4": 0.04391020360584633,
+        "LI4": 0.22274988570245183,
+        "RI4": 0.25476092240646436,
+        "SFBc": 0.0678000836079877,
+        "closed": true
+      },
+      "D1": {
+        "hash": "121ce0f8212e9052",
+        "score1x": 9.000469988913501,
+        "score5x": 8.336436233493556,
+        "v5Delta": -0.111586081746049,
+        "memory": "G9 M=16/19",
+        "onset": "k>;|zh=K ch=S sh=E AEO=C",
+        "LP4": 0.09381825664901955,
+        "RP4": 0.043489177599206286,
+        "LI4": 0.21831033662032784,
+        "RI4": 0.25699136645473436,
+        "SFBc": 0.07080607519684604,
+        "closed": true
+      },
+      "D2": {
+        "hash": "65b21375e99ce884",
+        "score1x": 8.985389706772706,
+        "score5x": 8.305993025742394,
+        "v5Delta": -0.12834000594914485,
+        "memory": "G9 M=17/20",
+        "onset": "k>;,r>S|zh=K ch=R sh=E AEO=C",
+        "LP4": 0.09385255869888742,
+        "RP4": 0.04348755925373012,
+        "LI4": 0.22593633172783736,
+        "RI4": 0.2572912139912123,
+        "SFBc": 0.07317019198157651,
+        "closed": true
+      },
+      "D3": {
+        "hash": "c9a8c5d22b249f5a",
+        "score1x": 8.966105318039086,
+        "score5x": 8.296668097136395,
+        "v5Delta": -0.15004609853558826,
+        "memory": "G9 M=18/21",
+        "onset": "d>K,k>;,r>S|zh=D ch=R sh=E AEO=C",
+        "LP4": 0.09385255869888742,
+        "RP4": 0.04348755925373012,
+        "LI4": 0.22593633172783736,
+        "RI4": 0.2572912139912123,
+        "SFBc": 0.0630183357432155,
+        "closed": true
+      }
+    },
+    "rp55_wsx4": {
+      "D0": {
+        "hash": "247d11f404286d11",
+        "score1x": 9.043705131313637,
+        "score5x": 8.41607259844304,
+        "v5Delta": -0.0736669965429737,
+        "memory": "G9 M=15/18",
+        "onset": "D0|zh=K ch=S sh=E AEO=;",
+        "LP4": 0.09082222707679416,
+        "RP4": 0.054664877290544894,
+        "LI4": 0.22482089115646445,
+        "RI4": 0.25476092240646436,
+        "SFBc": 0.07059144474902448,
+        "closed": true
+      },
+      "D1": {
+        "hash": "692f3952196b3486",
+        "score1x": 8.922014204314587,
+        "score5x": 8.229374451753522,
+        "v5Delta": -0.191875717890424,
+        "memory": "G9 M=16/19",
+        "onset": "k>;|zh=K ch=S sh=E AEO=/",
+        "LP4": 0.09411432121607052,
+        "RP4": 0.054738684082001964,
+        "LI4": 0.2227451489504969,
+        "RI4": 0.25578484657122175,
+        "SFBc": 0.06848652357245444,
+        "closed": true
+      },
+      "D2": {
+        "hash": "6ab1076457a440c4",
+        "score1x": 8.907084433478701,
+        "score5x": 8.206427640994772,
+        "v5Delta": -0.20679575122270144,
+        "memory": "G9 M=18/20",
+        "onset": "k>;,s>/|zh=K ch=S sh=E AEO=C",
+        "LP4": 0.09370670593830442,
+        "RP4": 0.05395002656309865,
+        "LI4": 0.2182754882904632,
+        "RI4": 0.2560101824634295,
+        "SFBc": 0.06923528533642427,
+        "closed": true
+      },
+      "D3": {
+        "hash": "8a76645b7b0d682d",
+        "score1x": 8.885681949292918,
+        "score5x": 8.203885465435068,
+        "v5Delta": -0.2209998147998995,
+        "memory": "G9 M=19/21",
+        "onset": "k>;,s>/,x>S|zh=K ch=X sh=E AEO=C",
+        "LP4": 0.09370670593830442,
+        "RP4": 0.05395002656309865,
+        "LI4": 0.2182754882904632,
+        "RI4": 0.2560101824634295,
+        "SFBc": 0.07006576505270734,
+        "closed": true
+      }
+    },
+    "ergo_all4_rp45": {
+      "D1": {
+        "hash": "e02f102b1ee78dbe",
+        "score1x": 9.094492077177618,
+        "score5x": 8.46897881952489,
+        "v5Delta": -0.009591499584759688,
+        "memory": "G9 M=16/19",
+        "onset": "k>;|zh=K ch=S sh=E AEO=C",
+        "LP4": 0.09034450608522546,
+        "RP4": 0.04013855538373888,
+        "LI4": 0.2256788073434188,
+        "RI4": 0.25627557604696494,
+        "SFBc": 0.07883759655952215,
+        "closed": true
+      },
+      "D2": {
+        "hash": "aef109d6e0e2ffe0",
+        "score1x": 8.992764678049708,
+        "score5x": 8.346914453574946,
+        "v5Delta": -0.11869775908436431,
+        "memory": "G9 M=17/20",
+        "onset": "k>;,z>S|zh=K ch=Z sh=E AEO=C",
+        "LP4": 0.09019460101113655,
+        "RP4": 0.043497048398697134,
+        "LI4": 0.21831360444862283,
+        "RI4": 0.25715604282616844,
+        "SFBc": 0.06602923373234652,
+        "closed": false
+      },
+      "D3": {
+        "hash": "a014728f73b1fc51",
+        "score1x": 8.974761209295968,
+        "score5x": 8.302886628578056,
+        "v5Delta": -0.1414878225115057,
+        "memory": "G9 M=18/21",
+        "onset": "k>;,s>R,z>S|zh=K ch=Z sh=E AEO=C",
+        "LP4": 0.09009689097005963,
+        "RP4": 0.04348755925373012,
+        "LI4": 0.22690297472960064,
+        "RI4": 0.2572912139912123,
+        "SFBc": 0.06593726205379793,
+        "closed": true
+      }
+    },
+    "ergo_all4_strict": {
+      "D1": {
+        "hash": "7595549154dff8d2",
+        "score1x": 9.009849669491741,
+        "score5x": 8.371717472338739,
+        "v5Delta": -0.09658371809108246,
+        "memory": "G9 M=16/19",
+        "onset": "k>S|zh=K ch=; sh=E AEO=C",
+        "LP4": 0.09031306976331421,
+        "RP4": 0.04709165372245233,
+        "LI4": 0.22574519413230623,
+        "RI4": 0.2561861828889446,
+        "SFBc": 0.07379495681616675,
+        "closed": true
+      },
+      "D2": {
+        "hash": "aa0e91c57af2f7cb",
+        "score1x": 8.967827296473432,
+        "score5x": 8.314097236378261,
+        "v5Delta": -0.14336522749573,
+        "memory": "G9 M=17/20",
+        "onset": "k>;,z>S|zh=K ch=Z sh=E AEO=C",
+        "LP4": 0.09011544649543822,
+        "RP4": 0.04967498188979724,
+        "LI4": 0.222745886682356,
+        "RI4": 0.2556224756314447,
+        "SFBc": 0.0654696630617675,
+        "closed": true
+      }
+    },
+    "ergo_dual_pinky": {
+      "D1": {
+        "hash": "79083ca115a2fb6c",
+        "score1x": 9.112319811990792,
+        "score5x": 8.59150905180858,
+        "v5Delta": -0.013198705357304163,
+        "memory": "G9 M=17/19",
+        "onset": "z>S|zh=K ch=; sh=E AEO=R",
+        "LP4": 0.0757307292835309,
+        "RP4": 0.04880440349306664,
+        "LI4": 0.23330712612608595,
+        "RI4": 0.25475890340153046,
+        "SFBc": 0.06556187401877635,
+        "closed": false
+      },
+      "D2": {
+        "hash": "59551d8980166a6f",
+        "score1x": 8.980381604585396,
+        "score5x": 8.345816603486808,
+        "v5Delta": -0.13391089913248955,
+        "memory": "G9 M=17/20",
+        "onset": "k>;,z>S|zh=K ch=Z sh=E AEO=C",
+        "LP4": 0.08177661587286543,
+        "RP4": 0.04964650775316027,
+        "LI4": 0.22276037261635312,
+        "RI4": 0.2557603920351127,
+        "SFBc": 0.06622155344348052,
+        "closed": true
+      }
+    },
+    "rp75_wsx4": {
+      "D0": {
+        "hash": "6dabccdfaa896a98",
+        "score1x": 8.93250378988236,
+        "score5x": 8.247880069018045,
+        "v5Delta": -0.18536488547222518,
+        "memory": "G9 M=14/18",
+        "onset": "D0|zh=K ch=/ sh=E AEO=;",
+        "LP4": 0.09047276839974212,
+        "RP4": 0.0741331888738276,
+        "LI4": 0.2246210070010088,
+        "RI4": 0.25515160439968065,
+        "SFBc": 0.07003441935852664,
+        "closed": true
+      },
+      "D1": {
+        "hash": "03c0526208d1af92",
+        "score1x": 8.848893731544722,
+        "score5x": 8.115350342996694,
+        "v5Delta": -0.2633676120138251,
+        "memory": "G9 M=15/19",
+        "onset": "k>S|zh=K ch=; sh=E AEO=/",
+        "LP4": 0.09014523032173946,
+        "RP4": 0.07486478876029204,
+        "LI4": 0.22407121265837743,
+        "RI4": 0.2559369474800145,
+        "SFBc": 0.06917158237298876,
+        "closed": true
+      },
+      "D2": {
+        "hash": "37b986b2294cf0d7",
+        "score1x": 8.825549238649346,
+        "score5x": 8.094489885559769,
+        "v5Delta": -0.28561997816838414,
+        "memory": "G9 M=17/20",
+        "onset": "k>;,s>/|zh=K ch=S sh=E AEO=C",
+        "LP4": 0.09400258365726336,
+        "RP4": 0.07226048619322134,
+        "LI4": 0.22472275835968453,
+        "RI4": 0.2560101824634295,
+        "SFBc": 0.06951135152582957,
+        "closed": true
+      },
+      "D3": {
+        "hash": "0d761f54d7714de6",
+        "score1x": 8.804953866744,
+        "score5x": 8.092051662530821,
+        "v5Delta": -0.2991597079523416,
+        "memory": "G9 M=18/21",
+        "onset": "k>;,s>/,x>S|zh=K ch=X sh=E AEO=C",
+        "LP4": 0.09400258365726336,
+        "RP4": 0.07226048619322134,
+        "LI4": 0.22472275835968453,
+        "RI4": 0.2560101824634295,
+        "SFBc": 0.07034402086321753,
+        "closed": true
+      }
+    },
+    "unr_wsx4": {
+      "D0": {
+        "hash": "d4640c60b565822b",
+        "score1x": 8.826485718610174,
+        "score5x": 8.046415373275774,
+        "v5Delta": -0.2872471638909939,
+        "memory": "G9 M=15/18",
+        "onset": "D0|zh=; ch=/ sh=E AEO=C",
+        "LP4": 0.09000074766823175,
+        "RP4": 0.11076696720073813,
+        "LI4": 0.22401393829774674,
+        "RI4": 0.2560101824634295,
+        "SFBc": 0.0706122549962583,
+        "closed": true
+      },
+      "D1": {
+        "hash": "7a4b4e6c48fd0e4e",
+        "score1x": 8.80819309494131,
+        "score5x": 8.03688249459488,
+        "v5Delta": -0.32349580983368753,
+        "memory": "G9 M=16/19",
+        "onset": "p>S|zh=P ch=; sh=E AEO=/",
+        "LP4": 0.08996116968514557,
+        "RP4": 0.12211838702256328,
+        "LI4": 0.20909531679227816,
+        "RI4": 0.25603966575376386,
+        "SFBc": 0.0748498583369593,
+        "closed": true
+      },
+      "D2": {
+        "hash": "d3f4e9700032bfff",
+        "score1x": 8.774800898487637,
+        "score5x": 8.026961107252163,
+        "v5Delta": -0.3473396369946631,
+        "memory": "G9 M=17/20",
+        "onset": "b>K,k>B|zh=; ch=/ sh=E AEO=C",
+        "LP4": 0.09000074766823175,
+        "RP4": 0.11217540558240564,
+        "LI4": 0.21752534754323227,
+        "RI4": 0.2560101824634295,
+        "SFBc": 0.06588528141548214,
+        "closed": true
+      },
+      "D3": {
+        "hash": "2437fb6d97405961",
+        "score1x": 8.76115642137541,
+        "score5x": 8.029156928985156,
+        "v5Delta": -0.3641058579393075,
+        "memory": "G9 M=18/21",
+        "onset": "b>K,k>B,p>S|zh=; ch=P sh=E AEO=/",
+        "LP4": 0.08996116968514557,
+        "RP4": 0.1021052931578604,
+        "LI4": 0.2241092867138898,
+        "RI4": 0.25603966575376386,
+        "SFBc": 0.06693285749526152,
+        "closed": false
+      }
+    },
+    "unr_vsplit5_pcol": {
+      "D0": {
+        "hash": "e8fa17851ef4e8b7",
+        "score1x": 8.842913268464246,
+        "score5x": 8.061843925580499,
+        "v5Delta": -0.2856981517514594,
+        "memory": "G9 M=15/18",
+        "onset": "D0|zh=; ch=/ sh=E AEO=C",
+        "LP4": 0.09000074766823175,
+        "RP4": 0.13662207580839944,
+        "LI4": 0.209092626039488,
+        "RI4": 0.2560101824634295,
+        "SFBc": 0.07708560604703718,
+        "closed": false
+      },
+      "D1": {
+        "hash": "16fc7468296a8822",
+        "score1x": 8.808945512314805,
+        "score5x": 8.043572472378907,
+        "v5Delta": -0.3186334381244116,
+        "memory": "G9 M=16/19",
+        "onset": "k>/|zh=K ch=; sh=E AEO=C",
+        "LP4": 0.09000074766823175,
+        "RP4": 0.11539658751841747,
+        "LI4": 0.209092626039488,
+        "RI4": 0.2560101824634295,
+        "SFBc": 0.07117999304745767,
+        "closed": true
+      },
+      "D2": {
+        "hash": "71e5845179704d51",
+        "score1x": 8.78840860719742,
+        "score5x": 8.034125632345162,
+        "v5Delta": -0.3330775726519217,
+        "memory": "G9 M=18/20",
+        "onset": "k>P,p>S|zh=K ch=; sh=E AEO=/",
+        "LP4": 0.08996116968514557,
+        "RP4": 0.11151414353260725,
+        "LI4": 0.21092270340914857,
+        "RI4": 0.26791208464111255,
+        "SFBc": 0.06986671973463206,
+        "closed": false
+      }
+    }
+  },
+  "schemes21x21": [
+    {
+      "hash": "2debfa9400679525",
+      "capacity": [
+        21,
+        21
+      ],
+      "role": "flagship_6col_closed",
+      "roleZh": "21×21 旗舰（已上线 R11）：6/8 同列 WSX4+RF+QZ，2-hop 闭合 [C]，全集 159 整组置换第 1",
+      "publishedId": "T2121-WSX4-G8-M15-NV-QR",
+      "closed": true,
+      "onset": "k>S,p>R|zh=K ch=P sh=E AEO=C",
+      "movedInitials": [
+        [
+          "k",
+          "S"
+        ],
+        [
+          "p",
+          "R"
+        ]
+      ],
+      "memory": {
+        "valid": true,
+        "g": 8,
+        "D": 2,
+        "wy": 0,
+        "carriers": 1,
+        "merges": 3,
+        "rules": 5,
+        "links": 10,
+        "lower": 15,
+        "guard": 20,
+        "usedRows": [
+          7,
+          8,
+          6
+        ],
+        "familyMatches": {
+          "wsx4": 4,
+          "wsx4_pcol": 4,
+          "vsplit5": 2,
+          "vsplit5_pcol": 2
+        },
+        "samecolWsx": 4,
+        "samecolWsxP": 4,
+        "samecolVsplit": 2,
+        "samecolVsplitP": 2,
+        "usesPcol": false
+      },
+      "occupiedBuckets": 429,
+      "frozen": {
+        "score1x": 9.082585604867857,
+        "deltaVsLiandao": -0.016672827981224714,
+        "scenarios": {
+          "1": 9.082585604867855,
+          "2": 8.84912103077467,
+          "3": 8.689844955225746,
+          "5": 8.483207723544007
+        }
+      },
+      "latestUpstreamV5": {
+        "score1x": 9.220844986740481,
+        "deltaVsLiandao": -0.01867961603195667,
+        "scenarios": {
+          "1": 9.220844986740481,
+          "2": 8.962176384246767,
+          "3": 8.785656323224922,
+          "5": 8.556491804013923
+        }
+      },
+      "ergonomics": {
+        "lpPeak4": 0.09327147399905111,
+        "rpPeak4": 0.04023034158686084,
+        "liPeak4": 0.23244241006489952,
+        "riPeak4": 0.25564913651310056,
+        "homeQ5": 0.39285324883922396,
+        "sfbChar": 0.07203493249474231,
+        "sfbQ5": 0.09415283176863963
+      },
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          "P",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          "S",
+          "L",
+          "M",
+          "N",
+          "R",
+          "Q",
+          "R",
+          "S",
+          "E",
+          "T",
+          "X",
+          "Z",
+          "C",
+          "C",
+          "C",
+          "W",
+          "Y",
+          "K"
+        ],
+        "groupKeys": [
+          [
+            "W",
+            "Y",
+            "R",
+            "E",
+            "Q",
+            "P",
+            "T",
+            "W"
+          ],
+          [
+            "S",
+            "H",
+            "F",
+            "D",
+            "L",
+            "K",
+            "G",
+            "J"
+          ],
+          [
+            "X",
+            "N",
+            "N",
+            "C",
+            "Z",
+            "M",
+            "B",
+            "B"
+          ]
+        ],
+        "partition": [
+          0,
+          1,
+          2,
+          1,
+          3,
+          4,
+          4,
+          5,
+          3,
+          0,
+          6,
+          4,
+          5,
+          5,
+          0,
+          5,
+          7,
+          0
+        ]
+      },
+      "diagram": "上排(4声) Q[q|e ei n] W[W|a er ong u v] E[sh|ao eng] R[p/r|an] T[t|i] Y[Y|ai ang] P[ch|en ng o ou]\n中排(2/3) S[k/s|a er ong v] D[d|ao eng] F[f|an] G[g|i] H[h|ai ang] J[j|u] K[zh|en ng o ou] L[l|e ei n] ;[-|-]\n下排(1/5) Z[z|e ei n] X[x|a er ong v] C[c/AEO|ao eng] B[b|i u] N[n|ai an ang] M[m|en ng o ou] /[-|-]",
+      "closureCertificate": {
+        "c472_lp935_5x": {
+          "hop1Evaluated": 681,
+          "hop2Evaluated": 545,
+          "hop1RunnerUpDelta": 0.002093,
+          "hop2RunnerUpDelta": 0.008326
+        }
+      },
+      "robustPolicy144x4096": {
+        "policy": "21/231/41",
+        "score1x": 9.080426086358633,
+        "score5x": 8.483301438134822,
+        "maxRelativeRegretPercent": 0.036019407216395447,
+        "meanRelativeRegretPercent": 0.004957075898571391,
+        "meanRank": 2.37841796875,
+        "top1Rate": 0.3583984375,
+        "latestUpstreamV5_1x": 9.218840717555144
+      }
+    },
+    {
+      "hash": "2d0c7948e5a9668e",
+      "capacity": [
+        21,
+        21
+      ],
+      "role": "strict_lp905_6col_closed",
+      "roleZh": "21×21 严左小指（LP4=9.05%）6/8 同列 WSX4+RF+QZ，2-hop 闭合 [C]",
+      "publishedId": null,
+      "closed": true,
+      "onset": "k>S,p>R|zh=K ch=P sh=E AEO=C",
+      "movedInitials": [
+        [
+          "k",
+          "S"
+        ],
+        [
+          "p",
+          "R"
+        ]
+      ],
+      "memory": {
+        "valid": true,
+        "g": 8,
+        "D": 2,
+        "wy": 0,
+        "carriers": 1,
+        "merges": 3,
+        "rules": 5,
+        "links": 10,
+        "lower": 15,
+        "guard": 20,
+        "usedRows": [
+          7,
+          8,
+          6
+        ],
+        "familyMatches": {
+          "wsx4": 4,
+          "wsx4_pcol": 4,
+          "vsplit5": 2,
+          "vsplit5_pcol": 2
+        },
+        "samecolWsx": 4,
+        "samecolWsxP": 4,
+        "samecolVsplit": 2,
+        "samecolVsplitP": 2,
+        "usesPcol": false
+      },
+      "occupiedBuckets": 428,
+      "frozen": {
+        "score1x": 9.092204265344979,
+        "deltaVsLiandao": -0.007054167504103148,
+        "scenarios": {
+          "1": 9.092204265344979,
+          "2": 8.863915673900234,
+          "3": 8.707840934476136,
+          "5": 8.504735847018758
+        }
+      },
+      "latestUpstreamV5": {
+        "score1x": 9.235481652377599,
+        "deltaVsLiandao": -0.004042950394838485,
+        "scenarios": {
+          "1": 9.235481652377599,
+          "2": 8.980923296734272,
+          "3": 8.806907474736033,
+          "5": 8.580403861626403
+        }
+      },
+      "ergonomics": {
+        "lpPeak4": 0.0904750214651734,
+        "rpPeak4": 0.04281341193722982,
+        "liPeak4": 0.2323172775283104,
+        "riPeak4": 0.2613107639446967,
+        "homeQ5": 0.39266081554366433,
+        "sfbChar": 0.07450513619904638,
+        "sfbQ5": 0.09529755881278666
+      },
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          "P",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          "S",
+          "L",
+          "M",
+          "N",
+          "R",
+          "Q",
+          "R",
+          "S",
+          "E",
+          "T",
+          "X",
+          "Z",
+          "C",
+          "C",
+          "C",
+          "W",
+          "Y",
+          "K"
+        ],
+        "groupKeys": [
+          [
+            "W",
+            "Y",
+            "R",
+            "E",
+            "Q",
+            "P",
+            "T",
+            "W"
+          ],
+          [
+            "S",
+            "H",
+            "F",
+            "D",
+            "L",
+            "K",
+            "G",
+            "J"
+          ],
+          [
+            "X",
+            "N",
+            "N",
+            "C",
+            "Z",
+            "M",
+            "B",
+            "B"
+          ]
+        ],
+        "partition": [
+          0,
+          1,
+          2,
+          1,
+          3,
+          4,
+          4,
+          5,
+          3,
+          0,
+          6,
+          5,
+          5,
+          5,
+          5,
+          0,
+          7,
+          3
+        ]
+      },
+      "diagram": "上排(4声) Q[q|e ei] W[W|a er ou u] E[sh|ao eng v] R[p/r|an] T[t|i] Y[Y|ai ang] P[ch|en n ng o ong]\n中排(2/3) S[k/s|a er ou] D[d|ao eng v] F[f|an] G[g|i] H[h|ai ang] J[j|u] K[zh|en n ng o ong] L[l|e ei] ;[-|-]\n下排(1/5) Z[z|e ei] X[x|a er ou] C[c/AEO|ao eng v] B[b|i u] N[n|ai an ang] M[m|en n ng o ong] /[-|-]",
+      "closureCertificate": {
+        "p7582_6col_qzrf_rp50": {
+          "hop1Evaluated": 670,
+          "hop2Evaluated": 399,
+          "hop1RunnerUpDelta": 0.00399,
+          "hop2RunnerUpDelta": 0.007054
+        },
+        "p7582_6col_any_rp45": {
+          "hop1Evaluated": 670,
+          "hop2Evaluated": 405,
+          "hop1RunnerUpDelta": 0.00399,
+          "hop2RunnerUpDelta": 0.007054
+        }
+      }
+    },
+    {
+      "hash": "2d6f97c8968e1672",
+      "capacity": [
+        21,
+        21
+      ],
+      "role": "speed_ceiling_5col_rp50",
+      "roleZh": "21×21 5/8 同列（放掉 Q-Z、RP4=4.75%）M=15 极速上限参考",
+      "publishedId": null,
+      "closed": false,
+      "onset": "k>S,p>R|zh=K ch=P sh=E AEO=C",
+      "movedInitials": [
+        [
+          "k",
+          "S"
+        ],
+        [
+          "p",
+          "R"
+        ]
+      ],
+      "memory": {
+        "valid": true,
+        "g": 8,
+        "D": 2,
+        "wy": 0,
+        "carriers": 1,
+        "merges": 3,
+        "rules": 5,
+        "links": 10,
+        "lower": 15,
+        "guard": 20,
+        "usedRows": [
+          7,
+          8,
+          6
+        ],
+        "familyMatches": {
+          "wsx4": 4,
+          "wsx4_pcol": 4,
+          "vsplit5": 2,
+          "vsplit5_pcol": 2
+        },
+        "samecolWsx": 4,
+        "samecolWsxP": 4,
+        "samecolVsplit": 2,
+        "samecolVsplitP": 2,
+        "usesPcol": false
+      },
+      "occupiedBuckets": 429,
+      "frozen": {
+        "score1x": 9.072031036340482,
+        "deltaVsLiandao": -0.027227396508600066,
+        "scenarios": {
+          "1": 9.072031036340482,
+          "2": 8.837482979036318,
+          "3": 8.67785476136418,
+          "5": 8.470948559763354
+        }
+      },
+      "latestUpstreamV5": {
+        "score1x": 9.20995836302205,
+        "deltaVsLiandao": -0.029566239750387524,
+        "scenarios": {
+          "1": 9.20995836302205,
+          "2": 8.950392504214214,
+          "3": 8.773598276523124,
+          "5": 8.54422309250454
+        }
+      },
+      "ergonomics": {
+        "lpPeak4": 0.0904750214651734,
+        "rpPeak4": 0.04745695461914596,
+        "liPeak4": 0.23244241006489952,
+        "riPeak4": 0.25564913651310056,
+        "homeQ5": 0.3928793366781085,
+        "sfbChar": 0.07754235674202746,
+        "sfbQ5": 0.09606998186875869
+      },
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          "P",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          "S",
+          "L",
+          "M",
+          "N",
+          "R",
+          "Q",
+          "R",
+          "S",
+          "E",
+          "T",
+          "X",
+          "Z",
+          "C",
+          "C",
+          "C",
+          "W",
+          "Y",
+          "K"
+        ],
+        "groupKeys": [
+          [
+            "W",
+            "Y",
+            "R",
+            "E",
+            "P",
+            "Q",
+            "T",
+            "W"
+          ],
+          [
+            "S",
+            "H",
+            "F",
+            "D",
+            "L",
+            "K",
+            "G",
+            "J"
+          ],
+          [
+            "X",
+            "N",
+            "N",
+            "C",
+            "Z",
+            "M",
+            "B",
+            "B"
+          ]
+        ],
+        "partition": [
+          0,
+          1,
+          2,
+          1,
+          3,
+          4,
+          4,
+          5,
+          3,
+          0,
+          6,
+          4,
+          5,
+          5,
+          0,
+          5,
+          7,
+          0
+        ]
+      },
+      "diagram": "上排(4声) Q[q|en ng o ou] W[W|a er ong u v] E[sh|ao eng] R[p/r|an] T[t|i] Y[Y|ai ang] P[ch|e ei n]\n中排(2/3) S[k/s|a er ong v] D[d|ao eng] F[f|an] G[g|i] H[h|ai ang] J[j|u] K[zh|en ng o ou] L[l|e ei n] ;[-|-]\n下排(1/5) Z[z|e ei n] X[x|a er ong v] C[c/AEO|ao eng] B[b|i u] N[n|ai an ang] M[m|en ng o ou] /[-|-]",
+      "closureCertificate": {
+        "p7582_wsx4_rp50": {
+          "hop1Evaluated": 0,
+          "hop2Evaluated": 0,
+          "hop1RunnerUpDelta": null,
+          "hop2RunnerUpDelta": null
+        }
+      }
+    },
+    {
+      "hash": "ec5cc733dbe0ec45",
+      "capacity": [
+        21,
+        21
+      ],
+      "role": "colfree_low_sfb_ceiling",
+      "roleZh": "21×21 拆列（3 列）低同指（SFBc=6.19%）M=15 上限参考",
+      "publishedId": null,
+      "closed": false,
+      "onset": "k>S,p>R|zh=K ch=P sh=E AEO=C",
+      "movedInitials": [
+        [
+          "k",
+          "S"
+        ],
+        [
+          "p",
+          "R"
+        ]
+      ],
+      "memory": {
+        "valid": true,
+        "g": 8,
+        "D": 2,
+        "wy": 0,
+        "carriers": 1,
+        "merges": 3,
+        "rules": 5,
+        "links": 10,
+        "lower": 15,
+        "guard": 20,
+        "usedRows": [
+          7,
+          8,
+          6
+        ],
+        "familyMatches": {
+          "wsx4": 3,
+          "wsx4_pcol": 3,
+          "vsplit5": 2,
+          "vsplit5_pcol": 2
+        },
+        "samecolWsx": 3,
+        "samecolWsxP": 3,
+        "samecolVsplit": 2,
+        "samecolVsplitP": 2,
+        "usesPcol": false
+      },
+      "occupiedBuckets": 428,
+      "frozen": {
+        "score1x": 9.073922727286266,
+        "deltaVsLiandao": -0.02533570556281539,
+        "scenarios": {
+          "1": 9.073922727286266,
+          "2": 8.853639671648736,
+          "3": 8.702351315927958,
+          "5": 8.504926868351427
+        }
+      },
+      "latestUpstreamV5": {
+        "score1x": 9.219609750428656,
+        "deltaVsLiandao": -0.01991485234378132,
+        "scenarios": {
+          "1": 9.219609750428656,
+          "2": 8.97255178154396,
+          "3": 8.802980324990623,
+          "5": 8.581730096491258
+        }
+      },
+      "ergonomics": {
+        "lpPeak4": 0.0904750214651734,
+        "rpPeak4": 0.0438525292279639,
+        "liPeak4": 0.2323172775283104,
+        "riPeak4": 0.2613107639446967,
+        "homeQ5": 0.39261997823764566,
+        "sfbChar": 0.06190701929989752,
+        "sfbQ5": 0.09154303174039008
+      },
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          "P",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          "S",
+          "L",
+          "M",
+          "N",
+          "R",
+          "Q",
+          "R",
+          "S",
+          "E",
+          "T",
+          "X",
+          "Z",
+          "C",
+          "C",
+          "C",
+          "W",
+          "Y",
+          "K"
+        ],
+        "groupKeys": [
+          [
+            "W",
+            "Y",
+            "R",
+            "Q",
+            "P",
+            "E",
+            "T",
+            "W"
+          ],
+          [
+            "S",
+            "H",
+            "F",
+            "D",
+            "L",
+            "K",
+            "G",
+            "J"
+          ],
+          [
+            "X",
+            "N",
+            "N",
+            "C",
+            "Z",
+            "M",
+            "B",
+            "B"
+          ]
+        ],
+        "partition": [
+          0,
+          1,
+          2,
+          1,
+          3,
+          4,
+          4,
+          5,
+          3,
+          0,
+          6,
+          5,
+          5,
+          5,
+          5,
+          0,
+          7,
+          3
+        ]
+      },
+      "diagram": "上排(4声) Q[q|ao eng v] W[W|a er ou u] E[sh|en n ng o ong] R[p/r|an] T[t|i] Y[Y|ai ang] P[ch|e ei]\n中排(2/3) S[k/s|a er ou] D[d|ao eng v] F[f|an] G[g|i] H[h|ai ang] J[j|u] K[zh|en n ng o ong] L[l|e ei] ;[-|-]\n下排(1/5) Z[z|e ei] X[x|a er ou] C[c/AEO|ao eng v] B[b|i u] N[n|ai an ang] M[m|en n ng o ong] /[-|-]",
+      "closureCertificate": {
+        "free_col_m15_rp45": {
+          "hop1Evaluated": 0,
+          "hop2Evaluated": 0,
+          "hop1RunnerUpDelta": null,
+          "hop2RunnerUpDelta": null
+        }
+      }
+    }
+  ],
+  "schemes23x23": [
+    {
+      "hash": "ec5d877c3915b4b7",
+      "capacity": [
+        23,
+        23
+      ],
+      "role": "flagship_5col_d1_rp75_closed",
+      "roleZh": "23×23 旗舰（已上线 R11）：严格 5 整列+纯净 RFN，D=1 M=14/19，2-hop 闭合 [C]，可行域 223 置换第 1",
+      "publishedId": "T2323-WSX5P-G9-M14-D1",
+      "closed": true,
+      "onset": "k>S|zh=K ch=; sh=E AEO=/",
+      "movedInitials": [
+        [
+          "k",
+          "S"
+        ]
+      ],
+      "memory": {
+        "valid": true,
+        "g": 9,
+        "D": 1,
+        "wy": 0,
+        "carriers": 1,
+        "merges": 4,
+        "rules": 4,
+        "links": 9,
+        "lower": 14,
+        "guard": 19,
+        "usedRows": [
+          7,
+          9,
+          7
+        ],
+        "familyMatches": {
+          "wsx4": 4,
+          "wsx4_pcol": 5,
+          "vsplit5": 2,
+          "vsplit5_pcol": 3
+        },
+        "samecolWsx": 4,
+        "samecolWsxP": 5,
+        "samecolVsplit": 2,
+        "samecolVsplitP": 3,
+        "usesPcol": true
+      },
+      "occupiedBuckets": 498,
+      "frozen": {
+        "score1x": 8.860135806201617,
+        "deltaVsLiandao": -0.2447774125972959,
+        "scenarios": {
+          "1": 8.860135806201617,
+          "2": 8.575428111114167,
+          "3": 8.38195015968013,
+          "5": 8.13176775883817
+        }
+      },
+      "latestUpstreamV5": {
+        "score1x": 8.996007427351547,
+        "deltaVsLiandao": -0.25120079215311364,
+        "scenarios": {
+          "1": 8.996007427351547,
+          "2": 8.687428049600067,
+          "3": 8.477227742247637,
+          "5": 8.204811746885381
+        }
+      },
+      "ergonomics": {
+        "lpPeak4": 0.0938951432926781,
+        "rpPeak4": 0.07481546387428165,
+        "liPeak4": 0.2240853238698284,
+        "riPeak4": 0.2559369474800145,
+        "homeQ5": 0.41332831558287586,
+        "sfbChar": 0.05860305620962232,
+        "sfbQ5": 0.08663408210554918
+      },
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          ";",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          "S",
+          "L",
+          "M",
+          "N",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "E",
+          "T",
+          "X",
+          "Z",
+          "/",
+          "/",
+          "/",
+          "W",
+          "Y",
+          "K"
+        ],
+        "groupKeys": [
+          [
+            "E",
+            "Y",
+            "R",
+            "W",
+            "Q",
+            "P",
+            "T",
+            "P",
+            "W"
+          ],
+          [
+            "D",
+            "H",
+            "F",
+            "S",
+            "L",
+            "K",
+            "G",
+            ";",
+            "J"
+          ],
+          [
+            "C",
+            "N",
+            "N",
+            "X",
+            "Z",
+            "M",
+            "B",
+            "/",
+            "B"
+          ]
+        ],
+        "partition": [
+          0,
+          1,
+          2,
+          1,
+          3,
+          4,
+          4,
+          5,
+          4,
+          0,
+          6,
+          5,
+          5,
+          5,
+          0,
+          7,
+          8,
+          0
+        ]
+      },
+      "diagram": "上排(4声) Q[q|e ei eng] W[W|ao u] E[sh|a er ong v] R[r|an] T[t|i] Y[Y|ai ang] P[p|en n ng o ou]\n中排(2/3) S[k/s|ao] D[d|a er ong v] F[f|an] G[g|i] H[h|ai ang] J[j|u] K[zh|en n ng o] L[l|e ei eng] ;[ch|ou]\n下排(1/5) Z[z|e ei eng] X[x|ao] C[c|a er ong v] B[b|i u] N[n|ai an ang] M[m|en n ng o] /[AEO|ou]",
+      "closureCertificate": {
+        "d1_wsx4pcol_rp75": {
+          "hop1Evaluated": 715,
+          "hop2Evaluated": 830,
+          "hop1RunnerUpDelta": 0.000891,
+          "hop2RunnerUpDelta": 0.004076
+        },
+        "d1_wsx4pcol_rf_rp75": {
+          "hop1Evaluated": 715,
+          "hop2Evaluated": 830,
+          "hop1RunnerUpDelta": 0.000891,
+          "hop2RunnerUpDelta": 0.004076
+        }
+      },
+      "robustPolicy144x4096": {
+        "policy": "21/231/41",
+        "score1x": 8.858649132258664,
+        "score5x": 8.132017064886009,
+        "maxRelativeRegretPercent": 0.07316706168334033,
+        "meanRelativeRegretPercent": 0.004740412274697972,
+        "meanRank": 2.203369140625,
+        "top1Rate": 0.5615234375,
+        "latestUpstreamV5_1x": 8.994644852502523
+      }
+    },
+    {
+      "hash": "b5a51d8340df3920",
+      "capacity": [
+        23,
+        23
+      ],
+      "role": "high_bucket_5col_d1_closed",
+      "roleZh": "23×23 高桶（B=503）5 列 wsx_rfc5，D=1 M=14/19，2-hop 闭合 [C]",
+      "publishedId": null,
+      "closed": true,
+      "onset": "k>S|zh=K ch=; sh=E AEO=/",
+      "movedInitials": [
+        [
+          "k",
+          "S"
+        ]
+      ],
+      "memory": {
+        "valid": true,
+        "g": 9,
+        "D": 1,
+        "wy": 0,
+        "carriers": 1,
+        "merges": 4,
+        "rules": 4,
+        "links": 9,
+        "lower": 14,
+        "guard": 19,
+        "usedRows": [
+          7,
+          9,
+          7
+        ],
+        "familyMatches": {
+          "wsx4": 4,
+          "wsx4_pcol": 4,
+          "vsplit5": 3,
+          "vsplit5_pcol": 3
+        },
+        "samecolWsx": 4,
+        "samecolWsxP": 4,
+        "samecolVsplit": 3,
+        "samecolVsplitP": 3,
+        "usesPcol": false
+      },
+      "occupiedBuckets": 503,
+      "frozen": {
+        "score1x": 8.87041828073548,
+        "deltaVsLiandao": -0.2344949380634329,
+        "scenarios": {
+          "1": 8.87041828073548,
+          "2": 8.579710331583478,
+          "3": 8.38327393132065,
+          "5": 8.131059731538848
+        }
+      },
+      "latestUpstreamV5": {
+        "score1x": 9.000638956021303,
+        "deltaVsLiandao": -0.24656926348335695,
+        "scenarios": {
+          "1": 9.000638956021303,
+          "2": 8.687375113406448,
+          "3": 8.474923105252445,
+          "5": 8.201275812702258
+        }
+      },
+      "ergonomics": {
+        "lpPeak4": 0.09337098152921547,
+        "rpPeak4": 0.07399781126781912,
+        "liPeak4": 0.22920059113381888,
+        "riPeak4": 0.2559369474800145,
+        "homeQ5": 0.4133449773935171,
+        "sfbChar": 0.0717382381996908,
+        "sfbQ5": 0.09256668233909214
+      },
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          ";",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          "S",
+          "L",
+          "M",
+          "N",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "E",
+          "T",
+          "X",
+          "Z",
+          "/",
+          "/",
+          "/",
+          "W",
+          "Y",
+          "K"
+        ],
+        "groupKeys": [
+          [
+            "W",
+            "Y",
+            "R",
+            "Y",
+            "E",
+            "Q",
+            "P",
+            "T",
+            "R"
+          ],
+          [
+            "S",
+            "H",
+            "F",
+            "J",
+            "D",
+            "L",
+            "K",
+            "G",
+            ";"
+          ],
+          [
+            "X",
+            "N",
+            "C",
+            "/",
+            "C",
+            "Z",
+            "M",
+            "B",
+            "B"
+          ]
+        ],
+        "partition": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          5,
+          6,
+          5,
+          0,
+          7,
+          1,
+          6,
+          6,
+          0,
+          8,
+          1,
+          6
+        ]
+      },
+      "diagram": "上排(4声) Q[q|e ei eng] W[W|a er ong] E[sh|ao] R[r|an ou] T[t|i] Y[Y|ai ang n u] P[p|en ng o v]\n中排(2/3) S[k/s|a er ong] D[d|ao] F[f|an] G[g|i] H[h|ai n u] J[j|ang] K[zh|en ng o v] L[l|e ei eng] ;[ch|ou]\n下排(1/5) Z[z|e ei eng] X[x|a er ong] C[c|an ao] B[b|i ou] N[n|ai n u] M[m|en ng o v] /[AEO|ang]",
+      "closureCertificate": {
+        "d1_wsx_rfc5_rp75": {
+          "hop1Evaluated": 724,
+          "hop2Evaluated": 775,
+          "hop1RunnerUpDelta": 0.000131,
+          "hop2RunnerUpDelta": 0.001431
+        }
+      }
+    },
+    {
+      "hash": "95602158c5ad3b23",
+      "capacity": [
+        23,
+        23
+      ],
+      "role": "colfree_d1_m14_rp75_ceiling_closed",
+      "roleZh": "23×23 同 M=14/19 D=1 RP4≤7.5% 拆列极限（6 轴闭合 [C]，仅比旗舰快 0.0088）",
+      "publishedId": null,
+      "closed": true,
+      "onset": "k>S|zh=K ch=; sh=E AEO=/",
+      "movedInitials": [
+        [
+          "k",
+          "S"
+        ]
+      ],
+      "memory": {
+        "valid": true,
+        "g": 9,
+        "D": 1,
+        "wy": 0,
+        "carriers": 1,
+        "merges": 4,
+        "rules": 4,
+        "links": 9,
+        "lower": 14,
+        "guard": 19,
+        "usedRows": [
+          7,
+          9,
+          7
+        ],
+        "familyMatches": {
+          "wsx4": 4,
+          "wsx4_pcol": 4,
+          "vsplit5": 2,
+          "vsplit5_pcol": 2
+        },
+        "samecolWsx": 4,
+        "samecolWsxP": 4,
+        "samecolVsplit": 2,
+        "samecolVsplitP": 2,
+        "usesPcol": false
+      },
+      "occupiedBuckets": 496,
+      "frozen": {
+        "score1x": 8.84989945440799,
+        "deltaVsLiandao": -0.2550137643909238,
+        "scenarios": {
+          "1": 8.84989945440799,
+          "2": 8.565219719961773,
+          "3": 8.37307026671892,
+          "5": 8.126453429894827
+        }
+      },
+      "latestUpstreamV5": {
+        "score1x": 8.982946953431352,
+        "deltaVsLiandao": -0.2642612660733086,
+        "scenarios": {
+          "1": 8.982946953431352,
+          "2": 8.675091715978983,
+          "3": 8.46658175020957,
+          "5": 8.198134974014796
+        }
+      },
+      "ergonomics": {
+        "lpPeak4": 0.0936791838627494,
+        "rpPeak4": 0.07254115051682611,
+        "liPeak4": 0.2246433133946984,
+        "riPeak4": 0.2559369474800145,
+        "homeQ5": 0.41348605811972533,
+        "sfbChar": 0.06846542866798604,
+        "sfbQ5": 0.09042701784617391
+      },
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          ";",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          "S",
+          "L",
+          "M",
+          "N",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "E",
+          "T",
+          "X",
+          "Z",
+          "/",
+          "/",
+          "/",
+          "W",
+          "Y",
+          "K"
+        ],
+        "groupKeys": [
+          [
+            "W",
+            "Y",
+            "R",
+            "Y",
+            "E",
+            "Q",
+            "P",
+            "T",
+            "R"
+          ],
+          [
+            "S",
+            "H",
+            "F",
+            "J",
+            "D",
+            "L",
+            "K",
+            "G",
+            ";"
+          ],
+          [
+            "X",
+            "N",
+            "N",
+            "/",
+            "C",
+            "Z",
+            "M",
+            "B",
+            "C"
+          ]
+        ],
+        "partition": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          5,
+          6,
+          5,
+          0,
+          7,
+          6,
+          6,
+          6,
+          0,
+          8,
+          1,
+          0
+        ]
+      },
+      "diagram": "上排(4声) Q[q|e ei eng] W[W|a er ong v] E[sh|ao] R[r|an ou] T[t|i] Y[Y|ai ang u] P[p|en n ng o]\n中排(2/3) S[k/s|a er ong v] D[d|ao] F[f|an] G[g|i] H[h|ai u] J[j|ang] K[zh|en n ng o] L[l|e ei eng] ;[ch|ou]\n下排(1/5) Z[z|e ei eng] X[x|a er ong v] C[c|ao ou] B[b|i] N[n|ai an u] M[m|en n ng o] /[AEO|ang]"
+    },
+    {
+      "hash": "50d4a72cc97a4469",
+      "capacity": [
+        23,
+        23
+      ],
+      "role": "rp66_4col_d1_closed",
+      "roleZh": "23×23 更低右小指档（RP4=6.55%）4 列 D=1 M=14/19，2-hop 闭合 [C]",
+      "publishedId": null,
+      "closed": true,
+      "onset": "k>;|zh=K ch=S sh=E AEO=/",
+      "movedInitials": [
+        [
+          "k",
+          ";"
+        ]
+      ],
+      "memory": {
+        "valid": true,
+        "g": 9,
+        "D": 1,
+        "wy": 0,
+        "carriers": 1,
+        "merges": 4,
+        "rules": 4,
+        "links": 9,
+        "lower": 14,
+        "guard": 19,
+        "usedRows": [
+          7,
+          9,
+          7
+        ],
+        "familyMatches": {
+          "wsx4": 4,
+          "wsx4_pcol": 4,
+          "vsplit5": 2,
+          "vsplit5_pcol": 2
+        },
+        "samecolWsx": 4,
+        "samecolWsxP": 4,
+        "samecolVsplit": 2,
+        "samecolVsplitP": 2,
+        "usesPcol": false
+      },
+      "occupiedBuckets": 497,
+      "frozen": {
+        "score1x": 8.869732590323979,
+        "deltaVsLiandao": -0.23518062847493404,
+        "scenarios": {
+          "1": 8.869732590323979,
+          "2": 8.596852109372845,
+          "3": 8.412517695882713,
+          "5": 8.17543365984896
+        }
+      },
+      "latestUpstreamV5": {
+        "score1x": 9.017642149046349,
+        "deltaVsLiandao": -0.22956607045831134,
+        "scenarios": {
+          "1": 9.017642149046349,
+          "2": 8.718878726898527,
+          "3": 8.516374168215611,
+          "5": 8.255112625683122
+        }
+      },
+      "ergonomics": {
+        "lpPeak4": 0.09373012827962166,
+        "rpPeak4": 0.06554162020932029,
+        "liPeak4": 0.22910690308198256,
+        "riPeak4": 0.25578484657122175,
+        "homeQ5": 0.4133146392635601,
+        "sfbChar": 0.05779879415275616,
+        "sfbQ5": 0.08762022310541327
+      },
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          "S",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          ";",
+          "L",
+          "M",
+          "N",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "E",
+          "T",
+          "X",
+          "Z",
+          "/",
+          "/",
+          "/",
+          "W",
+          "Y",
+          "K"
+        ],
+        "groupKeys": [
+          [
+            "E",
+            "Y",
+            "R",
+            "Y",
+            "W",
+            "Q",
+            "P",
+            "T",
+            "R"
+          ],
+          [
+            "D",
+            "H",
+            "F",
+            "J",
+            "S",
+            "L",
+            "K",
+            "G",
+            ";"
+          ],
+          [
+            "C",
+            "N",
+            "N",
+            "/",
+            "X",
+            "Z",
+            "M",
+            "B",
+            "B"
+          ]
+        ],
+        "partition": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          5,
+          6,
+          5,
+          0,
+          7,
+          6,
+          6,
+          6,
+          0,
+          8,
+          1,
+          0
+        ]
+      },
+      "diagram": "上排(4声) Q[q|e ei eng] W[W|ao] E[sh|a er ong v] R[r|an ou] T[t|i] Y[Y|ai ang u] P[p|en n ng o]\n中排(2/3) S[ch/s|ao] D[d|a er ong v] F[f|an] G[g|i] H[h|ai u] J[j|ang] K[zh|en n ng o] L[l|e ei eng] ;[k|ou]\n下排(1/5) Z[z|e ei eng] X[x|ao] C[c|a er ong v] B[b|i ou] N[n|ai an u] M[m|en n ng o] /[AEO|ang]"
+    },
+    {
+      "hash": "c8a5a3462edad8ea",
+      "capacity": [
+        23,
+        23
+      ],
+      "role": "rp66_3col_d2_speed",
+      "roleZh": "23×23 RP4≤6.6% D=2 M=15/20 3 列双低小指高速参考（LP4=9.00%, RP4=6.56%）",
+      "publishedId": null,
+      "closed": false,
+      "onset": "k>;,s>C|zh=K ch=S sh=E AEO=/",
+      "movedInitials": [
+        [
+          "k",
+          ";"
+        ],
+        [
+          "s",
+          "C"
+        ]
+      ],
+      "memory": {
+        "valid": true,
+        "g": 9,
+        "D": 2,
+        "wy": 0,
+        "carriers": 1,
+        "merges": 4,
+        "rules": 4,
+        "links": 9,
+        "lower": 15,
+        "guard": 20,
+        "usedRows": [
+          7,
+          9,
+          7
+        ],
+        "familyMatches": {
+          "wsx4": 3,
+          "wsx4_pcol": 3,
+          "vsplit5": 2,
+          "vsplit5_pcol": 2
+        },
+        "samecolWsx": 3,
+        "samecolWsxP": 3,
+        "samecolVsplit": 2,
+        "samecolVsplitP": 2,
+        "usesPcol": false
+      },
+      "occupiedBuckets": 493,
+      "frozen": {
+        "score1x": 8.837774395745,
+        "deltaVsLiandao": -0.26713882305391223,
+        "scenarios": {
+          "1": 8.837774395744999,
+          "2": 8.55083905406532,
+          "3": 8.35903182371912,
+          "5": 8.1156833259031
+        }
+      },
+      "latestUpstreamV5": {
+        "score1x": 8.979412819411495,
+        "deltaVsLiandao": -0.26779540009316527,
+        "scenarios": {
+          "1": 8.979412819411493,
+          "2": 8.667899097094487,
+          "3": 8.45868726045403,
+          "5": 8.192075378794701
+        }
+      },
+      "ergonomics": {
+        "lpPeak4": 0.09003827130753249,
+        "rpPeak4": 0.06561821468070395,
+        "liPeak4": 0.22467203536704336,
+        "riPeak4": 0.2559412082130782,
+        "homeQ5": 0.403897138750846,
+        "sfbChar": 0.05881789636908875,
+        "sfbQ5": 0.08788348421772822
+      },
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          "S",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          ";",
+          "L",
+          "M",
+          "N",
+          "P",
+          "Q",
+          "R",
+          "C",
+          "E",
+          "T",
+          "X",
+          "Z",
+          "/",
+          "/",
+          "/",
+          "W",
+          "Y",
+          "K"
+        ],
+        "groupKeys": [
+          [
+            "Q",
+            "Y",
+            "R",
+            "Y",
+            "E",
+            "W",
+            "P",
+            "T",
+            "R"
+          ],
+          [
+            "S",
+            "H",
+            "F",
+            "J",
+            "D",
+            "L",
+            "K",
+            "G",
+            ";"
+          ],
+          [
+            "X",
+            "N",
+            "N",
+            "/",
+            "C",
+            "Z",
+            "M",
+            "B",
+            "C"
+          ]
+        ],
+        "partition": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          5,
+          6,
+          5,
+          0,
+          7,
+          6,
+          6,
+          6,
+          0,
+          8,
+          1,
+          0
+        ]
+      },
+      "diagram": "上排(4声) Q[q|a er ong v] W[W|e ei eng] E[sh|ao] R[r|an ou] T[t|i] Y[Y|ai ang u] P[p|en n ng o]\n中排(2/3) S[ch|a er ong v] D[d|ao] F[f|an] G[g|i] H[h|ai u] J[j|ang] K[zh|en n ng o] L[l|e ei eng] ;[k|ou]\n下排(1/5) Z[z|e ei eng] X[x|a er ong v] C[c/s|ao ou] B[b|i] N[n|ai an u] M[m|en n ng o] /[AEO|ang]"
+    },
+    {
+      "hash": "71c7372fd6353fa2",
+      "capacity": [
+        23,
+        23
+      ],
+      "role": "rp55_5col_d1_closed",
+      "roleZh": "23×23 严右小指档（RP4=5.45%）5 列 D=1 M=14/19，2-hop 闭合 [C]",
+      "publishedId": null,
+      "closed": true,
+      "onset": "k>;|zh=K ch=S sh=E AEO=/",
+      "movedInitials": [
+        [
+          "k",
+          ";"
+        ]
+      ],
+      "memory": {
+        "valid": true,
+        "g": 9,
+        "D": 1,
+        "wy": 0,
+        "carriers": 1,
+        "merges": 4,
+        "rules": 4,
+        "links": 9,
+        "lower": 14,
+        "guard": 19,
+        "usedRows": [
+          7,
+          9,
+          7
+        ],
+        "familyMatches": {
+          "wsx4": 4,
+          "wsx4_pcol": 5,
+          "vsplit5": 2,
+          "vsplit5_pcol": 3
+        },
+        "samecolWsx": 4,
+        "samecolWsxP": 5,
+        "samecolVsplit": 2,
+        "samecolVsplitP": 3,
+        "usesPcol": true
+      },
+      "occupiedBuckets": 489,
+      "frozen": {
+        "score1x": 8.93502129607998,
+        "deltaVsLiandao": -0.16989192271893216,
+        "scenarios": {
+          "1": 8.935021296079979,
+          "2": 8.664107241958034,
+          "3": 8.480350344370086,
+          "5": 8.242805351871892
+        }
+      },
+      "latestUpstreamV5": {
+        "score1x": 9.072284754587242,
+        "deltaVsLiandao": -0.17492346491741806,
+        "scenarios": {
+          "1": 9.072284754587242,
+          "2": 8.77717195988656,
+          "3": 8.576553804873353,
+          "5": 8.316667214123255
+        }
+      },
+      "ergonomics": {
+        "lpPeak4": 0.09438209154320812,
+        "rpPeak4": 0.05446095752019675,
+        "liPeak4": 0.21831063741761142,
+        "riPeak4": 0.25578484657122175,
+        "homeQ5": 0.41298785838421775,
+        "sfbChar": 0.0580031035489693,
+        "sfbQ5": 0.0864393722449589
+      },
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          "S",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          ";",
+          "L",
+          "M",
+          "N",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "E",
+          "T",
+          "X",
+          "Z",
+          "/",
+          "/",
+          "/",
+          "W",
+          "Y",
+          "K"
+        ],
+        "groupKeys": [
+          [
+            "E",
+            "Y",
+            "R",
+            "W",
+            "Q",
+            "E",
+            "T",
+            "P",
+            "W"
+          ],
+          [
+            "D",
+            "H",
+            "F",
+            "S",
+            "L",
+            "K",
+            "G",
+            ";",
+            "J"
+          ],
+          [
+            "C",
+            "N",
+            "N",
+            "X",
+            "Z",
+            "M",
+            "B",
+            "/",
+            "/"
+          ]
+        ],
+        "partition": [
+          0,
+          1,
+          2,
+          1,
+          3,
+          4,
+          4,
+          5,
+          4,
+          0,
+          6,
+          0,
+          5,
+          5,
+          0,
+          7,
+          8,
+          5
+        ]
+      },
+      "diagram": "上排(4声) Q[q|e ei eng] W[W|ao u] E[sh|a en er n ng o ong v] R[r|an] T[t|i] Y[Y|ai ang] P[p|ou]\n中排(2/3) S[ch/s|ao] D[d|a er n ong] F[f|an] G[g|i] H[h|ai ang] J[j|u] K[zh|en ng o v] L[l|e ei eng] ;[k|ou]\n下排(1/5) Z[z|e ei eng] X[x|ao] C[c|a er n ong] B[b|i] N[n|ai an ang] M[m|en ng o v] /[AEO|ou u]"
+    },
+    {
+      "hash": "e322979b4d2d873d",
+      "capacity": [
+        23,
+        23
+      ],
+      "role": "rp45_5col_d2_closed",
+      "roleZh": "23×23 极严双小指档（LP4=9.02%, RP4=4.35%，追平 21×21）5 列 D=2 M=15/20，2-hop 闭合 [C]",
+      "publishedId": null,
+      "closed": true,
+      "onset": "k>;,z>S|zh=K ch=Z sh=E AEO=C",
+      "movedInitials": [
+        [
+          "k",
+          ";"
+        ],
+        [
+          "z",
+          "S"
+        ]
+      ],
+      "memory": {
+        "valid": true,
+        "g": 9,
+        "D": 2,
+        "wy": 0,
+        "carriers": 1,
+        "merges": 4,
+        "rules": 4,
+        "links": 9,
+        "lower": 15,
+        "guard": 20,
+        "usedRows": [
+          7,
+          9,
+          7
+        ],
+        "familyMatches": {
+          "wsx4": 4,
+          "wsx4_pcol": 5,
+          "vsplit5": 2,
+          "vsplit5_pcol": 3
+        },
+        "samecolWsx": 4,
+        "samecolWsxP": 5,
+        "samecolVsplit": 2,
+        "samecolVsplitP": 3,
+        "usesPcol": true
+      },
+      "occupiedBuckets": 473,
+      "frozen": {
+        "score1x": 9.0117432921364,
+        "deltaVsLiandao": -0.09316992666251345,
+        "scenarios": {
+          "1": 9.011743292136398,
+          "2": 8.754826725058223,
+          "3": 8.579958184710359,
+          "5": 8.353814753490395
+        }
+      },
+      "latestUpstreamV5": {
+        "score1x": 9.15112804392757,
+        "deltaVsLiandao": -0.09608017557708948,
+        "scenarios": {
+          "1": 9.15112804392757,
+          "2": 8.869084603359044,
+          "3": 8.676908283387888,
+          "5": 8.428033501462197
+        }
+      },
+      "ergonomics": {
+        "lpPeak4": 0.09019257879297449,
+        "rpPeak4": 0.04347924689686374,
+        "liPeak4": 0.22409120815370095,
+        "riPeak4": 0.2556224756314447,
+        "homeQ5": 0.4156420098063105,
+        "sfbChar": 0.06676198084842362,
+        "sfbQ5": 0.09140771797223772
+      },
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          "Z",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          ";",
+          "L",
+          "M",
+          "N",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "E",
+          "T",
+          "X",
+          "S",
+          "C",
+          "C",
+          "C",
+          "W",
+          "Y",
+          "K"
+        ],
+        "groupKeys": [
+          [
+            "W",
+            "Y",
+            "R",
+            "E",
+            "Q",
+            "E",
+            "T",
+            "P",
+            "W"
+          ],
+          [
+            "S",
+            "H",
+            "F",
+            "D",
+            "L",
+            "K",
+            "G",
+            ";",
+            "J"
+          ],
+          [
+            "X",
+            "N",
+            "N",
+            "C",
+            "Z",
+            "M",
+            "B",
+            "/",
+            "B"
+          ]
+        ],
+        "partition": [
+          0,
+          1,
+          2,
+          1,
+          3,
+          4,
+          4,
+          5,
+          4,
+          0,
+          6,
+          5,
+          5,
+          5,
+          0,
+          7,
+          8,
+          0
+        ]
+      },
+      "diagram": "上排(4声) Q[q|e ei eng] W[W|a er ong u v] E[sh|ao en n ng o] R[r|an] T[t|i] Y[Y|ai ang] P[p|ou]\n中排(2/3) S[s/z|a er ong v] D[d|ao] F[f|an] G[g|i] H[h|ai ang] J[j|u] K[zh|en n ng o] L[l|e ei eng] ;[k|ou]\n下排(1/5) Z[ch|e ei eng] X[x|a er ong v] C[c/AEO|ao] B[b|i u] N[n|ai an ang] M[m|en n ng o] /[-|ou]"
+    },
+    {
+      "hash": "0dc43f12b02ae9f4",
+      "capacity": [
+        23,
+        23
+      ],
+      "role": "ultralow_rule_r3_d1_rp75_closed",
+      "roleZh": "23×23 极限低规则档（r=3, M=13/19, D=1, RP4=7.26%, B=499），2-hop 闭合 [C]",
+      "publishedId": null,
+      "closed": true,
+      "onset": "k>R|zh=K ch=; sh=E AEO=/",
+      "movedInitials": [
+        [
+          "k",
+          "R"
+        ]
+      ],
+      "memory": {
+        "valid": true,
+        "g": 9,
+        "D": 1,
+        "wy": 0,
+        "carriers": 1,
+        "merges": 4,
+        "rules": 3,
+        "links": 9,
+        "lower": 13,
+        "guard": 19,
+        "usedRows": [
+          7,
+          9,
+          7
+        ],
+        "familyMatches": {
+          "wsx4": 4,
+          "wsx4_pcol": 4,
+          "vsplit5": 2,
+          "vsplit5_pcol": 2
+        },
+        "samecolWsx": 4,
+        "samecolWsxP": 4,
+        "samecolVsplit": 2,
+        "samecolVsplitP": 2,
+        "usesPcol": false
+      },
+      "occupiedBuckets": 499,
+      "frozen": {
+        "score1x": 8.912490240687855,
+        "deltaVsLiandao": -0.19242297811105757,
+        "scenarios": {
+          "1": 8.912490240687855,
+          "2": 8.631660799115267,
+          "3": 8.441378658545034,
+          "5": 8.197144720670378
+        }
+      },
+      "latestUpstreamV5": {
+        "score1x": 9.037103183673272,
+        "deltaVsLiandao": -0.21010503583138807,
+        "scenarios": {
+          "1": 9.03710318367327,
+          "2": 8.734138668281783,
+          "3": 8.528365993388789,
+          "5": 8.263602126394764
+        }
+      },
+      "ergonomics": {
+        "lpPeak4": 0.09401992670933236,
+        "rpPeak4": 0.0725541648590478,
+        "liPeak4": 0.23597317254490638,
+        "riPeak4": 0.25568762545687196,
+        "homeQ5": 0.40099030169113736,
+        "sfbChar": 0.06189730072435701,
+        "sfbQ5": 0.08877018425332492
+      },
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          ";",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          "R",
+          "L",
+          "M",
+          "N",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "E",
+          "T",
+          "X",
+          "Z",
+          "/",
+          "/",
+          "/",
+          "W",
+          "Y",
+          "K"
+        ],
+        "groupKeys": [
+          [
+            "W",
+            "R",
+            "Y",
+            "E",
+            "Q",
+            "P",
+            "T",
+            "R",
+            "Y"
+          ],
+          [
+            "S",
+            "F",
+            "J",
+            "D",
+            "L",
+            "K",
+            "G",
+            ";",
+            "H"
+          ],
+          [
+            "X",
+            "N",
+            "/",
+            "C",
+            "Z",
+            "M",
+            "B",
+            "C",
+            "N"
+          ]
+        ],
+        "partition": [
+          0,
+          0,
+          1,
+          2,
+          3,
+          4,
+          4,
+          5,
+          4,
+          0,
+          6,
+          5,
+          5,
+          5,
+          0,
+          7,
+          8,
+          0
+        ]
+      },
+      "diagram": "上排(4声) Q[q|e ei eng] W[W|a ai er ong v] E[sh|ao] R[k/r|an ou] T[t|i] Y[Y|ang u] P[p|en n ng o]\n中排(2/3) S[s|a ai er ong v] D[d|ao] F[f|an] G[g|i] H[h|u] J[j|ang] K[zh|en n ng o] L[l|e ei eng] ;[ch|ou]\n下排(1/5) Z[z|e ei eng] X[x|a ai er ong v] C[c|ao ou] B[b|i] N[n|an u] M[m|en n ng o] /[AEO|ang]"
+    },
+    {
+      "hash": "76025ec88d5f657d",
+      "capacity": [
+        23,
+        23
+      ],
+      "role": "d0_m13_unrestricted_ceiling_closed",
+      "roleZh": "23×23 D=0 零移声母极限低记忆（M=13/18, B=502, RP4=13.01%），2-hop 闭合 [C]",
+      "publishedId": null,
+      "closed": true,
+      "onset": "D0|zh=; ch=/ sh=E AEO=R",
+      "movedInitials": [],
+      "memory": {
+        "valid": true,
+        "g": 9,
+        "D": 0,
+        "wy": 0,
+        "carriers": 1,
+        "merges": 4,
+        "rules": 4,
+        "links": 9,
+        "lower": 13,
+        "guard": 18,
+        "usedRows": [
+          7,
+          9,
+          7
+        ],
+        "familyMatches": {
+          "wsx4": 4,
+          "wsx4_pcol": 4,
+          "vsplit5": 2,
+          "vsplit5_pcol": 2
+        },
+        "samecolWsx": 4,
+        "samecolWsxP": 4,
+        "samecolVsplit": 2,
+        "samecolVsplitP": 2,
+        "usesPcol": false
+      },
+      "occupiedBuckets": 502,
+      "frozen": {
+        "score1x": 8.830026264060585,
+        "deltaVsLiandao": -0.2748869547383279,
+        "scenarios": {
+          "1": 8.830026264060585,
+          "2": 8.530026198541808,
+          "3": 8.329178108657565,
+          "5": 8.073896228355915
+        }
+      },
+      "latestUpstreamV5": {
+        "score1x": 8.95293232762255,
+        "deltaVsLiandao": -0.29427589188211023,
+        "scenarios": {
+          "1": 8.95293232762255,
+          "2": 8.631658790877543,
+          "3": 8.415653545477543,
+          "5": 8.14005624429002
+        }
+      },
+      "ergonomics": {
+        "lpPeak4": 0.09568115010896606,
+        "rpPeak4": 0.1301172057053955,
+        "liPeak4": 0.22209143196748665,
+        "riPeak4": 0.2562083825555029,
+        "homeQ5": 0.39475116227847473,
+        "sfbChar": 0.06380790880517463,
+        "sfbQ5": 0.08742735604527677
+      },
+      "state": {
+        "firstKeys": [
+          "B",
+          "C",
+          "/",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          "K",
+          "L",
+          "M",
+          "N",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "E",
+          "T",
+          "X",
+          "Z",
+          "R",
+          "R",
+          "R",
+          "W",
+          "Y",
+          ";"
+        ],
+        "groupKeys": [
+          [
+            "R",
+            "Y",
+            "Q",
+            "P",
+            "W",
+            "P",
+            "T",
+            "E",
+            "E"
+          ],
+          [
+            "L",
+            "H",
+            "F",
+            ";",
+            "S",
+            "K",
+            "G",
+            "D",
+            "J"
+          ],
+          [
+            "Z",
+            "N",
+            "M",
+            "C",
+            "X",
+            "/",
+            "B",
+            "C",
+            "M"
+          ]
+        ],
+        "partition": [
+          0,
+          1,
+          2,
+          1,
+          3,
+          4,
+          4,
+          5,
+          4,
+          0,
+          6,
+          5,
+          5,
+          5,
+          0,
+          7,
+          8,
+          0
+        ]
+      },
+      "diagram": "上排(4声) Q[q|an] W[W|e ei eng] E[sh|ou u] R[r/AEO|a er ong v] T[t|i] Y[Y|ai ang] P[p|ao en n ng o]\n中排(2/3) S[s|e ei eng] D[d|ou] F[f|an] G[g|i] H[h|ai ang] J[j|u] K[k|en n ng o] L[l|a er ong v] ;[zh|ao]\n下排(1/5) Z[z|a er ong v] X[x|e ei eng] C[c|ao ou] B[b|i] N[n|ai ang] M[m|an u] /[ch|en n ng o]"
+    },
+    {
+      "hash": "d3f4e9700032bfff",
+      "capacity": [
+        23,
+        23
+      ],
+      "role": "d2_unrestricted_physical_ceiling_closed",
+      "roleZh": "23×23 放开右小指物理裸极速天花板（D=2 b↔k 纯对调, M=17/20, RP4=11.22%），2-hop 闭合 [C]",
+      "publishedId": null,
+      "closed": true,
+      "onset": "b>K,k>B|zh=; ch=/ sh=E AEO=C",
+      "movedInitials": [
+        [
+          "b",
+          "K"
+        ],
+        [
+          "k",
+          "B"
+        ]
+      ],
+      "memory": {
+        "valid": true,
+        "g": 9,
+        "D": 2,
+        "wy": 0,
+        "carriers": 1,
+        "merges": 4,
+        "rules": 6,
+        "links": 9,
+        "lower": 17,
+        "guard": 20,
+        "usedRows": [
+          7,
+          9,
+          7
+        ],
+        "familyMatches": {
+          "wsx4": 4,
+          "wsx4_pcol": 4,
+          "vsplit5": 2,
+          "vsplit5_pcol": 2
+        },
+        "samecolWsx": 4,
+        "samecolWsxP": 4,
+        "samecolVsplit": 2,
+        "samecolVsplitP": 2,
+        "usesPcol": false
+      },
+      "occupiedBuckets": 509,
+      "frozen": {
+        "score1x": 8.774800898487637,
+        "deltaVsLiandao": -0.3301123203112759,
+        "scenarios": {
+          "1": 8.774800898487637,
+          "2": 8.479156063515994,
+          "3": 8.280342096091774,
+          "5": 8.026961107252163
+        }
+      },
+      "latestUpstreamV5": {
+        "score1x": 8.899868582509997,
+        "deltaVsLiandao": -0.3473396369946631,
+        "scenarios": {
+          "1": 8.899868582509997,
+          "2": 8.58198640093194,
+          "3": 8.36752168513921,
+          "5": 8.09333447554354
+        }
+      },
+      "ergonomics": {
+        "lpPeak4": 0.09000074766823175,
+        "rpPeak4": 0.11217540558240564,
+        "liPeak4": 0.21752534754323227,
+        "riPeak4": 0.2560101824634295,
+        "homeQ5": 0.4125455237435861,
+        "sfbChar": 0.06588528141548214,
+        "sfbQ5": 0.08678342999374325
+      },
+      "state": {
+        "firstKeys": [
+          "K",
+          "C",
+          "/",
+          "D",
+          "F",
+          "G",
+          "H",
+          "J",
+          "B",
+          "L",
+          "M",
+          "N",
+          "P",
+          "Q",
+          "R",
+          "S",
+          "E",
+          "T",
+          "X",
+          "Z",
+          "C",
+          "C",
+          "C",
+          "W",
+          "Y",
+          ";"
+        ],
+        "groupKeys": [
+          [
+            "W",
+            "Y",
+            "R",
+            "E",
+            "Q",
+            "P",
+            "W",
+            "T",
+            "P"
+          ],
+          [
+            "S",
+            "H",
+            "F",
+            "D",
+            "L",
+            "K",
+            "J",
+            "G",
+            ";"
+          ],
+          [
+            "X",
+            "N",
+            "/",
+            "C",
+            "Z",
+            "M",
+            "B",
+            "B",
+            "N"
+          ]
+        ],
+        "partition": [
+          0,
+          1,
+          2,
+          1,
+          3,
+          4,
+          4,
+          5,
+          3,
+          6,
+          7,
+          6,
+          5,
+          5,
+          0,
+          8,
+          6,
+          5
+        ]
+      },
+      "diagram": "上排(4声) Q[q|e ei] W[W|a er n ong u] E[sh|ao eng] R[r|an] T[t|i] Y[Y|ai ang] P[p|en ng o ou v]\n中排(2/3) S[s|a ong] D[d|ao eng] F[f|an] G[g|i] H[h|ai ang] J[j|er n u] K[b|en ng o v] L[l|e ei] ;[zh|ou]\n下排(1/5) Z[z|e ei] X[x|a ong] C[c/AEO|ao eng] B[k|er i n u] N[n|ai ang ou] M[m|en ng o v] /[ch|an]"
+    }
+  ]
+}

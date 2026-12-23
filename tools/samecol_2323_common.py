@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import concurrent.futures
 import hashlib
+import itertools
 import json
 import math
 import queue
@@ -20,14 +21,19 @@ import threading
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 BENCH = Path(__file__).resolve().parents[1]
 SNOW = Path(r"G:\rime-snow-pinyin")
 CACHE = BENCH / "research/.cache/samecol-2323-v7"
 EXE_PATH = CACHE / "rust-target/release/ckt61-stream.exe"
 ATOMIC_INPUT = CACHE / "atomic-input.json"
+POLICY_INPUT = CACHE / "policy-input.json"
 META_PATH = CACHE / "meta.json"
 MOTOR_FROZEN = BENCH / "tools/ckt_v4_upstream_role_tables.json"
 ERROR_FROZEN = SNOW / "output/ckt61-prediction-audit/rebuilt-errors/error-profile-all-roles.json"
+MOTOR_V5 = CACHE / "motor_latest_v5.json"
+ERROR_V5 = CACHE / "error_latest_v5.json"
 DEFAULTS_PATH = SNOW / "scripts/data/ckt61-search-approximation.json"
 
 SOUND_KEYS_21 = "BCDEFGHJKLMNPQRSTWXYZ"
@@ -382,3 +388,50 @@ def format_layout_diagram(state: dict) -> str:
             cells.append(f"{k}[{ins}|{rhs}]")
         rows_str.append(label + " ".join(cells))
     return "\n".join(rows_str)
+
+
+def all_144_policies() -> list[dict[str, str]]:
+    """All 144 standard word auxiliary policies (2 x 6 x 12)."""
+    w2 = ["12", "21"]
+    w3 = ["".join(p) for p in itertools.permutations("123")]
+    w4 = ["".join(p) for p in itertools.permutations("1234", 2)]
+    return [{"word2": a, "word3": b, "word4": c} for a in w2 for b in w3 for c in w4]
+
+
+def policy_label(pol: dict[str, str]) -> str:
+    return f"{pol['word2']}/{pol['word3']}/{pol['word4']}"
+
+
+def compute_4096_scores_matrix(policy_results: list[dict], meta: dict) -> np.ndarray:
+    """Vectorized exact CKT 6.1 v7 scores across all 4^6 = 4,096 independent fee-multiplier
+    scenarios {1, 2, 3, 5}^6. Returns float64 array of shape (len(policy_results), 4096).
+    """
+    q = np.array(meta["q"], dtype=np.float64)
+    base_fees = np.array(meta["baseFees"], dtype=np.float64)
+    mults = np.array(list(itertools.product([1.0, 2.0, 3.0, 5.0], repeat=6)), dtype=np.float64)
+    fees = mults * base_fees[None, :]
+
+    def ref_costs(cid: str) -> np.ndarray:
+        raw = meta["classicRaw"][cid]
+        motor = np.array([t["motor"] for t in raw["tracks"]], dtype=np.float64)
+        mass = np.array([t["mass"] for t in raw["tracks"]], dtype=np.float64)
+        fc = np.array(raw["feeComponents"], dtype=np.float64)
+        return (motor[None, :] + fees @ fc.T) / mass[None, :]
+
+    ca = ref_costs("classic-shape")
+    cb = ref_costs("classic-tone")
+    base = 0.5 * (ca + cb)
+
+    def raw_l4(c: np.ndarray) -> np.ndarray:
+        return np.sum(q[None, :] * ((c / base) ** 4), axis=1) ** 0.25
+
+    denom = 0.5 * (raw_l4(ca) + raw_l4(cb))
+    out = np.empty((len(policy_results), 4096), dtype=np.float64)
+    for idx, res in enumerate(policy_results):
+        motor = np.array([t["motor"] for t in res["tracks"]], dtype=np.float64)
+        mass = np.array([t["mass"] for t in res["tracks"]], dtype=np.float64)
+        fc = np.array(res["feeComponents"], dtype=np.float64)
+        c = (motor[None, :] + fees @ fc.T) / mass[None, :]
+        r = np.sum(q[None, :] * ((c / base) ** 4), axis=1) ** 0.25
+        out[idx] = 10.0 * r / denom
+    return out
