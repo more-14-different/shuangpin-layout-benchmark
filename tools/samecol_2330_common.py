@@ -114,6 +114,19 @@ def canonical_json(obj: Any) -> str:
 
 def build_d0_first_keys(zh: str, ch: str, sh: str, aeo: str) -> list[str]:
     """Build a strict D=0, wy=0, carriers=1 firstKeys array of length 26."""
+    return build_first_keys(zh, ch, sh, aeo)
+
+
+def build_first_keys(
+    zh: str,
+    ch: str,
+    sh: str,
+    aeo: str,
+    overrides: dict[str, str] | None = None,
+) -> list[str]:
+    """Build a general firstKeys array of length 26 with optional atom overrides
+    (e.g., {'k': ';'} for D=1, {'k': 'P', 's': 'C'} for D=2, {'zero-W': ';'} for wy=1).
+    """
     fk = [k if k is not None else "R" for k in NATURAL_FIRST_KEYS]
     fk[ATOM_IDX["zh"]] = zh
     fk[ATOM_IDX["ch"]] = ch
@@ -121,7 +134,29 @@ def build_d0_first_keys(zh: str, ch: str, sh: str, aeo: str) -> list[str]:
     fk[ATOM_IDX["zero-A"]] = aeo
     fk[ATOM_IDX["zero-E"]] = aeo
     fk[ATOM_IDX["zero-O"]] = aeo
+    if overrides:
+        for atom, key in overrides.items():
+            fk[ATOM_IDX[atom]] = key
     return fk
+
+
+def describe_onsets(fk: list[str]) -> str:
+    """Compact human-readable description of zh/ch/sh/AEO plus any D/wy displacements."""
+    zh = fk[ATOM_IDX["zh"]]
+    ch = fk[ATOM_IDX["ch"]]
+    sh = fk[ATOM_IDX["sh"]]
+    aeo_keys = sorted({fk[ATOM_IDX["zero-" + v]] for v in "AEO"})
+    aeo = "/".join(aeo_keys)
+    disps = []
+    for i in ORDINARY_INDICES:
+        if fk[i] != ATOM_NAMES[i].upper():
+            disps.append(f"{ATOM_NAMES[i]}->{fk[i]}")
+    if fk[ATOM_IDX["zero-W"]] != "W":
+        disps.append(f"W->{fk[ATOM_IDX['zero-W']]}")
+    if fk[ATOM_IDX["zero-Y"]] != "Y":
+        disps.append(f"Y->{fk[ATOM_IDX['zero-Y']]}")
+    base = f"zh={zh},ch={ch},sh={sh},AEO={aeo}"
+    return f"{base} | {' '.join(disps)}" if disps else base
 
 
 def columns_to_group_keys(cols: tuple[tuple[str, str, str], ...]) -> list[list[str]]:
