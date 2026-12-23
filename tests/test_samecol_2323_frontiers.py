@@ -536,3 +536,26 @@ def test_5col_closure_frontier():
     assert rfc["frozen"]["score1x"] < 8.8705
     assert rfc["occupiedBuckets"] >= 503
     assert rfc["ergonomics"]["rpPeak4"] <= 0.075
+
+
+def test_wsx5p_2323_r11_publication():
+    cfg_p = ROOT / "research/config/toned-2323-wsx5p-g9-m14-d1.json"
+    pub_p = ROOT / "research/notes/2026-12-23-wsx5p-2323-ec5d877c-r11-publication.json"
+    assert cfg_p.exists() and pub_p.exists()
+    cfg = json.loads(cfg_p.read_text(encoding="utf8"))
+    pub = json.loads(pub_p.read_text(encoding="utf8"))
+    assert cfg["id"] == "T2323-WSX5P-G9-M14-D1"
+    assert cfg["shapeKeysByMeaning"] == "AVUIO"
+    assert cfg["toneKeysByTone"] == "IVUAO"
+    assert cfg["toneDigitsByShapeMeaning"] == "42310"
+    assert cfg["wordAuxiliaryPolicy"] == {"word2": "21", "word3": "231", "word4": "41"}
+    assert state_hash(cfg["state"]) == cfg["layoutHash"]
+    assert cfg["ckt61"]["score"] < 8.859
+    assert cfg["ckt61"]["scenarios"]["5"] < 8.133
+    assert cfg["latestUpstreamV5"]["score1x"] < 8.996
+    assert pub["id"] == "T2323-WSX5P-G9-M14-D1"
+    assert pub["rows"] == 289644
+    assert pub["policy"] == {"word2": "21", "word3": "231", "word4": "41"}
+    assert pub["scores"]["v61"] < 8.859
+    assert pub["scores"]["v52"] < 9.045
+    assert pub["scores"]["fa"] > 99.99

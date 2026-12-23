@@ -24,6 +24,7 @@ function row(id, kind, weight, baseLength, contract, stages) {
 
 test('capacity classification is exact, not based on a vague key-count threshold', () => {
   assert.equal(classifyContract([21, 21]), 'traditional-21x21');
+  assert.equal(classifyContract([23, 23]), 'traditional-21x21');
   assert.equal(classifyContract([21, 26]), 'four-code-top');
   assert.equal(classifyContract([25, 30]), 'four-code-top');
   assert.equal(classifyContract([29, 34]), 'four-code-top');

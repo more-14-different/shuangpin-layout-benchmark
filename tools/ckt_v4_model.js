@@ -114,7 +114,8 @@ function classifyContract(capacity) {
   if (!Array.isArray(capacity) || capacity.length < 2) {
     throw new TypeError('capacity must be a two-element array');
   }
-  return Number(capacity[0]) === 21 && Number(capacity[1]) === 21
+  const [initials, finals] = [Number(capacity[0]), Number(capacity[1])];
+  return (initials === 21 && finals === 21) || (initials === 23 && finals === 23)
     ? 'traditional-21x21'
     : 'four-code-top';
 }

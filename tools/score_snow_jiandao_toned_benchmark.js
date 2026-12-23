@@ -18,8 +18,8 @@ const TRACK_WEIGHTS = Object.freeze({character: 1, word2: 3, word3: 1, word4: 1}
 const V5_POLICY = Object.freeze({word2: "12", word3: "21", word4: "24"});
 const V51_POLICY = Object.freeze({word2: "12", word3: "213", word4: "24"});
 const KEYS = "QWERTYUIOPASDFGHJKLZXCVBNM";
-const HOME = new Set("ASDFGHJKL");
-const RIGHT_PINKY = new Set("P");
+const HOME = new Set("ASDFGHJKL;");
+const RIGHT_PINKY = new Set("P;/");
 const LEFT_PINKY = new Set("QAZ");
 const TYB = new Set("TYB");
 const FINGER = Object.freeze({
@@ -28,7 +28,7 @@ const FINGER = Object.freeze({
   E: 2, D: 2, C: 2,
   R: 3, F: 3, V: 3, T: 3, G: 3, B: 3,
   Y: 6, H: 6, N: 6, U: 6, J: 6, M: 6,
-  I: 7, K: 7, O: 8, L: 8, P: 9,
+  I: 7, K: 7, O: 8, L: 8, P: 9, ";": 9, "/": 9,
 });
 
 function parseArgs(argv) {
@@ -161,14 +161,15 @@ function weightedAggregate(tracks, fields) {
 }
 
 function loadMetric(outcomes) {
-  const load = Object.fromEntries([...KEYS].map(key => [key, 0]));
+  const activeKeys = [...new Set([...KEYS, ...outcomes.flatMap(row => [...row.code])])];
+  const load = Object.fromEntries(activeKeys.map(key => [key, 0]));
   let strokes = 0;
   let transitionWeight = 0;
   let differentKeySameFinger = 0;
   for (const row of outcomes) {
     const code = [...row.code];
     for (const key of code) {
-      if (!(key in load)) throw new Error(`unsupported native key ${key}`);
+      if (!(key in load) || !(key in FINGER)) throw new Error(`unsupported native key ${key}`);
       load[key] += row.weight;
       strokes += row.weight;
     }
@@ -180,10 +181,10 @@ function loadMetric(outcomes) {
       }
     }
   }
-  for (const key of KEYS) load[key] /= strokes;
+  for (const key of activeKeys) load[key] /= strokes;
   const finger = Array(10).fill(0);
-  for (const key of KEYS) finger[FINGER[key]] += load[key];
-  const group = keys => [...keys].reduce((sum, key) => sum + load[key], 0);
+  for (const key of activeKeys) finger[FINGER[key]] += load[key];
+  const group = keys => [...keys].reduce((sum, key) => sum + (load[key] || 0), 0);
   return {
     load,
     home: group(HOME),
@@ -215,7 +216,8 @@ function loadSummary(outcomes) {
 }
 
 function keyboardSemantics(fixture) {
-  const firstByKey = Object.fromEntries([...KEYS].map(key => [key, []]));
+  const allKeys = [...new Set([...KEYS, ...(fixture.soundKeys || "")])];
+  const firstByKey = Object.fromEntries(allKeys.map(key => [key, []]));
   for (const atom of fixture.atoms) {
     const keys = new Set();
     for (const pinyin of atom.pinyin) for (const code of fixture.tonedCodes[pinyin]) {
@@ -224,7 +226,7 @@ function keyboardSemantics(fixture) {
     const name = /^[wy]$/i.test(atom.name) ? 'zero-' + atom.name.toUpperCase() : atom.name;
     for (const key of keys) firstByKey[key].push(name);
   }
-  const secondByKey = Object.fromEntries([...KEYS].map(key => [key, []]));
+  const secondByKey = Object.fromEntries(allKeys.map(key => [key, []]));
   const toneLabels = ["一", "二", "三", "四", "轻"];
   for (const atom of fixture.rhymeAtoms) for (let tone = 1; tone <= 5; tone++) {
     const keys = new Set(atom.pinyin.map(pinyin => fixture.tonedCodes[pinyin][tone - 1])
@@ -232,7 +234,7 @@ function keyboardSemantics(fixture) {
     for (const key of keys) secondByKey[key].push(`${atom.name}·${toneLabels[tone - 1]}`);
   }
   const shapeNames = ["折", "横", "撇", "竖", "点"];
-  const shapeByKey = Object.fromEntries([...KEYS].map(key => [key, []]));
+  const shapeByKey = Object.fromEntries(allKeys.map(key => [key, []]));
   const shapeKeysByMeaning = shapeKeysFromToneKeys(fixture.toneKeysByTone);
   if (shapeKeysByMeaning !== fixture.shapeKeysByMeaning) throw new Error('fixture auxiliary semantic round trip mismatch');
   [...shapeKeysByMeaning].forEach((key, index) => shapeByKey[key].push(shapeNames[index]));

@@ -197,7 +197,7 @@ function completeColumns({data, native, snow, engines, words, motor, baseDictPat
   const fourRows = legacy3.makeRowsForScheme(expanded.entry, expanded.data, stroke, multiExpanded);
   for (const mode of ['keytao', 'sanpin']) for (const kind of ['character', 'word2', 'word3', 'word4']) {
     let rows;
-    const threeBase = (native.contract.capacity?.[1] || 21) === 21 ? 3 : 4;
+    const threeBase = (native.contract.capacity?.[1] || 21) === 26 ? 4 : 3;
     if (['word3','word4'].includes(kind)) rows = multiExpanded[kind==='word3'?'w3':'w4'].flatMap(item => {
       const codes = item.py.map(py=>expanded.entry.codeList[py]);if(codes.some(code=>!code))return [];
       const base = codes.map(code=>code[0]).join('') + (kind==='word3'&&threeBase===4?codes[2][1]:'');
@@ -229,7 +229,7 @@ function completeColumns({data, native, snow, engines, words, motor, baseDictPat
     wj1: independent.v1.keytao.word.p1, wj2: independent.v1.keytao.word.p2,
     ws1: independent.v1.sanpin.word.p1, ws2: independent.v1.sanpin.word.p2};
   return {independent, modern, bPaths,adaptation:{auxiliary:'shape-only; embedded tone satisfies character/word2 tone stages; abbreviated word3/word4 paths use two native shape steps',
-    word3BaseLength:(native.contract.capacity?.[1]||21)===21?3:4,wordAuxiliaryPolicy:native.contract.wordAuxiliaryPolicy,
+    word3BaseLength:(native.contract.capacity?.[1]||21)===26?4:3,wordAuxiliaryPolicy:native.contract.wordAuxiliaryPolicy,
     fixedControl:'fixedV1/fixedV2 use IVUAO independently of the native auxiliary mapping',v4Pools:'original version-specific shared pools; four-code-top word3 is AAA -> AAAU -> AAAUX -> AAAUXX'}};
 }
 
