@@ -7,9 +7,9 @@ import { createHash } from "node:crypto";
 const require = createRequire(import.meta.url);
 const { chromium } = require(
 	process.env.PLAYWRIGHT_MODULE ||
-		"D:/C2D/Documents/rime-snow-pinyin/scripts/node_modules/playwright-core",
+		"G:/rime-snow-pinyin/scripts/node_modules/playwright-core",
 );
-const work = resolve("research/.cache/wsx4-nv-qr-r11");
+const work = resolve("research/.cache/wsx4-nv-qr-qp-r11");
 const html = resolve(process.env.R11_HTML || work + "/candidate.html");
 const expected = JSON.parse(readFileSync(work + "/native.json", "utf8"));
 const spec = JSON.parse(
@@ -91,7 +91,7 @@ try {
 		await page
 			.locator('[data-ux-table="qr-v7-probe"] tbody tr')
 			.evaluateAll((rows) => rows.map((r) => r.dataset.dvScheme)),
-		["T2121-WSX4-G8-M15-BP", spec.id, "unscored"],
+		[spec.id, "T2121-WSX4-G8-M15-BP", "unscored"],
 	);
 	await page.evaluate((id) => {
 		CURRENT = id;
@@ -140,13 +140,14 @@ try {
 	assert.deepEqual(result.policy, spec.wordAuxiliaryPolicy);
 	assert.deepEqual(result.semantics, ["AVUIO", "IVUAO", "42310"]);
 	assert.deepEqual(result.scenarios, spec.ckt61.scenarios);
-	assert.equal(result.scores.v61, 9.104904989764613);
+	assert(Math.abs(result.scores.v61 - spec.ckt61.score) < 1e-12);
+	assert(result.scores.v61 < 9.10);
 	for (const k of ["v5", "v51", "v52", "v61"])
 		assert(Math.abs(result.scores[k] - expected.ckt[k].score) < 1e-10, k);
 	assert(Math.abs(result.top52 - result.scores.v52) < 1e-9);
 	assert.equal(result.top61, result.scores.v61);
 	assert(result.panel.includes("21/231/14"));
-	assert(result.panel.includes("8.513791140"));
+	assert(result.panel.includes(spec.ckt61.scenarios["5"].toFixed(9)));
 	assert.equal(result.rows, 289644);
 	assert(result.word3Valid);
 	assert(result.columns.every(Number.isFinite));
@@ -155,7 +156,8 @@ try {
 	assert(result.selectedRightPinky < 0.0502);
 	for (const [query, key] of [
 		["an4", "R"],
-		["en4", "Q"],
+		["en4", "P"],
+		["e4", "Q"],
 		["nv4", "E"],
 		["pa4", "C"],
 	]) {
