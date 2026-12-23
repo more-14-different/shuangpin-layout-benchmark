@@ -9,7 +9,7 @@ const { chromium } = require(
 	process.env.PLAYWRIGHT_MODULE ||
 		"G:/rime-snow-pinyin/scripts/node_modules/playwright-core",
 );
-const work = resolve("research/.cache/wsx4-nv-qr-qp-r11");
+const work = resolve("research/.cache/wsx4-nv-qr-2deb-r11");
 const html = resolve(process.env.R11_HTML || work + "/candidate.html");
 const expected = JSON.parse(readFileSync(work + "/native.json", "utf8"));
 const spec = JSON.parse(
@@ -36,7 +36,7 @@ try {
 		return {
 			contains: document
 				.querySelector("#view")
-				.textContent.includes("n/v联动 QR型"),
+				.textContent.includes("QR六同列闭合型"),
 			v7Headers: [...document.querySelectorAll("th")].filter((e) =>
 				e.textContent.includes("CKT 6.1"),
 			).length,
@@ -141,25 +141,25 @@ try {
 	assert.deepEqual(result.semantics, ["AVUIO", "IVUAO", "42310"]);
 	assert.deepEqual(result.scenarios, spec.ckt61.scenarios);
 	assert(Math.abs(result.scores.v61 - spec.ckt61.score) < 1e-12);
-	assert(result.scores.v61 < 9.10);
+	assert(result.scores.v61 < 9.085);
 	for (const k of ["v5", "v51", "v52", "v61"])
 		assert(Math.abs(result.scores[k] - expected.ckt[k].score) < 1e-10, k);
 	assert(Math.abs(result.top52 - result.scores.v52) < 1e-9);
 	assert.equal(result.top61, result.scores.v61);
-	assert(result.panel.includes("21/231/14"));
+	assert(result.panel.includes("21/231/41"));
 	assert(result.panel.includes(spec.ckt61.scenarios["5"].toFixed(9)));
 	assert.equal(result.rows, 289644);
 	assert(result.word3Valid);
 	assert(result.columns.every(Number.isFinite));
 	assert(Number.isFinite(result.macro));
 	assert(Number.isFinite(result.collision));
-	assert(result.selectedRightPinky < 0.0502);
+	assert(result.selectedRightPinky < 0.045);
 	for (const [query, key] of [
 		["an4", "R"],
 		["en4", "P"],
 		["e4", "Q"],
-		["nv4", "E"],
-		["pa4", "C"],
+		["nv4", "W"],
+		["pa4", "R"],
 	]) {
 		await page.locator("#nf5Query").fill(query);
 		assert(
