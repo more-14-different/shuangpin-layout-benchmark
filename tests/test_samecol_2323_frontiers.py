@@ -385,3 +385,33 @@ def test_d1_m14_rp75_proof_or_falsify():
     assert by_tr["dominate_rp68"]["frozen"]["score1x"] < 8.875
     assert by_tr["dominate_b500"]["occupiedBuckets"] >= 500
     assert by_tr["dominate_b500"]["frozen"]["score1x"] < 8.865
+
+
+def test_rp66_f6c6756a_push_frontier():
+    p_f = ROOT / "research/config/toned-2323-rp66-f6c6756a-push-frontier.json"
+    assert p_f.exists()
+    data = json.loads(p_f.read_text(encoding="utf8"))
+    assert data["totalEvaluated"] > 10000
+    by_tr = {tr: e for e in data["finalists"] for tr in e["tracks"]}
+    for e in data["finalists"]:
+        st = e["state"]
+        assert state_hash(st) == e["hash"]
+        m = memory_2323(st)
+        assert m["valid"] and m["g"] == 9 and m["usedRows"] == [7, 9, 7] and m["merges"] <= 4
+        assert e["ergonomics"]["rpPeak4"] <= 0.066
+
+    # Three distinct ways that strictly beat f6c6756a (8.871408):
+    # 1. Strict D=1 M=14/19 wsx4: 50d4a72c (< 8.870, B=497, SFBc=5.78%!)
+    assert by_tr["d1_m14_rp66"]["frozen"]["score1x"] < 8.871408
+    assert by_tr["d1_m14_rp66"]["occupiedBuckets"] >= 497
+    # 2. D=1 M=14/19 wsx3 (Q<->W swap): 550487f8 (< 8.863, LP4<=9.05%, strictly dominates f6c6756a on speed+ergo+SFB!)
+    assert by_tr["d1_m14_rp66_free"]["frozen"]["score1x"] < 8.865
+    assert by_tr["d1_m14_rp66_free"]["ergonomics"]["lpPeak4"] <= 0.0905
+    # 3. D=2 M=15/20 wsx4: 40fabb5e (< 8.849 — beats even 95602158 at RP4=6.56%!)
+    assert by_tr["d2_m15_rp66"]["frozen"]["score1x"] < 8.849899
+    assert by_tr["d2_m15_rp66"]["ergonomics"]["rpPeak4"] <= 0.066
+    # RP4 <= 6.0% frontier
+    assert by_tr["d1_m14_rp60"]["ergonomics"]["rpPeak4"] <= 0.060
+    assert by_tr["d1_m14_rp60"]["frozen"]["score1x"] < 8.915
+    assert by_tr["d2_m15_rp60"]["ergonomics"]["rpPeak4"] <= 0.060
+    assert by_tr["d2_m15_rp60"]["frozen"]["score1x"] < 8.895
