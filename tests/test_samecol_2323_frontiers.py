@@ -495,3 +495,44 @@ def test_5col_6col_push_frontier():
     assert by_tr["d1_rfc_pcol6_rp66"]["frozen"]["score1x"] < 8.922
     assert by_tr["d1_rfc_pcol6_rp66"]["occupiedBuckets"] >= 501
     assert by_tr["d1_rfc_pcol6_rp66"]["ergonomics"]["lpPeak4"] < 0.095
+
+
+def test_5col_closure_frontier():
+    p_cl = ROOT / "research/config/toned-2323-5col-closure-frontier.json"
+    assert p_cl.exists()
+    data = json.loads(p_cl.read_text(encoding="utf8"))
+    c = data["contract"]
+    assert c["shapeKeysByMeaning"] == "AVUIO"
+    assert c["toneKeysByTone"] == "IVUAO"
+    assert c["toneDigitsByShapeMeaning"] == "42310"
+    assert c["usedRows"] == [7, 9, 7]
+
+    by_tr = {tr: e for e in data["finalists"] for tr in e["tracks"]}
+    for e in data["finalists"]:
+        st = e["state"]
+        assert state_hash(st) == e["hash"]
+        m = memory_2323(st)
+        assert m["valid"] and m["D"] == 1 and m["g"] == 9 and m["usedRows"] == [7, 9, 7] and m["merges"] <= 4
+        assert e["closed"] is True
+        assert e["rfColumn"]["rfSameFinal"] is True
+
+    # 2-hop breakthrough on strictly disjoint 5-col wsx4_pcol + pure Liandao R-F-N = an!
+    wp = by_tr["d1_wsx4pcol_rp75"]
+    assert wp["hash"].startswith("ec5d877c")
+    assert wp["hash"] == by_tr["d1_wsx4pcol_rf_rp75"]["hash"]
+    assert wp["rfColumn"]["rfExactPure"] is True
+    assert wp["rfColumn"]["rfTriples"] == ["R-F-N"]
+    assert wp["frozen"]["score1x"] < 8.861
+    assert wp["frozen"]["scenarios"]["5"] < 8.133
+    assert wp["latestUpstreamV5"]["deltaVsLiandao"] < -0.250
+    assert wp["occupiedBuckets"] >= 498
+    assert wp["ergonomics"]["rpPeak4"] <= 0.075
+    assert wp["ergonomics"]["sfbChar"] < 0.060
+
+    # Certified 2-hop local optimum on wsx_rfc5 (b5a51d83 [C], B=503, R-F-C = an)
+    rfc = by_tr["d1_wsx_rfc5_rp75"]
+    assert rfc["hash"].startswith("b5a51d83")
+    assert rfc["rfColumn"]["rfTriples"] == ["R-F-C"]
+    assert rfc["frozen"]["score1x"] < 8.8705
+    assert rfc["occupiedBuckets"] >= 503
+    assert rfc["ergonomics"]["rpPeak4"] <= 0.075
