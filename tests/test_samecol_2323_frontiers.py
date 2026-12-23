@@ -442,3 +442,26 @@ def test_rp66_5504_50d4_deep_frontier():
     assert by_tr["d2_rp66_free"]["frozen"]["score1x"] < 8.839
     assert by_tr["d2_rp66_free"]["frozen"]["scenarios"]["5"] < 8.117
     assert by_tr["d2_rp66_free"]["ergonomics"]["lpPeak4"] <= 0.0905
+
+
+def test_5col_rp66_rp75_frontier():
+    p_5c = ROOT / "research/config/toned-2323-5col-rp66-rp75-frontier.json"
+    assert p_5c.exists()
+    data = json.loads(p_5c.read_text(encoding="utf8"))
+    by_tr = {tr: e for e in data["finalists"] for tr in e["tracks"]}
+    for e in data["finalists"]:
+        st = e["state"]
+        assert state_hash(st) == e["hash"]
+        m = memory_2323(st)
+        assert m["valid"] and m["g"] == 9 and m["usedRows"] == [7, 9, 7] and m["merges"] <= 4
+
+    # wsx_rfc5 (5 full vertical cols: WSX/EDC/RFC/TGB/YHN) approaches 50d4a72c (8.8697) with much better 5x & B>500!
+    assert by_tr["d1_wsx_rfc5_rp75"]["frozen"]["score1x"] < 8.872
+    assert by_tr["d1_wsx_rfc5_rp75"]["frozen"]["scenarios"]["5"] < 8.130
+    assert by_tr["d1_wsx_rfc5_rp75"]["occupiedBuckets"] >= 501
+    assert by_tr["d2_wsx_rfc5_rp66"]["frozen"]["score1x"] < 8.875
+    assert by_tr["d2_wsx_rfc5_rp66"]["occupiedBuckets"] >= 504
+    assert by_tr["d2_wsx_rfc5_rp66"]["ergonomics"]["rpPeak4"] <= 0.066
+    assert by_tr["d1_wsx_rfc5_rp66"]["frozen"]["score1x"] < 8.895
+    assert by_tr["d1_wsx_rfc5_rp66"]["closed"] is True
+    assert by_tr["d1_wsx4pcol_rp66"]["frozen"]["score1x"] < 8.920

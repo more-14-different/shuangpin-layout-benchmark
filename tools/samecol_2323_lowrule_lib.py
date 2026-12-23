@@ -47,11 +47,14 @@ from samecol_2323_phase4_2hop_tunnel import apply_delta_pair
 
 RHYME_STATS_CACHE = CACHE / "rhyme_pair_coll_v7.json"
 
-# Extended column families including wsz4 (alternative 4-col!) and none (column-free ablation!)
+# Extended column families including wsz4, 5-column families, and none (column-free ablation!)
 EXT_FAMILIES: dict[str, tuple[tuple[str, str, str], ...]] = {
     **COLUMN_FAMILIES_23,
     "wsz4": (("W", "S", "Z"), ("E", "D", "X"), ("T", "G", "B"), ("Y", "H", "N")),
     "wsz4_pcol": (("W", "S", "Z"), ("E", "D", "X"), ("T", "G", "B"), ("Y", "H", "N"), ("P", ";", "/")),
+    "wsx_rfc5": (("W", "S", "X"), ("E", "D", "C"), ("R", "F", "C"), ("T", "G", "B"), ("Y", "H", "N")),
+    "wsx_rfb5": (("W", "S", "X"), ("E", "D", "C"), ("R", "F", "B"), ("T", "G", "B"), ("Y", "H", "N")),
+    "ed_rf_pcol5": (("E", "D", "X"), ("R", "F", "C"), ("T", "G", "B"), ("Y", "H", "N"), ("P", ";", "/")),
     "none": (),
 }
 
