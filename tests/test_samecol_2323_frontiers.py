@@ -415,3 +415,30 @@ def test_rp66_f6c6756a_push_frontier():
     assert by_tr["d1_m14_rp60"]["frozen"]["score1x"] < 8.915
     assert by_tr["d2_m15_rp60"]["ergonomics"]["rpPeak4"] <= 0.060
     assert by_tr["d2_m15_rp60"]["frozen"]["score1x"] < 8.895
+
+
+def test_rp66_5504_50d4_deep_frontier():
+    p_dp = ROOT / "research/config/toned-2323-rp66-5504-50d4-deep-frontier.json"
+    assert p_dp.exists()
+    data = json.loads(p_dp.read_text(encoding="utf8"))
+    by_tr = {tr: e for e in data["finalists"] for tr in e["tracks"]}
+    for e in data["finalists"]:
+        st = e["state"]
+        assert state_hash(st) == e["hash"]
+        m = memory_2323(st)
+        assert m["valid"] and m["g"] == 9 and m["usedRows"] == [7, 9, 7] and m["merges"] <= 4
+        assert e["ergonomics"]["rpPeak4"] <= 0.066
+
+    # All 3 strict 4-col wsx4 tracks are [C] certified!
+    assert by_tr["d1_rp66_wsx4_1x"]["hash"].startswith("50d4a72c")
+    assert by_tr["d1_rp66_wsx4_1x"]["closed"] is True
+    assert by_tr["d1_rp66_wsx4_bal5x"]["frozen"]["scenarios"]["5"] < 8.145
+    assert by_tr["d1_rp66_wsx4_bal5x"]["closed"] is True
+    assert by_tr["d1_rp66_wsx4_lp905"]["ergonomics"]["lpPeak4"] <= 0.0905
+    assert by_tr["d1_rp66_wsx4_lp905"]["closed"] is True
+    # Column-relaxed breakthroughs: D=1 2-col 3ae00738 (< 8.845!), D=2 3-col c8a5a346 (< 8.838, 5x < 8.116!)
+    assert by_tr["d1_rp66_free"]["frozen"]["score1x"] < 8.846
+    assert by_tr["d1_rp66_free"]["ergonomics"]["lpPeak4"] <= 0.0905
+    assert by_tr["d2_rp66_free"]["frozen"]["score1x"] < 8.839
+    assert by_tr["d2_rp66_free"]["frozen"]["scenarios"]["5"] < 8.117
+    assert by_tr["d2_rp66_free"]["ergonomics"]["lpPeak4"] <= 0.0905
