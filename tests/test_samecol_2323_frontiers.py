@@ -559,3 +559,44 @@ def test_wsx5p_2323_r11_publication():
     assert pub["scores"]["v61"] < 8.859
     assert pub["scores"]["v52"] < 9.045
     assert pub["scores"]["fa"] > 99.99
+
+
+def test_2121_ba4a_deep_frontier():
+    p_21 = ROOT / "research/config/toned-2121-ba4a-deep-frontier.json"
+    assert p_21.exists()
+    data = json.loads(p_21.read_text(encoding="utf8"))
+    c = data["contract"]
+    assert c["capacity"] == [21, 21]
+    assert c["shapeKeysByMeaning"] == "AVUIO"
+    assert c["toneKeysByTone"] == "IVUAO"
+    assert c["toneDigitsByShapeMeaning"] == "42310"
+    assert c["usedRows"] == [7, 8, 6]
+
+    by_tr = {tr: e for e in data["finalists"] for tr in e["tracks"]}
+    for e in data["finalists"]:
+        assert state_hash(e["state"]) == e["hash"]
+        assert e["m21"]["valid"] and e["m21"]["g"] == 8 and e["m21"]["usedRows"] == [7, 8, 6]
+
+    # Strict same-constraint 2-hop certified winner beating ba4a54c4 (9.099258)!
+    s1 = by_tr["strict_wsx4_rp45"]
+    assert s1["hash"].startswith("2d0c7948")
+    assert s1["closed"] is True
+    assert s1["m21"]["hasQZ"] is True and s1["m21"]["hasRF"] is True
+    assert s1["frozen"]["score1x"] < 9.093
+    assert s1["ergonomics"]["rpPeak4"] <= 0.045
+    assert s1["occupiedBuckets"] >= 428
+
+    # WSX4 RP<=5.0% breakthrough: 75827805 breaks 9.073 (9.0697 under 21/231/41!) & 5x < 8.48!
+    s2 = by_tr["wsx4_rp50"]
+    assert s2["hash"].startswith("75827805")
+    assert s2["frozen"]["score1x"] < 9.073
+    assert s2["frozen"]["scenarios"]["5"] < 8.478
+    assert s2["ergonomics"]["rpPeak4"] <= 0.050
+    assert s2["occupiedBuckets"] >= 429
+
+    # Column-relaxed RP<=4.5% winner: ec5cc733 (< 9.075, SFBc < 6.25%!)
+    s3 = by_tr["free_col_m15_rp45"]
+    assert s3["hash"].startswith("ec5cc733")
+    assert s3["frozen"]["score1x"] < 9.075
+    assert s3["ergonomics"]["rpPeak4"] <= 0.045
+    assert s3["ergonomics"]["sfbChar"] < 0.063
