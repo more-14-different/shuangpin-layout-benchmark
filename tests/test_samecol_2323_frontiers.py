@@ -637,3 +637,19 @@ def test_2121_7582_samecol_frontier():
     # 7/8 same-col (WSX4 + RF + QZ + JM): f652031e
     assert by_tr["p7582_7col_rp50"]["m21"]["sameColTotal"] == 7
     assert by_tr["p7582_7col_rp50"]["frozen"]["score1x"] < 9.110
+
+
+def test_2121_472c_closure_frontier():
+    p_47 = ROOT / "research/config/toned-2121-472c-closure-frontier.json"
+    assert p_47.exists()
+    data = json.loads(p_47.read_text(encoding="utf8"))
+    by_tr = {tr: e for e in data["finalists"] for tr in e["tracks"]}
+    for e in data["finalists"]:
+        assert state_hash(e["state"]) == e["hash"]
+        assert e["closed"] is True
+        assert e["m21"]["sameColTotal"] == 6 and e["m21"]["hasRF"] and e["m21"]["hasQZ"]
+    assert by_tr["c472_lp935_rp45"]["hash"].startswith("472c3258")
+    assert by_tr["c472_lp950_rp50"]["hash"].startswith("472c3258")
+    assert by_tr["c472_lp935_5x"]["hash"].startswith("2debfa94")
+    assert by_tr["c472_lp935_5x"]["frozen"]["scenarios"]["5"] < 8.484
+    assert by_tr["c472_lp935_5x"]["latestUpstreamV5"]["score1x"] < 9.222
