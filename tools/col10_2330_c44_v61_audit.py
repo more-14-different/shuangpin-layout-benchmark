@@ -33,7 +33,7 @@ from samecol_2330_common import (
 )
 
 WORK = ROOT / "research/.cache/col10-2330-c44-r11"
-D1_FRONTIER = ROOT / "research/config/toned-2330-d1-samecol-ckt61-v7-frontier.json"
+CURATED_JSON = ROOT / "research/config/toned-2330-curated-frontiers.json"
 BASELINE_KEY = "21/12/42"
 
 
@@ -86,15 +86,9 @@ def compute_4096_matrix(policy_results: list[dict], meta: dict) -> np.ndarray:
 
 def main():
     WORK.mkdir(parents=True, exist_ok=True)
-    d1 = json.loads(D1_FRONTIER.read_text(encoding="utf8"))
-    rec = d1["tracks"]["d1_rp75_std"]["winner"]
-    state = json.loads(json.dumps(rec["state"]))
-    fk = state["firstKeys"]
-    # Ensure k -> ; and AEO -> / (65d506a4)
-    fk[ATOM_IDX["k"]] = ";"
-    for v in "AEO":
-        fk[ATOM_IDX["zero-" + v]] = "/"
-    state = canonicalize_state(state)
+    db = json.loads(CURATED_JSON.read_text(encoding="utf8"))
+    rec = next(c for c in db["champions"] if c["hash"].startswith("65d506a4"))
+    state = canonicalize_state(json.loads(json.dumps(rec["state"])))
     h65 = state_hash(state)
     assert h65.startswith("65d506a4"), f"unexpected layout hash {h65}"
 

@@ -146,8 +146,8 @@ function prepare() {
 		wordAuxiliaryPolicy: policy,
 		ckt61: {
 			...v61,
-			source: "research/config/toned-2330-d1-samecol-ckt61-v7-frontier.json",
-			sourceSha256: hash(path.join(ROOT, "research/config/toned-2330-d1-samecol-ckt61-v7-frontier.json")),
+			source: "research/config/toned-2330-curated-frontiers.json",
+			sourceSha256: hash(path.join(ROOT, "research/config/toned-2330-curated-frontiers.json")),
 		},
 		latestUpstreamV5: v61Audit.latestUpstreamV5,
 		auxiliaryAudit: robustness,
