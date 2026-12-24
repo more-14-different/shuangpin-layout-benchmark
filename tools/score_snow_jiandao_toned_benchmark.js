@@ -28,7 +28,7 @@ const FINGER = Object.freeze({
   E: 2, D: 2, C: 2,
   R: 3, F: 3, V: 3, T: 3, G: 3, B: 3,
   Y: 6, H: 6, N: 6, U: 6, J: 6, M: 6,
-  I: 7, K: 7, O: 8, L: 8, P: 9, ";": 9, "/": 9,
+  I: 7, K: 7, ",": 7, O: 8, L: 8, ".": 8, P: 9, ";": 9, "/": 9,
 });
 
 function parseArgs(argv) {
@@ -216,7 +216,12 @@ function loadSummary(outcomes) {
 }
 
 function keyboardSemantics(fixture) {
-  const allKeys = [...new Set([...KEYS, ...(fixture.soundKeys || "")])];
+  const allKeys = [...new Set([
+    ...KEYS,
+    ...(fixture.soundKeys || ""),
+    ...(fixture.finalKeys || ""),
+    ...fixture.tonedCodes.flat().filter(Boolean).flatMap(code => [...code]),
+  ])];
   const firstByKey = Object.fromEntries(allKeys.map(key => [key, []]));
   for (const atom of fixture.atoms) {
     const keys = new Set();
