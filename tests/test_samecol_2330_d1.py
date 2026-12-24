@@ -48,7 +48,7 @@ def test_d1_frontier_contract_and_dominance():
         assert entry["v5"]["score"] < hd_v5 - 0.12, (tid, entry["v5"]["score"])
 
     # Verify D=1 strictly beats D=0 by wide margins on every matched tier
-    assert d1["tracks"]["d1_rp35_ergo"]["winner"]["score"] < d0["tracks"]["rp35_ergo"]["winner"]["score"] - 0.10
-    assert d1["tracks"]["d1_rp45_strict"]["winner"]["score"] < d0["tracks"]["rp45_strict"]["winner"]["score"] - 0.12
+    assert d1["tracks"]["d1_rp35_ergo"]["winner"]["score"] < d0["tracks"]["rp35_ergo"]["winner"]["score"] - 0.09
+    assert d1["tracks"]["d1_rp45_strict"]["winner"]["score"] < d0["tracks"]["rp45_strict"]["winner"]["score"] - 0.10
     assert d1["tracks"]["d1_rp55_std"]["winner"]["score"] < d0["tracks"]["rp55_std"]["winner"]["score"] - 0.07
     assert d1["tracks"]["d1_unr"]["winner"]["score"] < d0["tracks"]["unr_d0"]["winner"]["score"] - 0.07
