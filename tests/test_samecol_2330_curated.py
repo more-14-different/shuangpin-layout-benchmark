@@ -69,16 +69,16 @@ def test_r11_published_col10_c44_spec_and_note():
     spec = json.loads(spec_path.read_text(encoding="utf8"))
     pub = json.loads(pub_path.read_text(encoding="utf8"))
     assert spec["id"] == "T2330-COL10-M11-D1-RP75"
-    assert spec["layoutHash"].startswith("c44cc8c9")
+    assert spec["layoutHash"].startswith("65d506a4")
     assert spec["shapeKeysByMeaning"] == "AEUIO"
     assert spec["toneKeysByTone"] == "IEUAO"
     assert spec["toneDigitsByShapeMeaning"] == "42310"
-    assert spec["wordAuxiliaryPolicy"] == {"word2": "21", "word3": "12", "word4": "41"}
+    assert spec["wordAuxiliaryPolicy"] == {"word2": "21", "word3": "21", "word4": "13"}
     m = memory_2330(spec["state"])
     assert (m["lower"], m["guard"], m["D"], m["samecol10"], m["buckets"]) == (11, 14, 1, 10, 626)
     assert pub["id"] == spec["id"]
     assert pub["rows"] == 289644
     assert abs(pub["scores"]["v61"] - spec["ckt61"]["score"]) < 1e-12
-    assert pub["scores"]["v61"] < 8.086
-    assert pub["scores"]["v52"] < 8.50
+    assert pub["scores"]["v61"] < 8.084
+    assert pub["scores"]["v52"] < 8.49
 

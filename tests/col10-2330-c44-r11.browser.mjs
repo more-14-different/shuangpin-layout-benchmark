@@ -151,14 +151,14 @@ try {
 	assert.deepEqual(result.semantics, ["AEUIO", "IEUAO", "42310"]);
 	assert.deepEqual(result.scenarios, spec.ckt61.scenarios);
 	assert(Math.abs(result.scores.v61 - spec.ckt61.score) < 1e-12);
-	assert(result.scores.v61 < 8.086);
+	assert(result.scores.v61 < 8.084);
 	if (expected) {
 		for (const k of ["v5", "v51", "v52", "v61"])
 			assert(Math.abs(result.scores[k] - expected.ckt[k].score) < 1e-10, k);
 	}
 	assert(Math.abs(result.top52 - result.scores.v52) < 1e-9);
 	assert.equal(result.top61, result.scores.v61);
-	assert(result.panel.includes("21/12/41"));
+	assert(result.panel.includes("21/21/13"));
 	assert(result.panel.includes(spec.ckt61.scenarios["5"].toFixed(9)));
 	assert.equal(result.rows, 289644);
 	assert(result.word3Valid);
@@ -168,10 +168,12 @@ try {
 	assert(result.selectedRightPinky < 0.076);
 
 	// Verify 23x30 punctuation keys (;, ., /, ,) highlight properly on interactive queries!
+	// 65d506a4: k -> ;, AEO -> /
 	for (const [query, key] of [
-		["kan1", "/"],
+		["kan1", ";"],
 		["kan1", ","],
 		["ke1", "."],
+		["an1", "/"],
 		["gong4", ";"],
 		["an4", "K"],
 	]) {

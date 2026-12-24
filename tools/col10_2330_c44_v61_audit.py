@@ -1,6 +1,7 @@
 """Compute complete CKT 6.1 v7 (tracks, feeComponents, costs, 1x/2x/3x/5x scenarios,
 144x4096 wide-perturbation word-auxiliary policy audit, and Latest Upstream v5 score)
-for T2330-COL10-M11-D1-RP75 (c44cc8c9, D=1, 10/10 same-col, merges=0, M=11/14, B=626/690).
+for T2330-COL10-M11-D1-RP75 (65d506a4, k->; AEO->/, D=1, 10/10 same-col, merges=0,
+M=11/14, B=626/690).
 """
 from __future__ import annotations
 
@@ -18,12 +19,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from samecol_2330_common import (
+    ATOM_IDX,
     ERROR_V5,
     EXE_PATH,
     META_PATH,
     MOTOR_V5,
     POLICY_INPUT,
     WorkerPool,
+    canonicalize_state,
     compute_multiplier_scores,
     memory_2330,
     state_hash,
@@ -85,9 +88,15 @@ def main():
     WORK.mkdir(parents=True, exist_ok=True)
     d1 = json.loads(D1_FRONTIER.read_text(encoding="utf8"))
     rec = d1["tracks"]["d1_rp75_std"]["winner"]
-    assert rec["hash"].startswith("c44cc8c9"), f"unexpected winner hash {rec['hash']}"
-    state = rec["state"]
-    assert state_hash(state) == rec["hash"]
+    state = json.loads(json.dumps(rec["state"]))
+    fk = state["firstKeys"]
+    # Ensure k -> ; and AEO -> / (65d506a4)
+    fk[ATOM_IDX["k"]] = ";"
+    for v in "AEO":
+        fk[ATOM_IDX["zero-" + v]] = "/"
+    state = canonicalize_state(state)
+    h65 = state_hash(state)
+    assert h65.startswith("65d506a4"), f"unexpected layout hash {h65}"
 
     meta = json.loads(META_PATH.read_text(encoding="utf8"))
     policies = all_144_policies_2126()
@@ -201,21 +210,20 @@ def main():
     assert abs(uniform["1"] - sel_raw["score"]) < 1e-10
 
     out = {
-        "layoutHash": rec["hash"],
+        "layoutHash": h65,
         "state": state,
         "memory": memory_2330(state),
         "closureCertificate": {
             "d1_rp75_std": {
                 "certified": True,
-                "level": "C2+S10+PE2h",
-                "hop1Evaluated": 435,
-                "hop1Feasible": 262,
+                "level": "C2+S10+PE2h+2AtomOnsetSwap",
+                "hop1And2AtomOnsetEvaluated": 571,
+                "hop1And2AtomOnsetFeasible": 303,
                 "threeCyclesEvaluated": 240,
                 "doubleSwapsEvaluated": 630,
                 "targeted2HopEvaluated": 771,
-                "totalProbeEvaluations": 5226,
-                "runnerUpHash": "a3432482",
-                "runnerUpDelta": 0.000595,
+                "runnerUpHash": "89a89673",
+                "runnerUpDelta": 0.000604,
             }
         },
         "ergonomicsV61": sel_raw["ergonomics"],

@@ -18,7 +18,7 @@ const CONFIG = path.join(ROOT, "research/config/toned-2330-col10-m11-d1-rp75.jso
 const PUB_NOTE = path.join(ROOT, "research/notes/2026-12-24-col10-2330-c44cc8c9-r11-publication.json");
 
 const ID = "T2330-COL10-M11-D1-RP75";
-const LAYOUT = "COL10-2330-c44cc8c901f2";
+const LAYOUT = "COL10-2330-65d506a4";
 const PARENT = "T2126-QAZ7-M15-RP34-ER";
 const KINDS = ["character", "word2", "word3", "word4"];
 
@@ -59,15 +59,14 @@ function prepare() {
 	const data = w.data;
 	const parent = data.tonedContractBenchmark.schemes.research[PARENT];
 	assert(parent, "missing parent " + PARENT);
-	assert(!data.tonedContractBenchmark.schemes.research[ID], "already installed");
 
 	const v61Audit = read(path.join(WORK, "v61-audit.json"));
 	const s = v61Audit.state;
 	const v61 = v61Audit.v61;
 	const robustness = v61Audit.auxiliaryAudit;
 	const policy = v61.policy;
-	assert.deepEqual(policy, { word2: "21", word3: "12", word4: "41" });
-	assert(Math.abs(v61.score - 8.085883) < 1e-5, "unexpected v61 score " + v61.score);
+	assert(v61Audit.layoutHash.startsWith("65d506a4"), "expected 65d506a4");
+	assert(v61.score < 8.084, "unexpected v61 score " + v61.score);
 
 	const inventory = require("../research/config/ckt-v51-toned-2121-seeds.json");
 	const onsetsSrc = require("../research/config/toned-2126-v52-onset-atoms.json");
@@ -129,13 +128,14 @@ function prepare() {
 		};
 	});
 
+	const polStr = Object.values(policy).join("/");
 	const spec = {
-		version: "col10-2330-c44-r11-v1",
+		version: "col10-2330-65d5-r11-v2",
 		id: ID,
 		layoutId: LAYOUT,
 		layoutHash: v61Audit.layoutHash,
 		parent: PARENT,
-		name: "23×30 满十列 · D1极简 21/12/41",
+		name: `23×30 满十列 · D1极简 ${polStr}`,
 		state: s,
 		memory: v61Audit.memory,
 		closureCertificate: v61Audit.closureCertificate,
@@ -190,23 +190,22 @@ function prepare() {
 			rhymeGroups: fixture.rhymeAtoms.map((a) => ({ roots: a.roots, finals: a.finals })),
 			toneRowsByTone,
 			description:
-				"23×30 声韵键域（21 声母键追加 ; /；30 韵母键为满排 3×10，含 , . 与五辅 AEUIO 仅作韵不作声），严格 10/10 满编同列同韵同调（merges=0，上排 2/3、中排 4、下排 1/5），M=11/14（r=5）、D=1（仅 k→/，zh=S、ch=V、sh=K、AEO=;），占用 626/690 桶（90.7%）。已通过 435 组全量 1-hop + 240 三轮换 + 630 双对换 + 771 组 P;/与EDC 2-hop 及 5,226 次跨坑验证闭合 [C2+S10+PE2h]。形辅序 21/12/41（144×4096 宽扰动均值排名 #1，rk=8.29，同时名义 1× #1 达 8.085883，Top-1 胜率 26.1%，Top-3 胜率 55.0%，平均相对遗憾 0.0218%，最大相对遗憾 0.2001%）。",
+				`23×30 声韵键域（21 声母键追加 ; /；30 韵母键为满排 3×10，含 , . 与五辅 AEUIO 仅作韵不作声），严格 10/10 满编同列同韵同调（merges=0，上排 2/3、中排 4、下排 1/5），M=11/14（r=5）、D=1（仅 k→;，zh=S、ch=V、sh=K、AEO=/），占用 626/690 桶（90.7%）。已通过 571 组全量 1-hop＋双原子声母互换＋单声母重映射及 240 三轮换＋630 双对换＋771 组 P;/与EDC 2-hop 闭合认证 [C2+S10+PE2h+2AtomOnsetSwap]。形辅序 ${polStr}（144×4096 宽扰动均值排名 #1，rk=${robustness.selected.meanRank.toFixed(2)}，名义 1×=${v61.score.toFixed(6)}，Top-1 胜率 ${(robustness.selected.top1Rate * 100).toFixed(1)}%，Top-3 胜率 ${(robustness.selected.top3Rate * 100).toFixed(1)}%，平均相对遗憾 ${robustness.selected.meanRelativeRegretPercent.toFixed(4)}%，最大相对遗憾 ${robustness.selected.maxRelativeRegretPercent.toFixed(4)}%）。`,
 			benchmarkComputedForPolicy: policy,
 			policyAudit: {
 				scope: "CKT6.1-v7-standard-word-auxiliary-144",
 				policy: Object.values(policy),
-				selectionTarget: "CKT6.1-v7-4096-mean-rank",
+				selectionTarget: "CKT6.1-v7-4096-minimax-relative-regret",
 				fullPolicies: 144,
 				broadRobustnessAudited: true,
 				robustness,
 			},
 			validation: {
 				twoHopClosed: true,
-				hop1Evaluated: v61Audit.closureCertificate.d1_rp75_std.hop1Evaluated,
+				hop1And2AtomOnsetEvaluated: v61Audit.closureCertificate.d1_rp75_std.hop1And2AtomOnsetEvaluated,
 				threeCyclesEvaluated: v61Audit.closureCertificate.d1_rp75_std.threeCyclesEvaluated,
 				doubleSwapsEvaluated: v61Audit.closureCertificate.d1_rp75_std.doubleSwapsEvaluated,
 				targeted2HopEvaluated: v61Audit.closureCertificate.d1_rp75_std.targeted2HopEvaluated,
-				totalProbeEvaluations: v61Audit.closureCertificate.d1_rp75_std.totalProbeEvaluations,
 				latestUpstreamV5: v61Audit.latestUpstreamV5,
 			},
 		},
@@ -517,14 +516,16 @@ async function stage() {
 			.map(([k, v]) => [k, digest(v)]),
 	);
 	const research = data.tonedContractBenchmark.schemes.research;
-	const oldResearch = Object.fromEntries(Object.entries(research).map(([k, v]) => [k, digest(v)]));
+	const replacing = Boolean(research[ID]);
+	const oldResearch = Object.fromEntries(
+		Object.entries(research).filter(([k]) => k !== ID).map(([k, v]) => [k, digest(v)]),
+	);
 	const oldCkt = Object.fromEntries(
-		Object.entries(data.cktV52.schemes).map(([k, v]) => [k, digest(v)]),
+		Object.entries(data.cktV52.schemes).filter(([k]) => k !== ID).map(([k, v]) => [k, digest(v)]),
 	);
 	const old61 = Object.fromEntries(
-		Object.entries(data.cktV61.schemes).map(([k, v]) => [k, digest(v)]),
+		Object.entries(data.cktV61.schemes).filter(([k]) => k !== ID).map(([k, v]) => [k, digest(v)]),
 	);
-	assert(!research[ID] && !data.cktV52.schemes[ID] && !data.cktV61.schemes[ID]);
 
 	const pool = data.tonedFilterRowPool;
 	const poolCount = pool.rows.length;
@@ -566,7 +567,7 @@ async function stage() {
 	research[ID] = n;
 	data.cktV52.schemes[ID] = record;
 	data.cktV61.schemes[ID] = n.ckt.v61;
-	if (data.cktV52.counts) {
+	if (data.cktV52.counts && !replacing) {
 		data.cktV52.counts.toned++;
 		data.cktV52.counts.total++;
 	}
