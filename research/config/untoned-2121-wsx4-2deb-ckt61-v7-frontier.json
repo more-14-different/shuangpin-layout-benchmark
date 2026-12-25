@@ -1,9 +1,9 @@
 {
-  "version": "untoned-2121-wsx4-2deb-ckt61-v7-frontier-v2-batch1",
+  "version": "untoned-2121-wsx4-2deb-ckt61-v7-frontier-v3-batch2",
   "generatedAt": "2026-12-25",
-  "batch": "batch-1-5x-breach-and-v2-physics",
-  "totalExactDualEvals": 11722,
-  "totalPolicyAuditEvals": 4032,
+  "batch": "batch-2-v2-physics-global-basins-and-lan4-5x-breach",
+  "totalExactDualEvals": 15858,
+  "totalPolicyAuditEvals": 5184,
   "profile": "21x21-untoned",
   "correction": "pair-reading-merge",
   "initialLayoutSource": "research/config/toned-2121-wsx4-nv-qr.json",
@@ -3232,6 +3232,875 @@
           "riQ5": 0.259941720321631
         }
       }
+    },
+    {
+      "id": "b084a378d9d5",
+      "roleKey": "free_5x_B2",
+      "role": "Batch 2 自由5x冠军（大破生产10aaf1 -0.00404！a->Z, ao->S, L:[en,iang], u399=356）",
+      "finalsString": "ZKNMSRYLTYPRQLXCBDMGGEWHXDBQFCJFTKH",
+      "finalMap": {
+        "a": "Z",
+        "ai": "K",
+        "an": "N",
+        "ang": "M",
+        "ao": "S",
+        "e": "R",
+        "ei": "Y",
+        "en": "L",
+        "eng": "T",
+        "er": "Y",
+        "i": "P",
+        "ia": "R",
+        "ian": "Q",
+        "iang": "L",
+        "iao": "X",
+        "ie": "C",
+        "in": "B",
+        "ing": "D",
+        "iong": "M",
+        "iu": "G",
+        "o": "G",
+        "ong": "E",
+        "ou": "W",
+        "u": "H",
+        "ua": "X",
+        "uai": "D",
+        "uan": "B",
+        "uang": "Q",
+        "ui": "F",
+        "un": "C",
+        "uo": "J",
+        "v": "F",
+        "van": "T",
+        "ve": "K",
+        "vn": "H"
+      },
+      "keyGroups": {
+        "B": [
+          "in",
+          "uan"
+        ],
+        "C": [
+          "ie",
+          "un"
+        ],
+        "D": [
+          "ing",
+          "uai"
+        ],
+        "E": [
+          "ong"
+        ],
+        "F": [
+          "ui",
+          "v"
+        ],
+        "G": [
+          "iu",
+          "o"
+        ],
+        "H": [
+          "u",
+          "vn"
+        ],
+        "J": [
+          "uo"
+        ],
+        "K": [
+          "ai",
+          "ve"
+        ],
+        "L": [
+          "en",
+          "iang"
+        ],
+        "M": [
+          "ang",
+          "iong"
+        ],
+        "N": [
+          "an"
+        ],
+        "P": [
+          "i"
+        ],
+        "Q": [
+          "ian",
+          "uang"
+        ],
+        "R": [
+          "e",
+          "ia"
+        ],
+        "S": [
+          "ao"
+        ],
+        "T": [
+          "eng",
+          "van"
+        ],
+        "W": [
+          "ou"
+        ],
+        "X": [
+          "iao",
+          "ua"
+        ],
+        "Y": [
+          "ei",
+          "er"
+        ],
+        "Z": [
+          "a"
+        ]
+      },
+      "memoryAuditR2": {
+        "M": 41,
+        "D": 2,
+        "V": 5,
+        "firstLinks": 6,
+        "finalLinks": 35,
+        "branchCount": 0,
+        "unique399": 356,
+        "coll399": 43,
+        "unique421": 364,
+        "qzEmpty399": true,
+        "zqEmpty399": true,
+        "qz421": [],
+        "zq421": []
+      },
+      "preservedRhymePairs": {
+        "lan4Count": 3,
+        "lan5Count": 3,
+        "he9Count": 3,
+        "he9Pairs": [
+          "ing/uai",
+          "ui/v",
+          "ei/er"
+        ],
+        "allNamedPairs": [
+          "ing/uai",
+          "ui/v",
+          "ei/er",
+          "e/ia",
+          "in/uan",
+          "ai/ve",
+          "u/vn",
+          "eng/van",
+          "iu/o"
+        ]
+      },
+      "closureCertificate": {
+        "closed1Hop": false,
+        "note": "Discovered in Batch 2; full [C1] closure scheduled in Batch 4."
+      },
+      "minimaxPolicies": {
+        "shape": {
+          "key": "12/231/21",
+          "policy": {
+            "word2": "12",
+            "word3": "231",
+            "word4": "21"
+          },
+          "maxRelativeRegretPercent": 0.014827287349221218,
+          "top1Wins4096": 3352,
+          "scenarios": {
+            "1": 9.430921074374442,
+            "2": 9.402406696457636,
+            "3": 9.388085076603504,
+            "5": 9.374492062708091
+          }
+        },
+        "tone": {
+          "key": "12/213/24",
+          "policy": {
+            "word2": "12",
+            "word3": "213",
+            "word4": "24"
+          },
+          "maxRelativeRegretPercent": 0.017230665610362513,
+          "top1Wins4096": 2732,
+          "scenarios": {
+            "1": 9.599425223864289,
+            "2": 9.593262354939668,
+            "3": 9.59304914924439,
+            "5": 9.597300989285761
+          }
+        },
+        "mean50": {
+          "1": 9.515173149119367,
+          "2": 9.497834525698652,
+          "3": 9.490567112923948,
+          "5": 9.485896525996926
+        }
+      },
+      "ergonomicsV61": {
+        "shape": {
+          "homeQ5": 0.3840307915509615,
+          "lpQ5": 0.08944789098670904,
+          "rpQ5": 0.053241595350182275,
+          "sfbQ5": 0.08169394198070579,
+          "liQ5": 0.2075602455231936,
+          "riQ5": 0.25255186133377405
+        },
+        "tone": {
+          "homeQ5": 0.40190273499772894,
+          "lpQ5": 0.1080145001329038,
+          "rpQ5": 0.05315920764850396,
+          "sfbQ5": 0.08296387951369086,
+          "liQ5": 0.20401730420603456,
+          "riQ5": 0.25504976129276785
+        }
+      }
+    },
+    {
+      "id": "ada7e8b85ddd",
+      "roleKey": "lan4_5x_B2",
+      "role": "Batch 2 兰4核心对5x冠军（首个保兰4对击穿生产10aaf1 -0.00320！u399=356）",
+      "finalsString": "ZKNMSRYLTYPRQLXCBDEGGEWHGDBQFCJFTKH",
+      "finalMap": {
+        "a": "Z",
+        "ai": "K",
+        "an": "N",
+        "ang": "M",
+        "ao": "S",
+        "e": "R",
+        "ei": "Y",
+        "en": "L",
+        "eng": "T",
+        "er": "Y",
+        "i": "P",
+        "ia": "R",
+        "ian": "Q",
+        "iang": "L",
+        "iao": "X",
+        "ie": "C",
+        "in": "B",
+        "ing": "D",
+        "iong": "E",
+        "iu": "G",
+        "o": "G",
+        "ong": "E",
+        "ou": "W",
+        "u": "H",
+        "ua": "G",
+        "uai": "D",
+        "uan": "B",
+        "uang": "Q",
+        "ui": "F",
+        "un": "C",
+        "uo": "J",
+        "v": "F",
+        "van": "T",
+        "ve": "K",
+        "vn": "H"
+      },
+      "keyGroups": {
+        "B": [
+          "in",
+          "uan"
+        ],
+        "C": [
+          "ie",
+          "un"
+        ],
+        "D": [
+          "ing",
+          "uai"
+        ],
+        "E": [
+          "iong",
+          "ong"
+        ],
+        "F": [
+          "ui",
+          "v"
+        ],
+        "G": [
+          "iu",
+          "o",
+          "ua"
+        ],
+        "H": [
+          "u",
+          "vn"
+        ],
+        "J": [
+          "uo"
+        ],
+        "K": [
+          "ai",
+          "ve"
+        ],
+        "L": [
+          "en",
+          "iang"
+        ],
+        "M": [
+          "ang"
+        ],
+        "N": [
+          "an"
+        ],
+        "P": [
+          "i"
+        ],
+        "Q": [
+          "ian",
+          "uang"
+        ],
+        "R": [
+          "e",
+          "ia"
+        ],
+        "S": [
+          "ao"
+        ],
+        "T": [
+          "eng",
+          "van"
+        ],
+        "W": [
+          "ou"
+        ],
+        "X": [
+          "iao"
+        ],
+        "Y": [
+          "ei",
+          "er"
+        ],
+        "Z": [
+          "a"
+        ]
+      },
+      "memoryAuditR2": {
+        "M": 41,
+        "D": 2,
+        "V": 5,
+        "firstLinks": 6,
+        "finalLinks": 35,
+        "branchCount": 0,
+        "unique399": 356,
+        "coll399": 43,
+        "unique421": 364,
+        "qzEmpty399": true,
+        "zqEmpty399": true,
+        "qz421": [],
+        "zq421": []
+      },
+      "preservedRhymePairs": {
+        "lan4Count": 4,
+        "lan5Count": 4,
+        "he9Count": 4,
+        "he9Pairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er"
+        ],
+        "allNamedPairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "e/ia",
+          "in/uan",
+          "ai/ve",
+          "u/vn",
+          "eng/van",
+          "iu/o"
+        ]
+      },
+      "closureCertificate": {
+        "closed1Hop": false,
+        "note": "Discovered in Batch 2; full [C1] closure scheduled in Batch 4."
+      },
+      "minimaxPolicies": {
+        "shape": {
+          "key": "12/231/21",
+          "policy": {
+            "word2": "12",
+            "word3": "231",
+            "word4": "21"
+          },
+          "maxRelativeRegretPercent": 0.012918511665996932,
+          "top1Wins4096": 3452,
+          "scenarios": {
+            "1": 9.433016624877785,
+            "2": 9.404179155222833,
+            "3": 9.389590057261337,
+            "5": 9.375608974710174
+          }
+        },
+        "tone": {
+          "key": "12/213/24",
+          "policy": {
+            "word2": "12",
+            "word3": "213",
+            "word4": "24"
+          },
+          "maxRelativeRegretPercent": 0.015262347018061583,
+          "top1Wins4096": 2732,
+          "scenarios": {
+            "1": 9.599714635544034,
+            "2": 9.593795739985621,
+            "3": 9.593640910146187,
+            "5": 9.597865539161804
+          }
+        },
+        "mean50": {
+          "1": 9.51636563021091,
+          "2": 9.498987447604227,
+          "3": 9.491615483703761,
+          "5": 9.486737256935989
+        }
+      },
+      "ergonomicsV61": {
+        "shape": {
+          "homeQ5": 0.38602900170341764,
+          "lpQ5": 0.08945317602249864,
+          "rpQ5": 0.0532390387358869,
+          "sfbQ5": 0.08188974164045168,
+          "liQ5": 0.20957507842177606,
+          "riQ5": 0.2523062900281825
+        },
+        "tone": {
+          "homeQ5": 0.4039339916179802,
+          "lpQ5": 0.10804912379735224,
+          "rpQ5": 0.053157316598766755,
+          "sfbQ5": 0.08300034721444136,
+          "liQ5": 0.20602399814279954,
+          "riQ5": 0.2548144263379811
+        }
+      }
+    },
+    {
+      "id": "04e1f147abc3",
+      "roleKey": "free_LRP_B2",
+      "role": "Batch 2 自由低右小指冠军（新F:[i]盆地！1x=9.493124, rpQ5=3.39%, home=41.98%）",
+      "finalsString": "SPNMZRYLTYFRLJQCBKNGGEWHCGDQKXJDTPH",
+      "finalMap": {
+        "a": "S",
+        "ai": "P",
+        "an": "N",
+        "ang": "M",
+        "ao": "Z",
+        "e": "R",
+        "ei": "Y",
+        "en": "L",
+        "eng": "T",
+        "er": "Y",
+        "i": "F",
+        "ia": "R",
+        "ian": "L",
+        "iang": "J",
+        "iao": "Q",
+        "ie": "C",
+        "in": "B",
+        "ing": "K",
+        "iong": "N",
+        "iu": "G",
+        "o": "G",
+        "ong": "E",
+        "ou": "W",
+        "u": "H",
+        "ua": "C",
+        "uai": "G",
+        "uan": "D",
+        "uang": "Q",
+        "ui": "K",
+        "un": "X",
+        "uo": "J",
+        "v": "D",
+        "van": "T",
+        "ve": "P",
+        "vn": "H"
+      },
+      "keyGroups": {
+        "B": [
+          "in"
+        ],
+        "C": [
+          "ie",
+          "ua"
+        ],
+        "D": [
+          "uan",
+          "v"
+        ],
+        "E": [
+          "ong"
+        ],
+        "F": [
+          "i"
+        ],
+        "G": [
+          "iu",
+          "o",
+          "uai"
+        ],
+        "H": [
+          "u",
+          "vn"
+        ],
+        "J": [
+          "iang",
+          "uo"
+        ],
+        "K": [
+          "ing",
+          "ui"
+        ],
+        "L": [
+          "en",
+          "ian"
+        ],
+        "M": [
+          "ang"
+        ],
+        "N": [
+          "an",
+          "iong"
+        ],
+        "P": [
+          "ai",
+          "ve"
+        ],
+        "Q": [
+          "iao",
+          "uang"
+        ],
+        "R": [
+          "e",
+          "ia"
+        ],
+        "S": [
+          "a"
+        ],
+        "T": [
+          "eng",
+          "van"
+        ],
+        "W": [
+          "ou"
+        ],
+        "X": [
+          "un"
+        ],
+        "Y": [
+          "ei",
+          "er"
+        ],
+        "Z": [
+          "ao"
+        ]
+      },
+      "memoryAuditR2": {
+        "M": 41,
+        "D": 2,
+        "V": 5,
+        "firstLinks": 6,
+        "finalLinks": 35,
+        "branchCount": 0,
+        "unique399": 353,
+        "coll399": 46,
+        "unique421": 363,
+        "qzEmpty399": true,
+        "zqEmpty399": true,
+        "qz421": [],
+        "zq421": []
+      },
+      "preservedRhymePairs": {
+        "lan4Count": 1,
+        "lan5Count": 1,
+        "he9Count": 1,
+        "he9Pairs": [
+          "ei/er"
+        ],
+        "allNamedPairs": [
+          "ei/er",
+          "e/ia",
+          "ie/ua",
+          "en/ian",
+          "ai/ve",
+          "u/vn",
+          "eng/van",
+          "iu/o",
+          "iao/uang"
+        ]
+      },
+      "closureCertificate": {
+        "closed1Hop": false,
+        "note": "Discovered in Batch 2; full [C1] closure scheduled in Batch 4."
+      },
+      "minimaxPolicies": {
+        "shape": {
+          "key": "12/231/23",
+          "policy": {
+            "word2": "12",
+            "word3": "231",
+            "word4": "23"
+          },
+          "maxRelativeRegretPercent": 0.013027526367729754,
+          "top1Wins4096": 472,
+          "scenarios": {
+            "1": 9.412583146412533,
+            "2": 9.414485615555575,
+            "3": 9.423004162417728,
+            "5": 9.441988194651891
+          }
+        },
+        "tone": {
+          "key": "12/213/21",
+          "policy": {
+            "word2": "12",
+            "word3": "213",
+            "word4": "21"
+          },
+          "maxRelativeRegretPercent": 0.019938912887817333,
+          "top1Wins4096": 2304,
+          "scenarios": {
+            "1": 9.573663861316666,
+            "2": 9.603525379632966,
+            "3": 9.629085617805293,
+            "5": 9.668875962708544
+          }
+        },
+        "mean50": {
+          "1": 9.493123503864599,
+          "2": 9.50900549759427,
+          "3": 9.52604489011151,
+          "5": 9.555432078680218
+        }
+      },
+      "ergonomicsV61": {
+        "shape": {
+          "homeQ5": 0.41980217717221396,
+          "lpQ5": 0.08238570244343703,
+          "rpQ5": 0.033910179680243485,
+          "sfbQ5": 0.08669616798343047,
+          "liQ5": 0.22493068582713574,
+          "riQ5": 0.2576501997352875
+        },
+        "tone": {
+          "homeQ5": 0.43772324477836677,
+          "lpQ5": 0.10109700774137345,
+          "rpQ5": 0.033835267302846445,
+          "sfbQ5": 0.0853229462475128,
+          "liQ5": 0.22129328700795298,
+          "riQ5": 0.26007850800295507
+        }
+      }
+    },
+    {
+      "id": "e590a943b99e",
+      "roleKey": "free_2x_B2",
+      "role": "Batch 2 全新远端盆地2x冠军（d10=25！2x=9.492304, ext421=365, rpQ5=3.64%）",
+      "finalsString": "SPMNZREJWLFRLJQCBKNGGDTHQLXKBGYPEHW",
+      "finalMap": {
+        "a": "S",
+        "ai": "P",
+        "an": "M",
+        "ang": "N",
+        "ao": "Z",
+        "e": "R",
+        "ei": "E",
+        "en": "J",
+        "eng": "W",
+        "er": "L",
+        "i": "F",
+        "ia": "R",
+        "ian": "L",
+        "iang": "J",
+        "iao": "Q",
+        "ie": "C",
+        "in": "B",
+        "ing": "K",
+        "iong": "N",
+        "iu": "G",
+        "o": "G",
+        "ong": "D",
+        "ou": "T",
+        "u": "H",
+        "ua": "Q",
+        "uai": "L",
+        "uan": "X",
+        "uang": "K",
+        "ui": "B",
+        "un": "G",
+        "uo": "Y",
+        "v": "P",
+        "van": "E",
+        "ve": "H",
+        "vn": "W"
+      },
+      "keyGroups": {
+        "B": [
+          "in",
+          "ui"
+        ],
+        "C": [
+          "ie"
+        ],
+        "D": [
+          "ong"
+        ],
+        "E": [
+          "ei",
+          "van"
+        ],
+        "F": [
+          "i"
+        ],
+        "G": [
+          "iu",
+          "o",
+          "un"
+        ],
+        "H": [
+          "u",
+          "ve"
+        ],
+        "J": [
+          "en",
+          "iang"
+        ],
+        "K": [
+          "ing",
+          "uang"
+        ],
+        "L": [
+          "er",
+          "ian",
+          "uai"
+        ],
+        "M": [
+          "an"
+        ],
+        "N": [
+          "ang",
+          "iong"
+        ],
+        "P": [
+          "ai",
+          "v"
+        ],
+        "Q": [
+          "iao",
+          "ua"
+        ],
+        "R": [
+          "e",
+          "ia"
+        ],
+        "S": [
+          "a"
+        ],
+        "T": [
+          "ou"
+        ],
+        "W": [
+          "eng",
+          "vn"
+        ],
+        "X": [
+          "uan"
+        ],
+        "Y": [
+          "uo"
+        ],
+        "Z": [
+          "ao"
+        ]
+      },
+      "memoryAuditR2": {
+        "M": 41,
+        "D": 2,
+        "V": 5,
+        "firstLinks": 6,
+        "finalLinks": 35,
+        "branchCount": 0,
+        "unique399": 356,
+        "coll399": 43,
+        "unique421": 365,
+        "qzEmpty399": true,
+        "zqEmpty399": true,
+        "qz421": [],
+        "zq421": []
+      },
+      "preservedRhymePairs": {
+        "lan4Count": 0,
+        "lan5Count": 0,
+        "he9Count": 0,
+        "he9Pairs": [],
+        "allNamedPairs": [
+          "e/ia",
+          "iu/o"
+        ]
+      },
+      "closureCertificate": {
+        "closed1Hop": false,
+        "note": "Discovered in Batch 2; full [C1] closure scheduled in Batch 4."
+      },
+      "minimaxPolicies": {
+        "shape": {
+          "key": "12/231/21",
+          "policy": {
+            "word2": "12",
+            "word3": "231",
+            "word4": "21"
+          },
+          "maxRelativeRegretPercent": 0.031494221689924704,
+          "top1Wins4096": 1764,
+          "scenarios": {
+            "1": 9.42188284957878,
+            "2": 9.400250474443142,
+            "3": 9.391532866231746,
+            "5": 9.386436260271243
+          }
+        },
+        "tone": {
+          "key": "12/213/32",
+          "policy": {
+            "word2": "12",
+            "word3": "213",
+            "word4": "32"
+          },
+          "maxRelativeRegretPercent": 0.02886294617639624,
+          "top1Wins4096": 928,
+          "scenarios": {
+            "1": 9.581111592798527,
+            "2": 9.584357520015741,
+            "3": 9.591037335580358,
+            "5": 9.605024215158705
+          }
+        },
+        "mean50": {
+          "1": 9.501497221188654,
+          "2": 9.492303997229442,
+          "3": 9.491285100906051,
+          "5": 9.495730237714973
+        }
+      },
+      "ergonomicsV61": {
+        "shape": {
+          "homeQ5": 0.40890991673285704,
+          "lpQ5": 0.08248121370159497,
+          "rpQ5": 0.03644515959013516,
+          "sfbQ5": 0.08765576458747765,
+          "liQ5": 0.23229479919169685,
+          "riQ5": 0.25619982959769616
+        },
+        "tone": {
+          "homeQ5": 0.426256474417714,
+          "lpQ5": 0.10054431510094891,
+          "rpQ5": 0.03637508076012999,
+          "sfbQ5": 0.08778263900308983,
+          "liQ5": 0.22874882799279936,
+          "riQ5": 0.25847450810845546
+        }
+      }
     }
   ],
   "batch1Breakthroughs": {
@@ -3250,6 +4119,40 @@
       "eliteRMSE_1x": 0.00219,
       "residualV2RidgeEliteRMSE_1x": 0.00075,
       "rootCauseFixed": "Replaced tygf-pinyin.tsv (1-key short-code ghosts) with exact oc21 singleLexicon.targets, added Track-5+ 4-key prefix buckets and SFB."
+    }
+  },
+  "batch2Breakthroughs": {
+    "free5xDeepBreach": {
+      "id": "b084a378d9d5",
+      "minimaxMean5x": 9.485896525996926,
+      "deltaVsSameEngine10aaf1_5x": -0.004038474003072778,
+      "deltaVsFrozen10aaf1_5x": -0.003868474003073885
+    },
+    "lan4Core5xBreach": {
+      "id": "ada7e8b85ddd",
+      "preservedPairs": [
+        "ing/uai",
+        "iong/ong",
+        "ui/v",
+        "ei/er"
+      ],
+      "minimaxMean5x": 9.486737256935989,
+      "deltaVsSameEngine10aaf1_5x": -0.0031977430640104387,
+      "deltaVsFrozen10aaf1_5x": -0.0030277430640115455
+    },
+    "freeLowRightPinkyBreakthrough": {
+      "id": "04e1f147abc3",
+      "minimaxMean1x": 9.493123503864599,
+      "shape1x": 9.412583146412533,
+      "rpQ5": 0.033910179680243485,
+      "homeQ5": 0.41980217717221396,
+      "note": "New F:[i], P:[ai,ve] basin cuts rpQ5 from 5.32% to 3.39%, raises homeQ5 to 41.98%, and beats 306786f0039d on shape 1x (9.412583 vs 9.412803)."
+    },
+    "farGlobal2xBasin": {
+      "id": "e590a943b99e",
+      "hammingFrom10aaf1": 25,
+      "minimaxMean2x": 9.492303997229442,
+      "ext421Unique": 365
     }
   }
 }
