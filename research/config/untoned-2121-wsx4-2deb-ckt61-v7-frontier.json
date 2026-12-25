@@ -1,0 +1,1899 @@
+{
+  "version": "untoned-2121-wsx4-2deb-ckt61-v7-frontier-v1-batch0",
+  "generatedAt": "2026-12-25",
+  "batch": "batch-0-initial-closure",
+  "totalExactDualEvals": 3809,
+  "totalPolicyAuditEvals": 2304,
+  "profile": "21x21-untoned",
+  "correction": "pair-reading-merge",
+  "initialLayoutSource": "research/config/toned-2121-wsx4-nv-qr.json",
+  "initialLayoutId": "WSX4-LOCAL-2debfa940067",
+  "initialLayoutHash": "2debfa9400679525",
+  "initialMap": {
+    "b": "B",
+    "c": "C",
+    "ch": "P",
+    "d": "D",
+    "f": "F",
+    "g": "G",
+    "h": "H",
+    "j": "J",
+    "k": "S",
+    "l": "L",
+    "m": "M",
+    "n": "N",
+    "p": "R",
+    "q": "Q",
+    "r": "R",
+    "s": "S",
+    "sh": "E",
+    "t": "T",
+    "x": "X",
+    "z": "Z",
+    "A": "C",
+    "E": "C",
+    "O": "C",
+    "W": "W",
+    "Y": "Y",
+    "zh": "K",
+    "YU": "Y"
+  },
+  "auxiliarySemantics": {
+    "auxiliaryClass": "AVUIO",
+    "auxiliaryKeySet": "AIOUV",
+    "shapeKeysByMeaning": "AVUIO",
+    "toneKeysByTone": "IVUAO",
+    "toneDigitsByShapeMeaning": "42310"
+  },
+  "baselineProductionLan10aaf1": {
+    "id": "10aaf1dda23f",
+    "initialDiff": "p->C, A/E/O->R (vs 2debfa94 p->R, A/E/O->C)",
+    "frozenV7": {
+      "mean": {
+        "1": 9.487587,
+        "2": 9.480619,
+        "3": 9.481779,
+        "5": 9.489765
+      },
+      "shape1x": 9.410573,
+      "tone1x": 9.564601
+    },
+    "sameEngineV7": {
+      "mean": {
+        "1": 9.487739,
+        "2": 9.480785,
+        "3": 9.48195,
+        "5": 9.489935
+      },
+      "shape1x": 9.410718,
+      "tone1x": 9.564759
+    },
+    "policies": {
+      "shape": "12/231/23",
+      "tone": "12/213/21"
+    },
+    "memoryAuditR2": {
+      "M": 41,
+      "D": 2,
+      "V": 5,
+      "unique399": 355,
+      "unique421": 364
+    },
+    "ergonomicsV61Shape": {
+      "homeQ5": 0.42192,
+      "lpQ5": 0.08207,
+      "rpQ5": 0.0291,
+      "sfbQ5": 0.08864
+    }
+  },
+  "candidates": [
+    {
+      "id": "306786f0039d",
+      "roleKey": "free_C1",
+      "role": "全域速度天花板 [C1] (2对, u399=351)",
+      "finalsString": "SKNMZRYLTYPRLJQCBDNGGEWHXGCQFBJFTKH",
+      "finalMap": {
+        "a": "S",
+        "ai": "K",
+        "an": "N",
+        "ang": "M",
+        "ao": "Z",
+        "e": "R",
+        "ei": "Y",
+        "en": "L",
+        "eng": "T",
+        "er": "Y",
+        "i": "P",
+        "ia": "R",
+        "ian": "L",
+        "iang": "J",
+        "iao": "Q",
+        "ie": "C",
+        "in": "B",
+        "ing": "D",
+        "iong": "N",
+        "iu": "G",
+        "o": "G",
+        "ong": "E",
+        "ou": "W",
+        "u": "H",
+        "ua": "X",
+        "uai": "G",
+        "uan": "C",
+        "uang": "Q",
+        "ui": "F",
+        "un": "B",
+        "uo": "J",
+        "v": "F",
+        "van": "T",
+        "ve": "K",
+        "vn": "H"
+      },
+      "keyGroups": {
+        "B": [
+          "in",
+          "un"
+        ],
+        "C": [
+          "ie",
+          "uan"
+        ],
+        "D": [
+          "ing"
+        ],
+        "E": [
+          "ong"
+        ],
+        "F": [
+          "ui",
+          "v"
+        ],
+        "G": [
+          "iu",
+          "o",
+          "uai"
+        ],
+        "H": [
+          "u",
+          "vn"
+        ],
+        "J": [
+          "iang",
+          "uo"
+        ],
+        "K": [
+          "ai",
+          "ve"
+        ],
+        "L": [
+          "en",
+          "ian"
+        ],
+        "M": [
+          "ang"
+        ],
+        "N": [
+          "an",
+          "iong"
+        ],
+        "P": [
+          "i"
+        ],
+        "Q": [
+          "iao",
+          "uang"
+        ],
+        "R": [
+          "e",
+          "ia"
+        ],
+        "S": [
+          "a"
+        ],
+        "T": [
+          "eng",
+          "van"
+        ],
+        "W": [
+          "ou"
+        ],
+        "X": [
+          "ua"
+        ],
+        "Y": [
+          "ei",
+          "er"
+        ],
+        "Z": [
+          "ao"
+        ]
+      },
+      "memoryAuditR2": {
+        "M": 41,
+        "D": 2,
+        "V": 5,
+        "firstLinks": 6,
+        "finalLinks": 35,
+        "branchCount": 0,
+        "unique399": 351,
+        "coll399": 48,
+        "unique421": 360,
+        "qzEmpty399": true,
+        "zqEmpty399": true,
+        "qz421": [],
+        "zq421": []
+      },
+      "preservedRhymePairs": {
+        "lan4Count": 2,
+        "lan5Count": 2,
+        "he9Count": 2,
+        "he9Pairs": [
+          "ui/v",
+          "ei/er"
+        ],
+        "allNamedPairs": [
+          "ui/v",
+          "ei/er",
+          "e/ia",
+          "en/ian",
+          "ai/ve",
+          "u/vn",
+          "eng/van",
+          "iu/o",
+          "iao/uang"
+        ]
+      },
+      "closureCertificate": {
+        "closed1Hop": true,
+        "n1HopEvaluated": 1204
+      },
+      "minimaxPolicies": {
+        "shape": {
+          "key": "12/231/24",
+          "policy": {
+            "word2": "12",
+            "word3": "231",
+            "word4": "24"
+          },
+          "maxRelativeRegretPercent": 0.0190574686004426,
+          "top1Wins4096": 2024,
+          "scenarios": {
+            "1": 9.412803327588037,
+            "2": 9.406591025705392,
+            "3": 9.408973425515354,
+            "5": 9.419106367008881
+          }
+        },
+        "tone": {
+          "key": "12/213/24",
+          "policy": {
+            "word2": "12",
+            "word3": "213",
+            "word4": "24"
+          },
+          "maxRelativeRegretPercent": 0.018112908469933537,
+          "top1Wins4096": 2720,
+          "scenarios": {
+            "1": 9.569851891172743,
+            "2": 9.589333534240838,
+            "3": 9.60770193551281,
+            "5": 9.637781093294455
+          }
+        },
+        "mean50": {
+          "1": 9.49132760938039,
+          "2": 9.497962279973116,
+          "3": 9.508337680514082,
+          "5": 9.528443730151668
+        }
+      },
+      "ergonomicsV61": {
+        "shape": {
+          "homeQ5": 0.39665477640370067,
+          "lpQ5": 0.08227690223520523,
+          "lpPeak4": 0.0949646736340134,
+          "rpQ5": 0.05319370562579717,
+          "rpPeak4": 0.08623555819490707,
+          "sfbQ5": 0.08129015753978674,
+          "sfbChar": 0.045911698217462535
+        },
+        "tone": {
+          "homeQ5": 0.41468968547226964,
+          "lpQ5": 0.10103741319260919,
+          "lpPeak4": 0.13233842441671223,
+          "rpQ5": 0.05311116045894328,
+          "rpPeak4": 0.08622439518766431,
+          "sfbQ5": 0.08128238812579269,
+          "sfbChar": 0.05129363129271995
+        }
+      }
+    },
+    {
+      "id": "0a592c50ffc4",
+      "roleKey": "lan4_C1",
+      "role": "兰系4对极速冠军 [C1] (ing/uai, iong/ong, ui/v, ei/er)",
+      "finalsString": "SKNMZRYLTYPRLJQCBDEGGEWHXDCQFBJFTKH",
+      "finalMap": {
+        "a": "S",
+        "ai": "K",
+        "an": "N",
+        "ang": "M",
+        "ao": "Z",
+        "e": "R",
+        "ei": "Y",
+        "en": "L",
+        "eng": "T",
+        "er": "Y",
+        "i": "P",
+        "ia": "R",
+        "ian": "L",
+        "iang": "J",
+        "iao": "Q",
+        "ie": "C",
+        "in": "B",
+        "ing": "D",
+        "iong": "E",
+        "iu": "G",
+        "o": "G",
+        "ong": "E",
+        "ou": "W",
+        "u": "H",
+        "ua": "X",
+        "uai": "D",
+        "uan": "C",
+        "uang": "Q",
+        "ui": "F",
+        "un": "B",
+        "uo": "J",
+        "v": "F",
+        "van": "T",
+        "ve": "K",
+        "vn": "H"
+      },
+      "keyGroups": {
+        "B": [
+          "in",
+          "un"
+        ],
+        "C": [
+          "ie",
+          "uan"
+        ],
+        "D": [
+          "ing",
+          "uai"
+        ],
+        "E": [
+          "iong",
+          "ong"
+        ],
+        "F": [
+          "ui",
+          "v"
+        ],
+        "G": [
+          "iu",
+          "o"
+        ],
+        "H": [
+          "u",
+          "vn"
+        ],
+        "J": [
+          "iang",
+          "uo"
+        ],
+        "K": [
+          "ai",
+          "ve"
+        ],
+        "L": [
+          "en",
+          "ian"
+        ],
+        "M": [
+          "ang"
+        ],
+        "N": [
+          "an"
+        ],
+        "P": [
+          "i"
+        ],
+        "Q": [
+          "iao",
+          "uang"
+        ],
+        "R": [
+          "e",
+          "ia"
+        ],
+        "S": [
+          "a"
+        ],
+        "T": [
+          "eng",
+          "van"
+        ],
+        "W": [
+          "ou"
+        ],
+        "X": [
+          "ua"
+        ],
+        "Y": [
+          "ei",
+          "er"
+        ],
+        "Z": [
+          "ao"
+        ]
+      },
+      "memoryAuditR2": {
+        "M": 41,
+        "D": 2,
+        "V": 5,
+        "firstLinks": 6,
+        "finalLinks": 35,
+        "branchCount": 0,
+        "unique399": 351,
+        "coll399": 48,
+        "unique421": 360,
+        "qzEmpty399": true,
+        "zqEmpty399": true,
+        "qz421": [],
+        "zq421": []
+      },
+      "preservedRhymePairs": {
+        "lan4Count": 4,
+        "lan5Count": 4,
+        "he9Count": 4,
+        "he9Pairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er"
+        ],
+        "allNamedPairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "e/ia",
+          "en/ian",
+          "ai/ve",
+          "u/vn",
+          "eng/van",
+          "iu/o",
+          "iao/uang"
+        ]
+      },
+      "closureCertificate": {
+        "closed1Hop": true,
+        "n1HopEvaluated": 919
+      },
+      "minimaxPolicies": {
+        "shape": {
+          "key": "12/231/24",
+          "policy": {
+            "word2": "12",
+            "word3": "231",
+            "word4": "24"
+          },
+          "maxRelativeRegretPercent": 0.018975148296149394,
+          "top1Wins4096": 2028,
+          "scenarios": {
+            "1": 9.41747819672584,
+            "2": 9.411419453581361,
+            "3": 9.413744911554115,
+            "5": 9.423665772882547
+          }
+        },
+        "tone": {
+          "key": "12/213/24",
+          "policy": {
+            "word2": "12",
+            "word3": "213",
+            "word4": "24"
+          },
+          "maxRelativeRegretPercent": 0.018269760545440793,
+          "top1Wins4096": 2716,
+          "scenarios": {
+            "1": 9.575185098078936,
+            "2": 9.594660227430504,
+            "3": 9.6128891851123,
+            "5": 9.642672794016338
+          }
+        },
+        "mean50": {
+          "1": 9.496331647402389,
+          "2": 9.503039840505933,
+          "3": 9.513317048333207,
+          "5": 9.533169283449443
+        }
+      },
+      "ergonomicsV61": {
+        "shape": {
+          "homeQ5": 0.3965984178892776,
+          "lpQ5": 0.08228121679135184,
+          "lpPeak4": 0.0949646736340134,
+          "rpQ5": 0.05318806359821755,
+          "rpPeak4": 0.08623555819490707,
+          "sfbQ5": 0.08135642366844537,
+          "sfbChar": 0.046128167317210526
+        },
+        "tone": {
+          "homeQ5": 0.4147052480416697,
+          "lpQ5": 0.10111168062692288,
+          "lpPeak4": 0.13233842441671223,
+          "rpQ5": 0.05310570145606455,
+          "rpPeak4": 0.08622439518766431,
+          "sfbQ5": 0.08147506596637577,
+          "sfbChar": 0.05199668853237515
+        }
+      }
+    },
+    {
+      "id": "8831239705ea",
+      "roleKey": "lan5_u356",
+      "role": "兰系5对均衡冠军 (+ang/iang, u399=356)",
+      "finalsString": "SKMNZRJLTJPRLNQCBDEGGEWHCDXQFBYFTKH",
+      "finalMap": {
+        "a": "S",
+        "ai": "K",
+        "an": "M",
+        "ang": "N",
+        "ao": "Z",
+        "e": "R",
+        "ei": "J",
+        "en": "L",
+        "eng": "T",
+        "er": "J",
+        "i": "P",
+        "ia": "R",
+        "ian": "L",
+        "iang": "N",
+        "iao": "Q",
+        "ie": "C",
+        "in": "B",
+        "ing": "D",
+        "iong": "E",
+        "iu": "G",
+        "o": "G",
+        "ong": "E",
+        "ou": "W",
+        "u": "H",
+        "ua": "C",
+        "uai": "D",
+        "uan": "X",
+        "uang": "Q",
+        "ui": "F",
+        "un": "B",
+        "uo": "Y",
+        "v": "F",
+        "van": "T",
+        "ve": "K",
+        "vn": "H"
+      },
+      "keyGroups": {
+        "B": [
+          "in",
+          "un"
+        ],
+        "C": [
+          "ie",
+          "ua"
+        ],
+        "D": [
+          "ing",
+          "uai"
+        ],
+        "E": [
+          "iong",
+          "ong"
+        ],
+        "F": [
+          "ui",
+          "v"
+        ],
+        "G": [
+          "iu",
+          "o"
+        ],
+        "H": [
+          "u",
+          "vn"
+        ],
+        "J": [
+          "ei",
+          "er"
+        ],
+        "K": [
+          "ai",
+          "ve"
+        ],
+        "L": [
+          "en",
+          "ian"
+        ],
+        "M": [
+          "an"
+        ],
+        "N": [
+          "ang",
+          "iang"
+        ],
+        "P": [
+          "i"
+        ],
+        "Q": [
+          "iao",
+          "uang"
+        ],
+        "R": [
+          "e",
+          "ia"
+        ],
+        "S": [
+          "a"
+        ],
+        "T": [
+          "eng",
+          "van"
+        ],
+        "W": [
+          "ou"
+        ],
+        "X": [
+          "uan"
+        ],
+        "Y": [
+          "uo"
+        ],
+        "Z": [
+          "ao"
+        ]
+      },
+      "memoryAuditR2": {
+        "M": 41,
+        "D": 2,
+        "V": 5,
+        "firstLinks": 6,
+        "finalLinks": 35,
+        "branchCount": 0,
+        "unique399": 356,
+        "coll399": 43,
+        "unique421": 363,
+        "qzEmpty399": true,
+        "zqEmpty399": true,
+        "qz421": [],
+        "zq421": []
+      },
+      "preservedRhymePairs": {
+        "lan4Count": 4,
+        "lan5Count": 5,
+        "he9Count": 4,
+        "he9Pairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er"
+        ],
+        "allNamedPairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "ang/iang",
+          "e/ia",
+          "ie/ua",
+          "en/ian",
+          "ai/ve",
+          "u/vn",
+          "eng/van",
+          "iu/o",
+          "iao/uang"
+        ]
+      },
+      "closureCertificate": {
+        "closed1Hop": false,
+        "n1HopEvaluated": null
+      },
+      "minimaxPolicies": {
+        "shape": {
+          "key": "12/231/21",
+          "policy": {
+            "word2": "12",
+            "word3": "231",
+            "word4": "21"
+          },
+          "maxRelativeRegretPercent": 0.02523211977226361,
+          "top1Wins4096": 3068,
+          "scenarios": {
+            "1": 9.417147997599063,
+            "2": 9.405208718171432,
+            "3": 9.403665421665321,
+            "5": 9.408629196764782
+          }
+        },
+        "tone": {
+          "key": "12/213/24",
+          "policy": {
+            "word2": "12",
+            "word3": "213",
+            "word4": "24"
+          },
+          "maxRelativeRegretPercent": 0.017101902699588886,
+          "top1Wins4096": 1928,
+          "scenarios": {
+            "1": 9.578864277259877,
+            "2": 9.592957197963448,
+            "3": 9.607568656789937,
+            "5": 9.6326136775938
+          }
+        },
+        "mean50": {
+          "1": 9.49800613742947,
+          "2": 9.49908295806744,
+          "3": 9.50561703922763,
+          "5": 9.52062143717929
+        }
+      },
+      "ergonomicsV61": {
+        "shape": {
+          "homeQ5": 0.39082432520452676,
+          "lpQ5": 0.0822111503196779,
+          "lpPeak4": 0.09482955415653908,
+          "rpQ5": 0.05320592971195018,
+          "rpPeak4": 0.08625613758918378,
+          "sfbQ5": 0.08395559392599147,
+          "sfbChar": 0.05099453286765904
+        },
+        "tone": {
+          "homeQ5": 0.40890008868522976,
+          "lpQ5": 0.10106125236642105,
+          "lpPeak4": 0.13233842441671223,
+          "rpQ5": 0.05311613501759324,
+          "rpPeak4": 0.08624329586228076,
+          "sfbQ5": 0.08411935992812944,
+          "sfbChar": 0.05670295171451159
+        }
+      }
+    },
+    {
+      "id": "6757adab6381",
+      "roleKey": "lan4_LRP",
+      "role": "兰系4对严格低右小指 (rp=3.33%, home=41.6%, u399=356)",
+      "finalsString": "SKNMZRYLTYFRLJQCBDEGGEWHCDXQPBJPTKH",
+      "finalMap": {
+        "a": "S",
+        "ai": "K",
+        "an": "N",
+        "ang": "M",
+        "ao": "Z",
+        "e": "R",
+        "ei": "Y",
+        "en": "L",
+        "eng": "T",
+        "er": "Y",
+        "i": "F",
+        "ia": "R",
+        "ian": "L",
+        "iang": "J",
+        "iao": "Q",
+        "ie": "C",
+        "in": "B",
+        "ing": "D",
+        "iong": "E",
+        "iu": "G",
+        "o": "G",
+        "ong": "E",
+        "ou": "W",
+        "u": "H",
+        "ua": "C",
+        "uai": "D",
+        "uan": "X",
+        "uang": "Q",
+        "ui": "P",
+        "un": "B",
+        "uo": "J",
+        "v": "P",
+        "van": "T",
+        "ve": "K",
+        "vn": "H"
+      },
+      "keyGroups": {
+        "B": [
+          "in",
+          "un"
+        ],
+        "C": [
+          "ie",
+          "ua"
+        ],
+        "D": [
+          "ing",
+          "uai"
+        ],
+        "E": [
+          "iong",
+          "ong"
+        ],
+        "F": [
+          "i"
+        ],
+        "G": [
+          "iu",
+          "o"
+        ],
+        "H": [
+          "u",
+          "vn"
+        ],
+        "J": [
+          "iang",
+          "uo"
+        ],
+        "K": [
+          "ai",
+          "ve"
+        ],
+        "L": [
+          "en",
+          "ian"
+        ],
+        "M": [
+          "ang"
+        ],
+        "N": [
+          "an"
+        ],
+        "P": [
+          "ui",
+          "v"
+        ],
+        "Q": [
+          "iao",
+          "uang"
+        ],
+        "R": [
+          "e",
+          "ia"
+        ],
+        "S": [
+          "a"
+        ],
+        "T": [
+          "eng",
+          "van"
+        ],
+        "W": [
+          "ou"
+        ],
+        "X": [
+          "uan"
+        ],
+        "Y": [
+          "ei",
+          "er"
+        ],
+        "Z": [
+          "ao"
+        ]
+      },
+      "memoryAuditR2": {
+        "M": 41,
+        "D": 2,
+        "V": 5,
+        "firstLinks": 6,
+        "finalLinks": 35,
+        "branchCount": 0,
+        "unique399": 356,
+        "coll399": 43,
+        "unique421": 364,
+        "qzEmpty399": true,
+        "zqEmpty399": true,
+        "qz421": [],
+        "zq421": []
+      },
+      "preservedRhymePairs": {
+        "lan4Count": 4,
+        "lan5Count": 4,
+        "he9Count": 4,
+        "he9Pairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er"
+        ],
+        "allNamedPairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "e/ia",
+          "ie/ua",
+          "en/ian",
+          "ai/ve",
+          "u/vn",
+          "eng/van",
+          "iu/o",
+          "iao/uang"
+        ]
+      },
+      "closureCertificate": {
+        "closed1Hop": false,
+        "n1HopEvaluated": null
+      },
+      "minimaxPolicies": {
+        "shape": {
+          "key": "12/231/23",
+          "policy": {
+            "word2": "12",
+            "word3": "231",
+            "word4": "23"
+          },
+          "maxRelativeRegretPercent": 0.015627134556240537,
+          "top1Wins4096": 720,
+          "scenarios": {
+            "1": 9.42111803150783,
+            "2": 9.411675982554684,
+            "3": 9.411425292185362,
+            "5": 9.417691057206985
+          }
+        },
+        "tone": {
+          "key": "12/213/41",
+          "policy": {
+            "word2": "12",
+            "word3": "213",
+            "word4": "41"
+          },
+          "maxRelativeRegretPercent": 0.02779428508348918,
+          "top1Wins4096": 3016,
+          "scenarios": {
+            "1": 9.588784703998053,
+            "2": 9.604939516428985,
+            "3": 9.620486895962152,
+            "5": 9.646305775797456
+          }
+        },
+        "mean50": {
+          "1": 9.504951367752941,
+          "2": 9.508307749491834,
+          "3": 9.515956094073758,
+          "5": 9.531998416502221
+        }
+      },
+      "ergonomicsV61": {
+        "shape": {
+          "homeQ5": 0.416449760787418,
+          "lpQ5": 0.08232991387141053,
+          "lpPeak4": 0.0949190348590548,
+          "rpQ5": 0.033330999199042,
+          "rpPeak4": 0.039643437335654765,
+          "sfbQ5": 0.08746835081356796,
+          "sfbChar": 0.05240548601196273
+        },
+        "tone": {
+          "homeQ5": 0.4348010649493355,
+          "lpQ5": 0.1014801139724096,
+          "lpPeak4": 0.13233842441671223,
+          "rpQ5": 0.03325482303559713,
+          "rpPeak4": 0.03963847037719201,
+          "sfbQ5": 0.08728801867206534,
+          "sfbChar": 0.05788826463907532
+        }
+      }
+    },
+    {
+      "id": "a4d875532e4b",
+      "roleKey": "lan6_5x",
+      "role": "6对高倍抗扰动冠军 (+ang/iang +ian/ua, en/ie, u399=356)",
+      "finalsString": "SKMNZRJLTJPRQNCLBDEGGEWHQDXCFBYFTKH",
+      "finalMap": {
+        "a": "S",
+        "ai": "K",
+        "an": "M",
+        "ang": "N",
+        "ao": "Z",
+        "e": "R",
+        "ei": "J",
+        "en": "L",
+        "eng": "T",
+        "er": "J",
+        "i": "P",
+        "ia": "R",
+        "ian": "Q",
+        "iang": "N",
+        "iao": "C",
+        "ie": "L",
+        "in": "B",
+        "ing": "D",
+        "iong": "E",
+        "iu": "G",
+        "o": "G",
+        "ong": "E",
+        "ou": "W",
+        "u": "H",
+        "ua": "Q",
+        "uai": "D",
+        "uan": "X",
+        "uang": "C",
+        "ui": "F",
+        "un": "B",
+        "uo": "Y",
+        "v": "F",
+        "van": "T",
+        "ve": "K",
+        "vn": "H"
+      },
+      "keyGroups": {
+        "B": [
+          "in",
+          "un"
+        ],
+        "C": [
+          "iao",
+          "uang"
+        ],
+        "D": [
+          "ing",
+          "uai"
+        ],
+        "E": [
+          "iong",
+          "ong"
+        ],
+        "F": [
+          "ui",
+          "v"
+        ],
+        "G": [
+          "iu",
+          "o"
+        ],
+        "H": [
+          "u",
+          "vn"
+        ],
+        "J": [
+          "ei",
+          "er"
+        ],
+        "K": [
+          "ai",
+          "ve"
+        ],
+        "L": [
+          "en",
+          "ie"
+        ],
+        "M": [
+          "an"
+        ],
+        "N": [
+          "ang",
+          "iang"
+        ],
+        "P": [
+          "i"
+        ],
+        "Q": [
+          "ian",
+          "ua"
+        ],
+        "R": [
+          "e",
+          "ia"
+        ],
+        "S": [
+          "a"
+        ],
+        "T": [
+          "eng",
+          "van"
+        ],
+        "W": [
+          "ou"
+        ],
+        "X": [
+          "uan"
+        ],
+        "Y": [
+          "uo"
+        ],
+        "Z": [
+          "ao"
+        ]
+      },
+      "memoryAuditR2": {
+        "M": 41,
+        "D": 2,
+        "V": 5,
+        "firstLinks": 6,
+        "finalLinks": 35,
+        "branchCount": 0,
+        "unique399": 356,
+        "coll399": 43,
+        "unique421": 363,
+        "qzEmpty399": true,
+        "zqEmpty399": true,
+        "qz421": [],
+        "zq421": []
+      },
+      "preservedRhymePairs": {
+        "lan4Count": 4,
+        "lan5Count": 5,
+        "he9Count": 5,
+        "he9Pairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "ian/ua"
+        ],
+        "allNamedPairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "ian/ua",
+          "ang/iang",
+          "e/ia",
+          "ai/ve",
+          "u/vn",
+          "eng/van",
+          "iu/o",
+          "iao/uang"
+        ]
+      },
+      "closureCertificate": {
+        "closed1Hop": false,
+        "n1HopEvaluated": null
+      },
+      "minimaxPolicies": {
+        "shape": {
+          "key": "12/231/21",
+          "policy": {
+            "word2": "12",
+            "word3": "231",
+            "word4": "21"
+          },
+          "maxRelativeRegretPercent": 0.01048406053738398,
+          "top1Wins4096": 3612,
+          "scenarios": {
+            "1": 9.42903472759432,
+            "2": 9.406502956294823,
+            "3": 9.396741513816972,
+            "5": 9.389655979319805
+          }
+        },
+        "tone": {
+          "key": "12/213/24",
+          "policy": {
+            "word2": "12",
+            "word3": "213",
+            "word4": "24"
+          },
+          "maxRelativeRegretPercent": 0.018800234356978942,
+          "top1Wins4096": 1744,
+          "scenarios": {
+            "1": 9.591413631621432,
+            "2": 9.592490209535878,
+            "3": 9.597484303203567,
+            "5": 9.608878347761928
+          }
+        },
+        "mean50": {
+          "1": 9.510224179607876,
+          "2": 9.49949658291535,
+          "3": 9.49711290851027,
+          "5": 9.499267163540868
+        }
+      },
+      "ergonomicsV61": {
+        "shape": {
+          "homeQ5": 0.3846186078552085,
+          "lpQ5": 0.0878562834704696,
+          "lpPeak4": 0.1012766898179644,
+          "rpQ5": 0.05323369902588308,
+          "rpPeak4": 0.08632611995813963,
+          "sfbQ5": 0.08462363947962748,
+          "sfbChar": 0.05185251924000697
+        },
+        "tone": {
+          "homeQ5": 0.40260053231016535,
+          "lpQ5": 0.10655269941253853,
+          "lpPeak4": 0.13233842441671223,
+          "rpQ5": 0.053150497845306614,
+          "rpPeak4": 0.08631299251270991,
+          "sfbQ5": 0.08554057114217586,
+          "sfbChar": 0.058934028109993174
+        }
+      }
+    },
+    {
+      "id": "f129ec45b10e",
+      "roleKey": "he7_C1",
+      "role": "鹤系7对冠军 [C1] (+uan/van, un/vn, iang/uang, u399=353)",
+      "finalsString": "SKNYZRJLGJPRLBQCKDEWBEWHQDTBFXMFTGX",
+      "finalMap": {
+        "a": "S",
+        "ai": "K",
+        "an": "N",
+        "ang": "Y",
+        "ao": "Z",
+        "e": "R",
+        "ei": "J",
+        "en": "L",
+        "eng": "G",
+        "er": "J",
+        "i": "P",
+        "ia": "R",
+        "ian": "L",
+        "iang": "B",
+        "iao": "Q",
+        "ie": "C",
+        "in": "K",
+        "ing": "D",
+        "iong": "E",
+        "iu": "W",
+        "o": "B",
+        "ong": "E",
+        "ou": "W",
+        "u": "H",
+        "ua": "Q",
+        "uai": "D",
+        "uan": "T",
+        "uang": "B",
+        "ui": "F",
+        "un": "X",
+        "uo": "M",
+        "v": "F",
+        "van": "T",
+        "ve": "G",
+        "vn": "X"
+      },
+      "keyGroups": {
+        "B": [
+          "iang",
+          "o",
+          "uang"
+        ],
+        "C": [
+          "ie"
+        ],
+        "D": [
+          "ing",
+          "uai"
+        ],
+        "E": [
+          "iong",
+          "ong"
+        ],
+        "F": [
+          "ui",
+          "v"
+        ],
+        "G": [
+          "eng",
+          "ve"
+        ],
+        "H": [
+          "u"
+        ],
+        "J": [
+          "ei",
+          "er"
+        ],
+        "K": [
+          "ai",
+          "in"
+        ],
+        "L": [
+          "en",
+          "ian"
+        ],
+        "M": [
+          "uo"
+        ],
+        "N": [
+          "an"
+        ],
+        "P": [
+          "i"
+        ],
+        "Q": [
+          "iao",
+          "ua"
+        ],
+        "R": [
+          "e",
+          "ia"
+        ],
+        "S": [
+          "a"
+        ],
+        "T": [
+          "uan",
+          "van"
+        ],
+        "W": [
+          "iu",
+          "ou"
+        ],
+        "X": [
+          "un",
+          "vn"
+        ],
+        "Y": [
+          "ang"
+        ],
+        "Z": [
+          "ao"
+        ]
+      },
+      "memoryAuditR2": {
+        "M": 41,
+        "D": 2,
+        "V": 5,
+        "firstLinks": 6,
+        "finalLinks": 35,
+        "branchCount": 0,
+        "unique399": 353,
+        "coll399": 46,
+        "unique421": 360,
+        "qzEmpty399": true,
+        "zqEmpty399": true,
+        "qz421": [],
+        "zq421": []
+      },
+      "preservedRhymePairs": {
+        "lan4Count": 4,
+        "lan5Count": 4,
+        "he9Count": 7,
+        "he9Pairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "uan/van",
+          "un/vn",
+          "iang/uang"
+        ],
+        "allNamedPairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "uan/van",
+          "un/vn",
+          "iang/uang",
+          "e/ia",
+          "en/ian"
+        ]
+      },
+      "closureCertificate": {
+        "closed1Hop": true,
+        "n1HopEvaluated": 688
+      },
+      "minimaxPolicies": {
+        "shape": {
+          "key": "12/231/24",
+          "policy": {
+            "word2": "12",
+            "word3": "231",
+            "word4": "24"
+          },
+          "maxRelativeRegretPercent": 0.0227693042203274,
+          "top1Wins4096": 1604,
+          "scenarios": {
+            "1": 9.435360895978825,
+            "2": 9.433780010355852,
+            "3": 9.438524918999184,
+            "5": 9.451160427860962
+          }
+        },
+        "tone": {
+          "key": "12/213/21",
+          "policy": {
+            "word2": "12",
+            "word3": "213",
+            "word4": "21"
+          },
+          "maxRelativeRegretPercent": 0.022277241416550297,
+          "top1Wins4096": 2292,
+          "scenarios": {
+            "1": 9.592840544539632,
+            "2": 9.618115145172757,
+            "3": 9.639513648438564,
+            "5": 9.672812857719697
+          }
+        },
+        "mean50": {
+          "1": 9.51410072025923,
+          "2": 9.525947577764304,
+          "3": 9.539019283718874,
+          "5": 9.56198664279033
+        }
+      },
+      "ergonomicsV61": {
+        "shape": {
+          "homeQ5": 0.39906787411742894,
+          "lpQ5": 0.08236727349069867,
+          "lpPeak4": 0.09682852502197832,
+          "rpQ5": 0.05315602374330178,
+          "rpPeak4": 0.08622241983220313,
+          "sfbQ5": 0.07897440287009541,
+          "sfbChar": 0.04307400703327069
+        },
+        "tone": {
+          "homeQ5": 0.41748723805369115,
+          "lpQ5": 0.10151462445689582,
+          "lpPeak4": 0.13233842441671223,
+          "rpQ5": 0.05307178468421559,
+          "rpPeak4": 0.08620903314478141,
+          "sfbQ5": 0.07839632143296307,
+          "sfbChar": 0.04671326558804588
+        }
+      }
+    },
+    {
+      "id": "7976a6eb046f",
+      "roleKey": "he8_C1",
+      "role": "鹤系8零重对冠军 [C1] (+ian/ua, u399=353)",
+      "finalsString": "SLNMZRYEGYPRQBCJLKDEBDWHQKTBFXJFTGX",
+      "finalMap": {
+        "a": "S",
+        "ai": "L",
+        "an": "N",
+        "ang": "M",
+        "ao": "Z",
+        "e": "R",
+        "ei": "Y",
+        "en": "E",
+        "eng": "G",
+        "er": "Y",
+        "i": "P",
+        "ia": "R",
+        "ian": "Q",
+        "iang": "B",
+        "iao": "C",
+        "ie": "J",
+        "in": "L",
+        "ing": "K",
+        "iong": "D",
+        "iu": "E",
+        "o": "B",
+        "ong": "D",
+        "ou": "W",
+        "u": "H",
+        "ua": "Q",
+        "uai": "K",
+        "uan": "T",
+        "uang": "B",
+        "ui": "F",
+        "un": "X",
+        "uo": "J",
+        "v": "F",
+        "van": "T",
+        "ve": "G",
+        "vn": "X"
+      },
+      "keyGroups": {
+        "B": [
+          "iang",
+          "o",
+          "uang"
+        ],
+        "C": [
+          "iao"
+        ],
+        "D": [
+          "iong",
+          "ong"
+        ],
+        "E": [
+          "en",
+          "iu"
+        ],
+        "F": [
+          "ui",
+          "v"
+        ],
+        "G": [
+          "eng",
+          "ve"
+        ],
+        "H": [
+          "u"
+        ],
+        "J": [
+          "ie",
+          "uo"
+        ],
+        "K": [
+          "ing",
+          "uai"
+        ],
+        "L": [
+          "ai",
+          "in"
+        ],
+        "M": [
+          "ang"
+        ],
+        "N": [
+          "an"
+        ],
+        "P": [
+          "i"
+        ],
+        "Q": [
+          "ian",
+          "ua"
+        ],
+        "R": [
+          "e",
+          "ia"
+        ],
+        "S": [
+          "a"
+        ],
+        "T": [
+          "uan",
+          "van"
+        ],
+        "W": [
+          "ou"
+        ],
+        "X": [
+          "un",
+          "vn"
+        ],
+        "Y": [
+          "ei",
+          "er"
+        ],
+        "Z": [
+          "ao"
+        ]
+      },
+      "memoryAuditR2": {
+        "M": 41,
+        "D": 2,
+        "V": 5,
+        "firstLinks": 6,
+        "finalLinks": 35,
+        "branchCount": 0,
+        "unique399": 353,
+        "coll399": 46,
+        "unique421": 361,
+        "qzEmpty399": true,
+        "zqEmpty399": true,
+        "qz421": [],
+        "zq421": []
+      },
+      "preservedRhymePairs": {
+        "lan4Count": 4,
+        "lan5Count": 4,
+        "he9Count": 8,
+        "he9Pairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "uan/van",
+          "un/vn",
+          "iang/uang",
+          "ian/ua"
+        ],
+        "allNamedPairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "uan/van",
+          "un/vn",
+          "iang/uang",
+          "ian/ua",
+          "e/ia"
+        ]
+      },
+      "closureCertificate": {
+        "closed1Hop": true,
+        "n1HopEvaluated": 638
+      },
+      "minimaxPolicies": {
+        "shape": {
+          "key": "12/231/21",
+          "policy": {
+            "word2": "12",
+            "word3": "231",
+            "word4": "21"
+          },
+          "maxRelativeRegretPercent": 0.0072572734834071805,
+          "top1Wins4096": 4088,
+          "scenarios": {
+            "1": 9.447170614735153,
+            "2": 9.43184055754796,
+            "3": 9.425787364350171,
+            "5": 9.42254694790007
+          }
+        },
+        "tone": {
+          "key": "12/213/21",
+          "policy": {
+            "word2": "12",
+            "word3": "213",
+            "word4": "21"
+          },
+          "maxRelativeRegretPercent": 0.021532275551822216,
+          "top1Wins4096": 1140,
+          "scenarios": {
+            "1": 9.600120564882026,
+            "2": 9.611912024746438,
+            "3": 9.622635636106931,
+            "5": 9.640128456533999
+          }
+        },
+        "mean50": {
+          "1": 9.52364558980859,
+          "2": 9.521876291147198,
+          "3": 9.524211500228551,
+          "5": 9.531337702217034
+        }
+      },
+      "ergonomicsV61": {
+        "shape": {
+          "homeQ5": 0.3979207875920023,
+          "lpQ5": 0.08796681108656954,
+          "lpPeak4": 0.10143907630888584,
+          "rpQ5": 0.05318084824102265,
+          "rpPeak4": 0.08630683678467506,
+          "sfbQ5": 0.07963646304787772,
+          "sfbChar": 0.04696741791057072
+        },
+        "tone": {
+          "homeQ5": 0.4160605725659417,
+          "lpQ5": 0.1068110918045717,
+          "lpPeak4": 0.13233842441671223,
+          "rpQ5": 0.053101885296707264,
+          "rpPeak4": 0.08629297944568914,
+          "sfbQ5": 0.07838895780523158,
+          "sfbChar": 0.0469329016898955
+        }
+      }
+    },
+    {
+      "id": "1744f1faf6ed",
+      "roleKey": "he9_C1",
+      "role": "鹤系全9对冠军 [C1] (+o/uo, u399=351)",
+      "finalsString": "SKNMZRYLGYPRQBLCKDEWJEWHQDTBFXJFTGX",
+      "finalMap": {
+        "a": "S",
+        "ai": "K",
+        "an": "N",
+        "ang": "M",
+        "ao": "Z",
+        "e": "R",
+        "ei": "Y",
+        "en": "L",
+        "eng": "G",
+        "er": "Y",
+        "i": "P",
+        "ia": "R",
+        "ian": "Q",
+        "iang": "B",
+        "iao": "L",
+        "ie": "C",
+        "in": "K",
+        "ing": "D",
+        "iong": "E",
+        "iu": "W",
+        "o": "J",
+        "ong": "E",
+        "ou": "W",
+        "u": "H",
+        "ua": "Q",
+        "uai": "D",
+        "uan": "T",
+        "uang": "B",
+        "ui": "F",
+        "un": "X",
+        "uo": "J",
+        "v": "F",
+        "van": "T",
+        "ve": "G",
+        "vn": "X"
+      },
+      "keyGroups": {
+        "B": [
+          "iang",
+          "uang"
+        ],
+        "C": [
+          "ie"
+        ],
+        "D": [
+          "ing",
+          "uai"
+        ],
+        "E": [
+          "iong",
+          "ong"
+        ],
+        "F": [
+          "ui",
+          "v"
+        ],
+        "G": [
+          "eng",
+          "ve"
+        ],
+        "H": [
+          "u"
+        ],
+        "J": [
+          "o",
+          "uo"
+        ],
+        "K": [
+          "ai",
+          "in"
+        ],
+        "L": [
+          "en",
+          "iao"
+        ],
+        "M": [
+          "ang"
+        ],
+        "N": [
+          "an"
+        ],
+        "P": [
+          "i"
+        ],
+        "Q": [
+          "ian",
+          "ua"
+        ],
+        "R": [
+          "e",
+          "ia"
+        ],
+        "S": [
+          "a"
+        ],
+        "T": [
+          "uan",
+          "van"
+        ],
+        "W": [
+          "iu",
+          "ou"
+        ],
+        "X": [
+          "un",
+          "vn"
+        ],
+        "Y": [
+          "ei",
+          "er"
+        ],
+        "Z": [
+          "ao"
+        ]
+      },
+      "memoryAuditR2": {
+        "M": 41,
+        "D": 2,
+        "V": 5,
+        "firstLinks": 6,
+        "finalLinks": 35,
+        "branchCount": 0,
+        "unique399": 351,
+        "coll399": 48,
+        "unique421": 358,
+        "qzEmpty399": true,
+        "zqEmpty399": true,
+        "qz421": [],
+        "zq421": []
+      },
+      "preservedRhymePairs": {
+        "lan4Count": 4,
+        "lan5Count": 4,
+        "he9Count": 9,
+        "he9Pairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "uan/van",
+          "un/vn",
+          "iang/uang",
+          "ian/ua",
+          "o/uo"
+        ],
+        "allNamedPairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "uan/van",
+          "un/vn",
+          "iang/uang",
+          "ian/ua",
+          "o/uo",
+          "e/ia"
+        ]
+      },
+      "closureCertificate": {
+        "closed1Hop": true,
+        "n1HopEvaluated": 560
+      },
+      "minimaxPolicies": {
+        "shape": {
+          "key": "12/231/24",
+          "policy": {
+            "word2": "12",
+            "word3": "231",
+            "word4": "24"
+          },
+          "maxRelativeRegretPercent": 0.020015687207259138,
+          "top1Wins4096": 996,
+          "scenarios": {
+            "1": 9.451354175676446,
+            "2": 9.444449356538218,
+            "3": 9.444735324835055,
+            "5": 9.450470532239033
+          }
+        },
+        "tone": {
+          "key": "12/213/24",
+          "policy": {
+            "word2": "12",
+            "word3": "213",
+            "word4": "24"
+          },
+          "maxRelativeRegretPercent": 0.014219019297741433,
+          "top1Wins4096": 2196,
+          "scenarios": {
+            "1": 9.611886523481921,
+            "2": 9.630280461231326,
+            "3": 9.646295928789224,
+            "5": 9.671628853826737
+          }
+        },
+        "mean50": {
+          "1": 9.531620349579184,
+          "2": 9.537364908884772,
+          "3": 9.54551562681214,
+          "5": 9.561049693032885
+        }
+      },
+      "ergonomicsV61": {
+        "shape": {
+          "homeQ5": 0.39701015586346067,
+          "lpQ5": 0.08789883846172536,
+          "lpPeak4": 0.10126464637066597,
+          "rpQ5": 0.053163878006405624,
+          "rpPeak4": 0.0862619981944082,
+          "sfbQ5": 0.0805724113109138,
+          "sfbChar": 0.04514056403466892
+        },
+        "tone": {
+          "homeQ5": 0.4155297219250138,
+          "lpQ5": 0.10712406634403346,
+          "lpPeak4": 0.13233842441671223,
+          "rpQ5": 0.05308298858701181,
+          "rpPeak4": 0.08624783315078179,
+          "sfbQ5": 0.08052668293487822,
+          "sfbChar": 0.04977518560451253
+        }
+      }
+    }
+  ]
+}
