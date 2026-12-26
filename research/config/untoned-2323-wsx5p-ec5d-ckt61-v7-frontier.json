@@ -1,7 +1,7 @@
 {
   "schema": "untoned-2323-wsx5p-ec5d-ckt61-v7-frontier-v1",
-  "batch": "Batch 2（2.75–4.75h MLP 残差跃迁，16,852 精确评测）",
-  "generatedAt": "2026-12-26 07:38:44",
+  "batch": "Batch 3（4.75–6.75h 12路宏盆地横扫 + 遗传交叉，24,061 精确评测）",
+  "generatedAt": "2026-12-26 09:35:55",
   "baseInitials": {
     "id": "T2323-WSX5P-G9-M14-D1",
     "layoutId": "WSX5P-2323-ec5d877c3915",
@@ -280,7 +280,7 @@
     ],
     "free": []
   },
-  "totalExactEvals": 16852,
+  "totalExactEvals": 24061,
   "auditedCount": 12,
   "closedC1Count": 0,
   "references": {
@@ -1404,8 +1404,8 @@
     {
       "roleKey": "he8_1x",
       "label": "鹤系全8对(无ian/ua) · 1x冠军",
-      "id": "90a817ab6e94",
-      "finals": "SLNYZRE/WEFLPJQCBKDGMDPHQKTJ;XM;T/X",
+      "id": "5037c259e282",
+      "finals": "SLNYZRE/WEFRPJQ/BKDGMDPHXKTJ;CM;TLC",
       "finalMap": {
         "a": "S",
         "ai": "L",
@@ -1418,11 +1418,11 @@
         "eng": "W",
         "er": "E",
         "i": "F",
-        "ia": "L",
+        "ia": "R",
         "ian": "P",
         "iang": "J",
         "iao": "Q",
-        "ie": "C",
+        "ie": "/",
         "in": "B",
         "ing": "K",
         "iong": "D",
@@ -1431,26 +1431,26 @@
         "ong": "D",
         "ou": "P",
         "u": "H",
-        "ua": "Q",
+        "ua": "X",
         "uai": "K",
         "uan": "T",
         "uang": "J",
         "ui": ";",
-        "un": "X",
+        "un": "C",
         "uo": "M",
         "v": ";",
         "van": "T",
-        "ve": "/",
-        "vn": "X"
+        "ve": "L",
+        "vn": "C"
       },
-      "keyGroupsStr": "B:[in] · C:[ie] · D:[iong,ong] · E:[ei,er] · F:[i] · G:[iu] · H:[u] · J:[iang,uang] · K:[ing,uai] · L:[ai,ia] · M:[o,uo] · N:[an] · P:[ian,ou] · Q:[iao,ua] · R:[e] · S:[a] · T:[uan,van] · W:[eng] · X:[un,vn] · Y:[ang] · Z:[ao] · ;:[ui,v] · /:[en,ve]",
+      "keyGroupsStr": "B:[in] · C:[un,vn] · D:[iong,ong] · E:[ei,er] · F:[i] · G:[iu] · H:[u] · J:[iang,uang] · K:[ing,uai] · L:[ai,ve] · M:[o,uo] · N:[an] · P:[ian,ou] · Q:[iao] · R:[e,ia] · S:[a] · T:[uan,van] · W:[eng] · X:[ua] · Y:[ang] · Z:[ao] · ;:[ui,v] · /:[en,ie]",
       "closedC1": false,
       "stats": {
         "M": 40,
         "D": 1,
         "V": 5,
-        "unique399": 378,
-        "coll399": 21,
+        "unique399": 373,
+        "coll399": 26,
         "qzEmpty": true,
         "zqEmpty": true,
         "xh9Count": 8,
@@ -1487,38 +1487,38 @@
       },
       "ext421": {
         "total421": 421,
-        "unique421": 390,
+        "unique421": 384,
         "qz421": [],
         "zq421": []
       },
       "fixedPolicy": {
         "mean": {
-          "1": 9.313866347010725,
-          "2": 9.29596772320203,
-          "3": 9.291310843741215,
-          "5": 9.292898725922477
+          "1": 9.310837025460273,
+          "2": 9.298404935442015,
+          "3": 9.297946980305062,
+          "5": 9.305421067335164
         },
         "shape": {
-          "1": 9.254344467170442,
-          "2": 9.222601904949569,
-          "3": 9.209373649865206,
-          "5": 9.200349832026422
+          "1": 9.25287250677429,
+          "2": 9.226716468197997,
+          "3": 9.21776243146217,
+          "5": 9.214712638356813
         },
         "tone": {
-          "1": 9.373388226851008,
-          "2": 9.369333541454493,
-          "3": 9.373248037617223,
-          "5": 9.38544761981853
+          "1": 9.368801544146255,
+          "2": 9.370093402686035,
+          "3": 9.378131529147954,
+          "5": 9.396129496313515
         },
         "shapeErgo": {
-          "rpQ5": 0.08570855230437663,
-          "rpPeak4": 0.1133971985776495,
-          "keyP_Q5": 0.030194360228197298,
-          "keySemi_Q5": 0.03346702623757795,
-          "keySlash_Q5": 0.02204716583860141,
-          "lpQ5": 0.08221714351191498,
-          "homeQ5": 0.4301911870233962,
-          "sfbQ5": 0.07480523995143895
+          "rpQ5": 0.08770512610722801,
+          "rpPeak4": 0.11576214950938496,
+          "keyP_Q5": 0.030189804767259167,
+          "keySemi_Q5": 0.033474429291153684,
+          "keySlash_Q5": 0.024040892048815134,
+          "lpQ5": 0.08009054483369689,
+          "homeQ5": 0.42965715690414225,
+          "sfbQ5": 0.07433736175330774
         }
       }
     },
@@ -2008,9 +2008,9 @@
     },
     {
       "roleKey": "he8_rp65_5x",
-      "label": "鹤系全8对(无ian/ua) · RP≤6.5% 5x / 鹤系7零重核心 · RP≤6.5% 5x",
-      "id": "4114ff4ae28d",
-      "finals": "SKNYZRELWEFRJGC/BQDLMDTHCQ;GPXMP;KX",
+      "label": "鹤系全8对(无ian/ua) · RP≤6.5% 5x",
+      "id": "fbe9cc230375",
+      "finals": "SKNYZRELXEFRGJQ/BTDLMDWHQT;JPCMP;KC",
       "finalMap": {
         "a": "S",
         "ai": "K",
@@ -2020,35 +2020,35 @@
         "e": "R",
         "ei": "E",
         "en": "L",
-        "eng": "W",
+        "eng": "X",
         "er": "E",
         "i": "F",
         "ia": "R",
-        "ian": "J",
-        "iang": "G",
-        "iao": "C",
+        "ian": "G",
+        "iang": "J",
+        "iao": "Q",
         "ie": "/",
         "in": "B",
-        "ing": "Q",
+        "ing": "T",
         "iong": "D",
         "iu": "L",
         "o": "M",
         "ong": "D",
-        "ou": "T",
+        "ou": "W",
         "u": "H",
-        "ua": "C",
-        "uai": "Q",
+        "ua": "Q",
+        "uai": "T",
         "uan": ";",
-        "uang": "G",
+        "uang": "J",
         "ui": "P",
-        "un": "X",
+        "un": "C",
         "uo": "M",
         "v": "P",
         "van": ";",
         "ve": "K",
-        "vn": "X"
+        "vn": "C"
       },
-      "keyGroupsStr": "B:[in] · C:[iao,ua] · D:[iong,ong] · E:[ei,er] · F:[i] · G:[iang,uang] · H:[u] · J:[ian] · K:[ai,ve] · L:[en,iu] · M:[o,uo] · N:[an] · P:[ui,v] · Q:[ing,uai] · R:[e,ia] · S:[a] · T:[ou] · W:[eng] · X:[un,vn] · Y:[ang] · Z:[ao] · ;:[uan,van] · /:[ie]",
+      "keyGroupsStr": "B:[in] · C:[un,vn] · D:[iong,ong] · E:[ei,er] · F:[i] · G:[ian] · H:[u] · J:[iang,uang] · K:[ai,ve] · L:[en,iu] · M:[o,uo] · N:[an] · P:[ui,v] · Q:[iao,ua] · R:[e,ia] · S:[a] · T:[ing,uai] · W:[ou] · X:[eng] · Y:[ang] · Z:[ao] · ;:[uan,van] · /:[ie]",
       "closedC1": false,
       "stats": {
         "M": 40,
@@ -2098,32 +2098,32 @@
       },
       "fixedPolicy": {
         "mean": {
-          "1": 9.345601644527504,
-          "2": 9.310919312082984,
-          "3": 9.293970596959099,
-          "5": 9.278469457675287
+          "1": 9.349269860213148,
+          "2": 9.313213029927784,
+          "3": 9.295259830873807,
+          "5": 9.27835550971704
         },
         "shape": {
-          "1": 9.280421639293664,
-          "2": 9.23433359195603,
-          "3": 9.21018702440923,
-          "5": 9.185610313415868
+          "1": 9.282097733838256,
+          "2": 9.235037646642827,
+          "3": 9.210120616072846,
+          "5": 9.184399834810732
         },
         "tone": {
-          "1": 9.410781649761343,
-          "2": 9.387505032209937,
-          "3": 9.377754169508968,
-          "5": 9.371328601934707
+          "1": 9.41644198658804,
+          "2": 9.391388413212743,
+          "3": 9.380399045674768,
+          "5": 9.372311184623348
         },
         "shapeErgo": {
-          "rpQ5": 0.0643511521809372,
+          "rpQ5": 0.06435285041473533,
           "rpPeak4": 0.07594476064062096,
-          "keyP_Q5": 0.022880238571433772,
-          "keySemi_Q5": 0.02624301251535277,
-          "keySlash_Q5": 0.015227901094150594,
-          "lpQ5": 0.08493434702063576,
-          "homeQ5": 0.4321657673517012,
-          "sfbQ5": 0.07733158733301038
+          "keyP_Q5": 0.02288066853119461,
+          "keySemi_Q5": 0.02624402802250088,
+          "keySlash_Q5": 0.01522815386103977,
+          "lpQ5": 0.08228303050041251,
+          "homeQ5": 0.4321956664647417,
+          "sfbQ5": 0.07690406362492234
         }
       }
     },
@@ -3582,25 +3582,25 @@
     {
       "roleKey": "he7_1x",
       "label": "鹤系7零重核心 · 1x冠军",
-      "id": "512ed9b0208e",
-      "finals": "SLNYZRE/WEFLPJQCBKDGJDPHQKTJ;XM;T/X",
+      "id": "85392b500249",
+      "finals": "SHNYZRELWEFRPJQLBKDGJDPMXKTJ;C/;T/C",
       "finalMap": {
         "a": "S",
-        "ai": "L",
+        "ai": "H",
         "an": "N",
         "ang": "Y",
         "ao": "Z",
         "e": "R",
         "ei": "E",
-        "en": "/",
+        "en": "L",
         "eng": "W",
         "er": "E",
         "i": "F",
-        "ia": "L",
+        "ia": "R",
         "ian": "P",
         "iang": "J",
         "iao": "Q",
-        "ie": "C",
+        "ie": "L",
         "in": "B",
         "ing": "K",
         "iong": "D",
@@ -3608,27 +3608,27 @@
         "o": "J",
         "ong": "D",
         "ou": "P",
-        "u": "H",
-        "ua": "Q",
+        "u": "M",
+        "ua": "X",
         "uai": "K",
         "uan": "T",
         "uang": "J",
         "ui": ";",
-        "un": "X",
-        "uo": "M",
+        "un": "C",
+        "uo": "/",
         "v": ";",
         "van": "T",
         "ve": "/",
-        "vn": "X"
+        "vn": "C"
       },
-      "keyGroupsStr": "B:[in] · C:[ie] · D:[iong,ong] · E:[ei,er] · F:[i] · G:[iu] · H:[u] · J:[iang,o,uang] · K:[ing,uai] · L:[ai,ia] · M:[uo] · N:[an] · P:[ian,ou] · Q:[iao,ua] · R:[e] · S:[a] · T:[uan,van] · W:[eng] · X:[un,vn] · Y:[ang] · Z:[ao] · ;:[ui,v] · /:[en,ve]",
+      "keyGroupsStr": "B:[in] · C:[un,vn] · D:[iong,ong] · E:[ei,er] · F:[i] · G:[iu] · H:[ai] · J:[iang,o,uang] · K:[ing,uai] · L:[en,ie] · M:[u] · N:[an] · P:[ian,ou] · Q:[iao] · R:[e,ia] · S:[a] · T:[uan,van] · W:[eng] · X:[ua] · Y:[ang] · Z:[ao] · ;:[ui,v] · /:[uo,ve]",
       "closedC1": false,
       "stats": {
         "M": 40,
         "D": 1,
         "V": 5,
-        "unique399": 378,
-        "coll399": 21,
+        "unique399": 373,
+        "coll399": 26,
         "qzEmpty": true,
         "zqEmpty": true,
         "xh9Count": 7,
@@ -3663,38 +3663,38 @@
       },
       "ext421": {
         "total421": 421,
-        "unique421": 390,
+        "unique421": 384,
         "qz421": [],
         "zq421": []
       },
       "fixedPolicy": {
         "mean": {
-          "1": 9.313479996743402,
-          "2": 9.295908831196973,
-          "3": 9.291380463787226,
-          "5": 9.29305691736726
+          "1": 9.307968693610775,
+          "2": 9.294818426754617,
+          "3": 9.293758610423984,
+          "5": 9.300320855207824
         },
         "shape": {
-          "1": 9.253731343320899,
-          "2": 9.222325334749637,
-          "3": 9.20922886756999,
-          "5": 9.200295650704525
+          "1": 9.250860700817626,
+          "2": 9.22421088606141,
+          "3": 9.214727231871798,
+          "5": 9.21079673951961
         },
         "tone": {
-          "1": 9.373228650165904,
-          "2": 9.36949232764431,
-          "3": 9.373532060004461,
-          "5": 9.385818184029993
+          "1": 9.365076686403926,
+          "2": 9.365425967447823,
+          "3": 9.37278998897617,
+          "5": 9.389844970896037
         },
         "shapeErgo": {
-          "rpQ5": 0.08570351366472644,
-          "rpPeak4": 0.1133971985776495,
-          "keyP_Q5": 0.030193084542657803,
-          "keySemi_Q5": 0.033464013239846324,
-          "keySlash_Q5": 0.02204641588222234,
-          "lpQ5": 0.08221655465426518,
-          "homeQ5": 0.43292351926389155,
-          "sfbQ5": 0.07580801504085434
+          "rpQ5": 0.08943087843121168,
+          "rpPeak4": 0.1147156339304301,
+          "keyP_Q5": 0.03018875552228928,
+          "keySemi_Q5": 0.03347160024495319,
+          "keySlash_Q5": 0.02577052266396922,
+          "lpQ5": 0.0800737904536534,
+          "homeQ5": 0.4269175932483634,
+          "sfbQ5": 0.07564634884507168
         }
       }
     },
@@ -3820,8 +3820,8 @@
     {
       "roleKey": "he7_rp75_1x",
       "label": "鹤系7零重核心 · RP≤7.5% 1x",
-      "id": "8b23df26fd90",
-      "finals": "SKNYZRELWEFRLJQCBPDGJD/HQPTJ;XM;TKX",
+      "id": "af92925f3f2e",
+      "finals": "SKNYZRE/WEFRLJQCBPD/JDLHXPTJ;GM;TKG",
       "finalMap": {
         "a": "S",
         "ai": "K",
@@ -3830,7 +3830,7 @@
         "ao": "Z",
         "e": "R",
         "ei": "E",
-        "en": "L",
+        "en": "/",
         "eng": "W",
         "er": "E",
         "i": "F",
@@ -3842,31 +3842,31 @@
         "in": "B",
         "ing": "P",
         "iong": "D",
-        "iu": "G",
+        "iu": "/",
         "o": "J",
         "ong": "D",
-        "ou": "/",
+        "ou": "L",
         "u": "H",
-        "ua": "Q",
+        "ua": "X",
         "uai": "P",
         "uan": "T",
         "uang": "J",
         "ui": ";",
-        "un": "X",
+        "un": "G",
         "uo": "M",
         "v": ";",
         "van": "T",
         "ve": "K",
-        "vn": "X"
+        "vn": "G"
       },
-      "keyGroupsStr": "B:[in] · C:[ie] · D:[iong,ong] · E:[ei,er] · F:[i] · G:[iu] · H:[u] · J:[iang,o,uang] · K:[ai,ve] · L:[en,ian] · M:[uo] · N:[an] · P:[ing,uai] · Q:[iao,ua] · R:[e,ia] · S:[a] · T:[uan,van] · W:[eng] · X:[un,vn] · Y:[ang] · Z:[ao] · ;:[ui,v] · /:[ou]",
+      "keyGroupsStr": "B:[in] · C:[ie] · D:[iong,ong] · E:[ei,er] · F:[i] · G:[un,vn] · H:[u] · J:[iang,o,uang] · K:[ai,ve] · L:[ian,ou] · M:[uo] · N:[an] · P:[ing,uai] · Q:[iao] · R:[e,ia] · S:[a] · T:[uan,van] · W:[eng] · X:[ua] · Y:[ang] · Z:[ao] · ;:[ui,v] · /:[en,iu]",
       "closedC1": false,
       "stats": {
         "M": 40,
         "D": 1,
         "V": 5,
-        "unique399": 378,
-        "coll399": 21,
+        "unique399": 375,
+        "coll399": 24,
         "qzEmpty": true,
         "zqEmpty": true,
         "xh9Count": 7,
@@ -3901,38 +3901,38 @@
       },
       "ext421": {
         "total421": 421,
-        "unique421": 390,
+        "unique421": 386,
         "qz421": [],
         "zq421": []
       },
       "fixedPolicy": {
         "mean": {
-          "1": 9.31784585979303,
-          "2": 9.296751398274399,
-          "3": 9.289585261980651,
-          "5": 9.28760466428384
+          "1": 9.316838432645026,
+          "2": 9.29898677652312,
+          "3": 9.294654190499603,
+          "5": 9.297002081633373
         },
         "shape": {
-          "1": 9.254821422440772,
-          "2": 9.220467603255214,
-          "3": 9.20506056159216,
-          "5": 9.192836225373508
+          "1": 9.255267342587224,
+          "2": 9.224030924613809,
+          "3": 9.211410103551096,
+          "5": 9.203473511761006
         },
         "tone": {
-          "1": 9.380870297145288,
-          "2": 9.373035193293584,
-          "3": 9.374109962369143,
-          "5": 9.382373103194174
+          "1": 9.378409522702828,
+          "2": 9.373942628432433,
+          "3": 9.377898277448113,
+          "5": 9.390530651505738
         },
         "shapeErgo": {
-          "rpQ5": 0.07318005226113385,
-          "rpPeak4": 0.09288239613371733,
-          "keyP_Q5": 0.018599652516627437,
-          "keySemi_Q5": 0.03345617560853322,
-          "keySlash_Q5": 0.02112422413597319,
-          "lpQ5": 0.08227650270127491,
-          "homeQ5": 0.44200490071769855,
-          "sfbQ5": 0.07486238557524354
+          "rpQ5": 0.07399130698309965,
+          "rpPeak4": 0.09567785548182677,
+          "keyP_Q5": 0.018601169599019418,
+          "keySemi_Q5": 0.03346297099853453,
+          "keySlash_Q5": 0.021927166385545687,
+          "lpQ5": 0.08013844721661066,
+          "homeQ5": 0.4440121813542316,
+          "sfbQ5": 0.07506407850537009
         }
       }
     },
@@ -4171,6 +4171,125 @@
           "lpQ5": 0.08227034557087727,
           "homeQ5": 0.43485386853421176,
           "sfbQ5": 0.07535142937206227
+        }
+      }
+    },
+    {
+      "roleKey": "he7_rp65_5x",
+      "label": "鹤系7零重核心 · RP≤6.5% 5x",
+      "id": "3b2f4ad5b21b",
+      "finals": "SKNYZRELXEFRGJQ/BTDLJDWHQT;JPCMP;KC",
+      "finalMap": {
+        "a": "S",
+        "ai": "K",
+        "an": "N",
+        "ang": "Y",
+        "ao": "Z",
+        "e": "R",
+        "ei": "E",
+        "en": "L",
+        "eng": "X",
+        "er": "E",
+        "i": "F",
+        "ia": "R",
+        "ian": "G",
+        "iang": "J",
+        "iao": "Q",
+        "ie": "/",
+        "in": "B",
+        "ing": "T",
+        "iong": "D",
+        "iu": "L",
+        "o": "J",
+        "ong": "D",
+        "ou": "W",
+        "u": "H",
+        "ua": "Q",
+        "uai": "T",
+        "uan": ";",
+        "uang": "J",
+        "ui": "P",
+        "un": "C",
+        "uo": "M",
+        "v": "P",
+        "van": ";",
+        "ve": "K",
+        "vn": "C"
+      },
+      "keyGroupsStr": "B:[in] · C:[un,vn] · D:[iong,ong] · E:[ei,er] · F:[i] · G:[ian] · H:[u] · J:[iang,o,uang] · K:[ai,ve] · L:[en,iu] · M:[uo] · N:[an] · P:[ui,v] · Q:[iao,ua] · R:[e,ia] · S:[a] · T:[ing,uai] · W:[ou] · X:[eng] · Y:[ang] · Z:[ao] · ;:[uan,van] · /:[ie]",
+      "closedC1": false,
+      "stats": {
+        "M": 40,
+        "D": 1,
+        "V": 5,
+        "unique399": 380,
+        "coll399": 19,
+        "qzEmpty": true,
+        "zqEmpty": true,
+        "xh9Count": 7,
+        "xh9Pairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "uan/van",
+          "un/vn",
+          "iang/uang"
+        ],
+        "he8Count": 7,
+        "xh8Count": 7,
+        "he7Count": 7,
+        "lan5Count": 4,
+        "lan4Count": 4,
+        "desiredCount": 7,
+        "desiredPairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "uan/van",
+          "un/vn",
+          "iang/uang"
+        ],
+        "ianUaPaired": false,
+        "maxBucket": 3,
+        "tripleBuckets": 1,
+        "singletonBuckets": 12
+      },
+      "ext421": {
+        "total421": 421,
+        "unique421": 392,
+        "qz421": [],
+        "zq421": []
+      },
+      "fixedPolicy": {
+        "mean": {
+          "1": 9.34728435892297,
+          "2": 9.311422249374907,
+          "3": 9.293560724903333,
+          "5": 9.276731402555765
+        },
+        "shape": {
+          "1": 9.279655783106572,
+          "2": 9.232805936157021,
+          "3": 9.207993646180745,
+          "5": 9.182364980684149
+        },
+        "tone": {
+          "1": 9.414912934739368,
+          "2": 9.390038562592792,
+          "3": 9.379127803625924,
+          "5": 9.371097824427382
+        },
+        "shapeErgo": {
+          "rpQ5": 0.06435230305612896,
+          "rpPeak4": 0.07594476064062096,
+          "keyP_Q5": 0.022880529950643602,
+          "keySemi_Q5": 0.026243700713871193,
+          "keySlash_Q5": 0.015228072391614094,
+          "lpQ5": 0.0822910429200194,
+          "homeQ5": 0.4349704975190014,
+          "sfbQ5": 0.0778935669410947
         }
       }
     },
@@ -4534,25 +4653,25 @@
     {
       "roleKey": "he7_b2",
       "label": "鹤系7零重核心 · 无三韵桶(b≤2)",
-      "id": "5164e5ed639a",
-      "finals": "SLNYZRE/WEFLPJQCBKDGGDPHQKTJ;XM;T/X",
+      "id": "5530689f9319",
+      "finals": "SHNYZRELWEFRPJQLBKDGGDPMXKTJ;C/;T/C",
       "finalMap": {
         "a": "S",
-        "ai": "L",
+        "ai": "H",
         "an": "N",
         "ang": "Y",
         "ao": "Z",
         "e": "R",
         "ei": "E",
-        "en": "/",
+        "en": "L",
         "eng": "W",
         "er": "E",
         "i": "F",
-        "ia": "L",
+        "ia": "R",
         "ian": "P",
         "iang": "J",
         "iao": "Q",
-        "ie": "C",
+        "ie": "L",
         "in": "B",
         "ing": "K",
         "iong": "D",
@@ -4560,27 +4679,27 @@
         "o": "G",
         "ong": "D",
         "ou": "P",
-        "u": "H",
-        "ua": "Q",
+        "u": "M",
+        "ua": "X",
         "uai": "K",
         "uan": "T",
         "uang": "J",
         "ui": ";",
-        "un": "X",
-        "uo": "M",
+        "un": "C",
+        "uo": "/",
         "v": ";",
         "van": "T",
         "ve": "/",
-        "vn": "X"
+        "vn": "C"
       },
-      "keyGroupsStr": "B:[in] · C:[ie] · D:[iong,ong] · E:[ei,er] · F:[i] · G:[iu,o] · H:[u] · J:[iang,uang] · K:[ing,uai] · L:[ai,ia] · M:[uo] · N:[an] · P:[ian,ou] · Q:[iao,ua] · R:[e] · S:[a] · T:[uan,van] · W:[eng] · X:[un,vn] · Y:[ang] · Z:[ao] · ;:[ui,v] · /:[en,ve]",
+      "keyGroupsStr": "B:[in] · C:[un,vn] · D:[iong,ong] · E:[ei,er] · F:[i] · G:[iu,o] · H:[ai] · J:[iang,uang] · K:[ing,uai] · L:[en,ie] · M:[u] · N:[an] · P:[ian,ou] · Q:[iao] · R:[e,ia] · S:[a] · T:[uan,van] · W:[eng] · X:[ua] · Y:[ang] · Z:[ao] · ;:[ui,v] · /:[uo,ve]",
       "closedC1": false,
       "stats": {
         "M": 40,
         "D": 1,
         "V": 5,
-        "unique399": 377,
-        "coll399": 22,
+        "unique399": 372,
+        "coll399": 27,
         "qzEmpty": true,
         "zqEmpty": true,
         "xh9Count": 7,
@@ -4615,38 +4734,38 @@
       },
       "ext421": {
         "total421": 421,
-        "unique421": 390,
+        "unique421": 384,
         "qz421": [],
         "zq421": []
       },
       "fixedPolicy": {
         "mean": {
-          "1": 9.313679041158395,
-          "2": 9.296273914453245,
-          "3": 9.291840790121839,
-          "5": 9.29357892754345
+          "1": 9.308686564057101,
+          "2": 9.295735771653643,
+          "3": 9.294754401735638,
+          "5": 9.30131717847386
         },
         "shape": {
-          "1": 9.253560035914468,
-          "2": 9.222523312062279,
-          "3": 9.209634766341184,
-          "5": 9.20088517904852
+          "1": 9.251078872904417,
+          "2": 9.224824987597918,
+          "3": 9.215529583008637,
+          "5": 9.21171913327744
         },
         "tone": {
-          "1": 9.373798046402323,
-          "2": 9.370024516844211,
-          "3": 9.374046813902494,
-          "5": 9.38627267603838
+          "1": 9.366294255209786,
+          "2": 9.366646555709368,
+          "3": 9.373979220462639,
+          "5": 9.390915223670282
         },
         "shapeErgo": {
-          "rpQ5": 0.08571032028957498,
-          "rpPeak4": 0.11339676831217067,
-          "keyP_Q5": 0.03019477981043129,
-          "keySemi_Q5": 0.03346812655871034,
-          "keySlash_Q5": 0.02204741392043336,
-          "lpQ5": 0.08221362508844936,
-          "homeQ5": 0.4329690591056931,
-          "sfbQ5": 0.07500238260529421
+          "rpQ5": 0.0894360436955597,
+          "rpPeak4": 0.11471556892612025,
+          "keyP_Q5": 0.030190034753549186,
+          "keySemi_Q5": 0.03347473088833425,
+          "keySlash_Q5": 0.02577127805367628,
+          "lpQ5": 0.08007037847772146,
+          "homeQ5": 0.42695112165258203,
+          "sfbQ5": 0.07484447836935054
         }
       }
     },
@@ -5485,7 +5604,7 @@
     },
     {
       "roleKey": "he7u_rp55_5x",
-      "label": "鹤系高速度7对(含o/uo,释iang/uang) · RP≤5.5% 5x / 鹤系高速度6对(lan4+o/uo+un/vn) · RP≤5.5% 5x",
+      "label": "鹤系高速度7对(含o/uo,释iang/uang) · RP≤5.5% 5x",
       "id": "44054d73d57a",
       "finals": "SKNYZREJXEFRQJP;BGDCMDWHPGTQL/MLTK/",
       "finalMap": {
@@ -5958,7 +6077,7 @@
     },
     {
       "roleKey": "he6_rp75_1x",
-      "label": "鹤系高速度6对(lan4+o/uo+un/vn) · RP≤7.5% 1x / 兰鹤4核心对 · RP≤7.5% 1x",
+      "label": "鹤系高速度6对(lan4+o/uo+un/vn) · RP≤7.5% 1x",
       "id": "0668a5477e47",
       "finals": "SKNYZRE/WEFRLJQCBPDGJDLHXPMQ;TJ;K/T",
       "finalMap": {
@@ -6422,6 +6541,123 @@
           "lpQ5": 0.08490287383923377,
           "homeQ5": 0.44087739842509965,
           "sfbQ5": 0.07707750317647416
+        }
+      }
+    },
+    {
+      "roleKey": "he6_rp55_5x",
+      "label": "鹤系高速度6对(lan4+o/uo+un/vn) · RP≤5.5% 5x",
+      "id": "a37683a3e887",
+      "finals": "SKNYZREJWEFRLJPCBQDGMDGHXQ;PT/MTK;/",
+      "finalMap": {
+        "a": "S",
+        "ai": "K",
+        "an": "N",
+        "ang": "Y",
+        "ao": "Z",
+        "e": "R",
+        "ei": "E",
+        "en": "J",
+        "eng": "W",
+        "er": "E",
+        "i": "F",
+        "ia": "R",
+        "ian": "L",
+        "iang": "J",
+        "iao": "P",
+        "ie": "C",
+        "in": "B",
+        "ing": "Q",
+        "iong": "D",
+        "iu": "G",
+        "o": "M",
+        "ong": "D",
+        "ou": "G",
+        "u": "H",
+        "ua": "X",
+        "uai": "Q",
+        "uan": ";",
+        "uang": "P",
+        "ui": "T",
+        "un": "/",
+        "uo": "M",
+        "v": "T",
+        "van": "K",
+        "ve": ";",
+        "vn": "/"
+      },
+      "keyGroupsStr": "B:[in] · C:[ie] · D:[iong,ong] · E:[ei,er] · F:[i] · G:[iu,ou] · H:[u] · J:[en,iang] · K:[ai,van] · L:[ian] · M:[o,uo] · N:[an] · P:[iao,uang] · Q:[ing,uai] · R:[e,ia] · S:[a] · T:[ui,v] · W:[eng] · X:[ua] · Y:[ang] · Z:[ao] · ;:[uan,ve] · /:[un,vn]",
+      "closedC1": false,
+      "stats": {
+        "M": 40,
+        "D": 1,
+        "V": 5,
+        "unique399": 378,
+        "coll399": 21,
+        "qzEmpty": true,
+        "zqEmpty": true,
+        "xh9Count": 6,
+        "xh9Pairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "un/vn",
+          "o/uo"
+        ],
+        "he8Count": 6,
+        "xh8Count": 5,
+        "he7Count": 5,
+        "lan5Count": 4,
+        "lan4Count": 4,
+        "desiredCount": 6,
+        "desiredPairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "un/vn",
+          "o/uo"
+        ],
+        "ianUaPaired": false,
+        "maxBucket": 2,
+        "tripleBuckets": 0,
+        "singletonBuckets": 11
+      },
+      "ext421": {
+        "total421": 421,
+        "unique421": 389,
+        "qz421": [],
+        "zq421": []
+      },
+      "fixedPolicy": {
+        "mean": {
+          "1": 9.366444289970332,
+          "2": 9.330165911535335,
+          "3": 9.312908600617781,
+          "5": 9.297910514318026
+        },
+        "shape": {
+          "1": 9.298533527105816,
+          "2": 9.251060638006951,
+          "3": 9.226707563039046,
+          "5": 9.202719055227483
+        },
+        "tone": {
+          "1": 9.434355052834846,
+          "2": 9.409271185063718,
+          "3": 9.399109638196517,
+          "5": 9.393101973408571
+        },
+        "shapeErgo": {
+          "rpQ5": 0.05464476568770618,
+          "rpPeak4": 0.06408868303686027,
+          "keyP_Q5": 0.01575822757621103,
+          "keySemi_Q5": 0.025676184222353175,
+          "keySlash_Q5": 0.013210353889141957,
+          "lpQ5": 0.08490573705033812,
+          "homeQ5": 0.4409470499499117,
+          "sfbQ5": 0.07861193496447713
         }
       }
     },
@@ -7589,53 +7825,53 @@
     {
       "roleKey": "lan4_1x",
       "label": "兰鹤4核心对 · 1x冠军",
-      "id": "a71330ddb606",
-      "finals": "SKNY;RE/WEFRP;QCBTDGJDPHXTMQLZJLK/W",
+      "id": "e78635189632",
+      "finals": "SLNYZREJWEFRPJQCBKDGGDPHXKMQ;T/;L/T",
       "finalMap": {
         "a": "S",
-        "ai": "K",
+        "ai": "L",
         "an": "N",
         "ang": "Y",
-        "ao": ";",
+        "ao": "Z",
         "e": "R",
         "ei": "E",
-        "en": "/",
+        "en": "J",
         "eng": "W",
         "er": "E",
         "i": "F",
         "ia": "R",
         "ian": "P",
-        "iang": ";",
+        "iang": "J",
         "iao": "Q",
         "ie": "C",
         "in": "B",
-        "ing": "T",
+        "ing": "K",
         "iong": "D",
         "iu": "G",
-        "o": "J",
+        "o": "G",
         "ong": "D",
         "ou": "P",
         "u": "H",
         "ua": "X",
-        "uai": "T",
+        "uai": "K",
         "uan": "M",
         "uang": "Q",
-        "ui": "L",
-        "un": "Z",
-        "uo": "J",
-        "v": "L",
-        "van": "K",
+        "ui": ";",
+        "un": "T",
+        "uo": "/",
+        "v": ";",
+        "van": "L",
         "ve": "/",
-        "vn": "W"
+        "vn": "T"
       },
-      "keyGroupsStr": "B:[in] · C:[ie] · D:[iong,ong] · E:[ei,er] · F:[i] · G:[iu] · H:[u] · J:[o,uo] · K:[ai,van] · L:[ui,v] · M:[uan] · N:[an] · P:[ian,ou] · Q:[iao,uang] · R:[e,ia] · S:[a] · T:[ing,uai] · W:[eng,vn] · X:[ua] · Y:[ang] · Z:[un] · ;:[ao,iang] · /:[en,ve]",
+      "keyGroupsStr": "B:[in] · C:[ie] · D:[iong,ong] · E:[ei,er] · F:[i] · G:[iu,o] · H:[u] · J:[en,iang] · K:[ing,uai] · L:[ai,van] · M:[uan] · N:[an] · P:[ian,ou] · Q:[iao,uang] · R:[e,ia] · S:[a] · T:[un,vn] · W:[eng] · X:[ua] · Y:[ang] · Z:[ao] · ;:[ui,v] · /:[uo,ve]",
       "closedC1": false,
       "stats": {
         "M": 40,
         "D": 1,
         "V": 5,
-        "unique399": 376,
-        "coll399": 23,
+        "unique399": 375,
+        "coll399": 24,
         "qzEmpty": true,
         "zqEmpty": true,
         "xh9Count": 5,
@@ -7644,11 +7880,11 @@
           "iong/ong",
           "ui/v",
           "ei/er",
-          "o/uo"
+          "un/vn"
         ],
         "he8Count": 5,
-        "xh8Count": 4,
-        "he7Count": 4,
+        "xh8Count": 5,
+        "he7Count": 5,
         "lan5Count": 4,
         "lan4Count": 4,
         "desiredCount": 5,
@@ -7657,7 +7893,7 @@
           "iong/ong",
           "ui/v",
           "ei/er",
-          "o/uo"
+          "un/vn"
         ],
         "ianUaPaired": false,
         "maxBucket": 2,
@@ -7666,38 +7902,38 @@
       },
       "ext421": {
         "total421": 421,
-        "unique421": 388,
+        "unique421": 387,
         "qz421": [],
         "zq421": []
       },
       "fixedPolicy": {
         "mean": {
-          "1": 9.287500896350952,
-          "2": 9.27945575817968,
-          "3": 9.282452466990197,
-          "5": 9.295084335443907
+          "1": 9.287377817983552,
+          "2": 9.273976975418863,
+          "3": 9.272525873473885,
+          "5": 9.278472693248395
         },
         "shape": {
-          "1": 9.2291981019597,
-          "2": 9.20659072759329,
-          "3": 9.200561915382767,
-          "5": 9.20201012786258
+          "1": 9.226010467119371,
+          "2": 9.1991611375046,
+          "3": 9.189398946560523,
+          "5": 9.185056465083099
         },
         "tone": {
-          "1": 9.345803690742207,
-          "2": 9.35232078876607,
-          "3": 9.364343018597626,
-          "5": 9.388158543025234
+          "1": 9.348745168847733,
+          "2": 9.348792813333127,
+          "3": 9.355652800387245,
+          "5": 9.37188892141369
         },
         "shapeErgo": {
-          "rpQ5": 0.09500864110952305,
-          "rpPeak4": 0.12194014227071365,
-          "keyP_Q5": 0.030191114322166174,
-          "keySemi_Q5": 0.042773926427445444,
-          "keySlash_Q5": 0.022043600359911444,
-          "lpQ5": 0.06491195804250047,
-          "homeQ5": 0.45207757382336866,
-          "sfbQ5": 0.07550486591351603
+          "rpQ5": 0.08944574166962138,
+          "rpPeak4": 0.11481924171167296,
+          "keyP_Q5": 0.030194381119229514,
+          "keySemi_Q5": 0.03346963680660479,
+          "keySlash_Q5": 0.025781723743787087,
+          "lpQ5": 0.08203413876068832,
+          "homeQ5": 0.43998219588186066,
+          "sfbQ5": 0.07473758491887741
         }
       }
     },
@@ -7811,6 +8047,121 @@
           "lpQ5": 0.08294736679494578,
           "homeQ5": 0.4403204006145547,
           "sfbQ5": 0.07851811328431504
+        }
+      }
+    },
+    {
+      "roleKey": "lan4_rp75_1x",
+      "label": "兰鹤4核心对 · RP≤7.5% 1x",
+      "id": "4da643ea2a65",
+      "finals": "SKNYZRE/WEFRPLQCBTDGJDLHXTMQ;BJ;K/W",
+      "finalMap": {
+        "a": "S",
+        "ai": "K",
+        "an": "N",
+        "ang": "Y",
+        "ao": "Z",
+        "e": "R",
+        "ei": "E",
+        "en": "/",
+        "eng": "W",
+        "er": "E",
+        "i": "F",
+        "ia": "R",
+        "ian": "P",
+        "iang": "L",
+        "iao": "Q",
+        "ie": "C",
+        "in": "B",
+        "ing": "T",
+        "iong": "D",
+        "iu": "G",
+        "o": "J",
+        "ong": "D",
+        "ou": "L",
+        "u": "H",
+        "ua": "X",
+        "uai": "T",
+        "uan": "M",
+        "uang": "Q",
+        "ui": ";",
+        "un": "B",
+        "uo": "J",
+        "v": ";",
+        "van": "K",
+        "ve": "/",
+        "vn": "W"
+      },
+      "keyGroupsStr": "B:[in,un] · C:[ie] · D:[iong,ong] · E:[ei,er] · F:[i] · G:[iu] · H:[u] · J:[o,uo] · K:[ai,van] · L:[iang,ou] · M:[uan] · N:[an] · P:[ian] · Q:[iao,uang] · R:[e,ia] · S:[a] · T:[ing,uai] · W:[eng,vn] · X:[ua] · Y:[ang] · Z:[ao] · ;:[ui,v] · /:[en,ve]",
+      "closedC1": false,
+      "stats": {
+        "M": 40,
+        "D": 1,
+        "V": 5,
+        "unique399": 381,
+        "coll399": 18,
+        "qzEmpty": true,
+        "zqEmpty": true,
+        "xh9Count": 5,
+        "xh9Pairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "o/uo"
+        ],
+        "he8Count": 5,
+        "xh8Count": 4,
+        "he7Count": 4,
+        "lan5Count": 4,
+        "lan4Count": 4,
+        "desiredCount": 5,
+        "desiredPairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "o/uo"
+        ],
+        "ianUaPaired": false,
+        "maxBucket": 2,
+        "tripleBuckets": 0,
+        "singletonBuckets": 11
+      },
+      "ext421": {
+        "total421": 421,
+        "unique421": 392,
+        "qz421": [],
+        "zq421": []
+      },
+      "fixedPolicy": {
+        "mean": {
+          "1": 9.292425769005757,
+          "2": 9.267946999355082,
+          "3": 9.258391092697245,
+          "5": 9.253014403500131
+        },
+        "shape": {
+          "1": 9.230115957894444,
+          "2": 9.193307673337374,
+          "3": 9.176074227798473,
+          "5": 9.161112834368978
+        },
+        "tone": {
+          "1": 9.354735580117067,
+          "2": 9.342586325372789,
+          "3": 9.340707957596019,
+          "5": 9.344915972631286
+        },
+        "shapeErgo": {
+          "rpQ5": 0.07499512546572384,
+          "rpPeak4": 0.09525388400849048,
+          "keyP_Q5": 0.019455304819698184,
+          "keySemi_Q5": 0.03348190856992073,
+          "keySlash_Q5": 0.022057912076104927,
+          "lpQ5": 0.08196005753783751,
+          "homeQ5": 0.4442277557943682,
+          "sfbQ5": 0.07560075505506747
         }
       }
     },
@@ -8273,14 +8624,14 @@
     {
       "roleKey": "free_1x",
       "label": "自由无锁天花板 · 1x冠军",
-      "id": "ef522b5e5a7f",
-      "finals": "SKNY;RELWEFRPJQCBT;GJDPHXGMQ/ZJLK/W",
+      "id": "20a5f7165ced",
+      "finals": "SKNYZRELWEFR;PQCBTNGJDPHX;MQ/BJLK/W",
       "finalMap": {
         "a": "S",
         "ai": "K",
         "an": "N",
         "ang": "Y",
-        "ao": ";",
+        "ao": "Z",
         "e": "R",
         "ei": "E",
         "en": "L",
@@ -8288,38 +8639,38 @@
         "er": "E",
         "i": "F",
         "ia": "R",
-        "ian": "P",
-        "iang": "J",
+        "ian": ";",
+        "iang": "P",
         "iao": "Q",
         "ie": "C",
         "in": "B",
         "ing": "T",
-        "iong": ";",
+        "iong": "N",
         "iu": "G",
         "o": "J",
         "ong": "D",
         "ou": "P",
         "u": "H",
         "ua": "X",
-        "uai": "G",
+        "uai": ";",
         "uan": "M",
         "uang": "Q",
         "ui": "/",
-        "un": "Z",
+        "un": "B",
         "uo": "J",
         "v": "L",
         "van": "K",
         "ve": "/",
         "vn": "W"
       },
-      "keyGroupsStr": "B:[in] · C:[ie] · D:[ong] · E:[ei,er] · F:[i] · G:[iu,uai] · H:[u] · J:[iang,o,uo] · K:[ai,van] · L:[en,v] · M:[uan] · N:[an] · P:[ian,ou] · Q:[iao,uang] · R:[e,ia] · S:[a] · T:[ing] · W:[eng,vn] · X:[ua] · Y:[ang] · Z:[un] · ;:[ao,iong] · /:[ui,ve]",
+      "keyGroupsStr": "B:[in,un] · C:[ie] · D:[ong] · E:[ei,er] · F:[i] · G:[iu] · H:[u] · J:[o,uo] · K:[ai,van] · L:[en,v] · M:[uan] · N:[an,iong] · P:[iang,ou] · Q:[iao,uang] · R:[e,ia] · S:[a] · T:[ing] · W:[eng,vn] · X:[ua] · Y:[ang] · Z:[ao] · ;:[ian,uai] · /:[ui,ve]",
       "closedC1": false,
       "stats": {
         "M": 40,
         "D": 1,
         "V": 5,
-        "unique399": 376,
-        "coll399": 23,
+        "unique399": 381,
+        "coll399": 18,
         "qzEmpty": true,
         "zqEmpty": true,
         "xh9Count": 2,
@@ -8338,44 +8689,44 @@
           "o/uo"
         ],
         "ianUaPaired": false,
-        "maxBucket": 3,
-        "tripleBuckets": 1,
-        "singletonBuckets": 12
+        "maxBucket": 2,
+        "tripleBuckets": 0,
+        "singletonBuckets": 11
       },
       "ext421": {
         "total421": 421,
-        "unique421": 388,
+        "unique421": 392,
         "qz421": [],
         "zq421": []
       },
       "fixedPolicy": {
         "mean": {
-          "1": 9.28065197972221,
-          "2": 9.272475551434638,
-          "3": 9.275245433420814,
-          "5": 9.287555391984153
+          "1": 9.280128280371844,
+          "2": 9.25803456389177,
+          "3": 9.250329337169212,
+          "5": 9.247616343577237
         },
         "shape": {
-          "1": 9.221591294011112,
-          "2": 9.19921373806652,
-          "3": 9.193230811239973,
-          "5": 9.194744389071035
+          "1": 9.217957214594927,
+          "2": 9.183633991885166,
+          "3": 9.168314680887027,
+          "5": 9.156097640153819
         },
         "tone": {
-          "1": 9.339712665433307,
-          "2": 9.345737364802755,
-          "3": 9.357260055601655,
-          "5": 9.38036639489727
+          "1": 9.342299346148764,
+          "2": 9.332435135898374,
+          "3": 9.3323439934514,
+          "5": 9.339135047000655
         },
         "shapeErgo": {
-          "rpQ5": 0.09046369567350364,
-          "rpPeak4": 0.12451686059992541,
-          "keyP_Q5": 0.030188112921472617,
-          "keySemi_Q5": 0.037868550308744274,
-          "keySlash_Q5": 0.02240703244328676,
-          "lpQ5": 0.065044681570382,
-          "homeQ5": 0.4530410913315826,
-          "sfbQ5": 0.07628138478495752
+          "rpQ5": 0.07802723104972498,
+          "rpPeak4": 0.09681927647897834,
+          "keyP_Q5": 0.024230323039564676,
+          "keySemi_Q5": 0.03137319489843218,
+          "keySlash_Q5": 0.022423713111728125,
+          "lpQ5": 0.08201072796875762,
+          "homeQ5": 0.44024504937681763,
+          "sfbQ5": 0.07587465886363212
         }
       }
     },
@@ -8491,8 +8842,8 @@
     {
       "roleKey": "free_rp75_1x",
       "label": "自由无锁天花板 · RP≤7.5% 1x",
-      "id": "adb580b176b2",
-      "finals": "SKNYZRELWEFRPJCQBT;GJD;HCPMQ/XJLK/W",
+      "id": "5ccf37be7bef",
+      "finals": "SKNYZRELWEFR;JQCBTPGJDPHX;MQ/BJLK/W",
       "finalMap": {
         "a": "S",
         "ai": "K",
@@ -8506,38 +8857,38 @@
         "er": "E",
         "i": "F",
         "ia": "R",
-        "ian": "P",
+        "ian": ";",
         "iang": "J",
-        "iao": "C",
-        "ie": "Q",
+        "iao": "Q",
+        "ie": "C",
         "in": "B",
         "ing": "T",
-        "iong": ";",
+        "iong": "P",
         "iu": "G",
         "o": "J",
         "ong": "D",
-        "ou": ";",
+        "ou": "P",
         "u": "H",
-        "ua": "C",
-        "uai": "P",
+        "ua": "X",
+        "uai": ";",
         "uan": "M",
         "uang": "Q",
         "ui": "/",
-        "un": "X",
+        "un": "B",
         "uo": "J",
         "v": "L",
         "van": "K",
         "ve": "/",
         "vn": "W"
       },
-      "keyGroupsStr": "B:[in] · C:[iao,ua] · D:[ong] · E:[ei,er] · F:[i] · G:[iu] · H:[u] · J:[iang,o,uo] · K:[ai,van] · L:[en,v] · M:[uan] · N:[an] · P:[ian,uai] · Q:[ie,uang] · R:[e,ia] · S:[a] · T:[ing] · W:[eng,vn] · X:[un] · Y:[ang] · Z:[ao] · ;:[iong,ou] · /:[ui,ve]",
+      "keyGroupsStr": "B:[in,un] · C:[ie] · D:[ong] · E:[ei,er] · F:[i] · G:[iu] · H:[u] · J:[iang,o,uo] · K:[ai,van] · L:[en,v] · M:[uan] · N:[an] · P:[iong,ou] · Q:[iao,uang] · R:[e,ia] · S:[a] · T:[ing] · W:[eng,vn] · X:[ua] · Y:[ang] · Z:[ao] · ;:[ian,uai] · /:[ui,ve]",
       "closedC1": false,
       "stats": {
         "M": 40,
         "D": 1,
         "V": 5,
-        "unique399": 381,
-        "coll399": 18,
+        "unique399": 380,
+        "coll399": 19,
         "qzEmpty": true,
         "zqEmpty": true,
         "xh9Count": 2,
@@ -8562,38 +8913,38 @@
       },
       "ext421": {
         "total421": 421,
-        "unique421": 394,
+        "unique421": 391,
         "qz421": [],
         "zq421": []
       },
       "fixedPolicy": {
         "mean": {
-          "1": 9.290044502568138,
-          "2": 9.266745068131703,
-          "3": 9.258163444008717,
-          "5": 9.254371005373432
+          "1": 9.28866299232567,
+          "2": 9.266166007942678,
+          "3": 9.258148367011607,
+          "5": 9.255096334179054
         },
         "shape": {
-          "1": 9.227106981334604,
-          "2": 9.191133565463991,
-          "3": 9.174682169748856,
-          "5": 9.161104187777978
+          "1": 9.225382274983504,
+          "2": 9.190328966313833,
+          "3": 9.174496518654822,
+          "5": 9.161701732694054
         },
         "tone": {
-          "1": 9.352982023801673,
-          "2": 9.342356570799415,
-          "3": 9.34164471826858,
-          "5": 9.347637822968885
+          "1": 9.351943709667832,
+          "2": 9.342003049571522,
+          "3": 9.34180021536839,
+          "5": 9.348490935664053
         },
         "shapeErgo": {
-          "rpQ5": 0.0731116224274311,
-          "rpPeak4": 0.08781645861944128,
-          "keyP_Q5": 0.02076669008848049,
-          "keySemi_Q5": 0.029921315114576214,
-          "keySlash_Q5": 0.022423617224374415,
-          "lpQ5": 0.08134829338940883,
-          "homeQ5": 0.44391255805657986,
-          "sfbQ5": 0.0763281376735819
+          "rpQ5": 0.07311148492830943,
+          "rpPeak4": 0.08781038207320767,
+          "keyP_Q5": 0.019325753804668597,
+          "keySemi_Q5": 0.031362986293142145,
+          "keySlash_Q5": 0.022422744830498716,
+          "lpQ5": 0.08211378196945142,
+          "homeQ5": 0.44538268680843324,
+          "sfbQ5": 0.07678350661610119
         }
       }
     },
@@ -8709,8 +9060,8 @@
     {
       "roleKey": "free_rp65_1x",
       "label": "自由无锁天花板 · RP≤6.5% 1x",
-      "id": "cb69f9d8fbc2",
-      "finals": "SKNYZREJWEFRLJQ/BTHGGDLHXT;QPCMPK;C",
+      "id": "cdc4fa9097c8",
+      "finals": "SKNYZREJWEFRLJQ/BTHGGDLHXG;QPCMPK;C",
       "finalMap": {
         "a": "S",
         "ai": "K",
@@ -8737,7 +9088,7 @@
         "ou": "L",
         "u": "H",
         "ua": "X",
-        "uai": "T",
+        "uai": "G",
         "uan": ";",
         "uang": "Q",
         "ui": "P",
@@ -8748,7 +9099,7 @@
         "ve": ";",
         "vn": "C"
       },
-      "keyGroupsStr": "B:[in] · C:[un,vn] · D:[ong] · E:[ei,er] · F:[i] · G:[iu,o] · H:[iong,u] · J:[en,iang] · K:[ai,van] · L:[ian,ou] · M:[uo] · N:[an] · P:[ui,v] · Q:[iao,uang] · R:[e,ia] · S:[a] · T:[ing,uai] · W:[eng] · X:[ua] · Y:[ang] · Z:[ao] · ;:[uan,ve] · /:[ie]",
+      "keyGroupsStr": "B:[in] · C:[un,vn] · D:[ong] · E:[ei,er] · F:[i] · G:[iu,o,uai] · H:[iong,u] · J:[en,iang] · K:[ai,van] · L:[ian,ou] · M:[uo] · N:[an] · P:[ui,v] · Q:[iao,uang] · R:[e,ia] · S:[a] · T:[ing] · W:[eng] · X:[ua] · Y:[ang] · Z:[ao] · ;:[uan,ve] · /:[ie]",
       "closedC1": false,
       "stats": {
         "M": 40,
@@ -8758,29 +9109,27 @@
         "coll399": 24,
         "qzEmpty": true,
         "zqEmpty": true,
-        "xh9Count": 4,
+        "xh9Count": 3,
         "xh9Pairs": [
-          "ing/uai",
           "ui/v",
           "ei/er",
           "un/vn"
         ],
-        "he8Count": 4,
-        "xh8Count": 4,
-        "he7Count": 4,
-        "lan5Count": 3,
-        "lan4Count": 3,
-        "desiredCount": 4,
+        "he8Count": 3,
+        "xh8Count": 3,
+        "he7Count": 3,
+        "lan5Count": 2,
+        "lan4Count": 2,
+        "desiredCount": 3,
         "desiredPairs": [
-          "ing/uai",
           "ui/v",
           "ei/er",
           "un/vn"
         ],
         "ianUaPaired": false,
-        "maxBucket": 2,
-        "tripleBuckets": 0,
-        "singletonBuckets": 11
+        "maxBucket": 3,
+        "tripleBuckets": 1,
+        "singletonBuckets": 12
       },
       "ext421": {
         "total421": 421,
@@ -8790,32 +9139,32 @@
       },
       "fixedPolicy": {
         "mean": {
-          "1": 9.309415862417225,
-          "2": 9.29233855382121,
-          "3": 9.288455385027145,
-          "5": 9.29138672641007
+          "1": 9.309214862390215,
+          "2": 9.292343537385793,
+          "3": 9.2885618676541,
+          "5": 9.291591154203669
         },
         "shape": {
-          "1": 9.24490140218715,
-          "2": 9.215092486175559,
-          "3": 9.203299682098772,
-          "5": 9.196371434885725
+          "1": 9.244685357249304,
+          "2": 9.215075556011561,
+          "3": 9.203380904516518,
+          "5": 9.196547675521634
         },
         "tone": {
-          "1": 9.373930322647302,
-          "2": 9.369584621466863,
-          "3": 9.37361108795552,
-          "5": 9.386402017934413
+          "1": 9.373744367531126,
+          "2": 9.369611518760028,
+          "3": 9.37374283079168,
+          "5": 9.386634632885702
         },
         "shapeErgo": {
-          "rpQ5": 0.06376052457452078,
+          "rpQ5": 0.063759158833528,
           "rpPeak4": 0.07327646956135646,
-          "keyP_Q5": 0.022865660166980127,
-          "keySemi_Q5": 0.025676578351415093,
-          "keySlash_Q5": 0.015218286056125494,
-          "lpQ5": 0.08205295397393118,
-          "homeQ5": 0.4436820612259031,
-          "sfbQ5": 0.0766774191587636
+          "keyP_Q5": 0.02286531438792941,
+          "keySemi_Q5": 0.025675761667786397,
+          "keySlash_Q5": 0.01521808277781214,
+          "lpQ5": 0.08205420052114101,
+          "homeQ5": 0.4449867158041106,
+          "sfbQ5": 0.0764397478901046
         }
       }
     },
@@ -9030,113 +9379,6 @@
           "lpQ5": 0.08192672227129107,
           "homeQ5": 0.442565486482026,
           "sfbQ5": 0.07665684068138073
-        }
-      }
-    },
-    {
-      "roleKey": "free_b2",
-      "label": "自由无锁天花板 · 无三韵桶(b≤2)",
-      "id": "260a9642392a",
-      "finals": "SKNYZRELWXFR;PQCBTNGJDPHC;MQ/BJLK/W",
-      "finalMap": {
-        "a": "S",
-        "ai": "K",
-        "an": "N",
-        "ang": "Y",
-        "ao": "Z",
-        "e": "R",
-        "ei": "E",
-        "en": "L",
-        "eng": "W",
-        "er": "X",
-        "i": "F",
-        "ia": "R",
-        "ian": ";",
-        "iang": "P",
-        "iao": "Q",
-        "ie": "C",
-        "in": "B",
-        "ing": "T",
-        "iong": "N",
-        "iu": "G",
-        "o": "J",
-        "ong": "D",
-        "ou": "P",
-        "u": "H",
-        "ua": "C",
-        "uai": ";",
-        "uan": "M",
-        "uang": "Q",
-        "ui": "/",
-        "un": "B",
-        "uo": "J",
-        "v": "L",
-        "van": "K",
-        "ve": "/",
-        "vn": "W"
-      },
-      "keyGroupsStr": "B:[in,un] · C:[ie,ua] · D:[ong] · E:[ei] · F:[i] · G:[iu] · H:[u] · J:[o,uo] · K:[ai,van] · L:[en,v] · M:[uan] · N:[an,iong] · P:[iang,ou] · Q:[iao,uang] · R:[e,ia] · S:[a] · T:[ing] · W:[eng,vn] · X:[er] · Y:[ang] · Z:[ao] · ;:[ian,uai] · /:[ui,ve]",
-      "closedC1": false,
-      "stats": {
-        "M": 40,
-        "D": 1,
-        "V": 5,
-        "unique399": 381,
-        "coll399": 18,
-        "qzEmpty": true,
-        "zqEmpty": true,
-        "xh9Count": 1,
-        "xh9Pairs": [
-          "o/uo"
-        ],
-        "he8Count": 1,
-        "xh8Count": 0,
-        "he7Count": 0,
-        "lan5Count": 0,
-        "lan4Count": 0,
-        "desiredCount": 1,
-        "desiredPairs": [
-          "o/uo"
-        ],
-        "ianUaPaired": false,
-        "maxBucket": 2,
-        "tripleBuckets": 0,
-        "singletonBuckets": 11
-      },
-      "ext421": {
-        "total421": 421,
-        "unique421": 393,
-        "qz421": [],
-        "zq421": []
-      },
-      "fixedPolicy": {
-        "mean": {
-          "1": 9.280679082169879,
-          "2": 9.257804924387893,
-          "3": 9.24972689762194,
-          "5": 9.246654810319955
-        },
-        "shape": {
-          "1": 9.218479905022052,
-          "2": 9.183461746014123,
-          "3": 9.167812985838019,
-          "5": 9.155278980503706
-        },
-        "tone": {
-          "1": 9.342878259317706,
-          "2": 9.332148102761662,
-          "3": 9.331640809405862,
-          "5": 9.338030640136203
-        },
-        "shapeErgo": {
-          "rpQ5": 0.07803511103657332,
-          "rpPeak4": 0.09681927647897834,
-          "keyP_Q5": 0.02423232743218349,
-          "keySemi_Q5": 0.03137781122541493,
-          "keySlash_Q5": 0.02242497237897493,
-          "lpQ5": 0.08200028997533346,
-          "homeQ5": 0.4402890038939874,
-          "sfbQ5": 0.07604244573464967
         }
       }
     }
