@@ -1,7 +1,7 @@
 {
   "schema": "untoned-2323-wsx5p-ec5d-ckt61-v7-frontier-v1",
   "status": "final-12h",
-  "generatedAt": "2026-12-26 14:51:57",
+  "generatedAt": "2026-12-26 23:54:39",
   "baseInitials": {
     "id": "T2323-WSX5P-G9-M14-D1",
     "layoutId": "WSX5P-2323-ec5d877c3915",
@@ -282,13 +282,13 @@
   },
   "evaluationSummary": {
     "searchExactDualEvals": 32377,
-    "closureExactDualEvals": 10985,
-    "policyAuditExactDualEvals": 5904,
-    "grandTotalDualEvals": 49266,
-    "grandTotalSingleModeEvals": 98532,
-    "auditedFinalistsCount": 41,
-    "closedC1Count": 18,
-    "independentSpotCheckCount": 9,
+    "closureExactDualEvals": 22314,
+    "policyAuditExactDualEvals": 7200,
+    "grandTotalDualEvals": 61891,
+    "grandTotalSingleModeEvals": 123782,
+    "auditedFinalistsCount": 50,
+    "closedC1Count": 28,
+    "independentSpotCheckCount": 19,
     "independentSpotCheckMaxAbsDiff": 0.0,
     "errorProfileNote": "Rebuilt bit-for-bit from pinned upstream commit e37cbcfe454f872f05df7b37c686be0b6974cf19 via tools/export_ckt_long_error_profile.py (all 3 source SHA-256 verified, maximumNamedFeatureDifference=0, xgboost 3.4.1). All 18/18 [C1] closures, all 41 144x4096 minimax policy audits, all 9 standalone verifications, and the 10aaf1 baseline use this exact same unified profile."
   },
@@ -3536,8 +3536,13 @@
       "roleKey": "lan4_rp75",
       "id": "4da643ea2a65",
       "description": "lan4 RP<=7.5% 1x 冠军",
-      "closedC1": false,
-      "closureCertificate": null,
+      "closedC1": true,
+      "closureCertificate": {
+        "hop1Neighbors": 748,
+        "hops": 0,
+        "runnerUpDelta": 0.0004022392370686134,
+        "obj": "1"
+      },
       "finals": "SKNYZRE/WEFRPLQCBTDGJDLHXTMQ;BJ;K/W",
       "finalMap": {
         "a": "S",
@@ -3671,7 +3676,22 @@
           "maxRelativeRegretPercent": 0.023133233870784843
         }
       },
-      "independentVerification": null
+      "independentVerification": {
+        "roleKey": "lan4_rp75_1x",
+        "pool": {
+          "1": 9.292544931311939,
+          "2": 9.26790391109173,
+          "3": 9.258275120405157,
+          "5": 9.252835737280895
+        },
+        "independent": {
+          "1": 9.292544931311939,
+          "2": 9.26790391109173,
+          "3": 9.258275120405157,
+          "5": 9.252835737280895
+        },
+        "maxAbsDiff": 0.0
+      }
     },
     {
       "roleKey": "lan4_rp65",
@@ -6407,6 +6427,1472 @@
         }
       },
       "independentVerification": null
+    },
+    {
+      "roleKey": "lan4_rp75_bal",
+      "id": "ecdb4032c716",
+      "description": "lan4_rp75_bal [C1] 专项均衡深挖终选",
+      "closedC1": true,
+      "closureCertificate": {
+        "hop1Neighbors": 748,
+        "hops": 1,
+        "runnerUpDelta": 0.00029844584553373465,
+        "obj": "bal"
+      },
+      "finals": "SKNYZREJWEFRPJCQBTDGGD/HXTMQLB;LK;W",
+      "finalMap": {
+        "a": "S",
+        "ai": "K",
+        "an": "N",
+        "ang": "Y",
+        "ao": "Z",
+        "e": "R",
+        "ei": "E",
+        "en": "J",
+        "eng": "W",
+        "er": "E",
+        "i": "F",
+        "ia": "R",
+        "ian": "P",
+        "iang": "J",
+        "iao": "C",
+        "ie": "Q",
+        "in": "B",
+        "ing": "T",
+        "iong": "D",
+        "iu": "G",
+        "o": "G",
+        "ong": "D",
+        "ou": "/",
+        "u": "H",
+        "ua": "X",
+        "uai": "T",
+        "uan": "M",
+        "uang": "Q",
+        "ui": "L",
+        "un": "B",
+        "uo": ";",
+        "v": "L",
+        "van": "K",
+        "ve": ";",
+        "vn": "W"
+      },
+      "keyGroupsStr": "B:[in,un] · C:[iao] · D:[iong,ong] · E:[ei,er] · F:[i] · G:[iu,o] · H:[u] · J:[en,iang] · K:[ai,van] · L:[ui,v] · M:[uan] · N:[an] · P:[ian] · Q:[ie,uang] · R:[e,ia] · S:[a] · T:[ing,uai] · W:[eng,vn] · X:[ua] · Y:[ang] · Z:[ao] · ;:[uo,ve] · /:[ou]",
+      "stats": {
+        "M": 40,
+        "D": 1,
+        "V": 5,
+        "unique399": 379,
+        "coll399": 20,
+        "qzEmpty": true,
+        "zqEmpty": true,
+        "xh9Count": 4,
+        "xh9Pairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er"
+        ],
+        "he8Count": 4,
+        "xh8Count": 4,
+        "he7Count": 4,
+        "lan5Count": 4,
+        "lan4Count": 4,
+        "desiredCount": 4,
+        "desiredPairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er"
+        ],
+        "ianUaPaired": false,
+        "maxBucket": 2,
+        "tripleBuckets": 0,
+        "singletonBuckets": 11
+      },
+      "ext421": {
+        "total421": 421,
+        "unique421": 390,
+        "qz421": [],
+        "zq421": []
+      },
+      "minimax144x4096": {
+        "mean": {
+          "1": 9.298152308481475,
+          "2": 9.267991922600618,
+          "3": 9.254587865203556,
+          "5": 9.244188284116852
+        },
+        "deltaVs10aaf1SameProfile": {
+          "1": -0.18995060041774714,
+          "2": -0.21297478326245667,
+          "3": -0.22745815228052457,
+          "5": -0.24576937236435548
+        },
+        "shape": {
+          "policyKey": "12/231/21",
+          "policy": {
+            "word2": "12",
+            "word3": "231",
+            "word4": "21"
+          },
+          "scenarios": {
+            "1": 9.235374866009343,
+            "2": 9.192810123384854,
+            "3": 9.171668486296,
+            "5": 9.151606167642477
+          },
+          "maxRelativeRegretPercent": 0.019682766500066246,
+          "ergonomics": {
+            "rpQ5": 0.07493740464075813,
+            "rpPeak4": 0.09148633396640625,
+            "keyP_Q5": 0.019457009335905016,
+            "keySemi_Q5": 0.03434233735571506,
+            "keySlash_Q5": 0.02113805794913807,
+            "lpQ5": 0.08123455560720141,
+            "homeQ5": 0.44518291989009795,
+            "sfbQ5": 0.07693208094560514
+          }
+        },
+        "tone": {
+          "policyKey": "12/213/32",
+          "policy": {
+            "word2": "12",
+            "word3": "213",
+            "word4": "32"
+          },
+          "scenarios": {
+            "1": 9.360929750953607,
+            "2": 9.343173721816385,
+            "3": 9.337507244111112,
+            "5": 9.336770400591229
+          },
+          "maxRelativeRegretPercent": 0.027810082584257902
+        }
+      },
+      "independentVerification": {
+        "roleKey": "lan4_rp75_bal",
+        "pool": {
+          "1": 9.298152308481475,
+          "2": 9.267991922600618,
+          "3": 9.254587865203556,
+          "5": 9.244188284116852
+        },
+        "independent": {
+          "1": 9.298152308481475,
+          "2": 9.267991922600618,
+          "3": 9.254587865203556,
+          "5": 9.244188284116852
+        },
+        "maxAbsDiff": 0.0
+      }
+    },
+    {
+      "roleKey": "lan4_rp75_5x",
+      "id": "8f3f980a0a28",
+      "description": "lan4_rp75_5x [C1] 专项均衡深挖终选",
+      "closedC1": true,
+      "closureCertificate": {
+        "hop1Neighbors": 749,
+        "hops": 0,
+        "runnerUpDelta": 0.0006159476723937019,
+        "obj": "5"
+      },
+      "finals": "ZKMNSRE/WEFRLNCQBPDGJDTHCPYQ;XJ;K/W",
+      "finalMap": {
+        "a": "Z",
+        "ai": "K",
+        "an": "M",
+        "ang": "N",
+        "ao": "S",
+        "e": "R",
+        "ei": "E",
+        "en": "/",
+        "eng": "W",
+        "er": "E",
+        "i": "F",
+        "ia": "R",
+        "ian": "L",
+        "iang": "N",
+        "iao": "C",
+        "ie": "Q",
+        "in": "B",
+        "ing": "P",
+        "iong": "D",
+        "iu": "G",
+        "o": "J",
+        "ong": "D",
+        "ou": "T",
+        "u": "H",
+        "ua": "C",
+        "uai": "P",
+        "uan": "Y",
+        "uang": "Q",
+        "ui": ";",
+        "un": "X",
+        "uo": "J",
+        "v": ";",
+        "van": "K",
+        "ve": "/",
+        "vn": "W"
+      },
+      "keyGroupsStr": "B:[in] · C:[iao,ua] · D:[iong,ong] · E:[ei,er] · F:[i] · G:[iu] · H:[u] · J:[o,uo] · K:[ai,van] · L:[ian] · M:[an] · N:[ang,iang] · P:[ing,uai] · Q:[ie,uang] · R:[e,ia] · S:[ao] · T:[ou] · W:[eng,vn] · X:[un] · Y:[uan] · Z:[a] · ;:[ui,v] · /:[en,ve]",
+      "stats": {
+        "M": 40,
+        "D": 1,
+        "V": 5,
+        "unique399": 381,
+        "coll399": 18,
+        "qzEmpty": true,
+        "zqEmpty": true,
+        "xh9Count": 5,
+        "xh9Pairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "o/uo"
+        ],
+        "he8Count": 5,
+        "xh8Count": 4,
+        "he7Count": 4,
+        "lan5Count": 5,
+        "lan4Count": 4,
+        "desiredCount": 6,
+        "desiredPairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "o/uo",
+          "ang/iang"
+        ],
+        "ianUaPaired": false,
+        "maxBucket": 2,
+        "tripleBuckets": 0,
+        "singletonBuckets": 11
+      },
+      "ext421": {
+        "total421": 421,
+        "unique421": 393,
+        "qz421": [],
+        "zq421": []
+      },
+      "minimax144x4096": {
+        "mean": {
+          "1": 9.310381315926673,
+          "2": 9.273647041046814,
+          "3": 9.256886809765053,
+          "5": 9.242996645208061
+        },
+        "deltaVs10aaf1SameProfile": {
+          "1": -0.1777215929725493,
+          "2": -0.20731966481626074,
+          "3": -0.22515920771902742,
+          "5": -0.24696101127314662
+        },
+        "shape": {
+          "policyKey": "12/231/21",
+          "policy": {
+            "word2": "12",
+            "word3": "231",
+            "word4": "21"
+          },
+          "scenarios": {
+            "1": 9.243924033524948,
+            "2": 9.195688629461582,
+            "3": 9.171678124186244,
+            "5": 9.148614957122888
+          },
+          "maxRelativeRegretPercent": 0.01639827521827295,
+          "ergonomics": {
+            "rpQ5": 0.07420997546187753,
+            "rpPeak4": 0.09532461551212251,
+            "keyP_Q5": 0.01862656307108021,
+            "keySemi_Q5": 0.033513705068061624,
+            "keySlash_Q5": 0.022069707322735707,
+            "lpQ5": 0.08281866841520419,
+            "homeQ5": 0.4380881666675107,
+            "sfbQ5": 0.0803559808418319
+          }
+        },
+        "tone": {
+          "policyKey": "12/213/21",
+          "policy": {
+            "word2": "12",
+            "word3": "213",
+            "word4": "21"
+          },
+          "scenarios": {
+            "1": 9.376838598328396,
+            "2": 9.351605452632048,
+            "3": 9.342095495343862,
+            "5": 9.337378333293234
+          },
+          "maxRelativeRegretPercent": 0.030278904051049386
+        }
+      },
+      "independentVerification": {
+        "roleKey": "lan4_rp75_5x",
+        "pool": {
+          "1": 9.310381315926673,
+          "2": 9.273647041046814,
+          "3": 9.256886809765053,
+          "5": 9.242996645208061
+        },
+        "independent": {
+          "1": 9.310381315926673,
+          "2": 9.273647041046814,
+          "3": 9.256886809765053,
+          "5": 9.242996645208061
+        },
+        "maxAbsDiff": 0.0
+      }
+    },
+    {
+      "roleKey": "lan4_rp70_bal",
+      "id": "a5a4d697e0c8",
+      "description": "lan4_rp70_bal [C1] 专项均衡深挖终选",
+      "closedC1": true,
+      "closureCertificate": {
+        "hop1Neighbors": 748,
+        "hops": 1,
+        "runnerUpDelta": 8.233828030235202e-05,
+        "obj": "bal"
+      },
+      "finals": "SKNYZREJWEFRLJCQBTDGGD/HXT;QPBMPK;W",
+      "finalMap": {
+        "a": "S",
+        "ai": "K",
+        "an": "N",
+        "ang": "Y",
+        "ao": "Z",
+        "e": "R",
+        "ei": "E",
+        "en": "J",
+        "eng": "W",
+        "er": "E",
+        "i": "F",
+        "ia": "R",
+        "ian": "L",
+        "iang": "J",
+        "iao": "C",
+        "ie": "Q",
+        "in": "B",
+        "ing": "T",
+        "iong": "D",
+        "iu": "G",
+        "o": "G",
+        "ong": "D",
+        "ou": "/",
+        "u": "H",
+        "ua": "X",
+        "uai": "T",
+        "uan": ";",
+        "uang": "Q",
+        "ui": "P",
+        "un": "B",
+        "uo": "M",
+        "v": "P",
+        "van": "K",
+        "ve": ";",
+        "vn": "W"
+      },
+      "keyGroupsStr": "B:[in,un] · C:[iao] · D:[iong,ong] · E:[ei,er] · F:[i] · G:[iu,o] · H:[u] · J:[en,iang] · K:[ai,van] · L:[ian] · M:[uo] · N:[an] · P:[ui,v] · Q:[ie,uang] · R:[e,ia] · S:[a] · T:[ing,uai] · W:[eng,vn] · X:[ua] · Y:[ang] · Z:[ao] · ;:[uan,ve] · /:[ou]",
+      "stats": {
+        "M": 40,
+        "D": 1,
+        "V": 5,
+        "unique399": 379,
+        "coll399": 20,
+        "qzEmpty": true,
+        "zqEmpty": true,
+        "xh9Count": 4,
+        "xh9Pairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er"
+        ],
+        "he8Count": 4,
+        "xh8Count": 4,
+        "he7Count": 4,
+        "lan5Count": 4,
+        "lan4Count": 4,
+        "desiredCount": 4,
+        "desiredPairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er"
+        ],
+        "ianUaPaired": false,
+        "maxBucket": 2,
+        "tripleBuckets": 0,
+        "singletonBuckets": 11
+      },
+      "ext421": {
+        "total421": 421,
+        "unique421": 390,
+        "qz421": [],
+        "zq421": []
+      },
+      "minimax144x4096": {
+        "mean": {
+          "1": 9.307762536795103,
+          "2": 9.274408223242485,
+          "3": 9.25925640428142,
+          "5": 9.246960969130695
+        },
+        "deltaVs10aaf1SameProfile": {
+          "1": -0.18034037210411924,
+          "2": -0.20655848262058996,
+          "3": -0.22278961320266077,
+          "5": -0.24299668735051227
+        },
+        "shape": {
+          "policyKey": "12/231/41",
+          "policy": {
+            "word2": "12",
+            "word3": "231",
+            "word4": "41"
+          },
+          "scenarios": {
+            "1": 9.243702299551739,
+            "2": 9.198755767554092,
+            "3": 9.176232637049267,
+            "5": 9.15458264008319
+          },
+          "maxRelativeRegretPercent": 0.024965477179432413,
+          "ergonomics": {
+            "rpQ5": 0.06972688228645249,
+            "rpPeak4": 0.0842539996478531,
+            "keyP_Q5": 0.02288690678448424,
+            "keySemi_Q5": 0.025700328954333933,
+            "keySlash_Q5": 0.02113964654763434,
+            "lpQ5": 0.08100801440707692,
+            "homeQ5": 0.4329543888777643,
+            "sfbQ5": 0.07730268099253373
+          }
+        },
+        "tone": {
+          "policyKey": "12/213/24",
+          "policy": {
+            "word2": "12",
+            "word3": "213",
+            "word4": "24"
+          },
+          "scenarios": {
+            "1": 9.371822774038469,
+            "2": 9.350060678930877,
+            "3": 9.342280171513574,
+            "5": 9.339339298178201
+          },
+          "maxRelativeRegretPercent": 0.01563412865245422
+        }
+      },
+      "independentVerification": {
+        "roleKey": "lan4_rp70_bal",
+        "pool": {
+          "1": 9.307762536795103,
+          "2": 9.274408223242485,
+          "3": 9.25925640428142,
+          "5": 9.246960969130695
+        },
+        "independent": {
+          "1": 9.307762536795103,
+          "2": 9.274408223242485,
+          "3": 9.25925640428142,
+          "5": 9.246960969130695
+        },
+        "maxAbsDiff": 0.0
+      }
+    },
+    {
+      "roleKey": "lan4_unr_bal",
+      "id": "e3538ad32715",
+      "description": "lan4_unr_bal [C1] 专项均衡深挖终选",
+      "closedC1": true,
+      "closureCertificate": {
+        "hop1Neighbors": 748,
+        "hops": 0,
+        "runnerUpDelta": 9.133135992200891e-05,
+        "obj": "bal"
+      },
+      "finals": "SKNYZPELWEFPJLQCBRDGGDTHXRMQ/B;/K;W",
+      "finalMap": {
+        "a": "S",
+        "ai": "K",
+        "an": "N",
+        "ang": "Y",
+        "ao": "Z",
+        "e": "P",
+        "ei": "E",
+        "en": "L",
+        "eng": "W",
+        "er": "E",
+        "i": "F",
+        "ia": "P",
+        "ian": "J",
+        "iang": "L",
+        "iao": "Q",
+        "ie": "C",
+        "in": "B",
+        "ing": "R",
+        "iong": "D",
+        "iu": "G",
+        "o": "G",
+        "ong": "D",
+        "ou": "T",
+        "u": "H",
+        "ua": "X",
+        "uai": "R",
+        "uan": "M",
+        "uang": "Q",
+        "ui": "/",
+        "un": "B",
+        "uo": ";",
+        "v": "/",
+        "van": "K",
+        "ve": ";",
+        "vn": "W"
+      },
+      "keyGroupsStr": "B:[in,un] · C:[ie] · D:[iong,ong] · E:[ei,er] · F:[i] · G:[iu,o] · H:[u] · J:[ian] · K:[ai,van] · L:[en,iang] · M:[uan] · N:[an] · P:[e,ia] · Q:[iao,uang] · R:[ing,uai] · S:[a] · T:[ou] · W:[eng,vn] · X:[ua] · Y:[ang] · Z:[ao] · ;:[uo,ve] · /:[ui,v]",
+      "stats": {
+        "M": 40,
+        "D": 1,
+        "V": 5,
+        "unique399": 379,
+        "coll399": 20,
+        "qzEmpty": true,
+        "zqEmpty": true,
+        "xh9Count": 4,
+        "xh9Pairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er"
+        ],
+        "he8Count": 4,
+        "xh8Count": 4,
+        "he7Count": 4,
+        "lan5Count": 4,
+        "lan4Count": 4,
+        "desiredCount": 4,
+        "desiredPairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er"
+        ],
+        "ianUaPaired": false,
+        "maxBucket": 2,
+        "tripleBuckets": 0,
+        "singletonBuckets": 11
+      },
+      "ext421": {
+        "total421": 421,
+        "unique421": 390,
+        "qz421": [],
+        "zq421": []
+      },
+      "minimax144x4096": {
+        "mean": {
+          "1": 9.297097536022846,
+          "2": 9.264955372962062,
+          "3": 9.250783257330403,
+          "5": 9.239768790209403
+        },
+        "deltaVs10aaf1SameProfile": {
+          "1": -0.19100537287637565,
+          "2": -0.21601133290101338,
+          "3": -0.23126276015367786,
+          "5": -0.25018886627180414
+        },
+        "shape": {
+          "policyKey": "12/231/41",
+          "policy": {
+            "word2": "12",
+            "word3": "231",
+            "word4": "41"
+          },
+          "scenarios": {
+            "1": 9.235544488406422,
+            "2": 9.191499508122389,
+            "3": 9.16975997058832,
+            "5": 9.149149778254042
+          },
+          "maxRelativeRegretPercent": 0.02213567644500167,
+          "ergonomics": {
+            "rpQ5": 0.08861487528866627,
+            "rpPeak4": 0.12461091444709792,
+            "keyP_Q5": 0.029302835603536262,
+            "keySemi_Q5": 0.03436447767878354,
+            "keySlash_Q5": 0.024947562006346458,
+            "lpQ5": 0.08172345493890414,
+            "homeQ5": 0.44175767577786235,
+            "sfbQ5": 0.0778178743447877
+          }
+        },
+        "tone": {
+          "policyKey": "12/213/23",
+          "policy": {
+            "word2": "12",
+            "word3": "213",
+            "word4": "23"
+          },
+          "scenarios": {
+            "1": 9.358650583639271,
+            "2": 9.338411237801735,
+            "3": 9.331806544072485,
+            "5": 9.330387802164765
+          },
+          "maxRelativeRegretPercent": 0.012601980019143184
+        }
+      },
+      "independentVerification": {
+        "roleKey": "lan4_unr_bal",
+        "pool": {
+          "1": 9.297097536022846,
+          "2": 9.264955372962062,
+          "3": 9.250783257330403,
+          "5": 9.239768790209403
+        },
+        "independent": {
+          "1": 9.297097536022846,
+          "2": 9.264955372962062,
+          "3": 9.250783257330403,
+          "5": 9.239768790209403
+        },
+        "maxAbsDiff": 0.0
+      }
+    },
+    {
+      "roleKey": "lan5_rp75_bal",
+      "id": "61109ec5a837",
+      "description": "lan5_rp75_bal [C1] 专项均衡深挖终选",
+      "closedC1": true,
+      "closureCertificate": {
+        "hop1Neighbors": 678,
+        "hops": 0,
+        "runnerUpDelta": 3.7834537691239234e-05,
+        "obj": "bal"
+      },
+      "finals": "SKMNZRE/WEFRLNQCBPDGJDTHQPYL;XJ;K/W",
+      "finalMap": {
+        "a": "S",
+        "ai": "K",
+        "an": "M",
+        "ang": "N",
+        "ao": "Z",
+        "e": "R",
+        "ei": "E",
+        "en": "/",
+        "eng": "W",
+        "er": "E",
+        "i": "F",
+        "ia": "R",
+        "ian": "L",
+        "iang": "N",
+        "iao": "Q",
+        "ie": "C",
+        "in": "B",
+        "ing": "P",
+        "iong": "D",
+        "iu": "G",
+        "o": "J",
+        "ong": "D",
+        "ou": "T",
+        "u": "H",
+        "ua": "Q",
+        "uai": "P",
+        "uan": "Y",
+        "uang": "L",
+        "ui": ";",
+        "un": "X",
+        "uo": "J",
+        "v": ";",
+        "van": "K",
+        "ve": "/",
+        "vn": "W"
+      },
+      "keyGroupsStr": "B:[in] · C:[ie] · D:[iong,ong] · E:[ei,er] · F:[i] · G:[iu] · H:[u] · J:[o,uo] · K:[ai,van] · L:[ian,uang] · M:[an] · N:[ang,iang] · P:[ing,uai] · Q:[iao,ua] · R:[e,ia] · S:[a] · T:[ou] · W:[eng,vn] · X:[un] · Y:[uan] · Z:[ao] · ;:[ui,v] · /:[en,ve]",
+      "stats": {
+        "M": 40,
+        "D": 1,
+        "V": 5,
+        "unique399": 381,
+        "coll399": 18,
+        "qzEmpty": true,
+        "zqEmpty": true,
+        "xh9Count": 5,
+        "xh9Pairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "o/uo"
+        ],
+        "he8Count": 5,
+        "xh8Count": 4,
+        "he7Count": 4,
+        "lan5Count": 5,
+        "lan4Count": 4,
+        "desiredCount": 6,
+        "desiredPairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "o/uo",
+          "ang/iang"
+        ],
+        "ianUaPaired": false,
+        "maxBucket": 2,
+        "tripleBuckets": 0,
+        "singletonBuckets": 11
+      },
+      "ext421": {
+        "total421": 421,
+        "unique421": 393,
+        "qz421": [],
+        "zq421": []
+      },
+      "minimax144x4096": {
+        "mean": {
+          "1": 9.304743269159054,
+          "2": 9.272090789251576,
+          "3": 9.257665102177,
+          "5": 9.246439306006458
+        },
+        "deltaVs10aaf1SameProfile": {
+          "1": -0.18335963974016778,
+          "2": -0.20887591661149862,
+          "3": -0.22438091530707993,
+          "5": -0.24351835047474957
+        },
+        "shape": {
+          "policyKey": "12/231/21",
+          "policy": {
+            "word2": "12",
+            "word3": "231",
+            "word4": "21"
+          },
+          "scenarios": {
+            "1": 9.240543611637518,
+            "2": 9.195766238298212,
+            "3": 9.173747893235454,
+            "5": 9.152995357878783
+          },
+          "maxRelativeRegretPercent": 0.004296345664572776,
+          "ergonomics": {
+            "rpQ5": 0.07419548260444868,
+            "rpPeak4": 0.09532461551212251,
+            "keyP_Q5": 0.01862289376151821,
+            "keySemi_Q5": 0.033505038652205464,
+            "keySlash_Q5": 0.022067550190725014,
+            "lpQ5": 0.08205888854136437,
+            "homeQ5": 0.4414841200602143,
+            "sfbQ5": 0.07993405288272708
+          }
+        },
+        "tone": {
+          "policyKey": "12/213/24",
+          "policy": {
+            "word2": "12",
+            "word3": "213",
+            "word4": "24"
+          },
+          "scenarios": {
+            "1": 9.368942926680589,
+            "2": 9.34841534020494,
+            "3": 9.341582311118545,
+            "5": 9.339883254134133
+          },
+          "maxRelativeRegretPercent": 0.017787810449420485
+        }
+      },
+      "independentVerification": {
+        "roleKey": "lan5_rp75_bal",
+        "pool": {
+          "1": 9.304743269159054,
+          "2": 9.272090789251576,
+          "3": 9.257665102177,
+          "5": 9.246439306006458
+        },
+        "independent": {
+          "1": 9.304743269159054,
+          "2": 9.272090789251576,
+          "3": 9.257665102177,
+          "5": 9.246439306006458
+        },
+        "maxAbsDiff": 0.0
+      }
+    },
+    {
+      "roleKey": "he6_rp75_bal",
+      "id": "ed411eaf6107",
+      "description": "he6_rp75_bal [C1] 专项均衡深挖终选",
+      "closedC1": true,
+      "closureCertificate": {
+        "hop1Neighbors": 607,
+        "hops": 0,
+        "runnerUpDelta": 4.66630514850408e-06,
+        "obj": "bal"
+      },
+      "finals": "SKMNZRE/WEFRLNQCBPDGJDTHQPYL;XJ;K/X",
+      "finalMap": {
+        "a": "S",
+        "ai": "K",
+        "an": "M",
+        "ang": "N",
+        "ao": "Z",
+        "e": "R",
+        "ei": "E",
+        "en": "/",
+        "eng": "W",
+        "er": "E",
+        "i": "F",
+        "ia": "R",
+        "ian": "L",
+        "iang": "N",
+        "iao": "Q",
+        "ie": "C",
+        "in": "B",
+        "ing": "P",
+        "iong": "D",
+        "iu": "G",
+        "o": "J",
+        "ong": "D",
+        "ou": "T",
+        "u": "H",
+        "ua": "Q",
+        "uai": "P",
+        "uan": "Y",
+        "uang": "L",
+        "ui": ";",
+        "un": "X",
+        "uo": "J",
+        "v": ";",
+        "van": "K",
+        "ve": "/",
+        "vn": "X"
+      },
+      "keyGroupsStr": "B:[in] · C:[ie] · D:[iong,ong] · E:[ei,er] · F:[i] · G:[iu] · H:[u] · J:[o,uo] · K:[ai,van] · L:[ian,uang] · M:[an] · N:[ang,iang] · P:[ing,uai] · Q:[iao,ua] · R:[e,ia] · S:[a] · T:[ou] · W:[eng] · X:[un,vn] · Y:[uan] · Z:[ao] · ;:[ui,v] · /:[en,ve]",
+      "stats": {
+        "M": 40,
+        "D": 1,
+        "V": 5,
+        "unique399": 381,
+        "coll399": 18,
+        "qzEmpty": true,
+        "zqEmpty": true,
+        "xh9Count": 6,
+        "xh9Pairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "un/vn",
+          "o/uo"
+        ],
+        "he8Count": 6,
+        "xh8Count": 5,
+        "he7Count": 5,
+        "lan5Count": 5,
+        "lan4Count": 4,
+        "desiredCount": 7,
+        "desiredPairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "un/vn",
+          "o/uo",
+          "ang/iang"
+        ],
+        "ianUaPaired": false,
+        "maxBucket": 2,
+        "tripleBuckets": 0,
+        "singletonBuckets": 11
+      },
+      "ext421": {
+        "total421": 421,
+        "unique421": 393,
+        "qz421": [],
+        "zq421": []
+      },
+      "minimax144x4096": {
+        "mean": {
+          "1": 9.312132925406111,
+          "2": 9.279514253351781,
+          "3": 9.264846033240003,
+          "5": 9.253109679870448
+        },
+        "deltaVs10aaf1SameProfile": {
+          "1": -0.17596998349311122,
+          "2": -0.20145245251129396,
+          "3": -0.21719998424407727,
+          "5": -0.2368479766107594
+        },
+        "shape": {
+          "policyKey": "12/231/21",
+          "policy": {
+            "word2": "12",
+            "word3": "231",
+            "word4": "21"
+          },
+          "scenarios": {
+            "1": 9.247807507735072,
+            "2": 9.203045380079454,
+            "3": 9.180769439045763,
+            "5": 9.159487215179954
+          },
+          "maxRelativeRegretPercent": 0.005183442998350776,
+          "ergonomics": {
+            "rpQ5": 0.0741781064404543,
+            "rpPeak4": 0.09532461551212251,
+            "keyP_Q5": 0.018618494454824656,
+            "keySemi_Q5": 0.03349464808127082,
+            "keySlash_Q5": 0.022064963904358827,
+            "lpQ5": 0.0821174542741922,
+            "homeQ5": 0.4414205574053954,
+            "sfbQ5": 0.07955306997966458
+          }
+        },
+        "tone": {
+          "policyKey": "12/213/41",
+          "policy": {
+            "word2": "12",
+            "word3": "213",
+            "word4": "41"
+          },
+          "scenarios": {
+            "1": 9.376458343077148,
+            "2": 9.355983126624107,
+            "3": 9.348922627434243,
+            "5": 9.346732144560942
+          },
+          "maxRelativeRegretPercent": 0.02440663446908255
+        }
+      },
+      "independentVerification": {
+        "roleKey": "he6_rp75_bal",
+        "pool": {
+          "1": 9.312132925406111,
+          "2": 9.279514253351781,
+          "3": 9.264846033240003,
+          "5": 9.253109679870448
+        },
+        "independent": {
+          "1": 9.312132925406111,
+          "2": 9.279514253351781,
+          "3": 9.264846033240003,
+          "5": 9.253109679870448
+        },
+        "maxAbsDiff": 0.0
+      }
+    },
+    {
+      "roleKey": "he7u_rp75_bal",
+      "id": "9da89d695945",
+      "description": "he7u_rp75_bal [C1] 专项均衡深挖终选",
+      "closedC1": true,
+      "closureCertificate": {
+        "hop1Neighbors": 538,
+        "hops": 0,
+        "runnerUpDelta": 0.0001326798573479948,
+        "obj": "bal"
+      },
+      "finals": "SKNYZRELWEFRJLQCBPDGMD/HCPTQ;XM;TKX",
+      "finalMap": {
+        "a": "S",
+        "ai": "K",
+        "an": "N",
+        "ang": "Y",
+        "ao": "Z",
+        "e": "R",
+        "ei": "E",
+        "en": "L",
+        "eng": "W",
+        "er": "E",
+        "i": "F",
+        "ia": "R",
+        "ian": "J",
+        "iang": "L",
+        "iao": "Q",
+        "ie": "C",
+        "in": "B",
+        "ing": "P",
+        "iong": "D",
+        "iu": "G",
+        "o": "M",
+        "ong": "D",
+        "ou": "/",
+        "u": "H",
+        "ua": "C",
+        "uai": "P",
+        "uan": "T",
+        "uang": "Q",
+        "ui": ";",
+        "un": "X",
+        "uo": "M",
+        "v": ";",
+        "van": "T",
+        "ve": "K",
+        "vn": "X"
+      },
+      "keyGroupsStr": "B:[in] · C:[ie,ua] · D:[iong,ong] · E:[ei,er] · F:[i] · G:[iu] · H:[u] · J:[ian] · K:[ai,ve] · L:[en,iang] · M:[o,uo] · N:[an] · P:[ing,uai] · Q:[iao,uang] · R:[e,ia] · S:[a] · T:[uan,van] · W:[eng] · X:[un,vn] · Y:[ang] · Z:[ao] · ;:[ui,v] · /:[ou]",
+      "stats": {
+        "M": 40,
+        "D": 1,
+        "V": 5,
+        "unique399": 381,
+        "coll399": 18,
+        "qzEmpty": true,
+        "zqEmpty": true,
+        "xh9Count": 7,
+        "xh9Pairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "uan/van",
+          "un/vn",
+          "o/uo"
+        ],
+        "he8Count": 7,
+        "xh8Count": 6,
+        "he7Count": 6,
+        "lan5Count": 4,
+        "lan4Count": 4,
+        "desiredCount": 7,
+        "desiredPairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "uan/van",
+          "un/vn",
+          "o/uo"
+        ],
+        "ianUaPaired": false,
+        "maxBucket": 2,
+        "tripleBuckets": 0,
+        "singletonBuckets": 11
+      },
+      "ext421": {
+        "total421": 421,
+        "unique421": 393,
+        "qz421": [],
+        "zq421": []
+      },
+      "minimax144x4096": {
+        "mean": {
+          "1": 9.314701164696238,
+          "2": 9.283888394646443,
+          "3": 9.26980349283264,
+          "5": 9.258271714300346
+        },
+        "deltaVs10aaf1SameProfile": {
+          "1": -0.17340174420298382,
+          "2": -0.19707831121663233,
+          "3": -0.21224252465144033,
+          "5": -0.23168594218086191
+        },
+        "shape": {
+          "policyKey": "12/231/23",
+          "policy": {
+            "word2": "12",
+            "word3": "231",
+            "word4": "23"
+          },
+          "scenarios": {
+            "1": 9.253185742727968,
+            "2": 9.209842353082077,
+            "3": 9.187910682941009,
+            "5": 9.166567859228886
+          },
+          "maxRelativeRegretPercent": 0.021879351533619227,
+          "ergonomics": {
+            "rpQ5": 0.0732298935209974,
+            "rpPeak4": 0.09293786368551046,
+            "keyP_Q5": 0.01861243947364781,
+            "keySemi_Q5": 0.0334794791119942,
+            "keySlash_Q5": 0.02113797493535539,
+            "lpQ5": 0.08204824050849581,
+            "homeQ5": 0.437583103712561,
+            "sfbQ5": 0.07607409815168345
+          }
+        },
+        "tone": {
+          "policyKey": "12/213/41",
+          "policy": {
+            "word2": "12",
+            "word3": "213",
+            "word4": "41"
+          },
+          "scenarios": {
+            "1": 9.376216586664507,
+            "2": 9.357934436210806,
+            "3": 9.351696302724271,
+            "5": 9.349975569371805
+          },
+          "maxRelativeRegretPercent": 0.01696171638618411
+        }
+      },
+      "independentVerification": {
+        "roleKey": "he7u_rp75_bal",
+        "pool": {
+          "1": 9.314701164696238,
+          "2": 9.283888394646443,
+          "3": 9.26980349283264,
+          "5": 9.258271714300346
+        },
+        "independent": {
+          "1": 9.314701164696238,
+          "2": 9.283888394646443,
+          "3": 9.26980349283264,
+          "5": 9.258271714300346
+        },
+        "maxAbsDiff": 0.0
+      }
+    },
+    {
+      "roleKey": "he8_rp75_bal",
+      "id": "37f27505de60",
+      "description": "he8_rp75_bal [C1] 专项均衡深挖终选",
+      "closedC1": true,
+      "closureCertificate": {
+        "hop1Neighbors": 469,
+        "hops": 0,
+        "runnerUpDelta": 0.00015386602502864832,
+        "obj": "bal"
+      },
+      "finals": "SLNYZRE;WEFRJGCQBKD;MD/HQKTGPXMPTLX",
+      "finalMap": {
+        "a": "S",
+        "ai": "L",
+        "an": "N",
+        "ang": "Y",
+        "ao": "Z",
+        "e": "R",
+        "ei": "E",
+        "en": ";",
+        "eng": "W",
+        "er": "E",
+        "i": "F",
+        "ia": "R",
+        "ian": "J",
+        "iang": "G",
+        "iao": "C",
+        "ie": "Q",
+        "in": "B",
+        "ing": "K",
+        "iong": "D",
+        "iu": ";",
+        "o": "M",
+        "ong": "D",
+        "ou": "/",
+        "u": "H",
+        "ua": "Q",
+        "uai": "K",
+        "uan": "T",
+        "uang": "G",
+        "ui": "P",
+        "un": "X",
+        "uo": "M",
+        "v": "P",
+        "van": "T",
+        "ve": "L",
+        "vn": "X"
+      },
+      "keyGroupsStr": "B:[in] · C:[iao] · D:[iong,ong] · E:[ei,er] · F:[i] · G:[iang,uang] · H:[u] · J:[ian] · K:[ing,uai] · L:[ai,ve] · M:[o,uo] · N:[an] · P:[ui,v] · Q:[ie,ua] · R:[e,ia] · S:[a] · T:[uan,van] · W:[eng] · X:[un,vn] · Y:[ang] · Z:[ao] · ;:[en,iu] · /:[ou]",
+      "stats": {
+        "M": 40,
+        "D": 1,
+        "V": 5,
+        "unique399": 380,
+        "coll399": 19,
+        "qzEmpty": true,
+        "zqEmpty": true,
+        "xh9Count": 8,
+        "xh9Pairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "uan/van",
+          "un/vn",
+          "iang/uang",
+          "o/uo"
+        ],
+        "he8Count": 8,
+        "xh8Count": 7,
+        "he7Count": 7,
+        "lan5Count": 4,
+        "lan4Count": 4,
+        "desiredCount": 8,
+        "desiredPairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "uan/van",
+          "un/vn",
+          "iang/uang",
+          "o/uo"
+        ],
+        "ianUaPaired": false,
+        "maxBucket": 2,
+        "tripleBuckets": 0,
+        "singletonBuckets": 11
+      },
+      "ext421": {
+        "total421": 421,
+        "unique421": 392,
+        "qz421": [],
+        "zq421": []
+      },
+      "minimax144x4096": {
+        "mean": {
+          "1": 9.326219358933042,
+          "2": 9.294181735600361,
+          "3": 9.279029243050593,
+          "5": 9.265864115246803
+        },
+        "deltaVs10aaf1SameProfile": {
+          "1": -0.1618835499661806,
+          "2": -0.186784970262714,
+          "3": -0.20301677443348787,
+          "5": -0.22409354123440473
+        },
+        "shape": {
+          "policyKey": "12/231/23",
+          "policy": {
+            "word2": "12",
+            "word3": "231",
+            "word4": "23"
+          },
+          "scenarios": {
+            "1": 9.266818160061492,
+            "2": 9.22157750879729,
+            "3": 9.198214755424356,
+            "5": 9.17485720490325
+          },
+          "maxRelativeRegretPercent": 0.023433336567742102,
+          "ergonomics": {
+            "rpQ5": 0.07449481424955887,
+            "rpPeak4": 0.09229107759527451,
+            "keyP_Q5": 0.022881095886056198,
+            "keySemi_Q5": 0.030477262610044617,
+            "keySlash_Q5": 0.021136455753458055,
+            "lpQ5": 0.08147040605089728,
+            "homeQ5": 0.43510161351154786,
+            "sfbQ5": 0.07765874846919217
+          }
+        },
+        "tone": {
+          "policyKey": "12/213/21",
+          "policy": {
+            "word2": "12",
+            "word3": "213",
+            "word4": "21"
+          },
+          "scenarios": {
+            "1": 9.38562055780459,
+            "2": 9.366785962403434,
+            "3": 9.359843730676829,
+            "5": 9.356871025590355
+          },
+          "maxRelativeRegretPercent": 0.029498612894533597
+        }
+      },
+      "independentVerification": {
+        "roleKey": "he8_rp75_bal",
+        "pool": {
+          "1": 9.326219358933042,
+          "2": 9.294181735600361,
+          "3": 9.279029243050593,
+          "5": 9.265864115246803
+        },
+        "independent": {
+          "1": 9.326219358933042,
+          "2": 9.294181735600361,
+          "3": 9.279029243050593,
+          "5": 9.265864115246803
+        },
+        "maxAbsDiff": 0.0
+      }
+    },
+    {
+      "roleKey": "xh9_rp75_bal",
+      "id": "88c29e32e7c8",
+      "description": "xh9_rp75_bal [C1] 专项均衡深挖终选",
+      "closedC1": true,
+      "closureCertificate": {
+        "hop1Neighbors": 418,
+        "hops": 0,
+        "runnerUpDelta": 0.0008200019175532702,
+        "obj": "bal"
+      },
+      "finals": "SJNYZLE/REFCPGQLBKD/MDWHCKTG;XM;TRX",
+      "finalMap": {
+        "a": "S",
+        "ai": "J",
+        "an": "N",
+        "ang": "Y",
+        "ao": "Z",
+        "e": "L",
+        "ei": "E",
+        "en": "/",
+        "eng": "R",
+        "er": "E",
+        "i": "F",
+        "ia": "C",
+        "ian": "P",
+        "iang": "G",
+        "iao": "Q",
+        "ie": "L",
+        "in": "B",
+        "ing": "K",
+        "iong": "D",
+        "iu": "/",
+        "o": "M",
+        "ong": "D",
+        "ou": "W",
+        "u": "H",
+        "ua": "C",
+        "uai": "K",
+        "uan": "T",
+        "uang": "G",
+        "ui": ";",
+        "un": "X",
+        "uo": "M",
+        "v": ";",
+        "van": "T",
+        "ve": "R",
+        "vn": "X"
+      },
+      "keyGroupsStr": "B:[in] · C:[ia,ua] · D:[iong,ong] · E:[ei,er] · F:[i] · G:[iang,uang] · H:[u] · J:[ai] · K:[ing,uai] · L:[e,ie] · M:[o,uo] · N:[an] · P:[ian] · Q:[iao] · R:[eng,ve] · S:[a] · T:[uan,van] · W:[ou] · X:[un,vn] · Y:[ang] · Z:[ao] · ;:[ui,v] · /:[en,iu]",
+      "stats": {
+        "M": 40,
+        "D": 1,
+        "V": 5,
+        "unique399": 375,
+        "coll399": 24,
+        "qzEmpty": true,
+        "zqEmpty": true,
+        "xh9Count": 9,
+        "xh9Pairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "uan/van",
+          "un/vn",
+          "iang/uang",
+          "o/uo",
+          "ia/ua"
+        ],
+        "he8Count": 8,
+        "xh8Count": 8,
+        "he7Count": 7,
+        "lan5Count": 4,
+        "lan4Count": 4,
+        "desiredCount": 9,
+        "desiredPairs": [
+          "ing/uai",
+          "iong/ong",
+          "ui/v",
+          "ei/er",
+          "uan/van",
+          "un/vn",
+          "iang/uang",
+          "o/uo",
+          "ia/ua"
+        ],
+        "ianUaPaired": false,
+        "maxBucket": 2,
+        "tripleBuckets": 0,
+        "singletonBuckets": 11
+      },
+      "ext421": {
+        "total421": 421,
+        "unique421": 389,
+        "qz421": [],
+        "zq421": []
+      },
+      "minimax144x4096": {
+        "mean": {
+          "1": 9.334919862611962,
+          "2": 9.306526958315668,
+          "3": 9.294300551381863,
+          "5": 9.285578034292213
+        },
+        "deltaVs10aaf1SameProfile": {
+          "1": -0.15318304628726054,
+          "2": -0.17443974754740665,
+          "3": -0.18774546610221776,
+          "5": -0.20437962218899486
+        },
+        "shape": {
+          "policyKey": "12/231/42",
+          "policy": {
+            "word2": "12",
+            "word3": "231",
+            "word4": "42"
+          },
+          "scenarios": {
+            "1": 9.27474123343445,
+            "2": 9.233754415457275,
+            "3": 9.213585261721082,
+            "5": 9.19486551509328
+          },
+          "maxRelativeRegretPercent": 0.025138437768906074,
+          "ergonomics": {
+            "rpQ5": 0.07483875729097342,
+            "rpPeak4": 0.09567690021805275,
+            "keyP_Q5": 0.019445621308096774,
+            "keySemi_Q5": 0.033460545159182294,
+            "keySlash_Q5": 0.021932590823694333,
+            "lpQ5": 0.07984652117401883,
+            "homeQ5": 0.446044276522626,
+            "sfbQ5": 0.07877917775402252
+          }
+        },
+        "tone": {
+          "policyKey": "12/213/41",
+          "policy": {
+            "word2": "12",
+            "word3": "213",
+            "word4": "41"
+          },
+          "scenarios": {
+            "1": 9.395098491789474,
+            "2": 9.379299501174064,
+            "3": 9.375015841042643,
+            "5": 9.376290553491145
+          },
+          "maxRelativeRegretPercent": 0.018445837505129622
+        }
+      },
+      "independentVerification": {
+        "roleKey": "xh9_rp75_bal",
+        "pool": {
+          "1": 9.334919862611962,
+          "2": 9.306526958315668,
+          "3": 9.294300551381863,
+          "5": 9.285578034292213
+        },
+        "independent": {
+          "1": 9.334919862611962,
+          "2": 9.306526958315668,
+          "3": 9.294300551381863,
+          "5": 9.285578034292213
+        },
+        "maxAbsDiff": 0.0
+      }
     }
   ]
 }
