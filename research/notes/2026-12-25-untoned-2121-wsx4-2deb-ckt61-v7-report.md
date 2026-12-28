@@ -265,3 +265,11 @@
   `B:[in,un] · C:[iao,ua] · D:[iong,ong] · E:[ei] · F:[ui,v] · G:[eng] · H:[u,vn] · J:[en,iu] · K:[ai,ve] · L:[i] · M:[ang,iang] · N:[an] · P:[er,ing,uai] · Q:[ian,uang] · R:[e,ia] · S:[ao] · T:[uan,van] · W:[ou] · X:[ie] · Y:[o,uo] · Z:[a]`
 - **`d1802c097fc4`（`LAN5` · `E:[en,iu]` 零三韵冲兰系 `[C1]`，`1x = 9.527794`, `2x = 9.507450`, `5x = 9.492417`, `u399 = 356`, `7/14/0`, `rp = 3.39%`）**：
   `B:[ui,v] · C:[in,uan] · D:[iong,ong] · E:[en,iu] · F:[i] · G:[o,un] · H:[u,vn] · J:[ei,er] · K:[ing,uai] · L:[ian,ua] · M:[an] · N:[ang,iang] · P:[ai,ve] · Q:[iao,uang] · R:[e,ia] · S:[a] · T:[eng,van] · W:[ou] · X:[ie] · Y:[uo] · Z:[ao]`
+
+---
+
+## 7. 阶段性总结论（是否共用 21×21 声母）
+
+> 详见独立阶段性结论报告：[2026-12-28-2121-toned-vs-untoned-shared-initial-conclusion.md](2026-12-28-2121-toned-vs-untoned-shared-initial-conclusion.md)。
+>
+> **核心决策**：**暂时不推荐 21×21 键域的带调双拼与无调双拼共用同一套声母布局**。累计 `54,689` 次精确评测与 `82` 个 `144 × 4,096` Minimax 审计方案表明，带调莲道声母 `2debfa94`（`p→R, A/E/O→C`）在无调口径下会触发 `ren/pian` 冲突撕裂与 `C+E` 同指瓶颈，全库无一方案在核心 `2x`（极限 `9.48566`）或 `3x`（极限 `9.48200`）上超越现役生产兰系 `10aaf1dda23f`（`1x=9.48774 / 2x=9.48079 / 3x=9.48195 / 5x=9.48994, rp=2.91%`）。目前来看，只有带调与无调各自采用各自的最优声母布局，才能使各自达到自身口径下的全局最优。

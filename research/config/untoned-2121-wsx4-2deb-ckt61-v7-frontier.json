@@ -20039,5 +20039,15 @@
       "toneKeysByTone": "IVUAO",
       "toneDigitsByShapeMeaning": "42310"
     }
+  },
+  "stageConclusion": {
+    "date": "2026-12-28",
+    "recommendation": "not_recommended_to_share_2121_initials_between_toned_and_untoned",
+    "summary": "暂时不推荐 21×21 键域带调双拼与无调双拼使用同一个声母布局。累计 54,689 次精确双轨评测与 82 个 144×4,096 Minimax 审计方案表明，固定带调莲道声母 2debfa94（p->R, A/E/O->C）在无调下存在 ren/pian 冲突撕裂与 C+E 同指瓶颈，全库无一方案在 2x（全场 Minimax 极限 9.48566）或 3x（全场 Minimax 极限 9.48200）击败现役生产无调兰系 10aaf1dda23f（1x=9.48774, 2x=9.48079, 3x=9.48195, 5x=9.48994, rp=2.91%, 7/14/0, E:[e,ia], 兰5+en/ian全保）。目前来看，只有带调与无调各自采用各自口径下的最优声母布局，才能使各自达到自身口径下的最优。",
+    "conclusionReportPath": "research/notes/2026-12-28-2121-toned-vs-untoned-shared-initial-conclusion.md",
+    "recommendedUntonedProduction": "10aaf1dda23f",
+    "recommendedTonedInitial": "2debfa94",
+    "totalExactEvaluations": 54689,
+    "totalAuditedFinalists": 82
   }
 }
