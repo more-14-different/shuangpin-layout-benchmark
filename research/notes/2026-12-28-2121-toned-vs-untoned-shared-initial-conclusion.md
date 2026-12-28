@@ -4,10 +4,10 @@
 - **研究对象**：固定最新带调莲道声母 **`T2121-WSX4-G8-M15-NV-QR`（`2debfa94`）**，系统优化 21×21 键域无调双拼韵母分布，并与现役生产 21×21 兰系无调方案 **`10aaf1dda23f`** 对标。
 - **评估口径**：CKT 6.1 v7（`pair-reading-merge`，`oc21-shape` 形辅与 `oc21-tone` 调辅 50/50 均值；全前沿通过 **`144 × 4,096` Minimax 词辅策略审计** + 独立全新单进程 `ckt61-stream.exe` 比特级复核 `maxAbsDiff = 0.00e+00`）。
 - **辅码语义（遵循 `AGENTS.md`）**：`auxiliaryKeySet = AIOUV`、`auxiliaryClass = AVUIO`、`shapeKeysByMeaning = AVUIO`、`toneKeysByTone = IVUAO`、`toneDigitsByShapeMeaning = 42310`。
-- **实验总规模**：累计 10 个批次（含 10 小时全档探索 + 专项高桶/严格 6–7 对探索 + 12 小时低右小指与 `E` 键助记深挖战役），纯 CPU 累计完成 **`54,689`** 次精确双轨评测，沉淀 **`82`** 个通过 `144 × 4,096` Minimax 审计（且核心档位完成 100% 穷举 1-hop `[C1]` 局部最优认证与深度 `[C2]` 验证）的前沿方案。
+- **实验总规模**：累计 10 个批次（含 10 小时全档探索 + 专项高桶/严格 6–7 对探索 + 12 小时低右小指与 `E` 键助记深挖战役），纯 CPU 累计完成 **`54,689`** 次精确双轨评测、**`82`** 个方案通过 `144 × 4,096` Minimax 审计，最终精简保留 **`20`** 个严格非支配代表方案归档（已剔除早期被支配中间解与高右小指 `P:[i]` 冗余解）。
 - **关联数据与详细记录**：
   - 过程详报：[2026-12-25-untoned-2121-wsx4-2deb-ckt61-v7-report.md](2026-12-25-untoned-2121-wsx4-2deb-ckt61-v7-report.md)
-  - 82 方案审计前沿库：[untoned-2121-wsx4-2deb-ckt61-v7-frontier.json](../config/untoned-2121-wsx4-2deb-ckt61-v7-frontier.json)
+  - 精选 20 方案审计前沿库：[untoned-2121-wsx4-2deb-ckt61-v7-frontier.json](../config/untoned-2121-wsx4-2deb-ckt61-v7-frontier.json)
 
 ---
 
@@ -76,7 +76,7 @@
    - **21×21 无调双拼**：维持现役生产兰系 **`10aaf1dda23f`**（声母 `p→C, A/E/O→R`）作为无调主线，不强行迁至带调莲道声母 `2debfa94`；若后续继续深挖无调 21×21，应回到 **`10aaf1dda23f` 自身声母或声母-韵母联合优化**。
    - **21×21 带调双拼**：独立沿用最新莲道 **`T2121-WSX4-G8-M15-NV-QR`（`2debfa94`）** 口径继续演进，不被无调的 `ren/pian` 约束反向拖累。
 2. **备用资产归档（若未来确有“跨带调/无调统一声母”硬需求）**：
-   - 全部 82 个 `2debfa94` 无调已审计方案均已归档至 [`untoned-2121-wsx4-2deb-ckt61-v7-frontier.json`](../config/untoned-2121-wsx4-2deb-ckt61-v7-frontier.json)：
+   - 精选 20 个 `2debfa94` 无调非支配已审计方案均已归档至 [`untoned-2121-wsx4-2deb-ckt61-v7-frontier.json`](../config/untoned-2121-wsx4-2deb-ckt61-v7-frontier.json)：
      - 极限 `5x` + 兰 5 + 满桶 `u399=357` + 低右小指：首选 **`f16674090e75`**（`5x = 9.48925`, `rp = 3.39%`）；
      - 严格 7 对全保 + 彻底消除 `P:[i]`：首选 **`669f5e23f9b5`**（`5x = 9.50451`, `rp = 3.39%`）、**`344371215292`**（综合 `BAL`, `sfb = 8.51%`）或 **`cfa76985cbb5`**（`rp = 2.91%`, `home = 42.31%`）；
      - 严格 7 对 + `E` 键助记：首选 **`f3eeb3300c3f`**（`E:[en,iu]`）或 **`4c0001e6ddce`**（`M = 40`, `E:[e]`）。
