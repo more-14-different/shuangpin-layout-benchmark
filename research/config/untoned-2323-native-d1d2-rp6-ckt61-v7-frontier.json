@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29 02:31:31",
-  "benchmark": "CKT 6.1 v7 (23x23 untoned native initials D<=1 & D<=2, oc21-shape + oc21-tone 50/50 mean, 21x21-untoned q)",
+  "generatedAt": "2026-12-29 11:45:30",
+  "benchmark": "CKT 6.1 v7 (23x23 untoned native & borrowed Lan/Liandao/Toned-23x23 initials D<=1/D<=2/D<=3, oc21-shape + oc21-tone 50/50 mean, 21x21-untoned q)",
   "soundKeys23": "BCDEFGHJKLMNPQRSTWXYZ;/",
   "auxiliarySemantics": {
     "auxiliaryKeySet": "AIOUV",
@@ -30,7 +30,8 @@
     "carriers": 1,
     "initialDisplacementTiers": [
       "D<=1",
-      "D<=2"
+      "D<=2",
+      "D<=3"
     ],
     "qzZqEmptyExt421": true,
     "ianUaExcludedFromDesiredPairs": true,
@@ -45,11 +46,13 @@
     "stage1ExactT345BenchmarkedInitials": 216,
     "stage2TournamentInitials": 60,
     "stage3DeepCoOptInitials": 7,
-    "totalExactDualEvals": 19001,
-    "closedC1Champions": 18,
-    "audited144x4096Count": 18,
-    "standaloneVerifiedCount": 18,
-    "maxStandaloneAbsDiff": 0.0
+    "totalExactDualEvals": 33495,
+    "closedC1Champions": 33,
+    "audited144x4096Count": 33,
+    "standaloneVerifiedCount": 33,
+    "maxStandaloneAbsDiff": 0.0,
+    "partABorrowedTournamentInitials": 41,
+    "totalTournamentInitials": 101
   },
   "champions": [
     {
@@ -2257,6 +2260,1842 @@
         "shapePolicyKey": "12/231/23",
         "tonePolicyKey": "12/213/24"
       }
+    },
+    {
+      "label": "D1_kSl_8p_rp_ps_rp75",
+      "tier": "8p",
+      "rpMode": "rp_ps",
+      "maxBucket": 3,
+      "rpCap": 0.07505,
+      "D": 1,
+      "initStr": "bc;dfghj/lmnpqrsetxzrrrwyk",
+      "initDesc": "k->/ zh=K ch=; sh=E AEO=R",
+      "id": "aee396c4d8bf",
+      "finals": "LKMNZSEYREFKPNCQBTDGJDWHCT/Q;XJ;/RX",
+      "startId": "aee396c4d8bf",
+      "stepsTaken": 0,
+      "neighborsCheckedOnFinalPass": 430,
+      "strictNextGap": 0.0001274359447638318,
+      "mean": {
+        "1": 9.31046028346228,
+        "2": 9.272208001076478,
+        "3": 9.252880096487626,
+        "5": 9.234257521252466
+      },
+      "shape": {
+        "1": 9.24803472705689,
+        "2": 9.195869826152403,
+        "3": 9.168004213026517,
+        "5": 9.138918824746614
+      },
+      "tone": {
+        "1": 9.372885839867669,
+        "2": 9.348546176000555,
+        "3": 9.337755979948737,
+        "5": 9.329596217758318
+      },
+      "shapeErgo": {
+        "lpQ5": 0.08118100243301495,
+        "rpQ5": 0.07244485083809468,
+        "homeQ5": 0.4337868630733778,
+        "sfbQ5": 0.08392785850309747
+      },
+      "toneErgo": {
+        "lpQ5": 0.09970427188806003,
+        "rpQ5": 0.07231501224841792,
+        "homeQ5": 0.4515776914839859,
+        "sfbQ5": 0.08218571611168354
+      },
+      "stats": {
+        "D": 1,
+        "unique399": 387,
+        "maxBucket": 2,
+        "bucket3Keys": 0,
+        "xh9": 7,
+        "lan5": 5,
+        "he7u": 7,
+        "ouo": true,
+        "is8p": true,
+        "is6p": true,
+        "is5p": true,
+        "rp6": false,
+        "rp_ps": true,
+        "rp9": false,
+        "rpHits421": [
+          "//",
+          "/;",
+          ";/",
+          ";;",
+          "PP"
+        ],
+        "qzHits421": []
+      },
+      "audit144": {
+        "shapeMinimaxKey": "12/231/23",
+        "shapeMinimaxPolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "23"
+        },
+        "shapeMaxRegretPct": 0.013186147759469063,
+        "shapeTop1Rate": 0.6279296875,
+        "toneMinimaxKey": "12/213/41",
+        "toneMinimaxPolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "41"
+        },
+        "toneMaxRegretPct": 0.03807122424402734,
+        "toneTop1Rate": 0.701171875,
+        "minimaxMean": {
+          "1": 9.309011714544742,
+          "2": 9.270268939732933,
+          "3": 9.25076043877785,
+          "5": 9.232030193655257
+        },
+        "minimaxBal": 9.2705209541,
+        "minimaxShape": {
+          "1": 9.248157645079631,
+          "2": 9.19569167800449,
+          "3": 9.167694556427042,
+          "5": 9.138502012460666
+        },
+        "minimaxTone": {
+          "1": 9.369865784009852,
+          "2": 9.344846201461374,
+          "3": 9.333826321128658,
+          "5": 9.325558374849848
+        },
+        "minimaxShapeErgo": {
+          "lpQ5": 0.08118014272577101,
+          "rpQ5": 0.07244053263358614,
+          "homeQ5": 0.43376210461677545,
+          "sfbQ5": 0.08392722224047507
+        },
+        "minimaxToneErgo": {
+          "lpQ5": 0.09960823117167399,
+          "rpQ5": 0.07231939060983318,
+          "homeQ5": 0.451505882450434,
+          "sfbQ5": 0.08223579282549581
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      },
+      "campaignWave": "PartB_D1_kSl_rp_ps"
+    },
+    {
+      "label": "D1_kSl_6p_rp_ps_rp75",
+      "tier": "6p",
+      "rpMode": "rp_ps",
+      "maxBucket": 3,
+      "rpCap": 0.07505,
+      "D": 1,
+      "initStr": "bc;dfghj/lmnpqrsetxzrrrwyk",
+      "initDesc": "k->/ zh=K ch=; sh=E AEO=R",
+      "id": "8b1557f8ca86",
+      "finals": "LKMNZSEYREFLPNQCBTDGJDWHCT/Q;XJ;RK/",
+      "startId": "5928bd2c36af",
+      "stepsTaken": 1,
+      "neighborsCheckedOnFinalPass": 547,
+      "strictNextGap": 7.499684343059698e-05,
+      "mean": {
+        "1": 9.293096317673195,
+        "2": 9.258178994128283,
+        "3": 9.241467542542964,
+        "5": 9.226578571951524
+      },
+      "shape": {
+        "1": 9.231243270134568,
+        "2": 9.183365709786928,
+        "3": 9.158675496063962,
+        "5": 9.133957080669374
+      },
+      "tone": {
+        "1": 9.354949365211821,
+        "2": 9.332992278469636,
+        "3": 9.324259589021967,
+        "5": 9.319200063233675
+      },
+      "shapeErgo": {
+        "lpQ5": 0.08187235161630231,
+        "rpQ5": 0.07019614783069676,
+        "homeQ5": 0.43662829036389994,
+        "sfbQ5": 0.08363109072745271
+      },
+      "toneErgo": {
+        "lpQ5": 0.10034609556387168,
+        "rpQ5": 0.07007282586499967,
+        "homeQ5": 0.45439405197249977,
+        "sfbQ5": 0.0821561415436802
+      },
+      "stats": {
+        "D": 1,
+        "unique399": 387,
+        "maxBucket": 2,
+        "bucket3Keys": 0,
+        "xh9": 5,
+        "lan5": 5,
+        "he7u": 5,
+        "ouo": true,
+        "is8p": false,
+        "is6p": true,
+        "is5p": true,
+        "rp6": false,
+        "rp_ps": true,
+        "rp9": false,
+        "rpHits421": [
+          "//",
+          "/;",
+          ";/",
+          ";;",
+          "PP"
+        ],
+        "qzHits421": []
+      },
+      "audit144": {
+        "shapeMinimaxKey": "12/231/23",
+        "shapeMinimaxPolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "23"
+        },
+        "shapeMaxRegretPct": 0.012340218094202325,
+        "shapeTop1Rate": 0.59765625,
+        "toneMinimaxKey": "12/213/41",
+        "toneMinimaxPolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "41"
+        },
+        "toneMaxRegretPct": 0.02902297622401908,
+        "toneTop1Rate": 0.7275390625,
+        "minimaxMean": {
+          "1": 9.292184459885405,
+          "2": 9.25695990141407,
+          "3": 9.2401414135635,
+          "5": 9.225196381377074
+        },
+        "minimaxBal": 9.25869042063124,
+        "minimaxShape": {
+          "1": 9.231363176321844,
+          "2": 9.183281785054463,
+          "3": 9.15850372534505,
+          "5": 9.133714853833963
+        },
+        "minimaxTone": {
+          "1": 9.353005743448966,
+          "2": 9.330638017773678,
+          "3": 9.321779101781948,
+          "5": 9.316677908920184
+        },
+        "minimaxShapeErgo": {
+          "lpQ5": 0.08187900151645072,
+          "rpQ5": 0.07019304306638308,
+          "homeQ5": 0.4366177572001144,
+          "sfbQ5": 0.08362409920722055
+        },
+        "minimaxToneErgo": {
+          "lpQ5": 0.10026485742240306,
+          "rpQ5": 0.07007751894393864,
+          "homeQ5": 0.45433878729223715,
+          "sfbQ5": 0.08222939550026001
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      },
+      "campaignWave": "PartB_D1_kSl_rp_ps"
+    },
+    {
+      "label": "D1_kSl_5p_rp_ps_rp75",
+      "tier": "5p",
+      "rpMode": "rp_ps",
+      "maxBucket": 3,
+      "rpCap": 0.07505,
+      "D": 1,
+      "initStr": "bc;dfghj/lmnpqrsetxzrrrwyk",
+      "initDesc": "k->/ zh=K ch=; sh=E AEO=R",
+      "id": "b1f356571102",
+      "finals": "LKMNZSEYREFKPNQCBTDGGDWHCT/Q;XJ;R/H",
+      "startId": "b1f356571102",
+      "stepsTaken": 0,
+      "neighborsCheckedOnFinalPass": 617,
+      "strictNextGap": 5.64092210204592e-05,
+      "mean": {
+        "1": 9.297995512256902,
+        "2": 9.258210039898493,
+        "3": 9.238477851834624,
+        "5": 9.219909802489006
+      },
+      "shape": {
+        "1": 9.2349155047333,
+        "2": 9.18229603631136,
+        "3": 9.154641376703742,
+        "5": 9.126289470576527
+      },
+      "tone": {
+        "1": 9.361075519780504,
+        "2": 9.334124043485627,
+        "3": 9.322314326965506,
+        "5": 9.313530134401487
+      },
+      "shapeErgo": {
+        "lpQ5": 0.0818783254228839,
+        "rpQ5": 0.07191880420452473,
+        "homeQ5": 0.4350735742079924,
+        "sfbQ5": 0.08442049924449506
+      },
+      "toneErgo": {
+        "lpQ5": 0.10014658910215747,
+        "rpQ5": 0.07179336299095657,
+        "homeQ5": 0.45263734862320687,
+        "sfbQ5": 0.08329734584592587
+      },
+      "stats": {
+        "D": 1,
+        "unique399": 387,
+        "maxBucket": 2,
+        "bucket3Keys": 0,
+        "xh9": 4,
+        "lan5": 5,
+        "he7u": 4,
+        "ouo": false,
+        "is8p": false,
+        "is6p": false,
+        "is5p": true,
+        "rp6": false,
+        "rp_ps": true,
+        "rp9": false,
+        "rpHits421": [
+          "//",
+          "/;",
+          ";/",
+          ";;",
+          "PP"
+        ],
+        "qzHits421": []
+      },
+      "audit144": {
+        "shapeMinimaxKey": "12/231/23",
+        "shapeMinimaxPolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "23"
+        },
+        "shapeMaxRegretPct": 0.0125969772443949,
+        "shapeTop1Rate": 0.609375,
+        "toneMinimaxKey": "12/213/41",
+        "toneMinimaxPolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "41"
+        },
+        "toneMaxRegretPct": 0.028731230289830163,
+        "toneTop1Rate": 0.7119140625,
+        "minimaxMean": {
+          "1": 9.296257181025872,
+          "2": 9.256030750665172,
+          "3": 9.23615898194116,
+          "5": 9.217537789907269
+        },
+        "minimaxBal": 9.25689748546657,
+        "minimaxShape": {
+          "1": 9.235076942324485,
+          "2": 9.182156006909675,
+          "3": 9.15437242908405,
+          "5": 9.125918256096204
+        },
+        "minimaxTone": {
+          "1": 9.357437419727262,
+          "2": 9.32990549442067,
+          "3": 9.317945534798268,
+          "5": 9.309157323718333
+        },
+        "minimaxShapeErgo": {
+          "lpQ5": 0.08188481104771743,
+          "rpQ5": 0.0719145886238954,
+          "homeQ5": 0.435056729046926,
+          "sfbQ5": 0.08441879225227131
+        },
+        "minimaxToneErgo": {
+          "lpQ5": 0.10008537066600641,
+          "rpQ5": 0.0718011064830688,
+          "homeQ5": 0.4526189859102583,
+          "sfbQ5": 0.08331154599663845
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      },
+      "campaignWave": "PartB_D1_kSl_rp_ps"
+    },
+    {
+      "label": "D1_kSl_free_rp_ps_rp75",
+      "tier": "free",
+      "rpMode": "rp_ps",
+      "maxBucket": 3,
+      "rpCap": 0.07505,
+      "D": 1,
+      "initStr": "bc;dfghj/lmnpqrsetxzrrrwyk",
+      "initDesc": "k->/ zh=K ch=; sh=E AEO=R",
+      "id": "727a6b54f17e",
+      "finals": "LKNMZSEJRPFDPJQCBTNGGDWHCT/Q;XY;RK/",
+      "startId": "16fe126cd2a5",
+      "stepsTaken": 2,
+      "neighborsCheckedOnFinalPass": 958,
+      "strictNextGap": 5.054384686076219e-05,
+      "mean": {
+        "1": 9.278568003136943,
+        "2": 9.241219120566118,
+        "3": 9.223253953515314,
+        "5": 9.20718506423216
+      },
+      "shape": {
+        "1": 9.214366029265998,
+        "2": 9.16463185638046,
+        "3": 9.139026012151152,
+        "5": 9.113519512463794
+      },
+      "tone": {
+        "1": 9.342769977007887,
+        "2": 9.317806384751776,
+        "3": 9.307481894879478,
+        "5": 9.300850616000528
+      },
+      "shapeErgo": {
+        "lpQ5": 0.0819720228314572,
+        "rpQ5": 0.07204839772691782,
+        "homeQ5": 0.4379916633932875,
+        "sfbQ5": 0.08052547093189638
+      },
+      "toneErgo": {
+        "lpQ5": 0.10020800626935847,
+        "rpQ5": 0.07192246360750655,
+        "homeQ5": 0.4555299186345988,
+        "sfbQ5": 0.07972929529080242
+      },
+      "stats": {
+        "D": 1,
+        "unique399": 388,
+        "maxBucket": 2,
+        "bucket3Keys": 0,
+        "xh9": 2,
+        "lan5": 2,
+        "he7u": 2,
+        "ouo": false,
+        "is8p": false,
+        "is6p": false,
+        "is5p": false,
+        "rp6": false,
+        "rp_ps": true,
+        "rp9": false,
+        "rpHits421": [
+          "//",
+          "/;",
+          ";/",
+          ";;",
+          "PP"
+        ],
+        "qzHits421": []
+      },
+      "audit144": {
+        "shapeMinimaxKey": "12/231/23",
+        "shapeMinimaxPolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "23"
+        },
+        "shapeMaxRegretPct": 0.012425594891445705,
+        "shapeTop1Rate": 0.7119140625,
+        "toneMinimaxKey": "12/213/41",
+        "toneMinimaxPolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "41"
+        },
+        "toneMaxRegretPct": 0.025108418180470403,
+        "toneTop1Rate": 0.1318359375,
+        "minimaxMean": {
+          "1": 9.277545370897084,
+          "2": 9.240177724780999,
+          "3": 9.222230646985487,
+          "5": 9.206206894670839
+        },
+        "minimaxBal": 9.241876132783961,
+        "minimaxShape": {
+          "1": 9.214220328789507,
+          "2": 9.164378854705424,
+          "3": 9.13873248307352,
+          "5": 9.113200112385572
+        },
+        "minimaxTone": {
+          "1": 9.340870413004659,
+          "2": 9.315976594856574,
+          "3": 9.305728810897453,
+          "5": 9.299213676956107
+        },
+        "minimaxShapeErgo": {
+          "lpQ5": 0.08199202948323468,
+          "rpQ5": 0.0720455060170742,
+          "homeQ5": 0.4379956661136547,
+          "sfbQ5": 0.0805212210392532
+        },
+        "minimaxToneErgo": {
+          "lpQ5": 0.10016978515167425,
+          "rpQ5": 0.07192847818475731,
+          "homeQ5": 0.45552498470234754,
+          "sfbQ5": 0.0796468643701642
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      },
+      "campaignWave": "PartB_D1_kSl_rp_ps"
+    },
+    {
+      "label": "LD23_D2_pR_fP_8p_rp6",
+      "tier": "8p",
+      "rpMode": "rp6",
+      "maxBucket": 3,
+      "rpCap": 1.0,
+      "D": 2,
+      "initStr": "bc;dpghjklmnrqrsetxz///wyf",
+      "initDesc": "f->P p->R zh=F ch=; sh=E AEO=/",
+      "id": "18627332d41c",
+      "finals": "SLDNZWEMGEKLPNQ/BR;MJ;THXRYQFCJFYGC",
+      "startId": "18627332d41c",
+      "stepsTaken": 0,
+      "neighborsCheckedOnFinalPass": 406,
+      "strictNextGap": 0.0015479311671704465,
+      "mean": {
+        "1": 9.32784546186265,
+        "2": 9.282596687831045,
+        "3": 9.260454416475305,
+        "5": 9.240020815193619
+      },
+      "shape": {
+        "1": 9.263380727021634,
+        "2": 9.20701192880064,
+        "3": 9.177756990096974,
+        "5": 9.148244981074281
+      },
+      "tone": {
+        "1": 9.392310196703665,
+        "2": 9.358181446861451,
+        "3": 9.343151842853636,
+        "5": 9.331796649312956
+      },
+      "shapeErgo": {
+        "lpQ5": 0.08194397944629599,
+        "rpQ5": 0.0759434709118594,
+        "homeQ5": 0.4338973652415058,
+        "sfbQ5": 0.08591692551727678
+      },
+      "toneErgo": {
+        "lpQ5": 0.1001179922898542,
+        "rpQ5": 0.07580500800673759,
+        "homeQ5": 0.4514003761308644,
+        "sfbQ5": 0.0850807007833781
+      },
+      "stats": {
+        "D": 2,
+        "unique399": 384,
+        "maxBucket": 2,
+        "bucket3Keys": 0,
+        "xh9": 7,
+        "lan5": 5,
+        "he7u": 7,
+        "ouo": true,
+        "is8p": true,
+        "is6p": true,
+        "is5p": true,
+        "rp6": true,
+        "rp_ps": true,
+        "rp9": false,
+        "rpHits421": [
+          ";;"
+        ],
+        "qzHits421": []
+      },
+      "audit144": {
+        "shapeMinimaxKey": "12/231/23",
+        "shapeMinimaxPolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "23"
+        },
+        "shapeMaxRegretPct": 0.02482604163425599,
+        "shapeMeanRegretPct": 0.002169391792643363,
+        "shapeTop1Rate": 0.447265625,
+        "toneMinimaxKey": "12/213/24",
+        "toneMinimaxPolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "24"
+        },
+        "toneMaxRegretPct": 0.02254836774519743,
+        "toneMeanRegretPct": 0.005373431451882669,
+        "toneTop1Rate": 0.08984375,
+        "minimaxMean": {
+          "1": 9.327820095360963,
+          "2": 9.28254143034533,
+          "3": 9.260387720817612,
+          "5": 9.23994659859853
+        },
+        "minimaxBal": 9.283883346979746,
+        "minimaxShape": {
+          "1": 9.263329994018259,
+          "2": 9.206901413829206,
+          "3": 9.177623598781587,
+          "5": 9.148096547884105
+        },
+        "minimaxTone": {
+          "1": 9.392310196703665,
+          "2": 9.358181446861451,
+          "3": 9.343151842853636,
+          "5": 9.331796649312956
+        },
+        "minimaxShapeErgo": {
+          "lpQ5": 0.081936918751899,
+          "rpQ5": 0.0759417978489658,
+          "homeQ5": 0.4338825238895708,
+          "sfbQ5": 0.08591223450188798
+        },
+        "minimaxToneErgo": {
+          "lpQ5": 0.1001179922898542,
+          "rpQ5": 0.07580500800673759,
+          "homeQ5": 0.4514003761308644,
+          "sfbQ5": 0.0850807007833781
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      },
+      "campaignWave": "PartA_Borrowed_Lan_LD_T23"
+    },
+    {
+      "label": "LD23_D2_pR_fP_6p_rp6",
+      "tier": "6p",
+      "rpMode": "rp6",
+      "maxBucket": 3,
+      "rpCap": 1.0,
+      "D": 2,
+      "initStr": "bc;dpghjklmnrqrsetxz///wyf",
+      "initDesc": "f->P p->R zh=F ch=; sh=E AEO=/",
+      "id": "457ef11554c2",
+      "finals": "SLMNZWEJDEKCPNQ/BR;JY;THXRCQFGYFLGD",
+      "startId": "dd29090586ae",
+      "stepsTaken": 1,
+      "neighborsCheckedOnFinalPass": 539,
+      "strictNextGap": 0.0004270705983522305,
+      "mean": {
+        "1": 9.317542833330496,
+        "2": 9.27484796036526,
+        "3": 9.254391813525116,
+        "5": 9.236101252978553
+      },
+      "shape": {
+        "1": 9.250898495514786,
+        "2": 9.197352987368122,
+        "3": 9.170005511784366,
+        "5": 9.142945326618467
+      },
+      "tone": {
+        "1": 9.384187171146207,
+        "2": 9.3523429333624,
+        "3": 9.338778115265866,
+        "5": 9.329257179338642
+      },
+      "shapeErgo": {
+        "lpQ5": 0.08200998173234031,
+        "rpQ5": 0.07594044719627936,
+        "homeQ5": 0.41992958650284734,
+        "sfbQ5": 0.08588382207645398
+      },
+      "toneErgo": {
+        "lpQ5": 0.10014868915400264,
+        "rpQ5": 0.07580737323746511,
+        "homeQ5": 0.43744615085352995,
+        "sfbQ5": 0.08619636981927958
+      },
+      "stats": {
+        "D": 2,
+        "unique399": 385,
+        "maxBucket": 2,
+        "bucket3Keys": 0,
+        "xh9": 5,
+        "lan5": 5,
+        "he7u": 5,
+        "ouo": true,
+        "is8p": false,
+        "is6p": true,
+        "is5p": true,
+        "rp6": true,
+        "rp_ps": true,
+        "rp9": false,
+        "rpHits421": [
+          ";;"
+        ],
+        "qzHits421": []
+      },
+      "audit144": {
+        "shapeMinimaxKey": "12/231/21",
+        "shapeMinimaxPolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "21"
+        },
+        "shapeMaxRegretPct": 0.010176210021477299,
+        "shapeMeanRegretPct": 0.00010382000293791364,
+        "shapeTop1Rate": 0.9638671875,
+        "toneMinimaxKey": "12/213/12",
+        "toneMinimaxPolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "12"
+        },
+        "toneMaxRegretPct": 0.054618348372691757,
+        "toneMeanRegretPct": 0.008541316163767363,
+        "toneTop1Rate": 0.197265625,
+        "minimaxMean": {
+          "1": 9.316838440231844,
+          "2": 9.274429488443879,
+          "3": 9.254111674396388,
+          "5": 9.235949519739776
+        },
+        "minimaxBal": 9.27639397998581,
+        "minimaxShape": {
+          "1": 9.250898495514786,
+          "2": 9.197352987368122,
+          "3": 9.170005511784366,
+          "5": 9.142945326618467
+        },
+        "minimaxTone": {
+          "1": 9.382778384948903,
+          "2": 9.351505989519634,
+          "3": 9.338217837008411,
+          "5": 9.328953712861088
+        },
+        "minimaxShapeErgo": {
+          "lpQ5": 0.08200998173234031,
+          "rpQ5": 0.07594044719627936,
+          "homeQ5": 0.41992958650284734,
+          "sfbQ5": 0.08588382207645398
+        },
+        "minimaxToneErgo": {
+          "lpQ5": 0.09925246017656145,
+          "rpQ5": 0.07580596755392618,
+          "homeQ5": 0.43654338467879333,
+          "sfbQ5": 0.08617745257939749
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      },
+      "campaignWave": "PartA_Borrowed_Lan_LD_T23"
+    },
+    {
+      "label": "LD23_D2_pR_fP_5p_rp6",
+      "tier": "5p",
+      "rpMode": "rp6",
+      "maxBucket": 3,
+      "rpCap": 1.0,
+      "D": 2,
+      "initStr": "bc;dpghjklmnrqrsetxz///wyf",
+      "initDesc": "f->P p->R zh=F ch=; sh=E AEO=/",
+      "id": "7ddd8881c1b3",
+      "finals": "SLMNZWEJDEKCPNQ/BR;JG;THXRCQFGYFELD",
+      "startId": "dd29090586ae",
+      "stepsTaken": 4,
+      "neighborsCheckedOnFinalPass": 578,
+      "strictNextGap": 0.0011879621097250492,
+      "mean": {
+        "1": 9.311445367950054,
+        "2": 9.267904019116532,
+        "3": 9.246951276102578,
+        "5": 9.228008731398209
+      },
+      "shape": {
+        "1": 9.24394946647152,
+        "2": 9.19052299100562,
+        "3": 9.163205587395641,
+        "5": 9.136053631154146
+      },
+      "tone": {
+        "1": 9.378941269428587,
+        "2": 9.345285047227444,
+        "3": 9.330696964809515,
+        "5": 9.31996383164227
+      },
+      "shapeErgo": {
+        "lpQ5": 0.0820668316079026,
+        "rpQ5": 0.0759623337811885,
+        "homeQ5": 0.41945065623779326,
+        "sfbQ5": 0.08498724619955542
+      },
+      "toneErgo": {
+        "lpQ5": 0.10014120247001361,
+        "rpQ5": 0.07583156138796449,
+        "homeQ5": 0.4369112311329508,
+        "sfbQ5": 0.085731872302445
+      },
+      "stats": {
+        "D": 2,
+        "unique399": 384,
+        "maxBucket": 3,
+        "bucket3Keys": 1,
+        "xh9": 4,
+        "lan5": 5,
+        "he7u": 4,
+        "ouo": false,
+        "is8p": false,
+        "is6p": false,
+        "is5p": true,
+        "rp6": true,
+        "rp_ps": true,
+        "rp9": false,
+        "rpHits421": [
+          ";;"
+        ],
+        "qzHits421": []
+      },
+      "audit144": {
+        "shapeMinimaxKey": "12/231/24",
+        "shapeMinimaxPolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "24"
+        },
+        "shapeMaxRegretPct": 0.008519909083682962,
+        "shapeMeanRegretPct": 0.0008846472585126207,
+        "shapeTop1Rate": 0.1328125,
+        "toneMinimaxKey": "12/213/24",
+        "toneMinimaxPolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "24"
+        },
+        "toneMaxRegretPct": 0.02118299063004246,
+        "toneMeanRegretPct": 0.00414906002101559,
+        "toneTop1Rate": 0.142578125,
+        "minimaxMean": {
+          "1": 9.311404302884453,
+          "2": 9.267902593654242,
+          "3": 9.246966908674365,
+          "5": 9.228038070659277
+        },
+        "minimaxBal": 9.269721186771864,
+        "minimaxShape": {
+          "1": 9.243867336340319,
+          "2": 9.190520140081041,
+          "3": 9.163236852539214,
+          "5": 9.136112309676287
+        },
+        "minimaxTone": {
+          "1": 9.378941269428587,
+          "2": 9.345285047227444,
+          "3": 9.330696964809515,
+          "5": 9.31996383164227
+        },
+        "minimaxShapeErgo": {
+          "lpQ5": 0.08204964647678446,
+          "rpQ5": 0.07596258498623855,
+          "homeQ5": 0.4194346393475546,
+          "sfbQ5": 0.08498651902269164
+        },
+        "minimaxToneErgo": {
+          "lpQ5": 0.10014120247001361,
+          "rpQ5": 0.07583156138796449,
+          "homeQ5": 0.4369112311329508,
+          "sfbQ5": 0.085731872302445
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      },
+      "campaignWave": "PartA_Borrowed_Lan_LD_T23"
+    },
+    {
+      "label": "LD23_D2_pR_kSe_8p_rp6_rp66",
+      "tier": "8p",
+      "rpMode": "rp6",
+      "maxBucket": 3,
+      "rpCap": 0.0655,
+      "D": 2,
+      "initStr": "bcpdfghj;lmnrqrsetxz///wyk",
+      "initDesc": "k->; p->R zh=K ch=P sh=E AEO=/",
+      "id": "c6de8902acfa",
+      "finals": "SKYMZRENGEFRPM/C;QDNJDWHXQTCLBJLTKB",
+      "startId": "98e0095740bf",
+      "stepsTaken": 3,
+      "neighborsCheckedOnFinalPass": 418,
+      "strictNextGap": 9.453629758304771e-05,
+      "mean": {
+        "1": 9.328614520437686,
+        "2": 9.292191984523548,
+        "3": 9.274865746145888,
+        "5": 9.259877074102583
+      },
+      "shape": {
+        "1": 9.259934449317365,
+        "2": 9.212561159729212,
+        "3": 9.188358581163431,
+        "5": 9.164727018827781
+      },
+      "tone": {
+        "1": 9.397294591558008,
+        "2": 9.371822809317882,
+        "3": 9.361372911128344,
+        "5": 9.355027129377383
+      },
+      "shapeErgo": {
+        "lpQ5": 0.08483647185104178,
+        "rpQ5": 0.06395258453421042,
+        "homeQ5": 0.42145369616506867,
+        "sfbQ5": 0.08339345905201229
+      },
+      "toneErgo": {
+        "lpQ5": 0.10318015191371151,
+        "rpQ5": 0.06384216916902714,
+        "homeQ5": 0.4391779740089602,
+        "sfbQ5": 0.08442199388255994
+      },
+      "stats": {
+        "D": 2,
+        "unique399": 384,
+        "maxBucket": 2,
+        "bucket3Keys": 0,
+        "xh9": 7,
+        "lan5": 5,
+        "he7u": 7,
+        "ouo": true,
+        "is8p": true,
+        "is6p": true,
+        "is5p": true,
+        "rp6": true,
+        "rp_ps": true,
+        "rp9": true,
+        "rpHits421": [],
+        "qzHits421": []
+      },
+      "audit144": {
+        "shapeMinimaxKey": "12/231/21",
+        "shapeMinimaxPolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "21"
+        },
+        "shapeMaxRegretPct": 0.00924539057278198,
+        "shapeMeanRegretPct": 0.0001319960540007788,
+        "shapeTop1Rate": 0.9443359375,
+        "toneMinimaxKey": "12/213/24",
+        "toneMinimaxPolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "24"
+        },
+        "toneMaxRegretPct": 0.026177041935879806,
+        "toneMeanRegretPct": 0.004012578395386412,
+        "toneTop1Rate": 0.3291015625,
+        "minimaxMean": {
+          "1": 9.328614520437686,
+          "2": 9.292191984523548,
+          "3": 9.274865746145888,
+          "5": 9.259877074102583
+        },
+        "minimaxBal": 9.294245797270134,
+        "minimaxShape": {
+          "1": 9.259934449317365,
+          "2": 9.212561159729212,
+          "3": 9.188358581163431,
+          "5": 9.164727018827781
+        },
+        "minimaxTone": {
+          "1": 9.397294591558008,
+          "2": 9.371822809317882,
+          "3": 9.361372911128344,
+          "5": 9.355027129377383
+        },
+        "minimaxShapeErgo": {
+          "lpQ5": 0.08483647185104178,
+          "rpQ5": 0.06395258453421042,
+          "homeQ5": 0.42145369616506867,
+          "sfbQ5": 0.08339345905201229
+        },
+        "minimaxToneErgo": {
+          "lpQ5": 0.10318015191371151,
+          "rpQ5": 0.06384216916902714,
+          "homeQ5": 0.4391779740089602,
+          "sfbQ5": 0.08442199388255994
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      },
+      "campaignWave": "PartA_Borrowed_Lan_LD_T23"
+    },
+    {
+      "label": "LD23_D2_pR_kSe_6p_rp6_rp66",
+      "tier": "6p",
+      "rpMode": "rp6",
+      "maxBucket": 3,
+      "rpCap": 0.0655,
+      "D": 2,
+      "initStr": "bcpdfghj;lmnrqrsetxz///wyk",
+      "initDesc": "k->; p->R zh=K ch=P sh=E AEO=/",
+      "id": "01ffaa24719c",
+      "finals": "ZKYMSRENTEFRPM/C;QDNJDWHXQGCLBJLTKB",
+      "startId": "98e0095740bf",
+      "stepsTaken": 5,
+      "neighborsCheckedOnFinalPass": 549,
+      "strictNextGap": 0.00013422286463615762,
+      "mean": {
+        "1": 9.331712327701887,
+        "2": 9.291459903297707,
+        "3": 9.271980624499975,
+        "5": 9.254590525762612
+      },
+      "shape": {
+        "1": 9.26008777785772,
+        "2": 9.20950740738078,
+        "3": 9.183511500258971,
+        "5": 9.15787021927175
+      },
+      "tone": {
+        "1": 9.403336877546053,
+        "2": 9.373412399214633,
+        "3": 9.36044974874098,
+        "5": 9.351310832253473
+      },
+      "shapeErgo": {
+        "lpQ5": 0.08658646887088335,
+        "rpQ5": 0.06396091237112622,
+        "homeQ5": 0.4142587601608569,
+        "sfbQ5": 0.08340348172435866
+      },
+      "toneErgo": {
+        "lpQ5": 0.1047585649393367,
+        "rpQ5": 0.06384864169395134,
+        "homeQ5": 0.43182017453750055,
+        "sfbQ5": 0.08521331498693191
+      },
+      "stats": {
+        "D": 2,
+        "unique399": 384,
+        "maxBucket": 2,
+        "bucket3Keys": 0,
+        "xh9": 6,
+        "lan5": 5,
+        "he7u": 6,
+        "ouo": true,
+        "is8p": false,
+        "is6p": true,
+        "is5p": true,
+        "rp6": true,
+        "rp_ps": true,
+        "rp9": true,
+        "rpHits421": [],
+        "qzHits421": []
+      },
+      "audit144": {
+        "shapeMinimaxKey": "12/231/21",
+        "shapeMinimaxPolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "21"
+        },
+        "shapeMaxRegretPct": 0.008723337828993276,
+        "shapeMeanRegretPct": 6.636780600695947e-05,
+        "shapeTop1Rate": 0.9658203125,
+        "toneMinimaxKey": "12/213/42",
+        "toneMinimaxPolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "42"
+        },
+        "toneMaxRegretPct": 0.028589304561566865,
+        "toneMeanRegretPct": 0.0039995525280096715,
+        "toneTop1Rate": 0.341796875,
+        "minimaxMean": {
+          "1": 9.331532371880368,
+          "2": 9.291188987640213,
+          "3": 9.271673487519138,
+          "5": 9.25425820098987
+        },
+        "minimaxBal": 9.292895286435119,
+        "minimaxShape": {
+          "1": 9.26008777785772,
+          "2": 9.20950740738078,
+          "3": 9.183511500258971,
+          "5": 9.15787021927175
+        },
+        "minimaxTone": {
+          "1": 9.402976965903013,
+          "2": 9.372870567899646,
+          "3": 9.359835474779302,
+          "5": 9.350646182707992
+        },
+        "minimaxShapeErgo": {
+          "lpQ5": 0.08658646887088335,
+          "rpQ5": 0.06396091237112622,
+          "homeQ5": 0.4142587601608569,
+          "sfbQ5": 0.08340348172435866
+        },
+        "minimaxToneErgo": {
+          "lpQ5": 0.10499212854441477,
+          "rpQ5": 0.06384772098582246,
+          "homeQ5": 0.4320483632269512,
+          "sfbQ5": 0.08509530072998131
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      },
+      "campaignWave": "PartA_Borrowed_Lan_LD_T23"
+    },
+    {
+      "label": "T23_D3_kSe_sSl_xS_R_8p_rp6_rp52",
+      "tier": "8p",
+      "rpMode": "rp6",
+      "maxBucket": 3,
+      "rpCap": 0.0525,
+      "D": 3,
+      "initStr": "bcxdfghj;lmnpqr/etszrrrwyk",
+      "initDesc": "k->; s->/ x->S zh=K ch=X sh=E AEO=R",
+      "id": "e2d1ed4aa851",
+      "finals": "LKMNZWYEGYFKPNBQEDX/JXSHQDT;RCJRT;C",
+      "startId": "4f77a56367eb",
+      "stepsTaken": 2,
+      "neighborsCheckedOnFinalPass": 372,
+      "strictNextGap": 0.0001983771197906492,
+      "mean": {
+        "1": 9.339382496762584,
+        "2": 9.3039649912843,
+        "3": 9.285978789134429,
+        "5": 9.26864906188239
+      },
+      "shape": {
+        "1": 9.270556486884946,
+        "2": 9.223208691752562,
+        "3": 9.197793738136816,
+        "5": 9.171228580130768
+      },
+      "tone": {
+        "1": 9.408208506640221,
+        "2": 9.384721290816037,
+        "3": 9.37416384013204,
+        "5": 9.366069543634014
+      },
+      "shapeErgo": {
+        "lpQ5": 0.08133915829583105,
+        "rpQ5": 0.04884935556731677,
+        "homeQ5": 0.4400086345695333,
+        "sfbQ5": 0.08590196653016369
+      },
+      "toneErgo": {
+        "lpQ5": 0.09989367584845633,
+        "rpQ5": 0.04876282280964007,
+        "homeQ5": 0.4578254803389147,
+        "sfbQ5": 0.08450810675878934
+      },
+      "stats": {
+        "D": 3,
+        "unique399": 385,
+        "maxBucket": 2,
+        "bucket3Keys": 0,
+        "xh9": 7,
+        "lan5": 5,
+        "he7u": 7,
+        "ouo": true,
+        "is8p": true,
+        "is6p": true,
+        "is5p": true,
+        "rp6": true,
+        "rp_ps": true,
+        "rp9": false,
+        "rpHits421": [
+          ";;",
+          "PP"
+        ],
+        "qzHits421": []
+      },
+      "audit144": {
+        "shapeMinimaxKey": "12/231/23",
+        "shapeMinimaxPolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "23"
+        },
+        "shapeMaxRegretPct": 0.011174473787056403,
+        "shapeMeanRegretPct": 0.0022398896271072703,
+        "shapeTop1Rate": 0.08203125,
+        "toneMinimaxKey": "12/213/24",
+        "toneMinimaxPolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "24"
+        },
+        "toneMaxRegretPct": 0.022504522710701,
+        "toneMeanRegretPct": 0.0010429898534243974,
+        "toneTop1Rate": 0.8359375,
+        "minimaxMean": {
+          "1": 9.339275226439753,
+          "2": 9.303837227474261,
+          "3": 9.285844360140404,
+          "5": 9.26851188862755
+        },
+        "minimaxBal": 9.303893557533652,
+        "minimaxShape": {
+          "1": 9.270341946239284,
+          "2": 9.222953164132486,
+          "3": 9.197524880148768,
+          "5": 9.170954233621085
+        },
+        "minimaxTone": {
+          "1": 9.408208506640221,
+          "2": 9.384721290816037,
+          "3": 9.37416384013204,
+          "5": 9.366069543634014
+        },
+        "minimaxShapeErgo": {
+          "lpQ5": 0.08133319136921661,
+          "rpQ5": 0.04884800764087503,
+          "homeQ5": 0.43999147771997893,
+          "sfbQ5": 0.0859081685590319
+        },
+        "minimaxToneErgo": {
+          "lpQ5": 0.09989367584845633,
+          "rpQ5": 0.04876282280964007,
+          "homeQ5": 0.4578254803389147,
+          "sfbQ5": 0.08450810675878934
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      },
+      "campaignWave": "PartA_Borrowed_Lan_LD_T23"
+    },
+    {
+      "label": "T23_D3_kSe_sSl_xS_R_6p_rp6_rp52",
+      "tier": "6p",
+      "rpMode": "rp6",
+      "maxBucket": 3,
+      "rpCap": 0.0525,
+      "D": 3,
+      "initStr": "bcxdfghj;lmnpqr/etszrrrwyk",
+      "initDesc": "k->; s->/ x->S zh=K ch=X sh=E AEO=R",
+      "id": "f5cb43d9be13",
+      "finals": "LKMNZWEYGEFKPNCQTDX;JXSHQDT;RBJRE/B",
+      "startId": "f5cb43d9be13",
+      "stepsTaken": 0,
+      "neighborsCheckedOnFinalPass": 480,
+      "strictNextGap": 8.211143962100209e-06,
+      "mean": {
+        "1": 9.331987072746157,
+        "2": 9.294196632952872,
+        "3": 9.27510845486658,
+        "5": 9.256891513506162
+      },
+      "shape": {
+        "1": 9.262498210097005,
+        "2": 9.213030108307569,
+        "3": 9.18666344362641,
+        "5": 9.159385659454923
+      },
+      "tone": {
+        "1": 9.40147593539531,
+        "2": 9.375363157598176,
+        "3": 9.363553466106751,
+        "5": 9.354397367557398
+      },
+      "shapeErgo": {
+        "lpQ5": 0.08133506090105076,
+        "rpQ5": 0.048856687060749894,
+        "homeQ5": 0.4399414260751867,
+        "sfbQ5": 0.08545673660579059
+      },
+      "toneErgo": {
+        "lpQ5": 0.09994628806717233,
+        "rpQ5": 0.04877189919131337,
+        "homeQ5": 0.4578303540891726,
+        "sfbQ5": 0.08429061096652748
+      },
+      "stats": {
+        "D": 3,
+        "unique399": 387,
+        "maxBucket": 3,
+        "bucket3Keys": 1,
+        "xh9": 6,
+        "lan5": 5,
+        "he7u": 6,
+        "ouo": true,
+        "is8p": false,
+        "is6p": true,
+        "is5p": true,
+        "rp6": true,
+        "rp_ps": true,
+        "rp9": false,
+        "rpHits421": [
+          ";;",
+          "PP"
+        ],
+        "qzHits421": []
+      },
+      "audit144": {
+        "shapeMinimaxKey": "12/231/24",
+        "shapeMinimaxPolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "24"
+        },
+        "shapeMaxRegretPct": 0.012365542653270918,
+        "shapeMeanRegretPct": 0.0012990303993519324,
+        "shapeTop1Rate": 0.4697265625,
+        "toneMinimaxKey": "12/213/24",
+        "toneMinimaxPolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "24"
+        },
+        "toneMaxRegretPct": 0.015397087594848017,
+        "toneMeanRegretPct": 0.003100244509518117,
+        "toneTop1Rate": 0.39453125,
+        "minimaxMean": {
+          "1": 9.331751895250948,
+          "2": 9.29401790091956,
+          "3": 9.274959769485491,
+          "5": 9.256773523395983
+        },
+        "minimaxBal": 9.294262709323466,
+        "minimaxShape": {
+          "1": 9.262027855106586,
+          "2": 9.212672644240945,
+          "3": 9.186366072864233,
+          "5": 9.159149679234568
+        },
+        "minimaxTone": {
+          "1": 9.40147593539531,
+          "2": 9.375363157598176,
+          "3": 9.363553466106751,
+          "5": 9.354397367557398
+        },
+        "minimaxShapeErgo": {
+          "lpQ5": 0.08137058242600997,
+          "rpQ5": 0.04885579632935671,
+          "homeQ5": 0.43996955311974895,
+          "sfbQ5": 0.08544370709274857
+        },
+        "minimaxToneErgo": {
+          "lpQ5": 0.09994628806717233,
+          "rpQ5": 0.04877189919131337,
+          "homeQ5": 0.4578303540891726,
+          "sfbQ5": 0.08429061096652748
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      },
+      "campaignWave": "PartA_Borrowed_Lan_LD_T23"
+    },
+    {
+      "label": "T23_D3_kSe_sSl_xS_R_6p_rp_ps_rp72",
+      "tier": "6p",
+      "rpMode": "rp_ps",
+      "maxBucket": 3,
+      "rpCap": 0.0725,
+      "D": 3,
+      "initStr": "bcxdfghj;lmnpqr/etszrrrwyk",
+      "initDesc": "k->; s->/ x->S zh=K ch=X sh=E AEO=R",
+      "id": "cf98f480a647",
+      "finals": "LKMNZSEY;EFBPNDQTRXGJXWHQRCP/TJ/K;C",
+      "startId": "c6ac0044a991",
+      "stepsTaken": 2,
+      "neighborsCheckedOnFinalPass": 553,
+      "strictNextGap": 0.0004114745721395252,
+      "mean": {
+        "1": 9.268321338465139,
+        "2": 9.237386987299551,
+        "3": 9.223742439697215,
+        "5": 9.21327617231039
+      },
+      "shape": {
+        "1": 9.204188884039596,
+        "2": 9.160170597399782,
+        "3": 9.13846175135334,
+        "5": 9.1180637603431
+      },
+      "tone": {
+        "1": 9.33245379289068,
+        "2": 9.314603377199322,
+        "3": 9.309023128041092,
+        "5": 9.30848858427768
+      },
+      "shapeErgo": {
+        "lpQ5": 0.08135886608503595,
+        "rpQ5": 0.0703238132636959,
+        "homeQ5": 0.4434376521221294,
+        "sfbQ5": 0.08255799706854369
+      },
+      "toneErgo": {
+        "lpQ5": 0.09962604595763974,
+        "rpQ5": 0.07021033852630904,
+        "homeQ5": 0.4609802365587812,
+        "sfbQ5": 0.08120252047471414
+      },
+      "stats": {
+        "D": 3,
+        "unique399": 386,
+        "maxBucket": 2,
+        "bucket3Keys": 0,
+        "xh9": 5,
+        "lan5": 5,
+        "he7u": 5,
+        "ouo": true,
+        "is8p": false,
+        "is6p": true,
+        "is5p": true,
+        "rp6": false,
+        "rp_ps": true,
+        "rp9": false,
+        "rpHits421": [
+          "//",
+          "/;",
+          ";/",
+          ";;",
+          ";P",
+          "P;",
+          "PP"
+        ],
+        "qzHits421": []
+      },
+      "audit144": {
+        "shapeMinimaxKey": "12/231/21",
+        "shapeMinimaxPolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "21"
+        },
+        "shapeMaxRegretPct": 0.01261096179751714,
+        "shapeMeanRegretPct": 0.0001069430731073393,
+        "shapeTop1Rate": 0.9697265625,
+        "toneMinimaxKey": "12/213/24",
+        "toneMinimaxPolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "24"
+        },
+        "toneMaxRegretPct": 0.03929164773827826,
+        "toneMeanRegretPct": 0.010384876594152503,
+        "toneTop1Rate": 0.0185546875,
+        "minimaxMean": {
+          "1": 9.268321338465139,
+          "2": 9.237386987299551,
+          "3": 9.223742439697215,
+          "5": 9.21327617231039
+        },
+        "minimaxBal": 9.240798755387765,
+        "minimaxShape": {
+          "1": 9.204188884039596,
+          "2": 9.160170597399782,
+          "3": 9.13846175135334,
+          "5": 9.1180637603431
+        },
+        "minimaxTone": {
+          "1": 9.33245379289068,
+          "2": 9.314603377199322,
+          "3": 9.309023128041092,
+          "5": 9.30848858427768
+        },
+        "minimaxShapeErgo": {
+          "lpQ5": 0.08135886608503595,
+          "rpQ5": 0.0703238132636959,
+          "homeQ5": 0.4434376521221294,
+          "sfbQ5": 0.08255799706854369
+        },
+        "minimaxToneErgo": {
+          "lpQ5": 0.09962604595763974,
+          "rpQ5": 0.07021033852630904,
+          "homeQ5": 0.4609802365587812,
+          "sfbQ5": 0.08120252047471414
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      },
+      "campaignWave": "PartA_Borrowed_Lan_LD_T23"
+    },
+    {
+      "label": "T23_D3_bK_kB_pS_8p_rp6",
+      "tier": "8p",
+      "rpMode": "rp6",
+      "maxBucket": 3,
+      "rpCap": 1.0,
+      "D": 3,
+      "initStr": "kcpdfghjblmnsqrsetxz///wy;",
+      "initDesc": "b->K k->B p->S zh=; ch=P sh=E AEO=/",
+      "id": "431f6cf7d0b0",
+      "finals": "ZLMNSKEYGEFKPN/C;BDQJDWHCBTQRXJRTLX",
+      "startId": "941a86c4203e",
+      "stepsTaken": 4,
+      "neighborsCheckedOnFinalPass": 401,
+      "strictNextGap": 0.00028249369487198805,
+      "mean": {
+        "1": 9.323123703450229,
+        "2": 9.28476348180189,
+        "3": 9.266566802005071,
+        "5": 9.250838905366642
+      },
+      "shape": {
+        "1": 9.260193599903234,
+        "2": 9.209770725424578,
+        "3": 9.184033907099852,
+        "5": 9.158876373751314
+      },
+      "tone": {
+        "1": 9.386053806997223,
+        "2": 9.359756238179203,
+        "3": 9.34909969691029,
+        "5": 9.34280143698197
+      },
+      "shapeErgo": {
+        "lpQ5": 0.08080115659681192,
+        "rpQ5": 0.0905330842180109,
+        "homeQ5": 0.452323956482248,
+        "sfbQ5": 0.079210501353621
+      },
+      "toneErgo": {
+        "lpQ5": 0.09886934845336823,
+        "rpQ5": 0.09035558566743666,
+        "homeQ5": 0.46967061159101353,
+        "sfbQ5": 0.0790018683416228
+      },
+      "stats": {
+        "D": 3,
+        "unique399": 384,
+        "maxBucket": 2,
+        "bucket3Keys": 0,
+        "xh9": 7,
+        "lan5": 5,
+        "he7u": 7,
+        "ouo": true,
+        "is8p": true,
+        "is6p": true,
+        "is5p": true,
+        "rp6": true,
+        "rp_ps": true,
+        "rp9": true,
+        "rpHits421": [],
+        "qzHits421": []
+      },
+      "audit144": {
+        "shapeMinimaxKey": "12/231/21",
+        "shapeMinimaxPolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "21"
+        },
+        "shapeMaxRegretPct": 0.013185415133772126,
+        "shapeMeanRegretPct": 0.0004714691174659817,
+        "shapeTop1Rate": 0.787109375,
+        "toneMinimaxKey": "12/213/42",
+        "toneMinimaxPolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "42"
+        },
+        "toneMaxRegretPct": 0.017747350887140786,
+        "toneMeanRegretPct": 0.00314763161928549,
+        "toneTop1Rate": 0.5078125,
+        "minimaxMean": {
+          "1": 9.322594656353562,
+          "2": 9.284173165872314,
+          "3": 9.265962930392428,
+          "5": 9.25023942884718
+        },
+        "minimaxBal": 9.286417042600371,
+        "minimaxShape": {
+          "1": 9.260193599903234,
+          "2": 9.209770725424578,
+          "3": 9.184033907099852,
+          "5": 9.158876373751314
+        },
+        "minimaxTone": {
+          "1": 9.384995712803889,
+          "2": 9.35857560632005,
+          "3": 9.347891953685004,
+          "5": 9.34160248394305
+        },
+        "minimaxShapeErgo": {
+          "lpQ5": 0.08080115659681192,
+          "rpQ5": 0.0905330842180109,
+          "homeQ5": 0.452323956482248,
+          "sfbQ5": 0.079210501353621
+        },
+        "minimaxToneErgo": {
+          "lpQ5": 0.09909184373656146,
+          "rpQ5": 0.09035566234487667,
+          "homeQ5": 0.4698933907993036,
+          "sfbQ5": 0.07883817339351973
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      },
+      "campaignWave": "PartA_Borrowed_Lan_LD_T23"
+    },
+    {
+      "label": "T23_D3_bK_kB_pS_6p_rp6",
+      "tier": "6p",
+      "rpMode": "rp6",
+      "maxBucket": 3,
+      "rpCap": 1.0,
+      "D": 3,
+      "initStr": "kcpdfghjblmnsqrsetxz///wy;",
+      "initDesc": "b->K k->B p->S zh=; ch=P sh=E AEO=/",
+      "id": "013af616848e",
+      "finals": "ZLMNSKEYTERKPN/C;BDQJDWHCBXQFGJFTLH",
+      "startId": "b219914fb1c6",
+      "stepsTaken": 5,
+      "neighborsCheckedOnFinalPass": 532,
+      "strictNextGap": 0.00018505055275142013,
+      "mean": {
+        "1": 9.3171959909457,
+        "2": 9.275845592275338,
+        "3": 9.256462714017827,
+        "5": 9.239910417768964
+      },
+      "shape": {
+        "1": 9.2551600162588,
+        "2": 9.201880700171126,
+        "3": 9.175006855620794,
+        "5": 9.149050130442282
+      },
+      "tone": {
+        "1": 9.3792319656326,
+        "2": 9.34981048437955,
+        "3": 9.33791857241486,
+        "5": 9.330770705095647
+      },
+      "shapeErgo": {
+        "lpQ5": 0.0807633334514502,
+        "rpQ5": 0.09059091197015016,
+        "homeQ5": 0.4258381421419774,
+        "sfbQ5": 0.07984713558281302
+      },
+      "toneErgo": {
+        "lpQ5": 0.09879009038584273,
+        "rpQ5": 0.09041777434890737,
+        "homeQ5": 0.443178170497096,
+        "sfbQ5": 0.07962901328250192
+      },
+      "stats": {
+        "D": 3,
+        "unique399": 384,
+        "maxBucket": 2,
+        "bucket3Keys": 0,
+        "xh9": 5,
+        "lan5": 5,
+        "he7u": 5,
+        "ouo": true,
+        "is8p": false,
+        "is6p": true,
+        "is5p": true,
+        "rp6": true,
+        "rp_ps": true,
+        "rp9": true,
+        "rpHits421": [],
+        "qzHits421": []
+      },
+      "audit144": {
+        "shapeMinimaxKey": "12/231/21",
+        "shapeMinimaxPolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "21"
+        },
+        "shapeMaxRegretPct": 0.010803509879401695,
+        "shapeMeanRegretPct": 0.0009363249444307839,
+        "shapeTop1Rate": 0.642578125,
+        "toneMinimaxKey": "12/213/21",
+        "toneMinimaxPolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "21"
+        },
+        "toneMaxRegretPct": 0.011285433340748144,
+        "toneMeanRegretPct": 0.0004388691102303646,
+        "toneTop1Rate": 0.798828125,
+        "minimaxMean": {
+          "1": 9.31695519354562,
+          "2": 9.275573991278222,
+          "3": 9.256185598226555,
+          "5": 9.239637821289572
+        },
+        "minimaxBal": 9.278296507417597,
+        "minimaxShape": {
+          "1": 9.2551600162588,
+          "2": 9.201880700171126,
+          "3": 9.175006855620794,
+          "5": 9.149050130442282
+        },
+        "minimaxTone": {
+          "1": 9.378750370832439,
+          "2": 9.34926728238532,
+          "3": 9.337364340832318,
+          "5": 9.330225512136861
+        },
+        "minimaxShapeErgo": {
+          "lpQ5": 0.0807633334514502,
+          "rpQ5": 0.09059091197015016,
+          "homeQ5": 0.4258381421419774,
+          "sfbQ5": 0.07984713558281302
+        },
+        "minimaxToneErgo": {
+          "lpQ5": 0.09858843244406651,
+          "rpQ5": 0.09041556540013343,
+          "homeQ5": 0.4429683330888432,
+          "sfbQ5": 0.07963432509214166
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      },
+      "campaignWave": "PartA_Borrowed_Lan_LD_T23"
+    },
+    {
+      "label": "T23_D3_bK_kB_pS_free_rp6",
+      "tier": "free",
+      "rpMode": "rp6",
+      "maxBucket": 3,
+      "rpCap": 1.0,
+      "D": 3,
+      "initStr": "kcpdfghjblmnsqrsetxz///wy;",
+      "initDesc": "b->K k->B p->S zh=; ch=P sh=E AEO=/",
+      "id": "0c6655cd7aa1",
+      "finals": "SLNMZWEJTEFKPJ/QB;HGGDKHGXCQRBYRTLC",
+      "startId": "52a0a01f5690",
+      "stepsTaken": 5,
+      "neighborsCheckedOnFinalPass": 904,
+      "strictNextGap": 4.129486510784375e-05,
+      "mean": {
+        "1": 9.267394463633657,
+        "2": 9.235915358717698,
+        "3": 9.222100610982134,
+        "5": 9.21170886361158
+      },
+      "shape": {
+        "1": 9.208135668508527,
+        "2": 9.164152442743205,
+        "3": 9.142547000505822,
+        "5": 9.122464526220483
+      },
+      "tone": {
+        "1": 9.326653258758789,
+        "2": 9.30767827469219,
+        "3": 9.301654221458445,
+        "5": 9.30095320100268
+      },
+      "shapeErgo": {
+        "lpQ5": 0.08130729793119934,
+        "rpQ5": 0.09377431132067231,
+        "homeQ5": 0.4471413729623132,
+        "sfbQ5": 0.07417395397339611
+      },
+      "toneErgo": {
+        "lpQ5": 0.0992865291491016,
+        "rpQ5": 0.09359881293237374,
+        "homeQ5": 0.46442630362486476,
+        "sfbQ5": 0.07345205185765483
+      },
+      "stats": {
+        "D": 3,
+        "unique399": 383,
+        "maxBucket": 3,
+        "bucket3Keys": 1,
+        "xh9": 2,
+        "lan5": 2,
+        "he7u": 2,
+        "ouo": false,
+        "is8p": false,
+        "is6p": false,
+        "is5p": false,
+        "rp6": true,
+        "rp_ps": true,
+        "rp9": true,
+        "rpHits421": [],
+        "qzHits421": []
+      },
+      "audit144": {
+        "shapeMinimaxKey": "12/231/23",
+        "shapeMinimaxPolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "23"
+        },
+        "shapeMaxRegretPct": 0.010215250932803725,
+        "shapeMeanRegretPct": 0.0003088995548753509,
+        "shapeTop1Rate": 0.828125,
+        "toneMinimaxKey": "12/213/23",
+        "toneMinimaxPolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "23"
+        },
+        "toneMaxRegretPct": 0.02061848612590158,
+        "toneMeanRegretPct": 0.0034534329803207874,
+        "toneTop1Rate": 0.2607421875,
+        "minimaxMean": {
+          "1": 9.26698993710256,
+          "2": 9.235665453415944,
+          "3": 9.221927095771896,
+          "5": 9.211607877606
+        },
+        "minimaxBal": 9.239298907354279,
+        "minimaxShape": {
+          "1": 9.207927809961479,
+          "2": 9.163811810738627,
+          "3": 9.142158569652853,
+          "5": 9.12204849085395
+        },
+        "minimaxTone": {
+          "1": 9.32605206424364,
+          "2": 9.30751909609326,
+          "3": 9.301695621890941,
+          "5": 9.301167264358046
+        },
+        "minimaxShapeErgo": {
+          "lpQ5": 0.08134882649530399,
+          "rpQ5": 0.09377069898649333,
+          "homeQ5": 0.44716952549585176,
+          "sfbQ5": 0.07416933327876189
+        },
+        "minimaxToneErgo": {
+          "lpQ5": 0.09896805688894018,
+          "rpQ5": 0.09359836359996383,
+          "homeQ5": 0.4641061675418809,
+          "sfbQ5": 0.07344896149276672
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      },
+      "campaignWave": "PartA_Borrowed_Lan_LD_T23"
     }
   ]
 }
