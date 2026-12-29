@@ -119,7 +119,7 @@
       ]
     }
   },
-  "totalExactDualCache": 41869,
+  "totalExactDualCache": 44470,
   "mnemonicDefinitions": {
     "strict36Count": 36,
     "pure34Count": 34,
@@ -1923,6 +1923,375 @@
         "unique399": 387,
         "c1NeighborsChecked": 372,
         "c1RunnerUpGap": 3.390451780660442e-05,
+        "standaloneVerification": {
+          "verified": true,
+          "maxAbsDiff": 0.0
+        }
+      }
+    ]
+  },
+  "cde16cd0ClosureAudit": {
+    "generatedAt": "2026-12-29 22:39:23",
+    "elapsedMin": 67.07,
+    "conclusion": "TRACK1_NEGATIVE_TRACK2_NEW_WINNER: Under exact original 4 pairs (ui/v, iong/ong, a/ia, ing/uai), cde16cd0e256 survives 140 SA chains + 104,085 exhaustive 2-hop [C2] audit with 0 improvers. Under broad strict>=4/12, 15eb52ad4eda (swapping iong/ong -> in/un) beats cde16cd0e256 by -0.000331 on 144x4,096 Minimax (9.245823, 1x=9.27894) and passes both [C1] (466/466) and exhaustive 2-hop [C2] audit! Bonus: 74d59ca54a55 hits 1x=9.27642 (beating even 727a6b54f17e's 1x=9.27755!).",
+    "track1Same4Audit": {
+      "totalLegal2HopEnumerated": 104085,
+      "totalTrack1CandidatesScored": 104556,
+      "exactEvaluatedTrack1": 210,
+      "beatCdeOnB5": false,
+      "bestSame4Id": "cde16cd0e256",
+      "bestSame4B5Bal": 9.246580805786213,
+      "top6Same4": [
+        {
+          "id": "cde16cd0e256",
+          "b5Bal": 9.246580805786213,
+          "1x": 9.28140958715765,
+          "5x": 9.211752024414775,
+          "rpQ5": 0.07203931551814018,
+          "sfbQ5": 0.08083248782362265,
+          "hamFromCde": 0
+        },
+        {
+          "id": "7eacf593f3ec",
+          "b5Bal": 9.246693338151406,
+          "1x": 9.282609838611235,
+          "5x": 9.210776837691576,
+          "rpQ5": 0.07203993332940495,
+          "sfbQ5": 0.081258643384748,
+          "hamFromCde": 2
+        },
+        {
+          "id": "417af4163f7c",
+          "b5Bal": 9.247174295442058,
+          "1x": 9.281219176505498,
+          "5x": 9.213129414378617,
+          "rpQ5": 0.07201888912605796,
+          "sfbQ5": 0.08026016932326689,
+          "hamFromCde": 2
+        },
+        {
+          "id": "054c25404822",
+          "b5Bal": 9.247300340903376,
+          "1x": 9.282666822606597,
+          "5x": 9.211933859200155,
+          "rpQ5": 0.07373852594557699,
+          "sfbQ5": 0.08072554390688723,
+          "hamFromCde": 2
+        },
+        {
+          "id": "113fe47378c2",
+          "b5Bal": 9.247376556870472,
+          "1x": 9.28383031552779,
+          "5x": 9.210922798213154,
+          "rpQ5": 0.07373931788413042,
+          "sfbQ5": 0.08115208457747497,
+          "hamFromCde": 4
+        },
+        {
+          "id": "b8202342380e",
+          "b5Bal": 9.2475662583968,
+          "1x": 9.282718528890138,
+          "5x": 9.212413987903462,
+          "rpQ5": 0.07201903788209905,
+          "sfbQ5": 0.08068527997151637,
+          "hamFromCde": 4
+        }
+      ]
+    },
+    "winnerC2Audit": {
+      "winnerId": "15eb52ad4eda",
+      "total2HopEnumerated": 104952,
+      "exactEvalTop": 120,
+      "finalB5Bal": 9.24626927988006
+    },
+    "top6ClosedGe4Finalists": [
+      {
+        "id": "15eb52ad4eda",
+        "label": "GE4_B1",
+        "finals": "LKNMZSEJRPFLPJQCBTNGGDWHXT/Q;BY;RK/",
+        "strictPairs": [
+          ";:ui/v(小鹤/自然/微软/兰·零撞)",
+          "B:in/un(介音i/u)",
+          "L:a/ia(介音i)",
+          "T:ing/uai(兰鹤经典·零撞)"
+        ],
+        "extOnlyPairs": [
+          "/:uan/vn(u/ü+n·零撞)"
+        ],
+        "arbPairs": [
+          "/:uan/vn",
+          "G:iu/o",
+          "J:en/iang",
+          "K:ai/ve",
+          "N:an/iong",
+          "P:er/ian",
+          "Q:iao/uang",
+          "R:eng/van"
+        ],
+        "minimaxPolicies": {
+          "shapeKey": "12/231/23",
+          "toneKey": "12/213/41"
+        },
+        "minimaxMean": {
+          "1": 9.278944255066595,
+          "2": 9.243369973619771,
+          "3": 9.2267948674369,
+          "5": 9.212701178738048
+        },
+        "minimaxBal": 9.245822716902321,
+        "deltaVsCde16cd0": -0.0003312830976796022,
+        "shapeQ5Ergo": {
+          "lpQ5": 0.08197221277204589,
+          "rpQ5": 0.07204120855815489,
+          "homeQ5": 0.4379599106335542,
+          "sfbQ5": 0.08097437914660532
+        },
+        "unique399": 387,
+        "c1NeighborsChecked": 466,
+        "c1RunnerUpGap": 1.976456327490439e-05,
+        "standaloneVerification": {
+          "verified": true,
+          "maxAbsDiff": 0.0
+        }
+      },
+      {
+        "id": "cde16cd0e256",
+        "label": "GE4_B2",
+        "finals": "LKNMZSEJRPFLPJQCBTDGGDWHCT/Q;XY;RK/",
+        "strictPairs": [
+          ";:ui/v(小鹤/自然/微软/兰·零撞)",
+          "D:iong/ong(介音i·兰鹤)",
+          "L:a/ia(介音i)",
+          "T:ing/uai(兰鹤经典·零撞)"
+        ],
+        "extOnlyPairs": [
+          "/:uan/vn(u/ü+n·零撞)"
+        ],
+        "arbPairs": [
+          "/:uan/vn",
+          "C:ie/ua",
+          "G:iu/o",
+          "J:en/iang",
+          "K:ai/ve",
+          "P:er/ian",
+          "Q:iao/uang",
+          "R:eng/van"
+        ],
+        "minimaxPolicies": {
+          "shapeKey": "12/231/23",
+          "toneKey": "12/213/41"
+        },
+        "minimaxMean": {
+          "1": 9.280926682576052,
+          "2": 9.244386439038784,
+          "3": 9.226908027606296,
+          "5": 9.21138153578912
+        },
+        "minimaxBal": 9.246154109182585,
+        "deltaVsCde16cd0": 1.0918258475101084e-07,
+        "shapeQ5Ergo": {
+          "lpQ5": 0.08197507525442947,
+          "rpQ5": 0.07203705399831827,
+          "homeQ5": 0.4381862302935048,
+          "sfbQ5": 0.08082975166038288
+        },
+        "unique399": 388,
+        "c1NeighborsChecked": 464,
+        "c1RunnerUpGap": 0.00011253236519337406,
+        "standaloneVerification": {
+          "verified": true,
+          "maxAbsDiff": 0.0
+        }
+      },
+      {
+        "id": "74d59ca54a55",
+        "label": "GE4_B3",
+        "finals": "SKMNZWJLRJFDPNCQBT;GED;HXTEQ/BYLR/K",
+        "strictPairs": [
+          "B:in/un(介音i/u)",
+          "J:ei/er(e首·兰鹤)",
+          "N:ang/iang(介音i·兰)",
+          "T:ing/uai(兰鹤经典·零撞)"
+        ],
+        "extOnlyPairs": [],
+        "arbPairs": [
+          "/:ui/ve",
+          ";:iong/ou",
+          "D:ia/ong",
+          "E:o/uan",
+          "K:ai/vn",
+          "L:en/v",
+          "Q:ie/uang",
+          "R:eng/van"
+        ],
+        "minimaxPolicies": {
+          "shapeKey": "12/231/23",
+          "toneKey": "12/213/41"
+        },
+        "minimaxMean": {
+          "1": 9.276421355951614,
+          "2": 9.242933967245474,
+          "3": 9.228133871336077,
+          "5": 9.21666614431247
+        },
+        "minimaxBal": 9.24654375013204,
+        "deltaVsCde16cd0": 0.0003897501320402341,
+        "shapeQ5Ergo": {
+          "lpQ5": 0.0811640542798299,
+          "rpQ5": 0.07366093748210757,
+          "homeQ5": 0.4245914706236671,
+          "sfbQ5": 0.08193190277298644
+        },
+        "unique399": 387,
+        "c1NeighborsChecked": 472,
+        "c1RunnerUpGap": 0.00019922281053119661,
+        "standaloneVerification": {
+          "verified": true,
+          "maxAbsDiff": 0.0
+        }
+      },
+      {
+        "id": "496eaec90220",
+        "label": "GE4_B5",
+        "finals": "LKNMZSEJREFDPJQCBTNGGDWHXT/Q;BY;RK/",
+        "strictPairs": [
+          ";:ui/v(小鹤/自然/微软/兰·零撞)",
+          "B:in/un(介音i/u)",
+          "E:ei/er(e首·兰鹤)",
+          "T:ing/uai(兰鹤经典·零撞)"
+        ],
+        "extOnlyPairs": [
+          "/:uan/vn(u/ü+n·零撞)"
+        ],
+        "arbPairs": [
+          "/:uan/vn",
+          "D:ia/ong",
+          "G:iu/o",
+          "J:en/iang",
+          "K:ai/ve",
+          "N:an/iong",
+          "Q:iao/uang",
+          "R:eng/van"
+        ],
+        "minimaxPolicies": {
+          "shapeKey": "12/231/24",
+          "toneKey": "12/213/41"
+        },
+        "minimaxMean": {
+          "1": 9.281798963437469,
+          "2": 9.245012960024642,
+          "3": 9.227579791322352,
+          "5": 9.212373546244478
+        },
+        "minimaxBal": 9.247086254840973,
+        "deltaVsCde16cd0": 0.0009322548409720355,
+        "shapeQ5Ergo": {
+          "lpQ5": 0.08201079223564704,
+          "rpQ5": 0.0702086303622251,
+          "homeQ5": 0.43800034597095383,
+          "sfbQ5": 0.08056367070478915
+        },
+        "unique399": 387,
+        "c1NeighborsChecked": 470,
+        "c1RunnerUpGap": 5.1376958992932487e-05,
+        "standaloneVerification": {
+          "verified": true,
+          "maxAbsDiff": 0.0
+        }
+      },
+      {
+        "id": "272e59d4ed63",
+        "label": "GE4_B4",
+        "finals": "LKNMZSEJRPFLPJQCBTDGGDWHXT/Q;BY;RK/",
+        "strictPairs": [
+          ";:ui/v(小鹤/自然/微软/兰·零撞)",
+          "B:in/un(介音i/u)",
+          "D:iong/ong(介音i·兰鹤)",
+          "L:a/ia(介音i)",
+          "T:ing/uai(兰鹤经典·零撞)"
+        ],
+        "extOnlyPairs": [
+          "/:uan/vn(u/ü+n·零撞)"
+        ],
+        "arbPairs": [
+          "/:uan/vn",
+          "G:iu/o",
+          "J:en/iang",
+          "K:ai/ve",
+          "P:er/ian",
+          "Q:iao/uang",
+          "R:eng/van"
+        ],
+        "minimaxPolicies": {
+          "shapeKey": "12/231/23",
+          "toneKey": "12/213/41"
+        },
+        "minimaxMean": {
+          "1": 9.280544198811512,
+          "2": 9.244950271753055,
+          "3": 9.228307511080082,
+          "5": 9.214079137953664
+        },
+        "minimaxBal": 9.247311668382588,
+        "deltaVsCde16cd0": 0.0011576683825875733,
+        "shapeQ5Ergo": {
+          "lpQ5": 0.08196864442217851,
+          "rpQ5": 0.07203824115476633,
+          "homeQ5": 0.4381899447508555,
+          "sfbQ5": 0.08086311010387597
+        },
+        "unique399": 387,
+        "c1NeighborsChecked": 414,
+        "c1RunnerUpGap": 4.792387935026454e-05,
+        "standaloneVerification": {
+          "verified": true,
+          "maxAbsDiff": 0.0
+        }
+      },
+      {
+        "id": "532aa98fe546",
+        "label": "GE4_B6",
+        "finals": "LKNMZSEJREFLPJQCBTNGGDWHCT/Q;XY;RK/",
+        "strictPairs": [
+          ";:ui/v(小鹤/自然/微软/兰·零撞)",
+          "E:ei/er(e首·兰鹤)",
+          "L:a/ia(介音i)",
+          "T:ing/uai(兰鹤经典·零撞)"
+        ],
+        "extOnlyPairs": [
+          "/:uan/vn(u/ü+n·零撞)"
+        ],
+        "arbPairs": [
+          "/:uan/vn",
+          "C:ie/ua",
+          "G:iu/o",
+          "J:en/iang",
+          "K:ai/ve",
+          "N:an/iong",
+          "Q:iao/uang",
+          "R:eng/van"
+        ],
+        "minimaxPolicies": {
+          "shapeKey": "12/231/23",
+          "toneKey": "12/213/41"
+        },
+        "minimaxMean": {
+          "1": 9.283886847852758,
+          "2": 9.246955561916618,
+          "3": 9.229204041959251,
+          "5": 9.213316441756835
+        },
+        "minimaxBal": 9.248601644804797,
+        "deltaVsCde16cd0": 0.0024476448047963117,
+        "shapeQ5Ergo": {
+          "lpQ5": 0.08197942572166993,
+          "rpQ5": 0.07020230326437894,
+          "homeQ5": 0.43793130700107574,
+          "sfbQ5": 0.08095071364582805
+        },
+        "unique399": 388,
+        "c1NeighborsChecked": 470,
+        "c1RunnerUpGap": 4.0564718139179945e-05,
         "standaloneVerification": {
           "verified": true,
           "maxAbsDiff": 0.0
