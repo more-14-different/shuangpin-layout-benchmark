@@ -119,7 +119,7 @@
       ]
     }
   },
-  "totalExactDualCache": 39460,
+  "totalExactDualCache": 41869,
   "mnemonicDefinitions": {
     "strict36Count": 36,
     "pure34Count": 34,
@@ -1570,5 +1570,364 @@
         "maxAbsDiff": 0.0
       }
     }
-  ]
+  ],
+  "e199175aClosureAudit": {
+    "generatedAt": "2026-12-29 21:19:01",
+    "elapsedMin": 59.18,
+    "conclusion": "NEGATIVE_CLOSURE_CONFIRMED: e199175a7109 remains #1 on both exact same-6-pair lock (120 SA chains + 65,895 exhaustive 2-hop C2 audit) and broad strict>=6/12 (22 alternative 6-pair portfolios + 120 soft SA + 3 deep rounds + Top-6 C1 & 144x4,096 Minimax audit).",
+    "track1Same6Audit": {
+      "totalLegal2HopEnumerated": 65895,
+      "totalTrack1CandidatesScored": 66189,
+      "exactEvaluatedTrack1": 180,
+      "beatE199OnB5": false,
+      "bestSame6Id": "e199175a7109",
+      "bestSame6B5Bal": 9.251611860285685,
+      "top6Same6": [
+        {
+          "id": "e199175a7109",
+          "b5Bal": 9.251611860285685,
+          "1x": 9.28196209947507,
+          "5x": 9.2212616210963,
+          "rpQ5": 0.07201141957113004,
+          "sfbQ5": 0.07949848677069356,
+          "hamFromE199": 0
+        },
+        {
+          "id": "78f34d69c2b4",
+          "b5Bal": 9.25168819318966,
+          "1x": 9.28276726780831,
+          "5x": 9.220609118571009,
+          "rpQ5": 0.07202683111183979,
+          "sfbQ5": 0.08082978728524177,
+          "hamFromE199": 3
+        },
+        {
+          "id": "77d748cfc6d0",
+          "b5Bal": 9.251766762632702,
+          "1x": 9.283949953462205,
+          "5x": 9.219583571803199,
+          "rpQ5": 0.07202787430703698,
+          "sfbQ5": 0.08125526669901555,
+          "hamFromE199": 5
+        },
+        {
+          "id": "85facf77fe2e",
+          "b5Bal": 9.251956249628527,
+          "1x": 9.283417778207726,
+          "5x": 9.220494721049327,
+          "rpQ5": 0.07201178934142546,
+          "sfbQ5": 0.07992239101852333,
+          "hamFromE199": 2
+        },
+        {
+          "id": "9003bb838974",
+          "b5Bal": 9.252258919244229,
+          "1x": 9.283139940896337,
+          "5x": 9.22137789759212,
+          "rpQ5": 0.07371049785167127,
+          "sfbQ5": 0.07941521687912002,
+          "hamFromE199": 2
+        },
+        {
+          "id": "246d0ba0c99c",
+          "b5Bal": 9.25229488385251,
+          "1x": 9.283917077062014,
+          "5x": 9.220672690643006,
+          "rpQ5": 0.07372614047830406,
+          "sfbQ5": 0.0807403711278141,
+          "hamFromE199": 5
+        }
+      ]
+    },
+    "top6ClosedGe6Finalists": [
+      {
+        "id": "e199175a7109",
+        "label": "GE6_B1",
+        "finals": "LKNYZSEJRPFLPJQCBTDGMDWHXT/Q;BM;RK/",
+        "strictPairs": [
+          ";:ui/v(小鹤/自然/微软/兰·零撞)",
+          "B:in/un(介音i/u)",
+          "D:iong/ong(介音i·兰鹤)",
+          "L:a/ia(介音i)",
+          "M:o/uo(介音u·鹤)",
+          "T:ing/uai(兰鹤经典·零撞)"
+        ],
+        "extOnlyPairs": [
+          "/:uan/vn(u/ü+n·零撞)"
+        ],
+        "arbPairs": [
+          "/:uan/vn",
+          "J:en/iang",
+          "K:ai/ve",
+          "P:er/ian",
+          "Q:iao/uang",
+          "R:eng/van"
+        ],
+        "minimaxPolicies": {
+          "shapeKey": "12/231/42",
+          "toneKey": "12/213/41"
+        },
+        "minimaxMean": {
+          "1": 9.280816879324718,
+          "2": 9.248187909932643,
+          "3": 9.233174460390897,
+          "5": 9.220786904914075
+        },
+        "minimaxBal": 9.250801892119396,
+        "deltaVsE199": -1.0788060400557242e-07,
+        "shapeQ5Ergo": {
+          "lpQ5": 0.08187835073371595,
+          "rpQ5": 0.07200835351810789,
+          "homeQ5": 0.4351647013079534,
+          "sfbQ5": 0.07912020968176793
+        },
+        "unique399": 387,
+        "c1NeighborsChecked": 369,
+        "c1RunnerUpGap": 7.633290397457415e-05,
+        "standaloneVerification": {
+          "verified": true,
+          "maxAbsDiff": 0.0
+        }
+      },
+      {
+        "id": "fbf662249fa6",
+        "label": "GE6_B2",
+        "finals": "LKNMZSEJREFLPJQCBTDGGDWHXT/Q;BY;RK/",
+        "strictPairs": [
+          ";:ui/v(小鹤/自然/微软/兰·零撞)",
+          "B:in/un(介音i/u)",
+          "D:iong/ong(介音i·兰鹤)",
+          "E:ei/er(e首·兰鹤)",
+          "L:a/ia(介音i)",
+          "T:ing/uai(兰鹤经典·零撞)"
+        ],
+        "extOnlyPairs": [
+          "/:uan/vn(u/ü+n·零撞)"
+        ],
+        "arbPairs": [
+          "/:uan/vn",
+          "G:iu/o",
+          "J:en/iang",
+          "K:ai/ve",
+          "Q:iao/uang",
+          "R:eng/van"
+        ],
+        "minimaxPolicies": {
+          "shapeKey": "12/231/23",
+          "toneKey": "12/213/41"
+        },
+        "minimaxMean": {
+          "1": 9.285138558578875,
+          "2": 9.249140217363834,
+          "3": 9.232158739875796,
+          "5": 9.21743542417105
+        },
+        "minimaxBal": 9.251286991374963,
+        "deltaVsE199": 0.0004849913749627177,
+        "shapeQ5Ergo": {
+          "lpQ5": 0.08196892929732712,
+          "rpQ5": 0.07020051918295749,
+          "homeQ5": 0.4381637655507189,
+          "sfbQ5": 0.08087262059757352
+        },
+        "unique399": 387,
+        "c1NeighborsChecked": 371,
+        "c1RunnerUpGap": 4.684067640603473e-05,
+        "standaloneVerification": {
+          "verified": true,
+          "maxAbsDiff": 0.0
+        }
+      },
+      {
+        "id": "0e2149eb92d0",
+        "label": "GE6_B3",
+        "finals": "LKNMZSEJREFKPJCQBTDGGDWHXT/Q;BY;R/H",
+        "strictPairs": [
+          ";:ui/v(小鹤/自然/微软/兰·零撞)",
+          "B:in/un(介音i/u)",
+          "D:iong/ong(介音i·兰鹤)",
+          "E:ei/er(e首·兰鹤)",
+          "K:ai/ia(镜像反序)",
+          "T:ing/uai(兰鹤经典·零撞)"
+        ],
+        "extOnlyPairs": [],
+        "arbPairs": [
+          "/:uan/ve",
+          "G:iu/o",
+          "H:u/vn",
+          "J:en/iang",
+          "Q:ie/uang",
+          "R:eng/van"
+        ],
+        "minimaxPolicies": {
+          "shapeKey": "12/231/23",
+          "toneKey": "12/213/41"
+        },
+        "minimaxMean": {
+          "1": 9.290116338999404,
+          "2": 9.250289035956932,
+          "3": 9.230849488661448,
+          "5": 9.213031411843936
+        },
+        "minimaxBal": 9.25157387542167,
+        "deltaVsE199": 0.0007718754216696766,
+        "shapeQ5Ergo": {
+          "lpQ5": 0.08124101480660612,
+          "rpQ5": 0.07191129607226333,
+          "homeQ5": 0.4365538777586448,
+          "sfbQ5": 0.08228295593438116
+        },
+        "unique399": 387,
+        "c1NeighborsChecked": 371,
+        "c1RunnerUpGap": 2.0491564900027015e-05,
+        "standaloneVerification": {
+          "verified": true,
+          "maxAbsDiff": 0.0
+        }
+      },
+      {
+        "id": "eafb54706b0c",
+        "label": "GE6_B4",
+        "finals": "LKNMZSEJRPFKPJQCBTDGYDWHXT/Q;BY;R/H",
+        "strictPairs": [
+          ";:ui/v(小鹤/自然/微软/兰·零撞)",
+          "B:in/un(介音i/u)",
+          "D:iong/ong(介音i·兰鹤)",
+          "K:ai/ia(镜像反序)",
+          "T:ing/uai(兰鹤经典·零撞)",
+          "Y:o/uo(介音u·鹤)"
+        ],
+        "extOnlyPairs": [],
+        "arbPairs": [
+          "/:uan/ve",
+          "H:u/vn",
+          "J:en/iang",
+          "P:er/ian",
+          "Q:iao/uang",
+          "R:eng/van"
+        ],
+        "minimaxPolicies": {
+          "shapeKey": "12/231/23",
+          "toneKey": "12/213/41"
+        },
+        "minimaxMean": {
+          "1": 9.286476169920753,
+          "2": 9.249959209538911,
+          "3": 9.232533953216684,
+          "5": 9.217137637376618
+        },
+        "minimaxBal": 9.251806903648685,
+        "deltaVsE199": 0.001004903648684774,
+        "shapeQ5Ergo": {
+          "lpQ5": 0.08198613450369735,
+          "rpQ5": 0.07373379594462197,
+          "homeQ5": 0.4337204923126633,
+          "sfbQ5": 0.08182789143730856
+        },
+        "unique399": 387,
+        "c1NeighborsChecked": 369,
+        "c1RunnerUpGap": 1.0253657579895048e-05,
+        "standaloneVerification": {
+          "verified": true,
+          "maxAbsDiff": 0.0
+        }
+      },
+      {
+        "id": "b81642eb4add",
+        "label": "GE6_B5",
+        "finals": "LKNMZSEJRPFLPJCQBTDGGDWHXT/Q;BY;/KR",
+        "strictPairs": [
+          "/:uan/van(介音u/ü·鹤)",
+          ";:ui/v(小鹤/自然/微软/兰·零撞)",
+          "B:in/un(介音i/u)",
+          "D:iong/ong(介音i·兰鹤)",
+          "L:a/ia(介音i)",
+          "T:ing/uai(兰鹤经典·零撞)"
+        ],
+        "extOnlyPairs": [],
+        "arbPairs": [
+          "G:iu/o",
+          "J:en/iang",
+          "K:ai/ve",
+          "P:er/ian",
+          "Q:ie/uang",
+          "R:eng/vn"
+        ],
+        "minimaxPolicies": {
+          "shapeKey": "12/231/23",
+          "toneKey": "12/213/41"
+        },
+        "minimaxMean": {
+          "1": 9.28788054301841,
+          "2": 9.251095454543746,
+          "3": 9.233508302140486,
+          "5": 9.217894183951689
+        },
+        "minimaxBal": 9.25288736348505,
+        "deltaVsE199": 0.0020853634850492853,
+        "shapeQ5Ergo": {
+          "lpQ5": 0.08122131479485364,
+          "rpQ5": 0.07429268429757262,
+          "homeQ5": 0.43817120508482477,
+          "sfbQ5": 0.08100140524422662
+        },
+        "unique399": 387,
+        "c1NeighborsChecked": 382,
+        "c1RunnerUpGap": 0.00016687240459489772,
+        "standaloneVerification": {
+          "verified": true,
+          "maxAbsDiff": 0.0
+        }
+      },
+      {
+        "id": "9ad631a613dc",
+        "label": "GE6_B6",
+        "finals": "LKNMZSEJREFLPJQCBTNGYDWHXT/Q;BY;RK/",
+        "strictPairs": [
+          ";:ui/v(小鹤/自然/微软/兰·零撞)",
+          "B:in/un(介音i/u)",
+          "E:ei/er(e首·兰鹤)",
+          "L:a/ia(介音i)",
+          "T:ing/uai(兰鹤经典·零撞)",
+          "Y:o/uo(介音u·鹤)"
+        ],
+        "extOnlyPairs": [
+          "/:uan/vn(u/ü+n·零撞)"
+        ],
+        "arbPairs": [
+          "/:uan/vn",
+          "J:en/iang",
+          "K:ai/ve",
+          "N:an/iong",
+          "Q:iao/uang",
+          "R:eng/van"
+        ],
+        "minimaxPolicies": {
+          "shapeKey": "12/231/23",
+          "toneKey": "12/213/41"
+        },
+        "minimaxMean": {
+          "1": 9.285234373866025,
+          "2": 9.251254165881964,
+          "3": 9.235464084219105,
+          "5": 9.222130414492629
+        },
+        "minimaxBal": 9.253682394179327,
+        "deltaVsE199": 0.0028803941793267285,
+        "shapeQ5Ergo": {
+          "lpQ5": 0.08197066592946288,
+          "rpQ5": 0.07019018397758901,
+          "homeQ5": 0.4350869494091116,
+          "sfbQ5": 0.08094850262473992
+        },
+        "unique399": 387,
+        "c1NeighborsChecked": 372,
+        "c1RunnerUpGap": 3.390451780660442e-05,
+        "standaloneVerification": {
+          "verified": true,
+          "maxAbsDiff": 0.0
+        }
+      }
+    ]
+  }
 }
