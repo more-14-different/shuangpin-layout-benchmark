@@ -1,0 +1,1574 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-29 19:24:11",
+  "benchmark": "CKT 6.1 v7 (dual shape+tone 144x4096 Minimax, standalone 0.00e+00 verified)",
+  "domain": "23x23 untoned shuangpin (BCDEFGHJKLMNPQRSTWXYZ;/)",
+  "auxiliarySemantics": {
+    "auxiliaryKeySet": "AIOUV",
+    "auxiliaryClass": "AVUIO",
+    "shapeKeysByMeaning": "AVUIO",
+    "toneKeysByTone": "IVUAO",
+    "toneDigitsByShapeMeaning": "42310"
+  },
+  "fixedInitial": {
+    "initStr": "bc;dfghj/lmnpqrsetxzrrrwyk",
+    "desc": "k->/ zh=K ch=; sh=E AEO=R",
+    "M": 40,
+    "D": 1,
+    "u399Init": 392,
+    "all17ConsonantsAuditSummary": {
+      "totalExactT345Evaluated": 160,
+      "kToSlashRankByT345": 1,
+      "topNonKContendersAeoRF": [
+        {
+          "label": "f->/ zh=F AEO=R",
+          "desc": "f->/ zh=F ch=; sh=E AEO=R",
+          "initStr": "bc;d/ghjklmnpqrsetxzrrrwyf",
+          "bal": 9.271325737558252,
+          "1x": 9.312965219695577,
+          "5x": 9.229686255420926,
+          "rpQ5": 0.08084615685644947,
+          "hmQ5": 0.4260714796939292,
+          "u399": 385,
+          "id": "075c2a581764"
+        },
+        {
+          "label": "f->/ sh=F AEO=R",
+          "desc": "f->/ zh=E ch=; sh=F AEO=R",
+          "initStr": "bc;d/ghjklmnpqrsftxzrrrwye",
+          "bal": 9.279032309660494,
+          "1x": 9.31001196149618,
+          "5x": 9.248052657824807,
+          "rpQ5": 0.07943059268320168,
+          "hmQ5": 0.4394749798693702,
+          "u399": 386,
+          "id": "f6b2bd630f46"
+        },
+        {
+          "label": "q->/ zh=Q AEO=R",
+          "desc": "q->/ zh=Q ch=; sh=E AEO=R",
+          "initStr": "bc;dfghjklmnp/rsetxzrrrwyq",
+          "bal": 9.283405098315603,
+          "1x": 9.319627550679304,
+          "5x": 9.247182645951902,
+          "rpQ5": 0.08027597857308764,
+          "hmQ5": 0.401487177029714,
+          "u399": 387,
+          "id": "9b97c53cf436"
+        },
+        {
+          "label": "t->/ zh=T AEO=R",
+          "desc": "t->/ zh=T ch=; sh=E AEO=R",
+          "initStr": "bc;dfghjklmnpqrse/xzrrrwyt",
+          "bal": 9.285956400264435,
+          "1x": 9.328172573466336,
+          "5x": 9.243740227062535,
+          "rpQ5": 0.0847735583885143,
+          "hmQ5": 0.412984358282447,
+          "u399": 386,
+          "id": "2f034042593a"
+        },
+        {
+          "label": "s->/ sh=S AEO=R",
+          "desc": "s->/ zh=E ch=; sh=S AEO=R",
+          "initStr": "bc;dfghjklmnpqr/stxzrrrwye",
+          "bal": 9.294015534795244,
+          "1x": 9.33617377942457,
+          "5x": 9.251857290165919,
+          "rpQ5": 0.07283835192061358,
+          "hmQ5": 0.4345311295469631,
+          "u399": 387,
+          "id": "f4cfd887f327"
+        },
+        {
+          "label": "r->/ zh=R AEO=F",
+          "desc": "r->/ zh=R ch=; sh=E AEO=F",
+          "initStr": "bc;dfghjklmnpq/setxzfffwyr",
+          "bal": 9.298299635529247,
+          "1x": 9.332732248299642,
+          "5x": 9.263867022758852,
+          "rpQ5": 0.0729577231629921,
+          "hmQ5": 0.42546129793500226,
+          "u399": 386,
+          "id": "abb6fd3f87bb"
+        },
+        {
+          "label": "c->/ zh=C AEO=R",
+          "desc": "c->/ zh=C ch=; sh=E AEO=R",
+          "initStr": "b/;dfghjklmnpqrsetxzrrrwyc",
+          "bal": 9.311181578855546,
+          "1x": 9.366554078527205,
+          "5x": 9.255809079183887,
+          "rpQ5": 0.06802195408643112,
+          "hmQ5": 0.40191368536616573,
+          "u399": 388,
+          "id": "aae9585b23d0"
+        },
+        {
+          "label": "n->/ zh=N AEO=R",
+          "desc": "n->/ zh=N ch=; sh=E AEO=R",
+          "initStr": "bc;dfghjklm/pqrsetxzrrrwyn",
+          "bal": 9.314882032834827,
+          "1x": 9.350394870343118,
+          "5x": 9.279369195326538,
+          "rpQ5": 0.07458359776939404,
+          "hmQ5": 0.4060742297857867,
+          "u399": 387,
+          "id": "0394c8cfe429"
+        }
+      ]
+    }
+  },
+  "totalExactDualCache": 39460,
+  "mnemonicDefinitions": {
+    "strict36Count": 36,
+    "pure34Count": 34,
+    "ext45Count": 45,
+    "strict36Pairs": [
+      "a/ia (介音i)",
+      "a/ua (介音u)",
+      "o/uo (介音u·鹤)",
+      "e/ie (介音i)",
+      "e/ve (介音ü)",
+      "an/ian (介音i)",
+      "an/uan (介音u)",
+      "an/van (介音ü)",
+      "ang/iang (介音i·兰)",
+      "ang/uang (介音u)",
+      "ong/iong (介音i·兰鹤)",
+      "ao/iao (介音i)",
+      "ai/uai (介音u)",
+      "ou/iu (同韵iou·自然)",
+      "ei/ui (同韵uei)",
+      "en/in (同韵ien)",
+      "en/un (同韵uen)",
+      "en/vn (同韵ven·零撞)",
+      "eng/ing (同韵ieng)",
+      "ia/ua (介音i/u·鹤)",
+      "iang/uang (介音i/u·鹤)",
+      "un/vn (介音u/ü·鹤)",
+      "uan/van (介音u/ü·鹤)",
+      "ie/ve (介音i/ü·自然)",
+      "in/un (介音i/u)",
+      "in/vn (介音i/ü)",
+      "ian/uan (介音i/u)",
+      "ian/van (介音i/ü)",
+      "u/v (u/ü近形)",
+      "ai/ia (镜像反序)",
+      "iu/ui (镜像反序)",
+      "ei/er (e首·兰鹤)",
+      "e/er (e首)",
+      "eng/er (e首)",
+      "ing/uai (兰鹤经典·零撞)",
+      "ui/v (小鹤/自然/微软/兰·零撞)"
+    ],
+    "extOnlyPairs": [
+      "e/ia (兰系成双)",
+      "o/ong (o首鼻化)",
+      "en/er (e首)",
+      "uan/vn (u/ü+n·零撞)",
+      "ing/iong (i+ng)",
+      "iang/iong (i+ng)",
+      "van/vn (ü系-n)",
+      "ve/vn (ü系)",
+      "v/vn (ü系)"
+    ]
+  },
+  "paretoChampions": [
+    {
+      "id": "6496fccf559b",
+      "roleTitle": "10/12 极易记之王（仅2杂配·超aee396）",
+      "initStr": "bc;dfghj/lmnpqrsetxzrrrwyk",
+      "initDesc": "k->/ zh=K ch=; sh=E AEO=R",
+      "finals": "SKMNZWJLRJFKPNCQBTDGYDEHXT/Q;BY;/RL",
+      "c1Closed": true,
+      "stepsTaken": 3,
+      "neighborsCheckedOnFinalPass": 238,
+      "runnerUpGap": 0.0002245706614196763,
+      "mnemonic": {
+        "nPairs": 12,
+        "nPure34": 8,
+        "nStrict36": 10,
+        "nExt45": 10,
+        "strictPairs": [
+          "/:uan/van(介音u/ü·鹤)",
+          ";:ui/v(小鹤/自然/微软/兰·零撞)",
+          "B:in/un(介音i/u)",
+          "D:iong/ong(介音i·兰鹤)",
+          "J:ei/er(e首·兰鹤)",
+          "K:ai/ia(镜像反序)",
+          "L:en/vn(同韵ven·零撞)",
+          "N:ang/iang(介音i·兰)",
+          "T:ing/uai(兰鹤经典·零撞)",
+          "Y:o/uo(介音u·鹤)"
+        ],
+        "strictPairTuples": [
+          [
+            "uan",
+            "van"
+          ],
+          [
+            "ui",
+            "v"
+          ],
+          [
+            "in",
+            "un"
+          ],
+          [
+            "iong",
+            "ong"
+          ],
+          [
+            "ei",
+            "er"
+          ],
+          [
+            "ai",
+            "ia"
+          ],
+          [
+            "en",
+            "vn"
+          ],
+          [
+            "ang",
+            "iang"
+          ],
+          [
+            "ing",
+            "uai"
+          ],
+          [
+            "o",
+            "uo"
+          ]
+        ],
+        "extOnlyPairs": [],
+        "arbPairs": [
+          "Q:ie/uang",
+          "R:eng/ve"
+        ],
+        "e_on_E": false,
+        "ei_on_E": false
+      },
+      "stats": {
+        "D": 1,
+        "unique399": 386,
+        "maxBucket": 2,
+        "bucket3Keys": 0,
+        "xh9": 6,
+        "lan5": 5,
+        "he7u": 6,
+        "ouo": true,
+        "is8p": false,
+        "is6p": true,
+        "is5p": true,
+        "rp6": false,
+        "rp_ps": true,
+        "rp9": false,
+        "rpHits421": [
+          "//",
+          "/;",
+          ";/",
+          ";;",
+          "PP"
+        ],
+        "qzHits421": []
+      },
+      "minimaxPolicies": {
+        "shapeKey": "12/231/23",
+        "shapePolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "23"
+        },
+        "toneKey": "12/213/23",
+        "tonePolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "23"
+        }
+      },
+      "minimaxScores": {
+        "mean": {
+          "1": 9.301422291341968,
+          "2": 9.264311640995432,
+          "3": 9.246297662291498,
+          "5": 9.229769304920264
+        },
+        "bal15": 9.265595798131116,
+        "shape": {
+          "1": 9.2358818220304,
+          "2": 9.186564439141316,
+          "3": 9.160913745108733,
+          "5": 9.134844139160986
+        },
+        "tone": {
+          "1": 9.366962760653536,
+          "2": 9.342058842849548,
+          "3": 9.331681579474264,
+          "5": 9.32469447067954
+        }
+      },
+      "ergonomics": {
+        "shapeQ5": {
+          "lpQ5": 0.08113303964348666,
+          "rpQ5": 0.07248472351867899,
+          "homeQ5": 0.4229230795653146,
+          "sfbQ5": 0.08337388537909995
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      }
+    },
+    {
+      "id": "f1ee6b15a687",
+      "roleTitle": "9/12 强记忆甜点（同9对碾压aee396）",
+      "initStr": "bc;dfghj/lmnpqrsetxzrrrwyk",
+      "initDesc": "k->/ zh=K ch=; sh=E AEO=R",
+      "finals": "SKMNZWJLRJFKPNCQBTDGYDEHXT/Q;BY;R/L",
+      "c1Closed": true,
+      "stepsTaken": 1,
+      "neighborsCheckedOnFinalPass": 262,
+      "runnerUpGap": 8.240705498607781e-05,
+      "mnemonic": {
+        "nPairs": 12,
+        "nPure34": 7,
+        "nStrict36": 9,
+        "nExt45": 9,
+        "strictPairs": [
+          ";:ui/v(小鹤/自然/微软/兰·零撞)",
+          "B:in/un(介音i/u)",
+          "D:iong/ong(介音i·兰鹤)",
+          "J:ei/er(e首·兰鹤)",
+          "K:ai/ia(镜像反序)",
+          "L:en/vn(同韵ven·零撞)",
+          "N:ang/iang(介音i·兰)",
+          "T:ing/uai(兰鹤经典·零撞)",
+          "Y:o/uo(介音u·鹤)"
+        ],
+        "strictPairTuples": [
+          [
+            "ui",
+            "v"
+          ],
+          [
+            "in",
+            "un"
+          ],
+          [
+            "iong",
+            "ong"
+          ],
+          [
+            "ei",
+            "er"
+          ],
+          [
+            "ai",
+            "ia"
+          ],
+          [
+            "en",
+            "vn"
+          ],
+          [
+            "ang",
+            "iang"
+          ],
+          [
+            "ing",
+            "uai"
+          ],
+          [
+            "o",
+            "uo"
+          ]
+        ],
+        "extOnlyPairs": [],
+        "arbPairs": [
+          "/:uan/ve",
+          "Q:ie/uang",
+          "R:eng/van"
+        ],
+        "e_on_E": false,
+        "ei_on_E": false
+      },
+      "stats": {
+        "D": 1,
+        "unique399": 386,
+        "maxBucket": 2,
+        "bucket3Keys": 0,
+        "xh9": 5,
+        "lan5": 5,
+        "he7u": 5,
+        "ouo": true,
+        "is8p": false,
+        "is6p": true,
+        "is5p": true,
+        "rp6": false,
+        "rp_ps": true,
+        "rp9": false,
+        "rpHits421": [
+          "//",
+          "/;",
+          ";/",
+          ";;",
+          "PP"
+        ],
+        "qzHits421": []
+      },
+      "minimaxPolicies": {
+        "shapeKey": "12/231/23",
+        "shapePolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "23"
+        },
+        "toneKey": "12/213/41",
+        "tonePolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "41"
+        }
+      },
+      "minimaxScores": {
+        "mean": {
+          "1": 9.295632124148028,
+          "2": 9.25884447308541,
+          "3": 9.241210209108091,
+          "5": 9.225354029319778
+        },
+        "bal15": 9.260493076733903,
+        "shape": {
+          "1": 9.228187873000268,
+          "2": 9.179841616214006,
+          "3": 9.154927768043157,
+          "5": 9.129914041539507
+        },
+        "tone": {
+          "1": 9.363076375295789,
+          "2": 9.337847329956814,
+          "3": 9.327492650173026,
+          "5": 9.32079401710005
+        }
+      },
+      "ergonomics": {
+        "shapeQ5": {
+          "lpQ5": 0.08112986239788392,
+          "rpQ5": 0.07192414254977182,
+          "homeQ5": 0.42291669289517897,
+          "sfbQ5": 0.08330498855217972
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      }
+    },
+    {
+      "id": "2ba905e59bf7",
+      "roleTitle": "8/12 平衡之王（超8b1557与b1f356）",
+      "initStr": "bc;dfghj/lmnpqrsetxzrrrwyk",
+      "initDesc": "k->/ zh=K ch=; sh=E AEO=R",
+      "finals": "SKMNZWJLRJFKPNCQBTDGGDEHXT/Q;BY;R/L",
+      "c1Closed": true,
+      "stepsTaken": 0,
+      "neighborsCheckedOnFinalPass": 294,
+      "runnerUpGap": 0.00011298586293051471,
+      "mnemonic": {
+        "nPairs": 12,
+        "nPure34": 6,
+        "nStrict36": 8,
+        "nExt45": 8,
+        "strictPairs": [
+          ";:ui/v(小鹤/自然/微软/兰·零撞)",
+          "B:in/un(介音i/u)",
+          "D:iong/ong(介音i·兰鹤)",
+          "J:ei/er(e首·兰鹤)",
+          "K:ai/ia(镜像反序)",
+          "L:en/vn(同韵ven·零撞)",
+          "N:ang/iang(介音i·兰)",
+          "T:ing/uai(兰鹤经典·零撞)"
+        ],
+        "strictPairTuples": [
+          [
+            "ui",
+            "v"
+          ],
+          [
+            "in",
+            "un"
+          ],
+          [
+            "iong",
+            "ong"
+          ],
+          [
+            "ei",
+            "er"
+          ],
+          [
+            "ai",
+            "ia"
+          ],
+          [
+            "en",
+            "vn"
+          ],
+          [
+            "ang",
+            "iang"
+          ],
+          [
+            "ing",
+            "uai"
+          ]
+        ],
+        "extOnlyPairs": [],
+        "arbPairs": [
+          "/:uan/ve",
+          "G:iu/o",
+          "Q:ie/uang",
+          "R:eng/van"
+        ],
+        "e_on_E": false,
+        "ei_on_E": false
+      },
+      "stats": {
+        "D": 1,
+        "unique399": 386,
+        "maxBucket": 2,
+        "bucket3Keys": 0,
+        "xh9": 4,
+        "lan5": 5,
+        "he7u": 4,
+        "ouo": false,
+        "is8p": false,
+        "is6p": false,
+        "is5p": true,
+        "rp6": false,
+        "rp_ps": true,
+        "rp9": false,
+        "rpHits421": [
+          "//",
+          "/;",
+          ";/",
+          ";;",
+          "PP"
+        ],
+        "qzHits421": []
+      },
+      "minimaxPolicies": {
+        "shapeKey": "12/231/23",
+        "shapePolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "23"
+        },
+        "toneKey": "12/213/41",
+        "tonePolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "41"
+        }
+      },
+      "minimaxScores": {
+        "mean": {
+          "1": 9.293460773318774,
+          "2": 9.254650839284569,
+          "3": 9.235896747021119,
+          "5": 9.218797808512479
+        },
+        "bal15": 9.256129290915627,
+        "shape": {
+          "1": 9.227144377692467,
+          "2": 9.177150494275278,
+          "3": 9.151321580914788,
+          "5": 9.12528031288306
+        },
+        "tone": {
+          "1": 9.359777168945083,
+          "2": 9.33215118429386,
+          "3": 9.320471913127449,
+          "5": 9.312315304141897
+        }
+      },
+      "ergonomics": {
+        "shapeQ5": {
+          "lpQ5": 0.08113352344491385,
+          "rpQ5": 0.0719401897961292,
+          "homeQ5": 0.42577819831005814,
+          "sfbQ5": 0.08333426205703452
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      }
+    },
+    {
+      "id": "c0d707e5b5e2",
+      "roleTitle": "7/12 低右指甜点（RP仅7.02%·广义8/12）",
+      "initStr": "bc;dfghj/lmnpqrsetxzrrrwyk",
+      "initDesc": "k->/ zh=K ch=; sh=E AEO=R",
+      "finals": "SKMNZWJLRJFKPNCQBTDGGDEHXT/Q;BY;RL/",
+      "c1Closed": true,
+      "stepsTaken": 0,
+      "neighborsCheckedOnFinalPass": 330,
+      "runnerUpGap": 9.046784057176183e-05,
+      "mnemonic": {
+        "nPairs": 12,
+        "nPure34": 5,
+        "nStrict36": 7,
+        "nExt45": 8,
+        "strictPairs": [
+          ";:ui/v(小鹤/自然/微软/兰·零撞)",
+          "B:in/un(介音i/u)",
+          "D:iong/ong(介音i·兰鹤)",
+          "J:ei/er(e首·兰鹤)",
+          "K:ai/ia(镜像反序)",
+          "N:ang/iang(介音i·兰)",
+          "T:ing/uai(兰鹤经典·零撞)"
+        ],
+        "strictPairTuples": [
+          [
+            "ui",
+            "v"
+          ],
+          [
+            "in",
+            "un"
+          ],
+          [
+            "iong",
+            "ong"
+          ],
+          [
+            "ei",
+            "er"
+          ],
+          [
+            "ai",
+            "ia"
+          ],
+          [
+            "ang",
+            "iang"
+          ],
+          [
+            "ing",
+            "uai"
+          ]
+        ],
+        "extOnlyPairs": [
+          "/:uan/vn(u/ü+n·零撞)"
+        ],
+        "arbPairs": [
+          "/:uan/vn",
+          "G:iu/o",
+          "L:en/ve",
+          "Q:ie/uang",
+          "R:eng/van"
+        ],
+        "e_on_E": false,
+        "ei_on_E": false
+      },
+      "stats": {
+        "D": 1,
+        "unique399": 387,
+        "maxBucket": 2,
+        "bucket3Keys": 0,
+        "xh9": 4,
+        "lan5": 5,
+        "he7u": 4,
+        "ouo": false,
+        "is8p": false,
+        "is6p": false,
+        "is5p": true,
+        "rp6": false,
+        "rp_ps": true,
+        "rp9": false,
+        "rpHits421": [
+          "//",
+          "/;",
+          ";/",
+          ";;",
+          "PP"
+        ],
+        "qzHits421": []
+      },
+      "minimaxPolicies": {
+        "shapeKey": "12/231/23",
+        "shapePolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "23"
+        },
+        "toneKey": "12/213/41",
+        "tonePolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "41"
+        }
+      },
+      "minimaxScores": {
+        "mean": {
+          "1": 9.29066521634508,
+          "2": 9.252542003403205,
+          "3": 9.234260520784225,
+          "5": 9.21782591299256
+        },
+        "bal15": 9.25424556466882,
+        "shape": {
+          "1": 9.224158758387414,
+          "2": 9.1748485653135,
+          "3": 9.149503997318819,
+          "5": 9.12415621531695
+        },
+        "tone": {
+          "1": 9.357171674302746,
+          "2": 9.33023544149291,
+          "3": 9.31901704424963,
+          "5": 9.31149561066817
+        }
+      },
+      "ergonomics": {
+        "shapeQ5": {
+          "lpQ5": 0.08116659242120973,
+          "rpQ5": 0.07023752877511344,
+          "homeQ5": 0.4274831529305262,
+          "sfbQ5": 0.08333216070960495
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      }
+    },
+    {
+      "id": "e199175a7109",
+      "roleTitle": "6/12 低同指全能王（SFB仅7.91%·1x=9.2808）",
+      "initStr": "bc;dfghj/lmnpqrsetxzrrrwyk",
+      "initDesc": "k->/ zh=K ch=; sh=E AEO=R",
+      "finals": "LKNYZSEJRPFLPJQCBTDGMDWHXT/Q;BM;RK/",
+      "c1Closed": true,
+      "stepsTaken": 0,
+      "neighborsCheckedOnFinalPass": 369,
+      "runnerUpGap": 7.633290397457415e-05,
+      "mnemonic": {
+        "nPairs": 12,
+        "nPure34": 4,
+        "nStrict36": 6,
+        "nExt45": 7,
+        "strictPairs": [
+          ";:ui/v(小鹤/自然/微软/兰·零撞)",
+          "B:in/un(介音i/u)",
+          "D:iong/ong(介音i·兰鹤)",
+          "L:a/ia(介音i)",
+          "M:o/uo(介音u·鹤)",
+          "T:ing/uai(兰鹤经典·零撞)"
+        ],
+        "strictPairTuples": [
+          [
+            "ui",
+            "v"
+          ],
+          [
+            "in",
+            "un"
+          ],
+          [
+            "iong",
+            "ong"
+          ],
+          [
+            "a",
+            "ia"
+          ],
+          [
+            "o",
+            "uo"
+          ],
+          [
+            "ing",
+            "uai"
+          ]
+        ],
+        "extOnlyPairs": [
+          "/:uan/vn(u/ü+n·零撞)"
+        ],
+        "arbPairs": [
+          "/:uan/vn",
+          "J:en/iang",
+          "K:ai/ve",
+          "P:er/ian",
+          "Q:iao/uang",
+          "R:eng/van"
+        ],
+        "e_on_E": false,
+        "ei_on_E": true
+      },
+      "stats": {
+        "D": 1,
+        "unique399": 387,
+        "maxBucket": 2,
+        "bucket3Keys": 0,
+        "xh9": 4,
+        "lan5": 3,
+        "he7u": 4,
+        "ouo": true,
+        "is8p": false,
+        "is6p": false,
+        "is5p": false,
+        "rp6": false,
+        "rp_ps": true,
+        "rp9": false,
+        "rpHits421": [
+          "//",
+          "/;",
+          ";/",
+          ";;",
+          "PP"
+        ],
+        "qzHits421": []
+      },
+      "minimaxPolicies": {
+        "shapeKey": "12/231/42",
+        "shapePolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "42"
+        },
+        "toneKey": "12/213/41",
+        "tonePolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "41"
+        }
+      },
+      "minimaxScores": {
+        "mean": {
+          "1": 9.280816879324718,
+          "2": 9.248187909932643,
+          "3": 9.233174460390897,
+          "5": 9.220786904914075
+        },
+        "bal15": 9.250801892119396,
+        "shape": {
+          "1": 9.219297395335232,
+          "2": 9.174120441471809,
+          "3": 9.151332600042055,
+          "5": 9.129318123947646
+        },
+        "tone": {
+          "1": 9.342336363314201,
+          "2": 9.322255378393475,
+          "3": 9.315016320739739,
+          "5": 9.312255685880501
+        }
+      },
+      "ergonomics": {
+        "shapeQ5": {
+          "lpQ5": 0.08187835073371595,
+          "rpQ5": 0.07200835351810789,
+          "homeQ5": 0.4351647013079534,
+          "sfbQ5": 0.07912020968176793
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      }
+    },
+    {
+      "id": "272e59d4ed63",
+      "roleTitle": "5/12 极限逼近王（距727a6b仅+0.0054）",
+      "initStr": "bc;dfghj/lmnpqrsetxzrrrwyk",
+      "initDesc": "k->/ zh=K ch=; sh=E AEO=R",
+      "finals": "LKNMZSEJRPFLPJQCBTDGGDWHXT/Q;BY;RK/",
+      "c1Closed": true,
+      "stepsTaken": 0,
+      "neighborsCheckedOnFinalPass": 414,
+      "runnerUpGap": 4.792387935026454e-05,
+      "mnemonic": {
+        "nPairs": 12,
+        "nPure34": 3,
+        "nStrict36": 5,
+        "nExt45": 6,
+        "strictPairs": [
+          ";:ui/v(小鹤/自然/微软/兰·零撞)",
+          "B:in/un(介音i/u)",
+          "D:iong/ong(介音i·兰鹤)",
+          "L:a/ia(介音i)",
+          "T:ing/uai(兰鹤经典·零撞)"
+        ],
+        "strictPairTuples": [
+          [
+            "ui",
+            "v"
+          ],
+          [
+            "in",
+            "un"
+          ],
+          [
+            "iong",
+            "ong"
+          ],
+          [
+            "a",
+            "ia"
+          ],
+          [
+            "ing",
+            "uai"
+          ]
+        ],
+        "extOnlyPairs": [
+          "/:uan/vn(u/ü+n·零撞)"
+        ],
+        "arbPairs": [
+          "/:uan/vn",
+          "G:iu/o",
+          "J:en/iang",
+          "K:ai/ve",
+          "P:er/ian",
+          "Q:iao/uang",
+          "R:eng/van"
+        ],
+        "e_on_E": false,
+        "ei_on_E": true
+      },
+      "stats": {
+        "D": 1,
+        "unique399": 387,
+        "maxBucket": 2,
+        "bucket3Keys": 0,
+        "xh9": 3,
+        "lan5": 3,
+        "he7u": 3,
+        "ouo": false,
+        "is8p": false,
+        "is6p": false,
+        "is5p": false,
+        "rp6": false,
+        "rp_ps": true,
+        "rp9": false,
+        "rpHits421": [
+          "//",
+          "/;",
+          ";/",
+          ";;",
+          "PP"
+        ],
+        "qzHits421": []
+      },
+      "minimaxPolicies": {
+        "shapeKey": "12/231/23",
+        "shapePolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "23"
+        },
+        "toneKey": "12/213/41",
+        "tonePolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "41"
+        }
+      },
+      "minimaxScores": {
+        "mean": {
+          "1": 9.280544198811512,
+          "2": 9.244950271753055,
+          "3": 9.228307511080082,
+          "5": 9.214079137953664
+        },
+        "bal15": 9.247311668382588,
+        "shape": {
+          "1": 9.220623930301917,
+          "2": 9.172624298398677,
+          "3": 9.148316043466515,
+          "5": 9.124603928040852
+        },
+        "tone": {
+          "1": 9.340464467321107,
+          "2": 9.317276245107433,
+          "3": 9.30829897869365,
+          "5": 9.303554347866477
+        }
+      },
+      "ergonomics": {
+        "shapeQ5": {
+          "lpQ5": 0.08196864442217851,
+          "rpQ5": 0.07203824115476633,
+          "homeQ5": 0.4381899447508555,
+          "sfbQ5": 0.08086311010387597
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      }
+    },
+    {
+      "id": "cde16cd0e256",
+      "roleTitle": "4/12 贴地飞行版（距727a6b仅+0.0043）",
+      "initStr": "bc;dfghj/lmnpqrsetxzrrrwyk",
+      "initDesc": "k->/ zh=K ch=; sh=E AEO=R",
+      "finals": "LKNMZSEJRPFLPJQCBTDGGDWHCT/Q;XY;RK/",
+      "c1Closed": true,
+      "stepsTaken": 0,
+      "neighborsCheckedOnFinalPass": 464,
+      "runnerUpGap": 0.00011253236519337406,
+      "mnemonic": {
+        "nPairs": 12,
+        "nPure34": 2,
+        "nStrict36": 4,
+        "nExt45": 5,
+        "strictPairs": [
+          ";:ui/v(小鹤/自然/微软/兰·零撞)",
+          "D:iong/ong(介音i·兰鹤)",
+          "L:a/ia(介音i)",
+          "T:ing/uai(兰鹤经典·零撞)"
+        ],
+        "strictPairTuples": [
+          [
+            "ui",
+            "v"
+          ],
+          [
+            "iong",
+            "ong"
+          ],
+          [
+            "a",
+            "ia"
+          ],
+          [
+            "ing",
+            "uai"
+          ]
+        ],
+        "extOnlyPairs": [
+          "/:uan/vn(u/ü+n·零撞)"
+        ],
+        "arbPairs": [
+          "/:uan/vn",
+          "C:ie/ua",
+          "G:iu/o",
+          "J:en/iang",
+          "K:ai/ve",
+          "P:er/ian",
+          "Q:iao/uang",
+          "R:eng/van"
+        ],
+        "e_on_E": false,
+        "ei_on_E": true
+      },
+      "stats": {
+        "D": 1,
+        "unique399": 388,
+        "maxBucket": 2,
+        "bucket3Keys": 0,
+        "xh9": 3,
+        "lan5": 3,
+        "he7u": 3,
+        "ouo": false,
+        "is8p": false,
+        "is6p": false,
+        "is5p": false,
+        "rp6": false,
+        "rp_ps": true,
+        "rp9": false,
+        "rpHits421": [
+          "//",
+          "/;",
+          ";/",
+          ";;",
+          "PP"
+        ],
+        "qzHits421": []
+      },
+      "minimaxPolicies": {
+        "shapeKey": "12/231/23",
+        "shapePolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "23"
+        },
+        "toneKey": "12/213/41",
+        "tonePolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "41"
+        }
+      },
+      "minimaxScores": {
+        "mean": {
+          "1": 9.280926682576052,
+          "2": 9.244386439038784,
+          "3": 9.226908027606296,
+          "5": 9.21138153578912
+        },
+        "bal15": 9.246154109182585,
+        "shape": {
+          "1": 9.221155608573547,
+          "2": 9.172197640938881,
+          "3": 9.147046332653158,
+          "5": 9.122030150233378
+        },
+        "tone": {
+          "1": 9.340697756578555,
+          "2": 9.31657523713869,
+          "3": 9.306769722559435,
+          "5": 9.300732921344862
+        }
+      },
+      "ergonomics": {
+        "shapeQ5": {
+          "lpQ5": 0.08197507525442947,
+          "rpQ5": 0.07203705399831827,
+          "homeQ5": 0.4381862302935048,
+          "sfbQ5": 0.08082975166038288
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      }
+    },
+    {
+      "id": "3ba610c560d6",
+      "roleTitle": "11/12 准全易记（仅1杂配Q:iao/uang）",
+      "initStr": "bc;dfghj/lmnpqrsetxzrrrwyk",
+      "initDesc": "k->/ zh=K ch=; sh=E AEO=R",
+      "finals": "LKDNZSJMGJFKPNQCRTEWYEWHXT/Q;RY;/BM",
+      "c1Closed": true,
+      "stepsTaken": 0,
+      "neighborsCheckedOnFinalPass": 214,
+      "runnerUpGap": 9.166378261404873e-05,
+      "mnemonic": {
+        "nPairs": 12,
+        "nPure34": 9,
+        "nStrict36": 11,
+        "nExt45": 11,
+        "strictPairs": [
+          "/:uan/van(介音u/ü·鹤)",
+          ";:ui/v(小鹤/自然/微软/兰·零撞)",
+          "E:iong/ong(介音i·兰鹤)",
+          "J:ei/er(e首·兰鹤)",
+          "K:ai/ia(镜像反序)",
+          "M:en/vn(同韵ven·零撞)",
+          "N:ang/iang(介音i·兰)",
+          "R:in/un(介音i/u)",
+          "T:ing/uai(兰鹤经典·零撞)",
+          "W:iu/ou(同韵iou·自然)",
+          "Y:o/uo(介音u·鹤)"
+        ],
+        "strictPairTuples": [
+          [
+            "uan",
+            "van"
+          ],
+          [
+            "ui",
+            "v"
+          ],
+          [
+            "iong",
+            "ong"
+          ],
+          [
+            "ei",
+            "er"
+          ],
+          [
+            "ai",
+            "ia"
+          ],
+          [
+            "en",
+            "vn"
+          ],
+          [
+            "ang",
+            "iang"
+          ],
+          [
+            "in",
+            "un"
+          ],
+          [
+            "ing",
+            "uai"
+          ],
+          [
+            "iu",
+            "ou"
+          ],
+          [
+            "o",
+            "uo"
+          ]
+        ],
+        "extOnlyPairs": [],
+        "arbPairs": [
+          "Q:iao/uang"
+        ],
+        "e_on_E": false,
+        "ei_on_E": false
+      },
+      "stats": {
+        "D": 1,
+        "unique399": 385,
+        "maxBucket": 2,
+        "bucket3Keys": 0,
+        "xh9": 6,
+        "lan5": 5,
+        "he7u": 6,
+        "ouo": true,
+        "is8p": false,
+        "is6p": true,
+        "is5p": true,
+        "rp6": false,
+        "rp_ps": true,
+        "rp9": false,
+        "rpHits421": [
+          "//",
+          "/;",
+          ";/",
+          ";;",
+          "PP"
+        ],
+        "qzHits421": []
+      },
+      "minimaxPolicies": {
+        "shapeKey": "12/231/23",
+        "shapePolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "23"
+        },
+        "toneKey": "12/213/41",
+        "tonePolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "41"
+        }
+      },
+      "minimaxScores": {
+        "mean": {
+          "1": 9.320755620454563,
+          "2": 9.283737971333817,
+          "3": 9.266103872845012,
+          "5": 9.250479158529792
+        },
+        "bal15": 9.285617389492177,
+        "shape": {
+          "1": 9.25889634930013,
+          "2": 9.208090217575789,
+          "3": 9.181924252007708,
+          "5": 9.15577297383048
+        },
+        "tone": {
+          "1": 9.382614891608995,
+          "2": 9.359385725091844,
+          "3": 9.350283493682317,
+          "5": 9.345185343229103
+        }
+      },
+      "ergonomics": {
+        "shapeQ5": {
+          "lpQ5": 0.08186166639609557,
+          "rpQ5": 0.07246282058374402,
+          "homeQ5": 0.4371347993289775,
+          "sfbQ5": 0.08426746465897456
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      }
+    },
+    {
+      "id": "dca4c8c606b2",
+      "roleTitle": "12/12 全易记零杂配（Home=44.2%）",
+      "initStr": "bc;dfghj/lmnpqrsetxzrrrwyk",
+      "initDesc": "k->/ zh=K ch=; sh=E AEO=R",
+      "finals": "SKNMZDYLGYFKPTCDRQEWJEWHXQ/T;RJ;/BL",
+      "c1Closed": true,
+      "stepsTaken": 2,
+      "neighborsCheckedOnFinalPass": 191,
+      "runnerUpGap": 0.0002147996603198976,
+      "mnemonic": {
+        "nPairs": 12,
+        "nPure34": 10,
+        "nStrict36": 12,
+        "nExt45": 12,
+        "strictPairs": [
+          "/:uan/van(介音u/ü·鹤)",
+          ";:ui/v(小鹤/自然/微软/兰·零撞)",
+          "D:e/ie(介音i)",
+          "E:iong/ong(介音i·兰鹤)",
+          "J:o/uo(介音u·鹤)",
+          "K:ai/ia(镜像反序)",
+          "L:en/vn(同韵ven·零撞)",
+          "Q:ing/uai(兰鹤经典·零撞)",
+          "R:in/un(介音i/u)",
+          "T:iang/uang(介音i/u·鹤)",
+          "W:iu/ou(同韵iou·自然)",
+          "Y:ei/er(e首·兰鹤)"
+        ],
+        "strictPairTuples": [
+          [
+            "uan",
+            "van"
+          ],
+          [
+            "ui",
+            "v"
+          ],
+          [
+            "e",
+            "ie"
+          ],
+          [
+            "iong",
+            "ong"
+          ],
+          [
+            "o",
+            "uo"
+          ],
+          [
+            "ai",
+            "ia"
+          ],
+          [
+            "en",
+            "vn"
+          ],
+          [
+            "ing",
+            "uai"
+          ],
+          [
+            "in",
+            "un"
+          ],
+          [
+            "iang",
+            "uang"
+          ],
+          [
+            "iu",
+            "ou"
+          ],
+          [
+            "ei",
+            "er"
+          ]
+        ],
+        "extOnlyPairs": [],
+        "arbPairs": [],
+        "e_on_E": false,
+        "ei_on_E": false
+      },
+      "stats": {
+        "D": 1,
+        "unique399": 382,
+        "maxBucket": 2,
+        "bucket3Keys": 0,
+        "xh9": 7,
+        "lan5": 4,
+        "he7u": 6,
+        "ouo": true,
+        "is8p": false,
+        "is6p": false,
+        "is5p": false,
+        "rp6": false,
+        "rp_ps": true,
+        "rp9": false,
+        "rpHits421": [
+          "//",
+          "/;",
+          ";/",
+          ";;",
+          "PP"
+        ],
+        "qzHits421": []
+      },
+      "minimaxPolicies": {
+        "shapeKey": "12/231/23",
+        "shapePolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "23"
+        },
+        "toneKey": "12/213/24",
+        "tonePolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "24"
+        }
+      },
+      "minimaxScores": {
+        "mean": {
+          "1": 9.33287544011499,
+          "2": 9.303003508085292,
+          "3": 9.28952728572102,
+          "5": 9.278661715374586
+        },
+        "bal15": 9.305768577744788,
+        "shape": {
+          "1": 9.264404360085104,
+          "2": 9.222703969786377,
+          "3": 9.20181946540306,
+          "5": 9.181670413148023
+        },
+        "tone": {
+          "1": 9.401346520144873,
+          "2": 9.383303046384206,
+          "3": 9.37723510603898,
+          "5": 9.37565301760115
+        }
+      },
+      "ergonomics": {
+        "shapeQ5": {
+          "lpQ5": 0.08468258187102308,
+          "rpQ5": 0.07243334306872062,
+          "homeQ5": 0.4421447842328767,
+          "sfbQ5": 0.07960961463396411
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      }
+    },
+    {
+      "id": "727a6b54f17e",
+      "roleTitle": "原极限基线 (free)",
+      "initStr": "bc;dfghj/lmnpqrsetxzrrrwyk",
+      "initDesc": "k->/ zh=K ch=; sh=E AEO=R",
+      "finals": "LKNMZSEJRPFDPJQCBTNGGDWHCT/Q;XY;RK/",
+      "c1Closed": true,
+      "stepsTaken": 0,
+      "neighborsCheckedOnFinalPass": null,
+      "runnerUpGap": null,
+      "mnemonic": {
+        "nPairs": 12,
+        "nPure34": 0,
+        "nStrict36": 2,
+        "nExt45": 3,
+        "strictPairs": [
+          ";:ui/v(小鹤/自然/微软/兰·零撞)",
+          "T:ing/uai(兰鹤经典·零撞)"
+        ],
+        "strictPairTuples": [
+          [
+            "ui",
+            "v"
+          ],
+          [
+            "ing",
+            "uai"
+          ]
+        ],
+        "extOnlyPairs": [
+          "/:uan/vn(u/ü+n·零撞)"
+        ],
+        "arbPairs": [
+          "/:uan/vn",
+          "C:ie/ua",
+          "D:ia/ong",
+          "G:iu/o",
+          "J:en/iang",
+          "K:ai/ve",
+          "N:an/iong",
+          "P:er/ian",
+          "Q:iao/uang",
+          "R:eng/van"
+        ],
+        "e_on_E": false,
+        "ei_on_E": true
+      },
+      "stats": {
+        "D": 1,
+        "unique399": 388,
+        "maxBucket": 2,
+        "bucket3Keys": 0,
+        "xh9": 2,
+        "lan5": 2,
+        "he7u": 2,
+        "ouo": false,
+        "is8p": false,
+        "is6p": false,
+        "is5p": false,
+        "rp6": false,
+        "rp_ps": true,
+        "rp9": false,
+        "rpHits421": [
+          "//",
+          "/;",
+          ";/",
+          ";;",
+          "PP"
+        ],
+        "qzHits421": []
+      },
+      "minimaxPolicies": {
+        "shapeKey": "12/231/23",
+        "shapePolicy": {
+          "word2": "12",
+          "word3": "231",
+          "word4": "23"
+        },
+        "toneKey": "12/213/41",
+        "tonePolicy": {
+          "word2": "12",
+          "word3": "213",
+          "word4": "41"
+        }
+      },
+      "minimaxScores": {
+        "mean": {
+          "1": 9.277545370897084,
+          "2": 9.240177724780999,
+          "3": 9.222230646985487,
+          "5": 9.206206894670839
+        },
+        "bal15": 9.241876132783961,
+        "shape": {
+          "1": 9.214220328789507,
+          "2": 9.164378854705424,
+          "3": 9.13873248307352,
+          "5": 9.113200112385572
+        },
+        "tone": {
+          "1": 9.340870413004659,
+          "2": 9.315976594856574,
+          "3": 9.305728810897453,
+          "5": 9.299213676956107
+        }
+      },
+      "ergonomics": {
+        "shapeQ5": {
+          "lpQ5": 0.08199202948323468,
+          "rpQ5": 0.0720455060170742,
+          "homeQ5": 0.4379956661136547,
+          "sfbQ5": 0.0805212210392532
+        }
+      },
+      "standaloneVerification": {
+        "verified": true,
+        "maxAbsDiff": 0.0
+      }
+    }
+  ]
+}
