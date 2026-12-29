@@ -38,7 +38,8 @@ def test_auxiliary_semantics_roundtrip():
 
 def test_curated_2330_database_invariants():
     db = json.loads(CURATED_PATH.read_text(encoding="utf8"))
-    assert len(db["champions"]) == 11
+    assert len(db["champions"]) == 8
+    assert db["closureAudit65d5"]["strict10ColBeaten"] is False
     c = db["contract"]
     assert c["auxiliaryKeySet"] == "AEUIO"
     assert c["shapeKeysByMeaning"] == "AEUIO"

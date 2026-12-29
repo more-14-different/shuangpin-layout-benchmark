@@ -23,7 +23,7 @@
 - 带调同列研究：[21×21 总报告](research/notes/2026-12-01-samecol-2121-report.md)、[21×26 总报告](research/notes/2026-12-01-samecol-2126-report.md)；后续 [QAZ7 v7 复评](research/notes/2026-12-07-qaz7-v61-review.md)与 [WSX4 词辅审计](research/notes/2026-12-07-wsx4-m15-robust-aux.md)需按各自合同阅读。
 - 无调 v7 前沿：[21×21 WSX4 n/v QR 搜索报告](research/notes/2026-12-08-untoned-2121-wsx4-nv-qr-ckt61-v7-mining-report.md)、[21×26 FINAL_M2_D2_CGX 等前沿总结](research/notes/2026-12-08-untoned-2126-ckt61-v7-mining-summary.md)。研究前沿中只有部分候选实际投产，当前布局以运行仓库为准。
 - 带调 23×23 扩域与 21×21 闭合续探（12 月 21—24 日）：[精简总结报告](research/notes/2026-12-24-toned-2121-2323-curated-summary.md)与 [14 套非支配帕累托数据库](research/config/toned-2121-2323-curated-frontiers.json)，产出 R11 新增方案 `T2323-WSX5P-G9-M14-D1`（`ec5d877c [C]`）与 `T2121-WSX4-G8-M15-NV-QR` 升级版（`2debfa94 [C]`）；二者目前为本仓库研究／R11 最新快照，运行仓库生产采用仍以[实战采用](#production-layouts)为准。
-- 带调 23×30 满十列扩域探索（12 月 24—25 日）：[精简总结报告](research/notes/2026-12-24-samecol-2330-d0-d3-master-report.md)与 [11 套非支配帕累托数据库](research/config/toned-2330-curated-frontiers.json)，产出 R11 新增方案 `T2330-COL10-M11-D1-RP75`（`65d506a4`，`k→;、AEO→/`，`21/21/13`）；其目前为本仓库研究／R11 最新快照，运行仓库生产采用仍以[实战采用](#production-layouts)为准。
+- 带调 23×30 满十列扩域探索（12 月 24—30 日）：[精简总结报告](research/notes/2026-12-24-samecol-2330-d0-d3-master-report.md)与 [8 套非支配帕累托数据库](research/config/toned-2330-curated-frontiers.json)，产出 R11 新增方案 `T2330-COL10-M11-D1-RP75`（`65d506a4`，`k→;、AEO→/`，`21/21/13`）；其目前为本仓库研究／R11 最新快照，运行仓库生产采用仍以[实战采用](#production-layouts)为准。
 
 以下 11 月报告保留各自当时的布局、辅序和评分口径，不代表当前部署状态。
 
