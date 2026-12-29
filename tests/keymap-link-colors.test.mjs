@@ -81,6 +81,27 @@ function keyboardSVG(){const zeroMoved={W:true,Y:true};let ni=0;return \`<div><s
   assert.equal(syncPublicationHtml(generated), generated);
 });
 
+test('moved initial onto punctuation key (e.g. 23x30 k -> ;) participates in link coloring and OKLab checks', () => {
+  const state = {
+    letterKeys: ['K', ';', '/'],
+    semantics: {
+      K: {roles: ['sh']},
+      ';': {roles: ['k']},
+      '/': {roles: ['Ø A/E/O']},
+    },
+    ordinaryTargets: {k: [';']},
+    ordinaryMoved: {k: true},
+    zeroTargets: {W: [], Y: []},
+    zeroMoved: {W: false, Y: false},
+    isDirectOnset: () => false,
+  };
+  const colors = resolveKeymapLinkColors(state);
+  assert.doesNotThrow(() => validateKeymapLinkContrast(state, colors));
+  assert.equal(colors.initialLinkInk.k, INITIAL_LINK_INK.k);
+  assert.ok(keymapLinkColorDistance(colors.initialLinkInk.k, '#4f5962') >= MINIMUM_OKLAB_DISTANCE);
+  assert.ok(keymapLinkColorDistance(colors.initialLinkInk.k, '#66506a') >= MINIMUM_OKLAB_DISTANCE);
+});
+
 const artifact = fileURLToPath(new URL('../a7_CKT_R11.html', import.meta.url));
 test('local R11 publication matches the tracked color source when available', {skip: !existsSync(artifact)}, () => {
   const html = readFileSync(artifact, 'utf8');

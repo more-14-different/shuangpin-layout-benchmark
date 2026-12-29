@@ -162,6 +162,7 @@ try {
 	assert(result.panel.includes(spec.ckt61.scenarios["5"].toFixed(9)));
 	assert.equal(result.rows, 289644);
 	assert(result.word3Valid);
+	assert.equal(result.svg.links, 1);
 	assert(result.columns.every(Number.isFinite));
 	assert(Number.isFinite(result.macro));
 	assert(Number.isFinite(result.collision));

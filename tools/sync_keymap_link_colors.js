@@ -87,6 +87,11 @@ function syncPublicationHtml(source) {
     output = output.replace(legendPattern, '${keymapLinkLegendHtml()}');
   }
 
+  output = output.replace(
+    "letterKeys=[...rows.join('')].filter(k=>/^[A-Z]$/.test(k))",
+    "letterKeys=[...rows.join('')]",
+  );
+
   const runtime = generatedRuntimeBlock(newline);
   const runtimePattern = /\/\* KEYMAP_LINK_RUNTIME_START \*\/[\s\S]*?\/\* KEYMAP_LINK_RUNTIME_END \*\//u;
   if (runtimePattern.test(output)) {

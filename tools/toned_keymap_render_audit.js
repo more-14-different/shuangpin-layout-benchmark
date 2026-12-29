@@ -2,7 +2,7 @@
 // semantics must be an error, rather than silently removing an edge to audit.
 function auditTonedKeymapSVG(source, native) {
   const entry = snowKeyboardEntry(native), doc = new DOMParser().parseFromString(source,'image/svg+xml');
-  const letterKeys = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+  const letterKeys = [..."QWERTYUIOP[]\\ASDFGHJKL;'ZXCVBNM,./"];
   for (const names of Object.values(native.keyboards.firstByKey)) if (names.some(name=>/^[wy]$/i.test(name)))
     throw new Error(native.id + ': W/Y must be declared as zero-W/zero-Y');
   const semantics = Object.fromEntries(letterKeys.map(key=>[key,keySemantic(entry,key)]));
