@@ -18,14 +18,14 @@
 
 截至 2026-12-16，主线已保留 21×21／21×26 同列同韵研究的最终报告、CPU／CUDA 搜索源码、独立核验与小型结果数据，见[精简同步与复现说明](docs/research-history/samecol-2026-12-integration.md)。旧阶段的完整中间输出按来源提交或[冷存索引](docs/cold-storage/README.md)取回；`just samecol-research-test` 只做保留结果的回归检查。
 
-当前生产采用四份布局、六套双拼方案，见[实战采用与来源对照](#production-layouts)。模型结果分别使用 CKT v5.2 与修正后的五轨 CKT 6.1 v7，二者不可直接相减；对应实际配置与评测见[运行仓库的 benchmark](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/README.md#current-benchmark)。
+当前生产采用七份布局、十套衍生双拼方案，见[实战采用与来源对照](#production-layouts)。模型结果分别使用 CKT v5.2 与修正后的五轨 CKT 6.1 v7，二者不可直接相减；对应实际配置与评测见[运行仓库的 benchmark](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/README.md#current-benchmark)。
 
 - 带调同列研究：[21×21 总报告](research/notes/2026-12-01-samecol-2121-report.md)、[21×26 总报告](research/notes/2026-12-01-samecol-2126-report.md)；后续 [QAZ7 v7 复评](research/notes/2026-12-07-qaz7-v61-review.md)与 [WSX4 词辅审计](research/notes/2026-12-07-wsx4-m15-robust-aux.md)需按各自合同阅读。
 - 无调 v7 前沿：[21×21 WSX4 n/v QR 搜索报告](research/notes/2026-12-08-untoned-2121-wsx4-nv-qr-ckt61-v7-mining-report.md)、[21×26 FINAL_M2_D2_CGX 等前沿总结](research/notes/2026-12-08-untoned-2126-ckt61-v7-mining-summary.md)。研究前沿中只有部分候选实际投产，当前布局以运行仓库为准。
-- 带调 23×23 扩域与 21×21 闭合续探（12 月 21—24 日）：[精简总结报告](research/notes/2026-12-24-toned-2121-2323-curated-summary.md)与 [14 套非支配帕累托数据库](research/config/toned-2121-2323-curated-frontiers.json)，产出 R11 新增方案 `T2323-WSX5P-G9-M14-D1`（`ec5d877c [C]`）与 `T2121-WSX4-G8-M15-NV-QR` 升级版（`2debfa94 [C]`）；二者目前为本仓库研究／R11 最新快照，运行仓库生产采用仍以[实战采用](#production-layouts)为准。
-- 带调 23×30 满十列扩域探索（12 月 24—30 日）：[精简总结报告](research/notes/2026-12-24-samecol-2330-d0-d3-master-report.md)与 [8 套非支配帕累托数据库](research/config/toned-2330-curated-frontiers.json)，产出 R11 新增方案 `T2330-COL10-M11-D1-RP75`（`65d506a4`，`k→;、AEO→/`，`21/21/13`）；其目前为本仓库研究／R11 最新快照，运行仓库生产采用仍以[实战采用](#production-layouts)为准。
+- 带调 23×23 扩域与 21×21 闭合续探（12 月 21—24 日）：[精简总结报告](research/notes/2026-12-24-toned-2121-2323-curated-summary.md)与 [14 套非支配帕累托数据库](research/config/toned-2121-2323-curated-frontiers.json)，产出 R11 新增方案 `T2323-WSX5P-G9-M14-D1`（`ec5d877c [C]`）与 `T2121-WSX4-G8-M15-NV-QR` 升级版（`2debfa94 [C]`）；两份布局分别用于冰雪柳道和冰雪莲道。
+- 带调 23×30 满十列扩域探索（12 月 24—30 日）：[精简总结报告](research/notes/2026-12-24-samecol-2330-d0-d3-master-report.md)与 [8 套非支配帕累托数据库](research/config/toned-2330-curated-frontiers.json)，产出 R11 新增方案 `T2330-COL10-M11-D1-RP75`（`65d506a4`，`k→;、AEO→/`，`21/21/13`）；该布局已用于冰雪蝉道。
 - 无调 21×21 共用带调莲道声母（`2debfa94`）探索（12 月 25—28 日）：[阶段性结论报告](research/notes/2026-12-28-2121-toned-vs-untoned-shared-initial-conclusion.md)、[全流程过程详报](research/notes/2026-12-25-untoned-2121-wsx4-2deb-ckt61-v7-report.md)与[精简 20 套非支配前沿库](research/config/untoned-2121-wsx4-2deb-ckt61-v7-frontier.json)。累计 54,689 次 CKT 6.1 v7 精确双轨评测并经 144×4,096 Minimax 审计，结论为**暂时不推荐 21×21 带调与无调共用同一套声母布局**，生产无调主线维持现役兰系 `10aaf1dda23f`。
-- 无调 23×23 声韵联合探索与 R11 收录（12 月 26—30 日）：先继承带调 `T2323-WSX5P-G9-M14-D1` 声母（`ec5d877c`，`k→S, AEO→/`）完成[多档韵组与右小指净化详报](research/notes/2026-12-26-untoned-2323-wsx5p-ec5d-ckt61-v7-report.md)（[精简 18 套库](research/config/untoned-2323-wsx5p-ec5d-ckt61-v7-frontier.json)，8 对代表 `3ec74a02304f [C1]` 已写入 R11）；再放开声母穷举 `D≤2` 与借用声母并实测全部 17 个传统声母 `x→/`（[原生 D≤2 报告](research/notes/2026-12-28-untoned-2323-native-d1d2-rp6-ckt61-v7-report.md) · [精简 15 套库](research/config/untoned-2323-native-d1d2-rp6-ckt61-v7-frontier.json)），锁定原生低右指 `D=1` 最优声母 `k→/ zh=K ch=; sh=E ØAEO=R` 并打通 `12/12→4/12` 广义易记对帕累托全前沿（[易记对前沿报告](research/notes/2026-12-29-untoned-2323-d1-ksl-mnemonic-pareto-report.md) · [前沿库](research/config/untoned-2323-d1-ksl-mnemonic-pareto-ckt61-v7.json)），将 `[C1/C2]` 闭合的 `cde16cd0e256` 正式写入 R11；二者目前为本仓库研究／R11 最新快照，运行仓库生产采用仍以[实战采用](#production-layouts)为准。
+- 无调 23×23 声韵联合探索与 R11 收录（12 月 26—30 日）：先继承带调 `T2323-WSX5P-G9-M14-D1` 声母（`ec5d877c`，`k→S, AEO→/`）完成[多档韵组与右小指净化详报](research/notes/2026-12-26-untoned-2323-wsx5p-ec5d-ckt61-v7-report.md)（[精简 18 套库](research/config/untoned-2323-wsx5p-ec5d-ckt61-v7-frontier.json)，8 对代表 `3ec74a02304f [C1]` 已写入 R11）；再放开声母穷举 `D≤2` 与借用声母并实测全部 17 个传统声母 `x→/`（[原生 D≤2 报告](research/notes/2026-12-28-untoned-2323-native-d1d2-rp6-ckt61-v7-report.md) · [精简 15 套库](research/config/untoned-2323-native-d1d2-rp6-ckt61-v7-frontier.json)），锁定原生低右指 `D=1` 最优声母 `k→/ zh=K ch=; sh=E ØAEO=R` 并打通 `12/12→4/12` 广义易记对帕累托全前沿（[易记对前沿报告](research/notes/2026-12-29-untoned-2323-d1-ksl-mnemonic-pareto-report.md) · [前沿库](research/config/untoned-2323-d1-ksl-mnemonic-pareto-ckt61-v7.json)），将 `[C1/C2]` 闭合的 `cde16cd0e256` 正式写入 R11；其中冰雪竹道和冰雪竹拼共用 `cde16cd0e256 [C1]`。
 
 以下 11 月报告保留各自当时的布局、辅序和评分口径，不代表当前部署状态。
 
@@ -138,18 +138,23 @@ P3/P5/P6/P8/P8-v2 的“速度极值”用于标记已探索地形，不等于�
 
 <a id="production-layouts"></a>
 
-截至 2026-12-16，[rime-snow-pinyin 的当前布局说明](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/README.md#current-layouts) 采用本项目的 **4 份布局、6 套生产双拼方案**：两份无调布局各用于形辅／调辅方案，两份带调布局各用于一套形辅方案。
+截至 2026-12-30，[rime-snow-pinyin 的当前布局说明](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/README.md#current-layouts) 采用本项目的 **7 份布局、10 套生产双拼方案**。三份无调布局各由形辅和调辅两套方案共用，四份带调布局各用于一套形辅方案。
 
 | 布局标识 | 编码范围 | 当前采用方案 | 研究来源 | 运行仓库 |
 |---|---|---|---|---|
 | `10aaf1dda23f` | 无调 21×21 | [冰雪兰道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_landao.schema.yaml)／[冰雪兰拼](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_lanpin.schema.yaml) | [同族研究前沿](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/research/config/untoned-2121-wsx4-nv-qr-frontier.json) | [精确生产快照](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/docs/shenyun-10aaf1dda23f-source.json) · [生产实现与辅序](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/docs/landao.md) |
+| `cde16cd0e256` | 无调 23×23 | [冰雪竹道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_zhudao.schema.yaml)／[冰雪竹拼](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_zhupin.schema.yaml) | [研究前沿 C1](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/research/config/untoned-2323-d1-ksl-mnemonic-pareto-ckt61-v7.json) | [生产实现与辅序](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/docs/zhu.md) |
 | `FINAL_M2_D2_CGX` | 无调 21×26 | [冰雪鹤道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_hedao.schema.yaml)／[冰雪鹤拼](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_hepin.schema.yaml) | [研究配置](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/research/config/untoned-2126-final-m2-d2-cgx.json) | [生产实现与辅序](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/docs/hedao.md) |
-| `T2121-WSX4-G8-M15-NV-QR` | 带调 21×21 | [冰雪莲道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_liandao.schema.yaml) | [研究配置](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/research/config/toned-2121-wsx4-nv-qr.json) | [生产实现与辅序](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/docs/liandao.md) |
+| `T2121-WSX4-G8-M15-NV-QR` | 带调 21×21 | [冰雪莲道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_liandao.schema.yaml) | [研究配置 2debfa94](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/research/config/toned-2121-wsx4-nv-qr.json) | [生产实现与辅序](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/docs/liandao.md) |
+| `T2323-WSX5P-G9-M14-D1` | 带调 23×23 | [冰雪柳道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_liudao.schema.yaml) | [研究配置 ec5d877c](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/research/config/toned-2323-wsx5p-g9-m14-d1.json) | [生产实现与辅序](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/docs/liudao.md) |
+| `T2330-COL10-M11-D1-RP75` | 带调 23×30 | [冰雪蝉道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_chandao.schema.yaml) | [研究配置 65d506a4](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/research/config/toned-2330-col10-m11-d1-rp75.json) | [生产实现与辅序](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/docs/chandao.md) |
 | `T2126-QAZ7-M15-RP34-ER` | 带调 21×26 | [冰雪鹮道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_huandao.schema.yaml) | [研究配置](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/research/config/toned-2126-qaz7-m15-er.json) | [生产实现与辅序](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/docs/huandao.md) |
 
 当前模型比较见 [运行仓库 README 的完整 benchmark](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/README.md#current-benchmark)；实际编码、简码、选词与按键回放见 [研究报告与审计资料](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/README.md#research-evidence)。本仓库保存搜索方法、前沿与冻结配置；运行仓库保存生产路由、辅序及实际输入评测，两边的合同和指标版本需分别核对。
 
-经典[冰雪键道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_jiandao.schema.yaml)与[冰雪三拼](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_sanpin.schema.yaml)仍随运行仓库发布，但不计入上表六套衍生方案。D3/V1、QZ-e8f37a、Overall-17 与 U357 是历史采用阶段，来源和成绩保留在上表之前的历史性能节，不再指向已经移除的初代 schema 或旧 README 锚点。
+运行仓库的[5500 字实测总榜](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/reports/5500字_生产方案键频总榜.md)按批次列出十四套冰雪方案的实际按键，包含辅码、空格、Shift、标点与选重。这里的[连续双拼移手分](https://github.com/more-14-different/shuangpin-layout-benchmark/blob/main/docs/continuous-shuangpin.md)按每字两个声韵键建模，两者的统计单位和输入任务不同。
+
+经典[冰雪键道](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_jiandao.schema.yaml)与[冰雪三拼](https://github.com/ChenZhu-Xie/rime-snow-pinyin/blob/main/snow_sanpin.schema.yaml)仍随运行仓库发布，但不计入上表十套衍生方案。D3/V1、QZ-e8f37a、Overall-17 与 U357 是历史采用阶段，来源和成绩保留在上表之前的历史性能节，不再指向已经移除的初代 schema 或旧 README 锚点。
 
 `10aaf1dda23f` 不在上述同族前沿 JSON 的候选集合中；其精确码表、辅序和来源哈希以运行仓库的生产快照为准。
 
@@ -160,9 +165,9 @@ P3/P5/P6/P8/P8-v2 的“速度极值”用于标记已探索地形，不等于�
 下载：[GitHub Releases](https://github.com/more-14-different/shuangpin-layout-benchmark/releases/latest) · [Gitee Releases](https://gitee.com/xie-chenzhu/shuangpin-layout-benchmark/releases)
 
 [^common399]: 普通话的 399 个共同音节集合；本项目以它作为方案覆盖、二键唯一性与多项评测的共同口径。
-[^memory]: M-R1/M-R2 是本项目的记忆账本版本；M-R2 逐项计入非原键声韵映射与额外路由规则，M-R1 是其上一版口径。
+[^memory]: 无调 M-R2 逐项计入非原键声韵映射与额外路由规则，M-R1 是其上一版口径。带调 M-T1 分列压缩规则下限和保守关联上界。运行仓库的跨组排名采用上界，结果仅为模型估算。
 [^dv]: D 是 18 个传统单字母声母 `b/p/m/f/d/t/n/l/g/k/h/j/q/x/r/z/c/s` 的可用键集不再恰好等于同名原键的数量，明确不含翘舌声母，也不含零声母载体 A/E/O/W/Y；I＝D 加 W/Y 乱序，A＝I 再加 A/E/O 乱序；V 是 `a/e/i/o/u` 五个基础韵母的同口径乱序数量。因此保留原键同时增加飞键仍计乱序，例如 B04 的 E→E/U 使 A 增加 1，但不影响 I、D。所有非直映映射和额外路由费用都已进入 M，故 M 与 D 本身不因新增 A/I 诊断而修正；历史排名仍按 D+V。
-[^u]: U 是 Common399 实际得到的不同二键码数量；U 越小，音节重码越多。
+[^u]: U 是实际占用的不同二键码数量。无调以 Common399 的 399 个音节为分母，带调以 1407 个合法带调音节为分母。跨域比较使用 U/N，同一音节域内 U 越小，重码越多。
 [^ensemble]: A7E-v5 仅以 CKT 计时模型汇总冻结合同；A7E-v4 是同时汇总公开击键当量与几何模型的历史综合分，二者均越低越好。
 [^v6]: v6-CW150 是实验性字词情景分：对 19 个合同的组内 CKT 加入 `150 ms × 非首选率`，并以 S005＝10 归一化；不含抽象 S2。
 [^ckt]: [Conditional Keystroke Timing](https://github.com/zhanghaozhecn/conditional-keystroke-timing) 根据键对条件估算击键时间；“补全 CKT”还为重码桶追加固定规则后缀。

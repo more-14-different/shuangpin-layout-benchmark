@@ -152,13 +152,23 @@ function adoptionSection(forge) {
   const link = (label, repo, file) => markdownLink(label, repoUrl(forge, repo, 'main', file));
   const layouts = [
     ['10aaf1dda23f', '无调 21×21', [['冰雪兰道', 'snow_landao'], ['冰雪兰拼', 'snow_lanpin']], 'research/config/untoned-2121-wsx4-nv-qr-frontier.json', 'docs/landao.md'],
+    ['cde16cd0e256', '无调 23×23', [['冰雪竹道', 'snow_zhudao'], ['冰雪竹拼', 'snow_zhupin']], 'research/config/untoned-2323-d1-ksl-mnemonic-pareto-ckt61-v7.json', 'docs/zhu.md'],
     ['FINAL_M2_D2_CGX', '无调 21×26', [['冰雪鹤道', 'snow_hedao'], ['冰雪鹤拼', 'snow_hepin']], 'research/config/untoned-2126-final-m2-d2-cgx.json', 'docs/hedao.md'],
     ['T2121-WSX4-G8-M15-NV-QR', '带调 21×21', [['冰雪莲道', 'snow_liandao']], 'research/config/toned-2121-wsx4-nv-qr.json', 'docs/liandao.md'],
+    ['T2323-WSX5P-G9-M14-D1', '带调 23×23', [['冰雪柳道', 'snow_liudao']], 'research/config/toned-2323-wsx5p-g9-m14-d1.json', 'docs/liudao.md'],
+    ['T2330-COL10-M11-D1-RP75', '带调 23×30', [['冰雪蝉道', 'snow_chandao']], 'research/config/toned-2330-col10-m11-d1-rp75.json', 'docs/chandao.md'],
     ['T2126-QAZ7-M15-RP34-ER', '带调 21×26', [['冰雪鹮道', 'snow_huandao']], 'research/config/toned-2126-qaz7-m15-er.json', 'docs/huandao.md'],
   ];
   const rows = layouts.map(([id, domain, schemes, source, implementation]) => {
     const names = schemes.map(([name, schema]) => link(name, 'rime', `${schema}.schema.yaml`)).join('／');
-    const research = link(id === '10aaf1dda23f' ? '同族研究前沿' : '研究配置', 'benchmark', source);
+    const sourceLabels = {
+      '10aaf1dda23f': '同族研究前沿',
+      cde16cd0e256: '研究前沿 C1',
+      'T2121-WSX4-G8-M15-NV-QR': '研究配置 2debfa94',
+      'T2323-WSX5P-G9-M14-D1': '研究配置 ec5d877c',
+      'T2330-COL10-M11-D1-RP75': '研究配置 65d506a4',
+    };
+    const research = link(sourceLabels[id] ?? '研究配置', 'benchmark', source);
     const snapshot = id === '10aaf1dda23f'
       ? `${link('精确生产快照', 'rime', 'docs/shenyun-10aaf1dda23f-source.json')} · `
       : '';
@@ -169,7 +179,7 @@ function adoptionSection(forge) {
     '',
     '<a id="production-layouts"></a>',
     '',
-    `截至 2026-12-16，${markdownLink('rime-snow-pinyin 的当前布局说明', rimeReadme('current-layouts'))} 采用本项目的 **4 份布局、6 套生产双拼方案**：两份无调布局各用于形辅／调辅方案，两份带调布局各用于一套形辅方案。`,
+    `截至 2026-12-30，${markdownLink('rime-snow-pinyin 的当前布局说明', rimeReadme('current-layouts'))} 采用本项目的 **7 份布局、10 套生产双拼方案**。三份无调布局各由形辅和调辅两套方案共用，四份带调布局各用于一套形辅方案。`,
     '',
     '| 布局标识 | 编码范围 | 当前采用方案 | 研究来源 | 运行仓库 |',
     '|---|---|---|---|---|',
@@ -177,7 +187,9 @@ function adoptionSection(forge) {
     '',
     `当前模型比较见 ${markdownLink('运行仓库 README 的完整 benchmark', rimeReadme('current-benchmark'))}；实际编码、简码、选词与按键回放见 ${markdownLink('研究报告与审计资料', rimeReadme('research-evidence'))}。本仓库保存搜索方法、前沿与冻结配置；运行仓库保存生产路由、辅序及实际输入评测，两边的合同和指标版本需分别核对。`,
     '',
-    `经典${link('冰雪键道', 'rime', 'snow_jiandao.schema.yaml')}与${link('冰雪三拼', 'rime', 'snow_sanpin.schema.yaml')}仍随运行仓库发布，但不计入上表六套衍生方案。D3/V1、QZ-e8f37a、Overall-17 与 U357 是历史采用阶段，来源和成绩保留在上表之前的历史性能节，不再指向已经移除的初代 schema 或旧 README 锚点。`,
+    `运行仓库的${link('5500 字实测总榜', 'rime', 'reports/5500字_生产方案键频总榜.md')}按批次列出十四套冰雪方案的实际按键，包含辅码、空格、Shift、标点与选重。这里的${link('连续双拼移手分', 'benchmark', 'docs/continuous-shuangpin.md')}按每字两个声韵键建模，两者的统计单位和输入任务不同。`,
+    '',
+    `经典${link('冰雪键道', 'rime', 'snow_jiandao.schema.yaml')}与${link('冰雪三拼', 'rime', 'snow_sanpin.schema.yaml')}仍随运行仓库发布，但不计入上表十套衍生方案。D3/V1、QZ-e8f37a、Overall-17 与 U357 是历史采用阶段，来源和成绩保留在上表之前的历史性能节，不再指向已经移除的初代 schema 或旧 README 锚点。`,
     '',
     '`10aaf1dda23f` 不在上述同族前沿 JSON 的候选集合中；其精确码表、辅序和来源哈希以运行仓库的生产快照为准。',
     '',
