@@ -2791,5 +2791,113 @@
       },
       "diagram": "上排(4声) Q[q|e ei] W[W|a er n ong u] E[sh|ao eng] R[r|an] T[t|i] Y[Y|ai ang] P[p|en ng o ou v]\n中排(2/3) S[s|a ong] D[d|ao eng] F[f|an] G[g|i] H[h|ai ang] J[j|er n u] K[b|en ng o v] L[l|e ei] ;[zh|ou]\n下排(1/5) Z[z|e ei] X[x|a ong] C[c/AEO|ao eng] B[k|er i n u] N[n|ai ang ou] M[m|en ng o v] /[ch|an]"
     }
-  ]
+  ],
+  "onsetAblation2323": {
+    "date": "2026-12-30",
+    "table": "latest_v5",
+    "policy": "21/231/41",
+    "totalExactEvals": 3677,
+    "baseline": {
+      "id": "T2323-WSX5P-G9-M14-D1",
+      "hash": "ec5d877c3915b4b7",
+      "onset": "k>S|zh=K ch=; sh=E AEO=/",
+      "score1x": 8.994645,
+      "score5x": 8.2051,
+      "buckets": 498,
+      "lp4": 0.0939,
+      "rp4": 0.0748,
+      "sfbChar": 0.0586
+    },
+    "testedFamilies": [
+      {
+        "name": "T2330_exact_isomorphic_V_to_E",
+        "D": 1,
+        "onset": "k>;|zh=S ch=E sh=K AEO=/",
+        "score1x": 9.151124,
+        "delta1x": 0.156479,
+        "score5x": 8.3623,
+        "buckets": 496,
+        "rp4": 0.0678,
+        "sfbChar": 0.0603
+      },
+      {
+        "name": "T2330_best_D1_reopt",
+        "D": 1,
+        "onset": "k>;|zh=K ch=S sh=E AEO=/",
+        "score1x": 9.028112,
+        "delta1x": 0.033468,
+        "score5x": 8.2399,
+        "buckets": 496,
+        "rp4": 0.0679,
+        "sfbChar": 0.0586
+      },
+      {
+        "name": "Huandao_exact_isomorphic_AEO_R",
+        "D": 2,
+        "onset": "k>P,s>C|zh=K ch=E sh=S AEO=R",
+        "score1x": 9.190435,
+        "delta1x": 0.19579,
+        "score5x": 8.4326,
+        "buckets": 460,
+        "rp4": 0.0627,
+        "sfbChar": 0.0619
+      },
+      {
+        "name": "Huandao_isomorphic_AEO_slash",
+        "D": 2,
+        "onset": "k>P,s>C|zh=K ch=E sh=S AEO=/",
+        "score1x": 9.124658,
+        "delta1x": 0.130013,
+        "score5x": 8.3416,
+        "buckets": 475,
+        "rp4": 0.0678,
+        "sfbChar": 0.0597
+      },
+      {
+        "name": "k_to_P_no_s_to_C_noRetroP_reopt",
+        "D": 1,
+        "onset": "k>P|zh=K ch=S sh=E AEO=;",
+        "score1x": 9.1056,
+        "delta1x": 0.110955,
+        "score5x": 8.3818,
+        "buckets": 473,
+        "rp4": 0.0678,
+        "sfbChar": 0.0691
+      },
+      {
+        "name": "k_to_P_no_s_to_C_soloRetro",
+        "D": 1,
+        "onset": "k>P|zh=K ch=; sh=E AEO=/",
+        "score1x": 9.005034,
+        "delta1x": 0.010389,
+        "score5x": 8.2265,
+        "buckets": 498,
+        "rp4": 0.0859,
+        "sfbChar": 0.0588
+      },
+      {
+        "name": "best_D2_noRetroP_reopt",
+        "D": 2,
+        "onset": "k>;,s>/|zh=K ch=S sh=E AEO=R",
+        "score1x": 8.991108,
+        "delta1x": -0.003537,
+        "score5x": 8.2061,
+        "buckets": 502,
+        "rp4": 0.0715,
+        "sfbChar": 0.0702
+      },
+      {
+        "name": "runnerUp_k_to_R_soloRetro",
+        "D": 1,
+        "onset": "k>R|zh=K ch=; sh=E AEO=/",
+        "score1x": 9.007424,
+        "delta1x": 0.012779,
+        "score5x": 8.23,
+        "buckets": 503,
+        "rp4": 0.0748,
+        "sfbChar": 0.0584
+      }
+    ],
+    "conclusion": "Falsified on 23x23: 24 onset atoms into 23 keys with only 9 rhyme groups cannot tolerate high-frequency retroflex sharing (s+zh +0.156, s+ch +0.033) or empty-slot double sharing (k->P without retroflex on P;/ drops to 473 buckets, +0.111), while k->P with ch=; pushes RP4 to 8.59%. k->S with solo zh/ch/sh (ec5d877c) remains uniquely optimal at D=1 RP4<=7.5%."
+  }
 }
